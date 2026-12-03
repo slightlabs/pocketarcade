@@ -1,12 +1,16 @@
-import { featuredGame, games, getGame } from '../registry';
+import { featuredGame, games, getGame, scoreKey, variantFor, type GameMeta } from '../registry';
 import { getBestScore } from '../storage/scores';
 import { getRecentGames } from '../storage/recent';
 import { getStreak, playedToday } from '../storage/streaks';
 import { GameCard } from './GameCard';
 import { href } from './router';
 import { t } from './strings';
+import { usePreferences } from './preferences';
 
 export function Home() {
+  const { prefs } = usePreferences();
+  // Best score at the difficulty / board size the player last chose.
+  const bestOf = (g: GameMeta) => getBestScore(scoreKey(g, variantFor(g, prefs.variants)));
   const featured = featuredGame();
   const streak = getStreak('play');
   const doneToday = playedToday('play');
@@ -29,7 +33,7 @@ export function Home() {
       </section>
 
       <section aria-label={t.gameOfTheDay}>
-        <GameCard game={featured} best={getBestScore(featured.id)} featured />
+        <GameCard game={featured} best={bestOf(featured)} featured />
       </section>
 
       {recent.length > 0 && (
@@ -40,7 +44,7 @@ export function Home() {
               <li key={g.id}>
                 <a className="chip" href={href.play(g.id)}>
                   {g.title}
-                  {getBestScore(g.id) > 0 && <span className="muted"> · {t.best} {getBestScore(g.id)}</span>}
+                  {bestOf(g) > 0 && <span className="muted"> · {t.best} {bestOf(g)}</span>}
                 </a>
               </li>
             ))}
@@ -52,7 +56,7 @@ export function Home() {
         <h2 id="all-h">{t.allGames}</h2>
         <div className="game-grid">
           {games.map((g) => (
-            <GameCard key={g.id} game={g} best={getBestScore(g.id)} />
+            <GameCard key={g.id} game={g} best={bestOf(g)} />
           ))}
         </div>
       </section>

@@ -26,6 +26,12 @@ export interface GameSettings {
 export interface GameContext {
   canvas: HTMLCanvasElement;
   settings: GameSettings;
+  /**
+   * The player's chosen option for this game (an id from the registry's
+   * `variants`, e.g. 'easy' or '4'), or '' if the game has none. Read it when
+   * building state: the host calls reset() after the player changes it.
+   */
+  variant(): string;
   /** Report the current score whenever it changes. */
   onScore(score: number): void;
   /** Report the end of a run. The host shows the game-over overlay. */

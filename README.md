@@ -36,6 +36,7 @@ you choose to.
 - **Offline-first** — after the first visit the app and all games are cached on your device.
 - **Private by default** — best scores and settings are stored only in your browser. No accounts, analytics or
   network calls are needed to play. (Clearing browser data removes them.)
+- **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Daily puzzle** — Prism serves the same five puzzles to everyone each day, generated on your device (works offline).
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.

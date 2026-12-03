@@ -76,6 +76,10 @@ export default function createMyGame(ctx: GameContext): Game {
 - Optional `ctx.onStatus('Level 2 · Lives 3')` shows a text status line under the HUD.
 - Optional `ctx.onShareText(text)` (before `onGameOver`) customises the Share button text; the host adds the
   streak and a link. Without it, players share their score.
+- If your game offers difficulty levels or board sizes (see `variants` below), read `ctx.variant()` when you
+  build state, in both the factory and `reset()`. The host calls `reset()` when the player changes it on the start
+  screen. For Easy / Normal / Hard use `toDifficulty(ctx.variant())` from `src/games/shared/difficulty.ts`, and
+  keep the per-level numbers in your pure `logic.ts` so they're unit tested.
 
 ### Input
 
@@ -97,11 +101,16 @@ Add an entry to `games` in `src/registry/index.tsx`:
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
   input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }
+  variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
   preview: svg(<>…</>),           // small original SVG on a 120×80 viewBox
   load: () => import('../games/my-game'),
 },
 ```
+
+Each variant keeps its own best score. The default choice uses the plain game id, so adding variants to an
+existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
+(Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.
 

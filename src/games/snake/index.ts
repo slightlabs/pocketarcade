@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { clear, palette, prepareContext } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
+import { toDifficulty } from '../shared/difficulty';
 import { createSnakeState, queueDirection, stepSnake, ticksPerSecond, type SnakeState } from './logic';
 
 export const COLS = 20;
@@ -13,13 +14,15 @@ const H = ROWS * CELL;
 
 export default function createSnake(ctx: GameContext): Game {
   const rng = createRng();
-  let state: SnakeState = createSnakeState(COLS, ROWS, rng);
+  let difficulty = toDifficulty(ctx.variant());
+  const fresh = () => createSnakeState(COLS, ROWS, rng, difficulty === 'easy');
+  let state: SnakeState = fresh();
   let acc = 0;
 
   const update = (dt: number) => {
     if (!state.alive) return;
     acc += dt;
-    const interval = 1 / ticksPerSecond(state.score);
+    const interval = 1 / ticksPerSecond(state.score, difficulty);
     while (acc >= interval && state.alive) {
       acc -= interval;
       const ev = stepSnake(state, rng);
@@ -46,6 +49,15 @@ export default function createSnake(ctx: GameContext): Game {
     for (let y = 0; y < ROWS; y++)
       for (let x = (y % 2); x < COLS; x += 2) g.fillRect(x * CELL, y * CELL, CELL, CELL);
 
+    // Easy mode: dashed edges show that the walls wrap around.
+    if (state.wrap) {
+      g.strokeStyle = palette.muted;
+      g.lineWidth = 2;
+      g.setLineDash([6, 8]);
+      g.strokeRect(1, 1, W - 2, H - 2);
+      g.setLineDash([]);
+    }
+
     // Food
     g.fillStyle = palette.amber;
     const f = state.food;
@@ -68,7 +80,8 @@ export default function createSnake(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    state = createSnakeState(COLS, ROWS, rng);
+    difficulty = toDifficulty(ctx.variant());
+    state = fresh();
     acc = 0;
     ctx.onScore(0);
     ctx.onStatus?.('');

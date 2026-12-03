@@ -5,12 +5,21 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createFuseState, playTurn, type FuseState, type TurnResult } from './logic';
 
-export const SIZE = 5;
 const W = 480;
 const H = 480;
 const PAD = 12;
 const GAP = 10;
-const CELL = (W - PAD * 2 - GAP * (SIZE - 1)) / SIZE;
+/** Board side length (from the player's choice: 4, 5 or 6). */
+let SIZE = 5;
+let CELL = 0;
+const setBoardSize = (variant: string) => {
+  const n = Number(variant);
+  SIZE = n >= 4 && n <= 6 ? n : 5;
+  CELL = (W - PAD * 2 - GAP * (SIZE - 1)) / SIZE;
+};
+setBoardSize('5');
+/** Text and corner sizes were designed for the 5×5 cell. */
+const cellScale = () => CELL / ((W - PAD * 2 - GAP * 4) / 5);
 const SLIDE_S = 0.1;
 const POP_S = 0.12;
 
@@ -54,7 +63,7 @@ function drawTile(g: CanvasRenderingContext2D, x: number, y: number, level: numb
     g.strokeRect(ox + 5, oy + 5, size - 10, size - 10);
   }
   g.fillStyle = s.text;
-  g.font = `700 ${Math.round((level >= 10 ? 30 : 36) * scale)}px ui-monospace, Menlo, Consolas, monospace`;
+  g.font = `700 ${Math.round((level >= 10 ? 30 : 36) * scale * cellScale())}px ui-monospace, Menlo, Consolas, monospace`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText(String(level), ox + size / 2, oy + size / 2 + 2);
@@ -62,6 +71,7 @@ function drawTile(g: CanvasRenderingContext2D, x: number, y: number, level: numb
 
 export default function createTileFuse(ctx: GameContext): Game {
   const rng = createRng();
+  setBoardSize(ctx.variant());
   let s: FuseState = createFuseState(SIZE, rng);
   let anim: { t: number; turn: TurnResult } | null = null;
   let pendingOver = false;
@@ -124,6 +134,7 @@ export default function createTileFuse(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
+    setBoardSize(ctx.variant());
     s = createFuseState(SIZE, rng);
     anim = null;
     pendingOver = false;

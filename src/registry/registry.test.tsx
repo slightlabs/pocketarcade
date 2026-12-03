@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { featuredGame, games, getGame } from './index';
+import { featuredGame, games, getGame, scoreKey, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   it('has unique, url-safe ids', () => {
@@ -16,5 +16,33 @@ describe('game registry', () => {
   it('features a game deterministically per day', () => {
     const d = new Date(2026, 0, 1);
     expect(featuredGame(d).id).toBe(featuredGame(new Date(2026, 0, 1, 23)).id);
+  });
+
+  it('has valid variants with a default among the choices', () => {
+    for (const g of games) {
+      if (!g.variants) continue;
+      const ids = g.variants.choices.map((c) => c.id);
+      expect(ids).toContain(g.variants.default);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+    expect(getGame('prism')?.variants).toBeUndefined();
+  });
+
+  it('keeps old best scores on the default variant and separates the rest', () => {
+    const snake = getGame('snake')!;
+    expect(scoreKey(snake, 'normal')).toBe('snake');
+    expect(scoreKey(snake, 'hard')).toBe('snake:hard');
+    expect(scoreKey(getGame('tile-fuse')!, '5')).toBe('tile-fuse');
+    expect(scoreKey(getGame('prism')!, '')).toBe('prism');
+    expect(variantLabel(snake, 'normal')).toBe('');
+    expect(variantLabel(snake, 'easy')).toBe('Easy');
+  });
+
+  it('falls back to the default for unknown saved choices', () => {
+    const snake = getGame('snake')!;
+    expect(variantFor(snake, {})).toBe('normal');
+    expect(variantFor(snake, { snake: 'easy' })).toBe('easy');
+    expect(variantFor(snake, { snake: 'bogus' })).toBe('normal');
+    expect(variantFor(getGame('prism')!, { prism: 'easy' })).toBe('');
   });
 });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Direction, Game, GameSettings, InputAction } from '../games/shared/contract';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
-import { getGame, type GameMeta } from '../registry';
+import { getGame, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { recordDay } from '../storage/streaks';
@@ -44,7 +44,9 @@ function GameHost({ meta }: { meta: GameMeta }) {
 
   const [status, setStatusState] = useState<Status>('loading');
   const [score, setScore] = useState(0);
-  const [best, setBest] = useState(() => getBestScore(meta.id));
+  const [variant, setVariant] = useState(() => variantFor(meta, prefs.variants));
+  const variantRef = useRef(variant);
+  const [best, setBest] = useState(() => getBestScore(scoreKey(meta, variant)));
   const [hudStatus, setHudStatus] = useState('');
   const [newBest, setNewBest] = useState(false);
   const [shareText, setShareText] = useState<string | null>(null);
@@ -97,6 +99,16 @@ function GameHost({ meta }: { meta: GameMeta }) {
     canvasRef.current?.focus({ preventScroll: true });
   }, [setStatus]);
 
+  /** Pick a difficulty / board size. Applies now on the start screen, else on the next game. */
+  const chooseVariant = (id: string) => {
+    if (id === variantRef.current) return;
+    variantRef.current = id;
+    setVariant(id);
+    setBest(getBestScore(scoreKey(meta, id)));
+    update({ variants: { ...prefs.variants, [meta.id]: id } });
+    if (statusRef.current === 'ready') gameRef.current?.reset();
+  };
+
   const toggleSound = useCallback(() => update({ sound: !prefs.sound }), [update, prefs.sound]);
 
   // ---- Canvas sizing: fit the stage while preserving aspect ratio --------
@@ -143,6 +155,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
         gameRef.current = mod.default({
           canvas,
           settings: settingsRef.current,
+          variant: () => variantRef.current,
           onScore: setScore,
           onStatus: setHudStatus,
           onShareText: setShareText,
@@ -150,9 +163,10 @@ function GameHost({ meta }: { meta: GameMeta }) {
             recordDay('play');
             setStreakDays(recordDay(`game:${meta.id}`).count);
             setScore(finalScore);
-            const isBest = finalScore > 0 && submitScore(meta.id, finalScore);
+            const key = scoreKey(meta, variantRef.current);
+            const isBest = finalScore > 0 && submitScore(key, finalScore);
             setNewBest(isBest);
-            setBest(getBestScore(meta.id));
+            setBest(getBestScore(key));
             haptic(settingsRef.current.vibration, isBest ? [30, 60, 30, 60, 60] : [40, 60, 40]);
             setStatus('over');
           },
@@ -284,7 +298,30 @@ function GameHost({ meta }: { meta: GameMeta }) {
     </button>
   );
 
-  const baseShare = shareText ?? t.shareDefault(score, meta.title);
+  const level = variantLabel(meta, variant);
+  const baseShare = shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title);
+  const picker = meta.variants && (
+    <fieldset className="variant-picker">
+      <legend className="sr-only">{meta.variants.label}</legend>
+      <div className="segmented">
+        {meta.variants.choices.map((c) => (
+          <label key={c.id} className={c.id === variant ? 'on' : undefined}>
+            <input
+              type="radio"
+              name={`variant-${meta.id}`}
+              value={c.id}
+              checked={c.id === variant}
+              onChange={() => chooseVariant(c.id)}
+            />
+            {c.label}
+          </label>
+        ))}
+      </div>
+      <p className="small muted overlay-extra variant-hint">
+        {meta.variants.choices.find((c) => c.id === variant)?.hint}
+      </p>
+    </fieldset>
+  );
   const fullShareText = streakDays >= 2 ? `${baseShare}\n${t.streak(streakDays)}` : baseShare;
   const share = async () => {
     setShareOutcome(
@@ -306,7 +343,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
             {t.score} <strong>{score}</strong>
           </span>
           <span className="muted">
-            {t.best} <strong>{Math.max(best, score)}</strong>
+            {level ? `${t.best} (${level})` : t.best} <strong>{Math.max(best, score)}</strong>
           </span>
         </div>
         <div className="hud-actions">
@@ -383,6 +420,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
                   <>
                     <h2 id="overlay-title">{meta.title}</h2>
                     <p className="muted overlay-extra">{meta.description}</p>
+                    {picker}
                     <button type="button" className="btn btn-accent btn-lg" onClick={start} autoFocus>
                       {t.start}
                     </button>
@@ -436,6 +474,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
                         {t.home}
                       </a>
                     </div>
+                    {picker && <div className="overlay-extra">{picker}</div>}
                     {shareOutcome === 'copied' && (
                       <p className="small" role="status">
                         {t.copied}

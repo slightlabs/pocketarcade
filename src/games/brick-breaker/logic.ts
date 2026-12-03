@@ -1,4 +1,5 @@
 import { circleRectOverlap, clamp, type Rect } from '../shared/math';
+import type { Difficulty } from '../shared/difficulty';
 
 export const W = 480;
 export const H = 640;
@@ -30,12 +31,19 @@ export interface BrickState {
   lives: number;
   level: number;
   over: boolean;
+  difficulty: Difficulty;
 }
 
 export type BrickEvent = 'brick' | 'paddle' | 'wall' | 'lost' | 'level' | 'over';
 
-export function baseSpeed(level: number): number {
-  return Math.min(560, 330 + (level - 1) * 35);
+const TUNING: Record<Difficulty, { lives: number; paddleW: number; speed: number }> = {
+  easy: { lives: 5, paddleW: 112, speed: 0.85 },
+  normal: { lives: 3, paddleW: 84, speed: 1 },
+  hard: { lives: 2, paddleW: 68, speed: 1.1 },
+};
+
+export function baseSpeed(level: number, difficulty: Difficulty = 'normal'): number {
+  return Math.min(560, 330 + (level - 1) * 35) * TUNING[difficulty].speed;
 }
 
 export function buildBricks(level: number): Brick[] {
@@ -58,19 +66,21 @@ export function buildBricks(level: number): Brick[] {
   return bricks;
 }
 
-export function createBrickState(): BrickState {
+export function createBrickState(difficulty: Difficulty = 'normal'): BrickState {
+  const t = TUNING[difficulty];
   const s: BrickState = {
     paddleX: W / 2,
-    paddleW: 84,
+    paddleW: t.paddleW,
     target: null,
     keys: { left: false, right: false },
     ball: { x: W / 2, y: PADDLE_Y - BALL_R - 1, vx: 0, vy: 0 },
     stuck: true,
     bricks: buildBricks(1),
     score: 0,
-    lives: 3,
+    lives: t.lives,
     level: 1,
     over: false,
+    difficulty,
   };
   return s;
 }
@@ -78,7 +88,7 @@ export function createBrickState(): BrickState {
 export function launch(s: BrickState): void {
   if (!s.stuck || s.over) return;
   s.stuck = false;
-  const speed = baseSpeed(s.level);
+  const speed = baseSpeed(s.level, s.difficulty);
   const angle = (Math.random() - 0.5) * 0.6;
   s.ball.vx = speed * Math.sin(angle);
   s.ball.vy = -speed * Math.cos(angle);
@@ -168,7 +178,7 @@ export function stepBricks(s: BrickState, dt: number): BrickEvent[] {
     }
     // Gentle speed-up per hit, capped.
     const speed = Math.hypot(b.vx, b.vy);
-    const target = Math.min(speed * 1.006, baseSpeed(s.level) * 1.5);
+    const target = Math.min(speed * 1.006, baseSpeed(s.level, s.difficulty) * 1.5);
     b.vx *= target / speed;
     b.vy *= target / speed;
     events.push('brick');

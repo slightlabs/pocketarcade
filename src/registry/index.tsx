@@ -22,11 +22,60 @@ export interface GameMeta {
     /** Only accept touches on the board itself (grid puzzles). */
     precise?: boolean;
   };
+  /**
+   * Optional player choice shown on the start screen (difficulty or board
+   * size). Each choice keeps its own best score; the default choice uses the
+   * plain game id so scores from before variants existed carry over.
+   */
+  variants?: Variants;
   /** Unit used in score text, e.g. "points". */
   scoreLabel: string;
   preview: ReactNode;
   /** Lazy-loaded so each game is its own chunk. */
   load: () => Promise<GameModule>;
+}
+
+export interface VariantChoice {
+  id: string;
+  label: string;
+  /** One short line explaining the choice. */
+  hint: string;
+}
+
+export interface Variants {
+  /** Legend for the picker, e.g. "Difficulty". */
+  label: string;
+  choices: VariantChoice[];
+  default: string;
+}
+
+const difficulty = (easy: string, normal: string, hard: string): Variants => ({
+  label: 'Difficulty',
+  default: 'normal',
+  choices: [
+    { id: 'easy', label: 'Easy', hint: easy },
+    { id: 'normal', label: 'Normal', hint: normal },
+    { id: 'hard', label: 'Hard', hint: hard },
+  ],
+});
+
+/** The player's valid choice for a game ('' when it has no variants). */
+export function variantFor(meta: GameMeta, chosen: Record<string, string>): string {
+  const v = meta.variants;
+  if (!v) return '';
+  const id = chosen[meta.id];
+  return v.choices.some((c) => c.id === id) ? id! : v.default;
+}
+
+/** Storage key for best scores of a game + variant. */
+export function scoreKey(meta: GameMeta, variant: string): string {
+  return !meta.variants || variant === meta.variants.default ? meta.id : `${meta.id}:${variant}`;
+}
+
+/** Label for a non-default variant (for HUD and share text), else ''. */
+export function variantLabel(meta: GameMeta, variant: string): string {
+  if (!meta.variants || variant === meta.variants.default) return '';
+  return meta.variants.choices.find((c) => c.id === variant)?.label ?? '';
 }
 
 const C = { bg: '#0b1530', cyan: '#2dd4bf', teal: '#14b8a6', amber: '#fbbf24', red: '#f87171', text: '#e6edf7', panel: '#16264d' };
@@ -47,6 +96,7 @@ export const games: GameMeta[] = [
     height: 480,
     controls: { touch: 'Swipe or use the arrow pad', keyboard: 'Arrow keys or WASD' },
     input: { swipe: true, dpad: true },
+    variants: difficulty('Slower, and the edges wrap around', 'Speeds up as you grow', 'Fast from the first move'),
     scoreLabel: 'points',
     preview: svg(
       <>
@@ -66,6 +116,7 @@ export const games: GameMeta[] = [
     height: 640,
     controls: { touch: 'Drag to move · tap to launch', keyboard: '← → to move · Space to launch' },
     input: { track: true },
+    variants: difficulty('5 lives, wider paddle, slower ball', '3 lives', '2 lives, narrow paddle, faster ball'),
     scoreLabel: 'points',
     preview: svg(
       <>
@@ -88,6 +139,7 @@ export const games: GameMeta[] = [
     height: 640,
     controls: { touch: 'Drag to move your paddle', keyboard: '← → or A D to move' },
     input: { track: true },
+    variants: difficulty('A forgiving opponent', 'The CPU sharpens each set', 'A sharp CPU from the first serve'),
     scoreLabel: 'points',
     preview: svg(
       <>
@@ -109,6 +161,15 @@ export const games: GameMeta[] = [
     height: 480,
     controls: { touch: 'Swipe or use the arrow pad', keyboard: 'Arrow keys or WASD' },
     input: { swipe: true, dpad: true },
+    variants: {
+      label: 'Board',
+      default: '5',
+      choices: [
+        { id: '4', label: '4×4', hint: 'Tight board, tougher' },
+        { id: '5', label: '5×5', hint: 'The classic board' },
+        { id: '6', label: '6×6', hint: 'Roomy and relaxed' },
+      ],
+    },
     scoreLabel: 'points',
     preview: svg(
       <>
@@ -135,6 +196,7 @@ export const games: GameMeta[] = [
     height: 640,
     controls: { touch: 'Tap anywhere to launch', keyboard: 'Space or ↑ to launch' },
     input: { tapOnDown: true },
+    variants: difficulty('Bigger orbits, slower spin', 'Gaps widen as you climb', 'Tight orbits, fast spin'),
     scoreLabel: 'points',
     preview: svg(
       <>

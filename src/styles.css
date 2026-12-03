@@ -787,3 +787,58 @@ html.reduce-motion *::after {
 html.reduce-motion .game-card:hover {
   transform: none;
 }
+
+/* ---- Difficulty / board-size picker (start and game-over screens) ---- */
+.variant-picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+}
+.segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 4.5rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.segmented label.on {
+  background: var(--cyan);
+  color: var(--on-accent);
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segmented label:has(input:focus-visible) {
+  box-shadow: var(--focus);
+}
+.variant-hint {
+  margin: 0;
+  min-height: 1.2em;
+}
+.canvas-wrap.small .segmented label {
+  min-width: 3.6rem;
+  padding: 0 0.6rem;
+}

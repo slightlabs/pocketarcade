@@ -28,7 +28,7 @@ public/
 | Game registry (`src/registry`) | Metadata and `load()` for each game; adding a game is one entry. |
 | Game contract (`src/games/shared/contract.ts`) | Lifecycle + normalised input shared by all games. |
 | Game implementation (`src/games/<id>`) | Rules, collisions, scoring, rendering for one game. |
-| Persistence (`src/storage`) | Best scores, preferences, recent games; falls back to memory if storage is blocked. |
+| Persistence (`src/storage`) | Best scores (one per game and difficulty / board size), preferences, recent games, streaks; falls back to memory if storage is blocked. |
 | PWA (`vite.config.ts`, `src/pwa`) | Manifest, icons, precache, update prompt. |
 
 ## The game host

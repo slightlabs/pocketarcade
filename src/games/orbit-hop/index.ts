@@ -4,6 +4,7 @@ import { palette, prepareContext } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createOrbitState, H, launch, STAR_RADIUS, stepOrbit, W, type OrbitState } from './logic';
+import { toDifficulty } from '../shared/difficulty';
 
 const PLANET_COLORS = [
   { body: '#2dd4bf', shade: '#0f766e' },
@@ -30,7 +31,7 @@ export default function createOrbitHop(ctx: GameContext): Game {
     size: bgRng() < 0.15 ? 2 : 1,
     depth: 0.15 + bgRng() * 0.35,
   }));
-  let s: OrbitState = createOrbitState(rng);
+  let s: OrbitState = createOrbitState(rng, toDifficulty(ctx.variant()));
   let trail: { x: number; y: number }[] = [];
   let flash = 0;
 
@@ -191,7 +192,7 @@ export default function createOrbitHop(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createOrbitState(rng);
+    s = createOrbitState(rng, toDifficulty(ctx.variant()));
     // Snap the camera so the first frame is framed correctly.
     s.camY = s.planets[0]!.y - H * 0.68;
     trail = [];

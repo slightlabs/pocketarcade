@@ -13,11 +13,12 @@ import {
   W,
   type BrickState,
 } from './logic';
+import { toDifficulty } from '../shared/difficulty';
 
 const ROW_COLORS = [palette.red, palette.orange, palette.amber, palette.cyan, palette.teal, palette.violet];
 
 export default function createBrickBreaker(ctx: GameContext): Game {
-  let s: BrickState = createBrickState();
+  let s: BrickState = createBrickState(toDifficulty(ctx.variant()));
   let lastScore = -1;
 
   const status = () => ctx.onStatus?.(`Level ${s.level} · Lives ${s.lives}`);
@@ -81,7 +82,7 @@ export default function createBrickBreaker(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createBrickState();
+    s = createBrickState(toDifficulty(ctx.variant()));
     lastScore = 0;
     ctx.onScore(0);
     status();

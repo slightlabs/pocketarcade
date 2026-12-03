@@ -9,6 +9,8 @@ export interface Preferences {
   vibration: boolean;
   /** On-screen arrow pad for direction games on touch screens. */
   showDpad: boolean;
+  /** Chosen difficulty / board size per game id. */
+  variants: Record<string, string>;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -17,13 +19,16 @@ export const DEFAULT_PREFERENCES: Preferences = {
   showControlsHelp: true,
   vibration: true,
   showDpad: true,
+  variants: {},
 };
 
 const KEY = 'preferences';
 
 export function getPreferences(): Preferences {
   const stored = readJSON<Partial<Preferences>>(KEY, {});
-  return { ...DEFAULT_PREFERENCES, ...(stored && typeof stored === 'object' ? stored : {}) };
+  const merged = { ...DEFAULT_PREFERENCES, ...(stored && typeof stored === 'object' ? stored : {}) };
+  if (!merged.variants || typeof merged.variants !== 'object') merged.variants = {};
+  return merged;
 }
 
 export function savePreferences(prefs: Preferences): void {

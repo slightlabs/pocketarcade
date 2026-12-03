@@ -14,9 +14,10 @@ import {
   W,
   type PongState,
 } from './logic';
+import { toDifficulty } from '../shared/difficulty';
 
 export default function createPong(ctx: GameContext): Game {
-  let s: PongState = createPongState();
+  let s: PongState = createPongState(Math.random, toDifficulty(ctx.variant()));
 
   const status = () => ctx.onStatus?.(`Set ${s.set} · You ${s.playerPoints} – ${s.cpuPoints} CPU`);
 
@@ -78,7 +79,7 @@ export default function createPong(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createPongState();
+    s = createPongState(Math.random, toDifficulty(ctx.variant()));
     ctx.onScore(0);
     status();
     render();

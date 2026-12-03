@@ -1,4 +1,5 @@
 import type { Direction } from '../shared/contract';
+import type { Difficulty } from '../shared/difficulty';
 
 export interface Cell {
   x: number;
@@ -15,6 +16,8 @@ export interface SnakeState {
   score: number;
   alive: boolean;
   grow: number;
+  /** Easy mode: leaving one edge re-enters from the opposite edge. */
+  wrap: boolean;
 }
 
 export type StepEvent = 'moved' | 'ate' | 'died' | 'won';
@@ -30,7 +33,7 @@ const OPPOSITE: Record<Direction, Direction> = { up: 'down', down: 'up', left: '
 
 export const POINTS_PER_FOOD = 10;
 
-export function createSnakeState(cols: number, rows: number, rng: () => number): SnakeState {
+export function createSnakeState(cols: number, rows: number, rng: () => number, wrap = false): SnakeState {
   const cy = Math.floor(rows / 2);
   const cx = Math.floor(cols / 2);
   const snake = [
@@ -48,6 +51,7 @@ export function createSnakeState(cols: number, rows: number, rng: () => number):
     score: 0,
     alive: true,
     grow: 0,
+    wrap,
   };
   state.food = placeFood(state, rng) ?? { x: 0, y: 0 };
   return state;
@@ -80,6 +84,10 @@ export function stepSnake(state: SnakeState, rng: () => number): StepEvent {
   const head = state.snake[0]!;
   const v = VEC[state.dir];
   const nh = { x: head.x + v.x, y: head.y + v.y };
+  if (state.wrap) {
+    nh.x = (nh.x + state.cols) % state.cols;
+    nh.y = (nh.y + state.rows) % state.rows;
+  }
 
   if (nh.x < 0 || nh.y < 0 || nh.x >= state.cols || nh.y >= state.rows) {
     state.alive = false;
@@ -110,7 +118,14 @@ export function stepSnake(state: SnakeState, rng: () => number): StepEvent {
   return 'moved';
 }
 
+const PACE: Record<Difficulty, { start: number; perFood: number; max: number }> = {
+  easy: { start: 5, perFood: 0.15, max: 10 },
+  normal: { start: 7, perFood: 0.25, max: 16 },
+  hard: { start: 10, perFood: 0.3, max: 19 },
+};
+
 /** Moves per second: starts gentle, speeds up as the snake eats. */
-export function ticksPerSecond(score: number): number {
-  return Math.min(16, 7 + (score / POINTS_PER_FOOD) * 0.25);
+export function ticksPerSecond(score: number, difficulty: Difficulty = 'normal'): number {
+  const p = PACE[difficulty];
+  return Math.min(p.max, p.start + (score / POINTS_PER_FOOD) * p.perFood);
 }

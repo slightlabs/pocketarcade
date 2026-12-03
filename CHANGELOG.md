@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] — 2026-12-04
+
+### Added
+
+- **Difficulty levels** on the start and game-over screens, remembered per game, with a separate best score for each:
+  - **Snake** — Easy: slower, and the edges wrap around. Hard: fast from the first move.
+  - **Brick Breaker** — Easy: 5 lives, wider paddle, slower ball. Hard: 2 lives, narrow paddle, faster ball.
+  - **Pong vs. CPU** — Easy: a forgiving opponent. Hard: the CPU starts at set-3 strength.
+  - **Orbit Hop** — Easy: bigger orbits and slower spin (about twice the launch window). Hard: tight orbits, fast spin.
+  - **Tile Fuse** — board size 4×4, 5×5 or 6×6.
+- Existing best scores carry over as Normal (5×5 for Tile Fuse). Prism's daily puzzles stay the same for everyone.
+
 ## [0.5.0] — 2026-12-04
 
 ### Added
