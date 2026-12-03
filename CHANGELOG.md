@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] — 2026-12-04
+
+### Added
+
+- **Glowtail**, an original free-swimming snake. Drag anywhere and it swims towards your finger (or follows the
+  mouse; ← → steer too). Eat glowing orbs to grow, grab short-lived golden orbs, and don't tangle your tail.
+  Easy wraps around the edges; Hard is fast from the start.
+
 ## [0.6.0] — 2026-12-04
 
 ### Added

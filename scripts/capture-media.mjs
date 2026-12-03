@@ -149,6 +149,31 @@ async function openGame(page, id) {
 const press = (page, key) => page.keyboard.press(key);
 
 /**
+ * Start Glowtail and steer it towards the nearest orb for `ms`, like a finger
+ * dragging ahead of it (via the dev-only state hook). Resolves with orbs eaten.
+ */
+function chaseGlow(page, ms) {
+  return page.evaluate(
+    (ms) =>
+      new Promise((resolve) => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+        const end = performance.now() + ms;
+        const tick = () => {
+          const s = window.__glowtailState?.();
+          if (!s || s.over || performance.now() > end) return resolve(s?.eaten ?? 0);
+          const near = [...s.orbs].sort(
+            (a, b) => Math.hypot(a.x - s.head.x, a.y - s.head.y) - Math.hypot(b.x - s.head.x, b.y - s.head.y),
+          )[0];
+          if (near) s.target = { x: near.x, y: near.y };
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+    ms,
+  );
+}
+
+/**
  * Start Orbit Hop and autopilot it: launch whenever the satellite is aimed
  * squarely at the next planet. Uses a dev-only state hook, so it reacts to the
  * real game instead of pre-planned timings. Resolves with planets reached.
@@ -241,6 +266,14 @@ const shots = {};
   }
   shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
+  // Glowtail: chase until it has grown a good tail (retry if it tangles).
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await openGame(page, 'glowtail');
+    const eaten = await chaseGlow(page, 9000);
+    if (eaten >= 6 && !(await page.evaluate(() => window.__glowtailState().over))) break;
+  }
+  shots.glowtail = await page.locator('canvas').screenshot();
+
   await openGame(page, 'orbit-hop');
   await autopilotOrbit(page, 2);
   shots['orbit-hop'] = await page.locator('canvas').screenshot();
@@ -266,8 +299,11 @@ const shots = {};
 
 const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
-const order = ['orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
+// Link previews have room for six tiles; the README grid shows every game.
+const order = ['orbit-hop', 'prism', 'glowtail', 'tile-fuse', 'brick-breaker', 'snake'];
+const gridOrder = ['glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
 const titles = {
+  glowtail: 'Glowtail',
   'orbit-hop': 'Orbit Hop',
   prism: 'Prism',
   'tile-fuse': 'Tile Fuse',
@@ -312,19 +348,19 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
 
 // ---------------------------------------------------------------- 3. games grid
 {
-  const cards = order
+  const cards = gridOrder
     .map(
       (id) => `<figure style="margin:0;background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
-        <div style="height:300px;background:#070e22;display:flex;align-items:center;justify-content:center">
+        <div style="height:290px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
         <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
     )
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${cards}</div></body></html>`,
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">${cards}</div></body></html>`,
     1200,
-    760,
+    740,
     'docs/media/games.png',
   );
 }
@@ -384,12 +420,15 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   }
   await record(900, 10);
 
-  // Tile Fuse: a few quick swipes
-  await openGame(page, 'tile-fuse');
-  await press(page, 'Space');
-  for (const k of ['ArrowLeft', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowDown']) {
-    await press(page, k);
-    await record(260, 10);
+  // Glowtail: chase a few orbs
+  await openGame(page, 'glowtail');
+  await grab(600);
+  {
+    let eaten = null;
+    const run = chaseGlow(page, 3600).then((n) => (eaten = n));
+    while (eaten === null) await record(150, 10);
+    await run;
+    console.log(`Glowtail demo: ate ${eaten} orbs`);
   }
 
   // Back to the arcade
