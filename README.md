@@ -25,6 +25,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Solitaire** — classic Klondike, Draw 1 or Draw 3, with undo | Tap a card to move it, or drag; tap the deck to draw | ← → pick a pile, Space moves, ↓ draws, ↑ undoes |
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |

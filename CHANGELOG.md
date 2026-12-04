@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.14.0] — 2026-12-04
+
+### Added
+
+- **Mines**, the classic mine-sweeping puzzle. The first tap is always safe and opens an area. Tap to dig, hold to
+  flag (or switch to Flag mode), and tap a number whose flags are all placed to open the rest around it. Three board
+  sizes; clearing the board adds a time bonus.
+
 ## [0.13.0] — 2026-12-04
 
 ### Added
