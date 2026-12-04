@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.25.0] — 2026-12-04
+
+### Added
+
+- **Three Lanes**, a card duel against the computer. You both hold the cards 1–9; each round you each put one
+  card into one of three lanes, face down, then reveal. When every card is down, the higher total takes each
+  lane's points (from the second hand, one lane may reward the *lower* total). Three hands make a match. The
+  computer weighs its options by simulating the rest of the hand; on Hard it also expects you to play sensibly.
+
+That completes the five new strategy games: Lumen Ward, Bloom, Ember Front, Market Day and Three Lanes.
+
 ## [0.24.0] — 2026-12-04
 
 ### Added

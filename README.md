@@ -29,6 +29,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
 | **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
 | **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
+| **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
