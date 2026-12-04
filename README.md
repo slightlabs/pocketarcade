@@ -28,6 +28,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
 | **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
 | **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
+| **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
@@ -52,7 +53,7 @@ you choose to.
   network calls are needed to play. (Clearing browser data removes them.)
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
-- **Daily puzzles** — Sudoku, Mahjong, Word Search and Prism each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
+- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by Cards & tiles, Puzzles, Strategy or Arcade.
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.

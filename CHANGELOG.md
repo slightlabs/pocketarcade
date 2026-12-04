@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.24.0] — 2026-12-04
+
+### Added
+
+- **Market Day**, a trading game: fifteen days to grow 100 gold by trading grain, cloth, glass and spice. Prices
+  drift, and market news arrives a few days ahead ("In 2 days: festival, cloth in demand"), so planning pays.
+  Buying pushes a price up and selling pushes it down, with a spread that makes quick flips lose money. Spend on a
+  bigger cart or a market stall that earns gold every morning.
+- Market Day is also a **daily challenge**: the same market for everyone each day, in *Today's puzzles* and the
+  calendar.
+
 ## [0.23.0] — 2026-12-04
 
 ### Added
