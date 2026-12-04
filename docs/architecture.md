@@ -73,6 +73,11 @@ server rewrites.
 All keys are prefixed `pocketarcade:v1:`. `safeStorage` probes localStorage on start and falls back to an in-memory
 store when it's unavailable (e.g. blocked cookies); Settings then shows a notice that data won't persist.
 
+- `scores`: best score per game, option (`game:option`) and daily puzzle (`game:daily:day`).
+- `progress`: the last 30 finished runs per game and option (`game:daily` for daily puzzles), for games that call
+  `ctx.onProgress`. Each run is the day, the score and the game's own counts (e.g. `ok:x7`, `t:x7`). Settings'
+  *Forget…* clears a game's best scores and progress together.
+
 ## Assets
 
 All visuals are drawn in code (Canvas / inline SVG); sound effects are synthesized with the Web Audio API. App icons

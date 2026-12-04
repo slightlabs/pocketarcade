@@ -32,7 +32,7 @@ test('unknown games show a friendly message', async ({ page }) => {
   await expect(page.getByText('Game not found.')).toBeVisible();
 });
 
-test('settings can forget one game\'s best scores', async ({ page }) => {
+test('settings can forget one game\'s best scores and progress', async ({ page }) => {
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');
@@ -40,17 +40,41 @@ test('settings can forget one game\'s best scores', async ({ page }) => {
       'pocketarcade:v1:scores',
       JSON.stringify({ snake: 50, 'snake:hard': 20, 'snake:daily:2026-12-04': 70, pong: 30 }),
     );
+    const run = { day: '2026-12-04', score: 10, stats: {} };
+    localStorage.setItem('pocketarcade:v1:progress', JSON.stringify({ snake: [run], 'snake:hard': [run], pong: [run] }));
   });
   await page.goto('./#/settings');
   const list = page.locator('.score-list');
   await expect(list.getByText('Normal: 50 · Hard: 20')).toBeVisible();
-  await page.getByRole('button', { name: 'Forget best score for Snake…' }).click();
+  await page.getByRole('button', { name: 'Forget best score and progress for Snake…' }).click();
   await page.getByRole('button', { name: 'Yes, forget' }).click();
-  await expect(page.getByRole('status')).toContainText('Forgot your best scores for Snake.');
+  await expect(page.getByRole('status')).toContainText('Forgot your best scores and progress for Snake.');
   await expect(list.getByText('Snake')).toHaveCount(0);
   await expect(list.getByText('Pong vs. CPU')).toBeVisible();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:scores') ?? '{}'));
   expect(stored).toEqual({ 'snake:daily:2026-12-04': 70, pong: 30 });
+  const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:progress') ?? '{}'));
+  expect(Object.keys(progress)).toEqual(['pong']);
+});
+
+test('Brain & maths games keep a progress history', async ({ page }) => {
+  const checkErrors = watchErrors(page);
+  await page.goto('./#/play/pattern-sense');
+  const gameOver = page.getByRole('heading', { name: 'Game over' });
+  for (let run = 1; run <= 2; run++) {
+    await page.getByRole('button', { name: run === 1 ? 'Start' : 'Play again', exact: true }).click();
+    // Answer 1 and move on until three wrong answers end the run.
+    for (let k = 0; k < 60 && !(await gameOver.isVisible()); k++) {
+      await page.keyboard.press('1');
+      await page.keyboard.press('Space');
+    }
+    await expect(gameOver).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Your progress' })).toBeVisible();
+  }
+  // The second run has something to compare with: a chart of both scores.
+  await expect(page.getByRole('img', { name: /Scores over your last 2 games/ })).toBeVisible();
+  await expect(page.getByText(/^Level reached: \d+/)).toBeVisible();
+  checkErrors();
 });
 
 test.describe('on a Spanish-language device', () => {

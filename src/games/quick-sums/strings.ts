@@ -8,6 +8,14 @@ const en = {
   /** The word in "3/4 of 20". */
   of: 'of',
   modes: { tables: 'tables', mixed: 'mixed', fractions: 'fractions' },
+  rightAnswers: 'Right answers',
+  topic: (t: string) =>
+    t.startsWith('x')
+      ? `the ${t.slice(1)}s`
+      : ({
+          add: 'adding', sub: 'taking away', mul: 'times', div: 'dividing', missing: 'missing numbers', twostep: 'two-step sums',
+          simplify: 'simplifying', same: 'adding like fractions', unlike: 'adding unlike fractions', of: 'fractions of numbers',
+        } as Record<string, string>)[t] ?? t,
   share: (mode: string, n: number, seconds: number, best: number) =>
     `PocketArcade Quick Sums (${mode}) · ${n} correct in ${seconds}s, best streak ${best}`,
 };
@@ -21,6 +29,15 @@ const es: typeof en = {
   notQuite: (solution) => `Casi: ${solution}`,
   of: 'de',
   modes: { tables: 'tablas', mixed: 'mixto', fractions: 'fracciones' },
+  rightAnswers: 'Aciertos',
+  topic: (t) =>
+    t.startsWith('x')
+      ? `la tabla del ${t.slice(1)}`
+      : ({
+          add: 'las sumas', sub: 'las restas', mul: 'las multiplicaciones', div: 'las divisiones', missing: 'los números que faltan',
+          twostep: 'los cálculos de dos pasos', simplify: 'simplificar', same: 'sumar con igual denominador',
+          unlike: 'sumar con distinto denominador', of: 'fracciones de un número',
+        } as Record<string, string>)[t] ?? t,
   share: (mode, n, seconds, best) =>
     `PocketArcade Quick Sums (${mode}) · ${n} ${n === 1 ? 'acierto' : 'aciertos'} en ${seconds} s, mejor racha ${best}`,
 };

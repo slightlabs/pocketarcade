@@ -1225,3 +1225,44 @@ html.reduce-motion .game-card:hover {
 .cal-game-title {
   font-weight: 700;
 }
+
+/* Progress summary on the game-over screen (Brain & maths games). */
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+}
+.progress h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.progress-chart {
+  width: 220px;
+  height: 48px;
+  overflow: visible;
+}
+.progress-chart polyline {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.progress-chart circle {
+  fill: var(--amber);
+}
+.progress-chart .axis {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1;
+}
+.canvas-wrap.small .progress-chart {
+  display: none;
+}

@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.31.0] — 2026-12-05
+
+### Added
+
+- **Your progress** in the Brain & maths games. After each game a panel charts your recent scores and says how
+  this game compares with your recent average, plus what's worth practising:
+  - Quick Sums: which times tables or kinds of sum you get wrong, or failing that, which take you longest.
+  - Pattern Sense: the highest level reached, and the kinds of rule that catch you out (primes, alternating steps…).
+  - Number Forge: your bullseye rate over recent games.
+  - Balance Bench: how many puzzles you solved without a wrong check.
+
+  Each difficulty or mode, and the daily puzzle, keeps its own history of your last 30 games. It's in English and
+  Spanish, stays on the device like best scores, and Settings' *Forget…* clears it along with the best score.
+
 ## [0.30.0] — 2026-12-05
 
 ### Added

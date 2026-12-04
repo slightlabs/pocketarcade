@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
 import { STRINGS } from './strings';
-import { answer, createRun, LIVES, makeGrid, makeSequence, MAX_LEVEL, pointsFor, ruleValue, type Figure } from './logic';
+import { answer, createRun, LIVES, makeGrid, makeQuestion, makeSequence, MAX_LEVEL, pointsFor, ruleValue, type Figure } from './logic';
 
 const same = (a: Figure, b: Figure) => a.shape === b.shape && a.count === b.count && a.fill === b.fill;
 
@@ -89,6 +89,17 @@ describe('pattern sense logic', () => {
           expect(q.explain.length).toBeGreaterThan(10);
           expect(q.explain).not.toMatch(english);
         }
+      }
+    }
+  });
+
+  it('tags every question with a topic named in both languages', () => {
+    const rng = createRng(5);
+    for (let level = 1; level <= MAX_LEVEL; level++) {
+      for (let k = 0; k < 60; k++) {
+        const q = makeQuestion(rng, level);
+        expect(STRINGS.en.topics[q.topic]).toBeTruthy();
+        expect(STRINGS.es.topics[q.topic]).toBeTruthy();
       }
     }
   });

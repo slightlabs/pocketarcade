@@ -5,8 +5,9 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, nextFocus, text, type Btn } from '../shared/ui';
 import { pickStrings } from '../shared/i18n';
+import { createTally, PROGRESS_WORDS, recentAverage, skillLine, skills } from '../shared/progress';
 import { STRINGS } from './strings';
-import { checkTyped, DURATION_S, makeQuestion, modeFromVariant, pointsFor, solutionText, type Mode, type Question } from './logic';
+import { checkTyped, DURATION_S, makeQuestion, modeFromVariant, pointsFor, solutionText, topicOf, type Mode, type Question } from './logic';
 
 const W = 400;
 const H = 640;
@@ -73,6 +74,8 @@ export default function createQuickSums(ctx: GameContext): Game {
   let flashRight = 0;
   let focus = -1;
   let over = false;
+  let tally = createTally();
+  let asked = 0; // seconds into the run when the current question appeared
   const tapper = createTapper();
 
   const status = () => ctx.onStatus?.(S.status(correct, streak));
@@ -81,9 +84,12 @@ export default function createQuickSums(ctx: GameContext): Game {
     q = makeQuestion(mode, rng, correct);
     typed = '';
     wrong = null;
+    asked = DURATION_S - time;
   };
+  const record = (right: boolean) => tally.answer(topicOf(q, mode), right, DURATION_S - time - asked);
 
   const right = () => {
+    record(true);
     score += pointsFor(streak);
     correct++;
     streak++;
@@ -96,6 +102,7 @@ export default function createQuickSums(ctx: GameContext): Game {
   };
 
   const miss = (picked: number) => {
+    record(false);
     streak = 0;
     wrong = { t: SHOW_WRONG_S, picked };
     beep(ctx.settings.sound, 170, 140, 'square');
@@ -141,6 +148,16 @@ export default function createQuickSums(ctx: GameContext): Game {
       render();
       beep(ctx.settings.sound, 330, 300, 'triangle');
       ctx.onShareText?.(S.share(S.modes[mode], correct, DURATION_S, bestStreak));
+      if (ctx.onProgress) {
+        const earlier = ctx.history?.() ?? [];
+        const W = pickStrings(PROGRESS_WORDS, ctx.locale());
+        tally.add('correct', correct);
+        tally.add('bestStreak', bestStreak);
+        const lines = [W.compare(S.rightAnswers, correct, recentAverage(earlier.map((r) => r.stats.correct ?? 0)))];
+        const skill = skillLine(skills([...earlier.slice(-9), { stats: tally.stats }]), W, S.topic);
+        if (skill) lines.push(skill);
+        ctx.onProgress(tally.stats, lines);
+      }
       ctx.onGameOver(score);
     }
   };
@@ -221,6 +238,7 @@ export default function createQuickSums(ctx: GameContext): Game {
     S = pickStrings(STRINGS, ctx.locale());
     mode = modeFromVariant(ctx.variant());
     time = DURATION_S;
+    tally = createTally();
     correct = 0;
     streak = 0;
     bestStreak = 0;

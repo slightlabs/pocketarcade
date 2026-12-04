@@ -75,6 +75,10 @@ export default function createMyGame(ctx: GameContext): Game {
 - For phones, add short `haptic(ctx.settings.vibration, ms)` pulses on key moments (sparingly). The host already
   vibrates on game over.
 - Optional `ctx.onStatus('Level 2 · Lives 3')` shows a text status line under the HUD.
+- Optional progress (the Brain & maths games use it): just before `onGameOver`, call
+  `ctx.onProgress(stats, lines)` with this run's counts and up to two short sentences for the game-over screen;
+  `ctx.history()` returns earlier runs to compare with. `shared/progress.ts` has a tally, per-topic summaries and
+  the usual sentences in each language.
 - Optional `ctx.onShareText(text)` (before `onGameOver`) customises the Share button text; the host adds the
   streak and a link. Without it, players share their score.
 - If your game offers difficulty levels or board sizes (see `variants` below), read `ctx.variant()` when you

@@ -19,6 +19,9 @@ const en = {
   oneWay: (target: number) => `One way to make ${target}:`,
   nextRound: 'Next round',
   finish: 'Finish',
+  pointsLabel: 'Points',
+  bullseyes: (hit: number, rounds: number, games: number) =>
+    `Bullseyes over your last ${games} games: ${hit} of ${rounds} rounds (${Math.round((hit / rounds) * 100)}%).`,
 };
 
 const es: typeof en = {
@@ -42,6 +45,9 @@ const es: typeof en = {
   oneWay: (target) => `Una forma de llegar a ${target}:`,
   nextRound: 'Siguiente ronda',
   finish: 'Terminar',
+  pointsLabel: 'Puntos',
+  bullseyes: (hit, rounds, games) =>
+    `En el blanco en tus últimas ${games} partidas: ${hit} de ${rounds} rondas (${Math.round((hit / rounds) * 100)} %).`,
 };
 
 export const STRINGS = { en, es };

@@ -28,6 +28,7 @@ export const FILLS = ['solid', 'outline', 'striped'] as const;
 
 export interface SeqQuestion {
   kind: 'seq';
+  topic: Topic;
   terms: number[];
   options: number[];
   answer: number;
@@ -36,6 +37,7 @@ export interface SeqQuestion {
 
 export interface GridQuestion {
   kind: 'grid';
+  topic: 'grid';
   /** Nine figures in reading order; the last is the hidden answer. */
   cells: Figure[];
   options: Figure[];
@@ -58,8 +60,25 @@ function shuffle<T>(arr: T[], rng: () => number): T[] {
 
 // ---------------------------------------------------------------- sequences
 
+/** What a question practises, for progress. */
+export type Topic =
+  | 'steps'
+  | 'times'
+  | 'alternate'
+  | 'squares'
+  | 'growing'
+  | 'sumOfTwo'
+  | 'doublePlusOne'
+  | 'woven'
+  | 'triangle'
+  | 'primes'
+  | 'multiplyAdd'
+  | 'cubes'
+  | 'grid';
+
 interface SeqRule {
   level: number;
+  topic: Topic;
   make(rng: () => number, w: RuleWords): { terms: number[]; explain: string } | null;
 }
 
@@ -73,6 +92,7 @@ const run = (first: number, next: (prev: number[], i: number) => number, n = 6) 
 const SEQ_RULES: SeqRule[] = [
   {
     level: 1,
+    topic: 'steps',
     make: (rng, w) => {
       const d = int(rng, 2, 6);
       return { terms: run(int(rng, 1, 12), (p) => p[p.length - 1]! + d), explain: w.more(d) };
@@ -80,6 +100,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 1,
+    topic: 'steps',
     make: (rng, w) => {
       const d = int(rng, 2, 5);
       return { terms: run(d * 5 + int(rng, 5, 30), (p) => p[p.length - 1]! - d), explain: w.less(d) };
@@ -87,6 +108,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 2,
+    topic: 'times',
     make: (rng, w) => {
       const r = pick([2, 3], rng);
       return { terms: run(int(rng, 1, r === 2 ? 5 : 2), (p) => p[p.length - 1]! * r), explain: w.times(r) };
@@ -94,6 +116,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 2,
+    topic: 'steps',
     make: (rng, w) => {
       const d = int(rng, 7, 15);
       return { terms: run(int(rng, 3, 40), (p) => p[p.length - 1]! + d), explain: w.more(d) };
@@ -101,6 +124,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 3,
+    topic: 'alternate',
     make: (rng, w) => {
       const a = int(rng, 1, 6);
       let b = int(rng, 1, 6);
@@ -110,6 +134,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 3,
+    topic: 'squares',
     make: (rng, w) => {
       const s = int(rng, 1, 5);
       return { terms: run(s * s, (_p, i) => (s + i) ** 2), explain: w.squares(s) };
@@ -117,6 +142,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 3,
+    topic: 'growing',
     make: (rng, w) => {
       const d = int(rng, 1, 3);
       return { terms: run(int(rng, 1, 10), (p, i) => p[p.length - 1]! + d + i - 1), explain: w.growing(d) };
@@ -124,6 +150,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 4,
+    topic: 'sumOfTwo',
     make: (rng, w) => {
       const a = int(rng, 1, 4);
       const t = [a, a + int(rng, 0, 3)];
@@ -133,10 +160,12 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 4,
+    topic: 'doublePlusOne',
     make: (rng, w) => ({ terms: run(int(rng, 1, 4), (p) => p[p.length - 1]! * 2 + 1), explain: w.doublePlusOne }),
   },
   {
     level: 5,
+    topic: 'woven',
     make: (rng, w) => {
       const a = int(rng, 2, 5);
       const b = int(rng, 1, 4);
@@ -149,6 +178,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 5,
+    topic: 'triangle',
     make: (rng, w) => {
       const s = int(rng, 1, 4);
       const tri = (n: number) => (n * (n + 1)) / 2;
@@ -157,6 +187,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 6,
+    topic: 'primes',
     make: (rng, w) => {
       const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
       const s = int(rng, 0, primes.length - 6);
@@ -165,6 +196,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 6,
+    topic: 'multiplyAdd',
     make: (rng, w) => {
       const m = pick([2, 3], rng);
       const d = int(rng, 1, 3);
@@ -173,6 +205,7 @@ const SEQ_RULES: SeqRule[] = [
   },
   {
     level: 7,
+    topic: 'cubes',
     make: (rng, w) => {
       const s = int(rng, 1, 3);
       return { terms: run(s ** 3, (_p, i) => (s + i) ** 3), explain: w.cubes(s) };
@@ -201,7 +234,7 @@ export function makeSequence(rng: () => number, level: number, w: RuleWords = EN
     if (!made || made.terms.some((t) => t <= 0 || t > 9999)) continue;
     const answer = made.terms[made.terms.length - 1]!;
     const options = shuffle([answer, ...seqDistractors(made.terms, rng)], rng);
-    return { kind: 'seq', terms: made.terms, options, answer: options.indexOf(answer), explain: made.explain };
+    return { kind: 'seq', topic: rule.topic, terms: made.terms, options, answer: options.indexOf(answer), explain: made.explain };
   }
 }
 
@@ -279,6 +312,7 @@ export function makeGrid(rng: () => number, level: number, w: RuleWords = EN): G
   const explain = parts.length ? `${parts.join('; ')}.` : '';
   return {
     kind: 'grid',
+    topic: 'grid',
     cells,
     options,
     answer: options.findIndex((o) => sameFigure(o, answer)),

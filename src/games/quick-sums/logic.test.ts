@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
-import { checkTyped, makeFraction, makeMixed, makeQuestion, makeTables, modeFromVariant, pointsFor, simplest, solutionText, tierFor } from './logic';
+import { checkTyped, makeFraction, makeMixed, makeQuestion, makeTables, modeFromVariant, pointsFor, simplest, solutionText, tierFor, topicOf } from './logic';
+import { STRINGS } from './strings';
 
 const value = (s: string) => {
   const [n, d] = s.split('/').map(Number);
@@ -81,5 +82,27 @@ describe('quick sums logic', () => {
     expect(pointsFor(50)).toBe(20);
     expect(modeFromVariant('')).toBe('mixed');
     expect(makeQuestion('fractions', createRng(1), 0).kind).toBe('choice');
+  });
+
+  it('names what each question practises', () => {
+    expect(topicOf({ kind: 'typed', text: ['7', '×', '8'], answer: 56 }, 'tables')).toBe('x8');
+    expect(topicOf({ kind: 'typed', text: ['56', '÷', '7'], answer: 8 }, 'tables')).toBe('x8');
+    expect(topicOf({ kind: 'typed', text: ['56', '÷', '7'], answer: 8 }, 'mixed')).toBe('div');
+    expect(topicOf({ kind: 'typed', text: ['40', '−', '12'], answer: 28 }, 'mixed')).toBe('sub');
+    expect(topicOf({ kind: 'typed', text: ['?', '×', '7', '=', '56'], answer: 8 }, 'mixed')).toBe('missing');
+    expect(topicOf({ kind: 'typed', text: ['3', '×', '4', '+', '5'], answer: 17 }, 'mixed')).toBe('twostep');
+    expect(topicOf({ kind: 'choice', text: ['3/4', 'of', '20'], options: [], answer: 0 }, 'fractions')).toBe('of');
+    expect(topicOf({ kind: 'choice', text: ['6/8', '='], options: [], answer: 0 }, 'fractions')).toBe('simplify');
+    expect(topicOf({ kind: 'choice', text: ['1/5', '+', '2/5'], options: [], answer: 0 }, 'fractions')).toBe('same');
+    expect(topicOf({ kind: 'choice', text: ['1/2', '+', '1/4'], options: [], answer: 0 }, 'fractions')).toBe('unlike');
+    // Every generated question gets a topic with a name in both languages.
+    const rng = createRng(3);
+    for (const mode of ['tables', 'mixed', 'fractions'] as const) {
+      for (let k = 0; k < 400; k++) {
+        const t = topicOf(makeQuestion(mode, rng, k % 40), mode);
+        expect(t).not.toBe('other');
+        for (const l of [STRINGS.en, STRINGS.es]) expect(l.topic(t)).not.toBe(t);
+      }
+    }
   });
 });

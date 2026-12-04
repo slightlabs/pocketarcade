@@ -193,3 +193,22 @@ export function solutionText(q: Question, of = 'of'): string {
   if (tokens[tokens.length - 1] === '=') return `${tokens.join(' ')} ${ans}`;
   return `${tokens.join(' ')} = ${ans}`;
 }
+
+/**
+ * What a question practises, for progress: the times table ('x7', by the larger
+ * factor), the kind of sum in Mixed, or the kind of fraction question.
+ */
+export function topicOf(q: Question, mode: Mode): string {
+  const t = q.text;
+  if (q.kind === 'choice') {
+    if (t.includes('of')) return 'of';
+    if (t[t.length - 1] === '=') return 'simplify';
+    return t[0]!.split('/')[1] === t[2]!.split('/')[1] ? 'same' : 'unlike';
+  }
+  if (t[0] === '?') return 'missing';
+  if (t.length === 5) return 'twostep';
+  const a = Number(t[0]);
+  const b = Number(t[2]);
+  if (mode === 'tables') return `x${t[1] === '÷' ? Math.max(b, a / b) : Math.max(a, b)}`;
+  return { '+': 'add', '−': 'sub', '×': 'mul', '÷': 'div' }[t[1]!] ?? 'other';
+}

@@ -43,6 +43,11 @@ export const en = {
   paused: 'Paused',
   gameOver: 'Game over',
   newBest: 'New best score!',
+  progress: {
+    heading: 'Your progress',
+    chart: (runs: number, first: number, last: number, best: number) =>
+      `Scores over your last ${runs} games: from ${first} to ${last}, best ${best}`,
+  },
   loading: 'Loading…',
   loadError: 'This game could not be loaded. If you are offline, it may not have been cached yet.',
   notFound: 'Game not found.',
@@ -107,13 +112,13 @@ export const en = {
     bestHeading: 'Best scores',
     bestNone: 'No best scores yet. Play a game and they will show up here.',
     forget: 'Forget…',
-    forgetLabel: (title: string) => `Forget best score for ${title}…`,
+    forgetLabel: (title: string) => `Forget best score and progress for ${title}…`,
     forgetYes: 'Yes, forget',
-    forgot: (title: string) => `Forgot your best scores for ${title}.`,
+    forgot: (title: string) => `Forgot your best scores and progress for ${title}.`,
     cancel: 'Cancel',
     dataHeading: 'Your data',
     dataNote:
-      'Best scores, recently played games and these settings are stored only on this device. Clearing your browser data will also remove them.',
+      'Best scores, your progress in the Brain & maths games, recently played games and these settings are stored only on this device. Clearing your browser data will also remove them.',
     clear: 'Clear local data…',
     clearYes: 'Yes, delete scores & settings',
     cleared: 'Local data cleared.',

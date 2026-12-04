@@ -6,6 +6,7 @@ import { dailyLabel, dailyRng, parseDay } from '../shared/daily';
 import { toDifficulty, type Difficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
 import { pickStrings } from '../shared/i18n';
+import { PROGRESS_WORDS, recentAverage } from '../shared/progress';
 import { createTapper, drawButton, hit, nextFocus, text, wrapText, type Btn } from '../shared/ui';
 import { STRINGS } from './strings';
 import {
@@ -90,6 +91,18 @@ export default function createNumberForge(ctx: GameContext): Game {
       if (ctx.daily) {
         const marks = results.map((p) => (p === 100 ? '🎯' : p > 0 ? '🟨' : '⬛')).join('');
         ctx.onShareText?.(`PocketArcade Number Forge · ${dailyLabel(parseDay(ctx.daily) ?? new Date())}\n${marks}  ${total()}/${ROUNDS * 100}`);
+      }
+      if (ctx.onProgress) {
+        const earlier = ctx.history?.() ?? [];
+        const W = pickStrings(PROGRESS_WORDS, ctx.locale());
+        const stats: Record<string, number> = { bullseyes: results.filter((p) => p === 100).length, rounds: results.length };
+        const lines = [W.compare(S.pointsLabel, total(), recentAverage(earlier.map((r) => r.score)))];
+        const recent = [...earlier.slice(-9), { stats }];
+        if (recent.length > 1) {
+          const sum = (k: string) => recent.reduce((a, r) => a + (r.stats[k] ?? 0), 0);
+          lines.push(S.bullseyes(sum('bullseyes'), sum('rounds'), recent.length));
+        }
+        ctx.onProgress(stats, lines);
       }
       ctx.onGameOver(total());
       return;

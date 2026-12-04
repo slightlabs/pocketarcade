@@ -6,6 +6,7 @@ import { toDifficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, nextFocus, text, wrapText, type Btn } from '../shared/ui';
 import { pickStrings } from '../shared/i18n';
+import { createTally, PROGRESS_WORDS, recentAverage, skillLine, skills } from '../shared/progress';
 import { answer, createRun, makeQuestion, type Figure, type Question, type RunState } from './logic';
 import { STRINGS } from './strings';
 
@@ -75,6 +76,7 @@ export default function createPatternSense(ctx: GameContext): Game {
   let S = pickStrings(STRINGS, ctx.locale());
   let run: RunState = createRun('normal');
   let q: Question = makeQuestion(rng, run.level, S.rules);
+  let tally = createTally();
   let chosen = -1;
   let gained = 0;
   let auto = 0;
@@ -87,6 +89,16 @@ export default function createPatternSense(ctx: GameContext): Game {
     if (run.over) {
       loop.stop();
       render();
+      if (ctx.onProgress) {
+        const earlier = ctx.history?.() ?? [];
+        const W = pickStrings(PROGRESS_WORDS, ctx.locale());
+        tally.add('level', run.level);
+        tally.add('correct', run.correct);
+        const lines = [W.compare(S.levelReached, run.level, recentAverage(earlier.map((r) => r.stats.level ?? 0)))];
+        const skill = skillLine(skills([...earlier.slice(-9), { stats: tally.stats }], 3), W, (t) => S.topics[t] ?? t);
+        if (skill) lines.push(skill);
+        ctx.onProgress(tally.stats, lines);
+      }
       ctx.onGameOver(run.score);
       return;
     }
@@ -100,6 +112,7 @@ export default function createPatternSense(ctx: GameContext): Game {
     if (chosen >= 0) return;
     chosen = i;
     const right = i === q.answer;
+    tally.answer(q.topic, right);
     const levelBefore = run.level;
     gained = answer(run, right);
     ctx.onScore(run.score);
@@ -232,6 +245,7 @@ export default function createPatternSense(ctx: GameContext): Game {
   const loop = createLoop(update, render);
 
   const reset = () => {
+    tally = createTally();
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
     run = createRun(toDifficulty(ctx.variant()));

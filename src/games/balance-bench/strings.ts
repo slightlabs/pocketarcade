@@ -59,6 +59,9 @@ const en = {
   weights: (list: string) => `The weights: ${list}.`,
   nextPuzzle: 'Next puzzle',
   finish: 'Finish',
+  pointsLabel: 'Points',
+  firstTime: (now: number, of: number, rate: number | null) =>
+    `Solved with no wrong check: ${now} of ${of}${rate === null ? '' : ` (lately ${Math.round(rate * 100)}%)`}.`,
 };
 
 const es: typeof en = {
@@ -76,6 +79,9 @@ const es: typeof en = {
   weights: (list) => `Los pesos: ${list}.`,
   nextPuzzle: 'Siguiente puzle',
   finish: 'Terminar',
+  pointsLabel: 'Puntos',
+  firstTime: (now, of, rate) =>
+    `Resueltos sin ningún fallo: ${now} de ${of}${rate === null ? '' : ` (últimamente, ${Math.round(rate * 100)} %)`}.`,
 };
 
 export const STRINGS = { en, es };

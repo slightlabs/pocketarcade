@@ -6,6 +6,7 @@ import { toDifficulty, type Difficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, text, wrapText, type Btn } from '../shared/ui';
 import { pickStrings } from '../shared/i18n';
+import { PROGRESS_WORDS, recentAverage } from '../shared/progress';
 import { checkGuess, generatePuzzle, PUZZLES, puzzlePoints, solveSteps, type Puzzle, type Side } from './logic';
 import { STRINGS } from './strings';
 
@@ -52,6 +53,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
   let sel = 0;
   let marks: boolean[] | null = null;
   let wrongChecks = 0;
+  let firstTime = 0; // puzzles this run solved without a wrong check
   let results: number[] = [];
   let banner: { points: number; steps: string[] | null } | null = null;
   let note = '';
@@ -112,6 +114,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
       return;
     }
     const points = puzzlePoints(wrongChecks);
+    if (!wrongChecks) firstTime++;
     results.push(points);
     ctx.onScore(total());
     banner = { points, steps: solveSteps(puzzle, true, S.steps) };
@@ -126,6 +129,16 @@ export default function createBalanceBench(ctx: GameContext): Game {
       banner = null;
       loop.stop();
       render();
+      if (ctx.onProgress) {
+        const earlier = ctx.history?.() ?? [];
+        const W = pickStrings(PROGRESS_WORDS, ctx.locale());
+        const stats = { firstTime, puzzles: PUZZLES };
+        const lines = [W.compare(S.pointsLabel, total(), recentAverage(earlier.map((r) => r.score)))];
+        const past = earlier.slice(-9);
+        const sum = (k: string) => past.reduce((a, r) => a + (r.stats[k] ?? 0), 0);
+        lines.push(S.firstTime(firstTime, PUZZLES, past.length ? sum('firstTime') / Math.max(1, sum('puzzles')) : null));
+        ctx.onProgress(stats, lines);
+      }
       ctx.onGameOver(total());
       return;
     }
@@ -240,6 +253,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
     diff = toDifficulty(ctx.variant());
     index = 0;
     results = [];
+    firstTime = 0;
     tapper.cancel();
     load();
     ctx.onScore(0);

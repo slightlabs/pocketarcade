@@ -5,6 +5,8 @@ import { haptic } from '../games/shared/sound';
 import { dailyKey, getGame, localized, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
+import { addRun, getHistory } from '../storage/progress';
+import { ProgressPanel } from './ProgressPanel';
 import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
@@ -58,6 +60,10 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
   const [best, setBest] = useState(() => getBestScore(bestKey(variant)));
   const [hudStatus, setHudStatus] = useState('');
   const [newBest, setNewBest] = useState(false);
+  /** Progress history goes per level, and the daily puzzle keeps its own series. */
+  const progressKey = useCallback((v: string) => (day ? `${meta.id}:daily` : scoreKey(meta, v)), [day, meta]);
+  const pendingProgress = useRef<{ stats: Record<string, number>; lines: string[] } | null>(null);
+  const [progress, setProgress] = useState<{ lines: string[]; scores: number[] } | null>(null);
   const [shareText, setShareText] = useState<string | null>(null);
   const [shareOutcome, setShareOutcome] = useState<ShareOutcome | null>(null);
   const [streakDays, setStreakDays] = useState(0);
@@ -101,6 +107,8 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
     if (!g) return;
     g.reset();
     setNewBest(false);
+    setProgress(null);
+    pendingProgress.current = null;
     setShareText(null);
     setShareOutcome(null);
     g.start();
@@ -170,7 +178,17 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
           onStatus: setHudStatus,
           onShareText: setShareText,
           daily: day ?? undefined,
+          history: () => getHistory(progressKey(variantRef.current)),
+          onProgress(stats, lines) {
+            pendingProgress.current = { stats, lines: lines.slice(0, 2) };
+          },
           onGameOver(finalScore) {
+            const pending = pendingProgress.current;
+            pendingProgress.current = null;
+            if (pending) {
+              const runs = addRun(progressKey(variantRef.current), { day: dayKey(new Date()), score: finalScore, stats: pending.stats });
+              setProgress({ lines: pending.lines, scores: runs.map((r) => r.score) });
+            } else setProgress(null);
             recordDay('play');
             // Games that are always the day's puzzle (Prism) count from their normal page too.
             const playedDay = day ?? (meta.daily && !meta.variants ? dayKey(new Date()) : null);
@@ -198,7 +216,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
       gameRef.current?.dispose();
       gameRef.current = null;
     };
-  }, [meta, day, bestKey, setStatus, sizeCanvas]);
+  }, [meta, day, bestKey, progressKey, setStatus, sizeCanvas]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {
@@ -534,6 +552,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                         {t.home}
                       </a>
                     </div>
+                    {progress && <ProgressPanel lines={progress.lines} scores={progress.scores} />}
                     {picker && <div className="overlay-extra">{picker}</div>}
                     {shareOutcome === 'copied' && (
                       <p className="small" role="status">

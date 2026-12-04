@@ -3,6 +3,7 @@ import { clearAll, initStorage, isPersistent, type KeyValueStore } from './safeS
 import { clearBest, getBestScore, submitScore } from './scores';
 import { getRecentGames, markPlayed } from './recent';
 import { DEFAULT_PREFERENCES, getPreferences, savePreferences } from './preferences';
+import { addRun, clearProgress, getHistory, MAX_RUNS } from './progress';
 
 function fakeStore(): KeyValueStore & { map: Map<string, string> } {
   const map = new Map<string, string>();
@@ -89,5 +90,33 @@ describe('storage', () => {
     expect(isPersistent()).toBe(false);
     submitScore('pong', 7);
     expect(getBestScore('pong')).toBe(7);
+  });
+});
+
+describe('progress history', () => {
+  beforeEach(() => initStorage(fakeStore()));
+
+  it('keeps the most recent runs per key, oldest first', () => {
+    for (let i = 1; i <= MAX_RUNS + 5; i++) addRun('quick-sums:tables', { day: '2026-12-05', score: i, stats: { correct: i } });
+    const runs = getHistory('quick-sums:tables');
+    expect(runs).toHaveLength(MAX_RUNS);
+    expect(runs[0]!.score).toBe(6);
+    expect(runs[runs.length - 1]!.stats.correct).toBe(MAX_RUNS + 5);
+    expect(getHistory('quick-sums')).toEqual([]);
+  });
+
+  it('forgets one game, every option, and nothing else', () => {
+    const run = { day: '2026-12-05', score: 1, stats: {} };
+    addRun('quick-sums', run);
+    addRun('quick-sums:tables', run);
+    addRun('quick-sums-2', run);
+    addRun('pattern-sense', run);
+    clearProgress('quick-sums');
+    expect(getHistory('quick-sums')).toEqual([]);
+    expect(getHistory('quick-sums:tables')).toEqual([]);
+    expect(getHistory('quick-sums-2')).toHaveLength(1);
+    expect(getHistory('pattern-sense')).toHaveLength(1);
+    clearAll();
+    expect(getHistory('pattern-sense')).toEqual([]);
   });
 });

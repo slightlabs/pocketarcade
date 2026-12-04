@@ -32,6 +32,15 @@ export interface GameSettings {
   vibration: boolean;
 }
 
+/** One finished run, kept on the device for progress summaries. */
+export interface RunRecord {
+  /** Local date, YYYY-MM-DD. */
+  day: string;
+  score: number;
+  /** Counts the game chose to keep, e.g. { correct: 24, 'ok:x7': 3, 'miss:x7': 1 }. */
+  stats: Record<string, number>;
+}
+
 export interface GameContext {
   canvas: HTMLCanvasElement;
   settings: GameSettings;
@@ -48,6 +57,17 @@ export interface GameContext {
   locale(): string;
   /** Report the current score whenever it changes. */
   onScore(score: number): void;
+  /**
+   * Optional: this game's earlier finished runs for the current option (oldest
+   * first, at most 30), from games that report progress.
+   */
+  history?(): RunRecord[];
+  /**
+   * Optional, just before onGameOver: counts for this run to keep in its
+   * history, and up to two short lines about the player's progress, shown on
+   * the game-over screen beside a chart of recent scores.
+   */
+  onProgress?(stats: Record<string, number>, lines: string[]): void;
   /** Report the end of a run. The host shows the game-over overlay. */
   onGameOver(finalScore: number): void;
   /** Optional short status text shown in the HUD (e.g. "Lives 3", "Level 2"). */

@@ -57,6 +57,13 @@ const en = {
   lookAtRows: 'Look at what changes along each row.',
   seeScore: 'See score',
   next: 'Next ▶',
+  levelReached: 'Level reached',
+  topics: {
+    steps: 'equal steps', times: 'doubling and tripling', alternate: 'alternating steps', squares: 'square numbers',
+    growing: 'growing gaps', sumOfTwo: 'adding the two before', doublePlusOne: 'double plus one',
+    woven: 'two sequences woven together', triangle: 'triangle numbers', primes: 'prime numbers',
+    multiplyAdd: 'multiply-then-add', cubes: 'cube numbers', grid: 'shape grids',
+  } as Record<string, string>,
 };
 
 const es: typeof en = {
@@ -73,6 +80,13 @@ const es: typeof en = {
   lookAtRows: 'Fíjate en qué cambia a lo largo de cada fila.',
   seeScore: 'Ver puntuación',
   next: 'Siguiente ▶',
+  levelReached: 'Nivel alcanzado',
+  topics: {
+    steps: 'los saltos iguales', times: 'dobles y triples', alternate: 'los saltos alternos', squares: 'los números cuadrados',
+    growing: 'los saltos que crecen', sumOfTwo: 'sumar los dos anteriores', doublePlusOne: 'el doble más uno',
+    woven: 'las series entrelazadas', triangle: 'los números triangulares', primes: 'los números primos',
+    multiplyAdd: 'multiplicar y sumar', cubes: 'los números cúbicos', grid: 'las cuadrículas de figuras',
+  },
 };
 
 export const STRINGS = { en, es };

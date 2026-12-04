@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { clearAll, isPersistent } from '../storage/safeStorage';
 import { DEFAULT_PREFERENCES } from '../storage/preferences';
+import { clearProgress } from '../storage/progress';
 import { clearBest, getAllScores } from '../storage/scores';
 import { games, localized, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
@@ -52,6 +53,7 @@ function BestScores() {
                     className="btn btn-danger"
                     onClick={() => {
                       clearBest(game.id);
+                      clearProgress(game.id);
                       setConfirming(null);
                       setForgot(game.title);
                       setVersion((v) => v + 1);
