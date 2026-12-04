@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.16.0] — 2026-12-04
+
+### Added
+
+- **Mahjong** (tile-matching solitaire) with traditional dots, bamboo, characters, winds and dragons. Tap two matching
+  free tiles to remove them; blocked tiles are shaded so free ones stand out. Every deal is built from a solution, so
+  it can always be cleared, and Shuffle (3 per game) rearranges what's left into a solvable layout. Quick matches build
+  a combo up to ×5. Hint and undo included. 72, 108 or 136 tiles by level.
+
 ## [0.15.0] — 2026-12-04
 
 ### Added
