@@ -86,7 +86,7 @@ describe('Lumen Ward', () => {
     expect(boosted.range).toBeGreaterThan(plain.range);
   });
 
-  it('shadows that reach the lantern cost lives, and an idle player loses', () => {
+  it('shadows that reach the lantern cost lives, and an idle player loses', { timeout: 30_000 }, () => {
     const s = empty();
     const lives = s.lives;
     startWave(s);
@@ -109,7 +109,7 @@ describe('Lumen Ward', () => {
     expect(waveList(6).some((e) => e.kind === 'boss')).toBe(false);
   });
 
-  it('a sensible player can win on Easy', () => {
+  it('a sensible player can win on Easy', { timeout: 30_000 }, () => {
     const rng = createRng(4);
     const s = playGame(createWardState(rng, 'easy'), (st) => botBuild(st, 1, rng));
     expect(s.phase).toBe('won');

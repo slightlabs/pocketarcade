@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.23.0] — 2026-12-04
+
+### Added
+
+- **Ember Front**, pocket tactics against the computer on a 5×7 field. Each turn you move one unit, then may
+  attack: Guards are tough, Archers shoot two or three squares along a clear line, Runners move two squares, and
+  Sparks can burst to hurt everything around them (friends too). Win by defeating every enemy or by stepping onto
+  their back row. Eight battles in a campaign, with the enemy growing stronger; three computer levels, the hardest
+  searching four moves ahead.
+
 ## [0.22.0] — 2026-12-04
 
 ### Added

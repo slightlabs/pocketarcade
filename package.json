@@ -1,6 +1,6 @@
 {
   "name": "pocketarcade",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Tiny games. Play anywhere. A free, open-source, installable arcade for the web and mobile.",
   "private": true,
   "type": "module",

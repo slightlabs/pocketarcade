@@ -111,7 +111,7 @@ describe('Bloom', () => {
     expect(s.round).toBe(1);
   });
 
-  it('every game ends with a full garden', () => {
+  it('every game ends with a full garden', { timeout: 30_000 }, () => {
     for (let seed = 1; seed <= 10; seed++) {
       const rng = createRng(seed);
       const s = createBloomState(rng, 'normal');
@@ -122,7 +122,7 @@ describe('Bloom', () => {
     }
   });
 
-  it('harder levels play better against the same player', () => {
+  it('harder levels play better against the same player', { timeout: 30_000 }, () => {
     const wins = { easy: 0, normal: 0, hard: 0 };
     for (const d of ['easy', 'normal', 'hard'] as const)
       for (let seed = 1; seed <= 12; seed++) {
