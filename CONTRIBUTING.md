@@ -27,7 +27,20 @@ CI runs the same checks on every pull request.
 - Keep game rules in a pure `logic.ts` with unit tests; keep rendering and input in `index.ts`.
 - Every game must be playable with touch **and** keyboard, pause cleanly, and release all listeners/loops in
   `dispose()`.
-- User-facing UI strings go in `src/app/strings.ts`.
+- User-facing UI strings go in `src/app/i18n/en.ts` (read them as `t.key` from `src/app/strings.ts`), never
+  hard-coded in components. Add the same key to every other language in `src/app/i18n/`; TypeScript and a unit
+  test fail if one is missing.
+
+### Adding a language
+
+1. Copy `src/app/i18n/es.ts` to `src/app/i18n/<code>.ts` (an ISO 639-1 code such as `fr`), translate every
+   value, and keep the `Strings` type annotation.
+2. Add it to `LOCALES` and `LANGUAGE_NAMES` (the language's own name for itself) in `src/app/strings.ts`.
+3. Run `npm run typecheck && npm test`, then check the home page, a game's start screen and Settings at phone
+   width: longer words must not overflow.
+
+The device language is picked automatically; players can override it in Settings. Game titles, descriptions and
+text drawn inside games are still English; those are a later step.
 - **Assets:** only original work or assets under a license compatible with MIT. Record the source and license of any
   asset in the PR and in `docs/architecture.md#assets`. Never use trademarked game names, logos, artwork or sounds.
 - No analytics, trackers, ads, or network calls required for gameplay.

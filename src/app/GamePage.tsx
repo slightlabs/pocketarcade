@@ -319,7 +319,8 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
 
   const isToday = day === dayKey(new Date());
   const dayName = day ? dailyLabel(parseDay(day) ?? new Date()) : '';
-  const level = day ? (isToday ? t.today : dayName) : variantLabel(meta, variant);
+  const vLabel = variantLabel(meta, variant);
+  const level = day ? (isToday ? t.today : dayName) : vLabel && (t.difficulty[variant] ?? vLabel);
   /** A button you hold: sends the press on touch-down and the release on lift. */
   const holdProps = (press: InputAction, release: InputAction) => ({
     onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -349,7 +350,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
     </p>
   ) : meta.variants && (
     <fieldset className="variant-picker">
-      <legend className="sr-only">{meta.variants.label}</legend>
+      <legend className="sr-only">{meta.variants.label === 'Difficulty' ? t.difficulty.label : meta.variants.label}</legend>
       <div className="segmented">
         {meta.variants.choices.map((c) => (
           <label key={c.id} className={c.id === variant ? 'on' : undefined}>
@@ -360,7 +361,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
               checked={c.id === variant}
               onChange={() => chooseVariant(c.id)}
             />
-            {c.label}
+            {t.difficulty[c.id] ?? c.label}
           </label>
         ))}
       </div>
@@ -560,11 +561,11 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
         {padOn && (
           <>
             {meta.input.pad?.move && (
-            <div className="pad pad-move" role="group" aria-label="Move">
+            <div className="pad pad-move" role="group" aria-label={t.pad.move}>
               <button
                 type="button"
                 className="pad-btn"
-                aria-label="Left"
+                aria-label={t.pad.left}
                 {...holdProps({ type: 'direction', dir: 'left', pressed: true }, { type: 'direction', dir: 'left', pressed: false })}
               >
                 <span aria-hidden="true">◀</span>
@@ -572,7 +573,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
               <button
                 type="button"
                 className="pad-btn"
-                aria-label="Right"
+                aria-label={t.pad.right}
                 {...holdProps({ type: 'direction', dir: 'right', pressed: true }, { type: 'direction', dir: 'right', pressed: false })}
               >
                 <span aria-hidden="true">▶</span>
@@ -594,11 +595,11 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
         )}
 
         {meta.input.dpad && prefs.showDpad && (
-          <div className="dpad" aria-label="Direction pad" role="group">
-            {dpad('up', 'Up', '▲')}
-            {dpad('left', 'Left', '◀')}
-            {dpad('right', 'Right', '▶')}
-            {dpad('down', 'Down', '▼')}
+          <div className="dpad" aria-label={t.pad.directions} role="group">
+            {dpad('up', t.pad.up, '▲')}
+            {dpad('left', t.pad.left, '◀')}
+            {dpad('right', t.pad.right, '▶')}
+            {dpad('down', t.pad.down, '▼')}
           </div>
         )}
       </div>

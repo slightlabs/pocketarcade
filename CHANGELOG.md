@@ -2,10 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.26.0] — 2026-12-04
 
 ### Added
 
+- **Spanish**, and the groundwork for more languages: menus, buttons and Settings follow your device's language,
+  with a **Language** choice in Settings to override it. The page's `lang` attribute follows, so screen readers
+  pronounce it correctly, and dates in the calendar use the chosen language. Game titles, descriptions and text
+  inside games are still English for now. See *Adding a language* in CONTRIBUTING.md. (#4)
 - **Forget one game's best score**: Settings now lists every game you have a best score in, each with a
   *Forget…* button (with a confirm step), so you can start fresh on one game without clearing everything.
   Daily-puzzle results are kept, so the calendar still shows which days you played. (#2)

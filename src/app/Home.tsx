@@ -69,7 +69,7 @@ export function Home() {
     <main id="main" className="home">
       <section className="hero" aria-labelledby="tagline">
         <h1 id="tagline">{t.tagline}</h1>
-        <p className="muted">Free classic games. No account, no ads — and they keep working offline.</p>
+        <p className="muted">{t.homeIntro}</p>
         {streak.count > 0 && (
           <p className={`streak${doneToday ? ' done' : ''}`}>
             <strong>{t.streak(streak.count)}</strong>
@@ -110,7 +110,7 @@ export function Home() {
               {[{ id: 'all' as Filter, label: t.filterAll }, ...CATEGORIES].map((c) => (
                 <label key={c.id} className={filter === c.id ? 'on' : undefined}>
                   <input type="radio" name="game-filter" value={c.id} checked={filter === c.id} onChange={() => setFilter(c.id)} />
-                  {c.label}
+                  {t.categories[c.id] ?? c.label}
                 </label>
               ))}
             </div>
@@ -118,7 +118,7 @@ export function Home() {
         </div>
         {groups.map((c) => (
           <div key={c.id} className="category">
-            <h3 className="category-h">{c.label}</h3>
+            <h3 className="category-h">{t.categories[c.id] ?? c.label}</h3>
             <div className="game-grid">
               {games
                 .filter((g) => g.category === c.id)

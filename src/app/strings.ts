@@ -1,81 +1,39 @@
 /**
- * User-facing interface strings. Kept in one place so the UI can be
- * localised later without hunting through components.
+ * User-facing interface strings and the active language.
+ *
+ * Components read `t.someKey` while rendering; `t` is a live binding that
+ * setLocale() swaps, and the preferences provider re-renders the app when the
+ * language changes. Add a language by creating `i18n/<code>.ts` (typed as
+ * `Strings`) and listing it in LOCALES.
  */
-export const t = {
-  appName: 'PocketArcade',
-  tagline: 'Tiny games. Play anywhere.',
-  install: 'Install',
-  settings: 'Settings',
-  home: 'Home',
-  about: 'About',
-  playNow: 'Play now',
-  play: 'Play',
-  gameOfTheDay: 'Game of the day',
-  allGames: 'All games',
-  today: 'Today',
-  dailyPuzzle: 'Daily puzzle',
-  dailyNote: 'Same puzzle for everyone today. A new one tomorrow.',
-  dailyHeading: "Today's puzzles",
-  dailyDone: (score: number) => `Done · ${score}`,
-  dailyPlay: 'Play',
-  pastDailyNote: (day: string) => `The puzzle everyone got on ${day}.`,
-  calendarTitle: 'Daily calendar',
-  calendarIntro: 'Every day has its own puzzles. Catch up on any you missed.',
-  calendarLink: 'Calendar',
-  prevMonth: 'Previous month',
-  nextMonth: 'Next month',
-  doneCount: (n: number, total: number) => `${n} of ${total} done`,
-  dayPuzzles: (day: string) => `Puzzles for ${day}`,
-  dailyStreak: (n: number) => `Daily streak ${n} ${n === 1 ? 'day' : 'days'}`,
-  filterLabel: 'Show games',
-  filterAll: 'All',
-  continuePlaying: 'Continue playing',
-  best: 'Best',
-  score: 'Score',
-  start: 'Start',
-  pause: 'Pause',
-  resume: 'Resume',
-  restart: 'Restart',
-  playAgain: 'Play again',
-  backToHome: 'Back to arcade',
-  paused: 'Paused',
-  gameOver: 'Game over',
-  newBest: 'New best score!',
-  loading: 'Loading…',
-  loadError: 'This game could not be loaded. If you are offline, it may not have been cached yet.',
-  notFound: 'Game not found.',
-  touch: 'Touch',
-  keyboard: 'Keyboard',
-  pauseHint: 'P or Esc to pause',
-  share: 'Share',
-  copied: 'Copied to clipboard!',
-  shareFailed: 'Couldn’t share — copy the text below.',
-  shareDefault: (score: number, title: string) => `I scored ${score} in ${title} on PocketArcade 🕹️`,
-  shareDaily: (score: number, title: string, day: string) => `PocketArcade daily ${title} · ${day}: ${score} points 🗓️`,
-  streak: (n: number) => `🔥 ${n}-day streak`,
-  streakKeep: 'Play a game today to keep it going',
-  streakDone: 'Played today ✓',
-  streakBest: (n: number) => `Best: ${n} days`,
-  shortcutsHint: 'P pause · M sound · F fullscreen · R restart',
-  soundOn: 'Sound on',
-  soundOff: 'Sound off',
-  fullscreen: 'Full screen',
-  exitFullscreen: 'Exit full screen',
-  offline: 'Offline — cached games still work',
-  offlineReady: 'PocketArcade is ready to work offline.',
-  updateAvailable: 'A new version of PocketArcade is available.',
-  reload: 'Reload',
-  later: 'Later',
-  dismiss: 'Dismiss',
-  storageUnavailable:
-    'Your browser is not allowing local storage, so scores and settings will be lost when you close this page.',
-  footer: {
-    help: 'Controls & help',
-    accessibility: 'Accessibility',
-    privacy: 'Privacy',
-    source: 'Source code',
-    docs: 'Documentation',
-    releases: 'Release notes',
-  },
-} as const;
+import { en, type Strings } from './i18n/en';
+import { es } from './i18n/es';
+
+export type { Strings };
+
+export const LOCALES = { en, es } satisfies Record<string, Strings>;
+export type Locale = keyof typeof LOCALES;
+
+/** Each language's own name for itself, for the picker. */
+export const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', es: 'Español' };
+
+const isLocale = (code: string): code is Locale => Object.hasOwn(LOCALES, code);
+
+/** The language to use: an explicit choice, else the first supported device language, else English. */
+export function pickLocale(choice: string, languages: readonly string[]): Locale {
+  if (isLocale(choice)) return choice;
+  for (const tag of languages) {
+    const base = tag.toLowerCase().split('-')[0]!;
+    if (isLocale(base)) return base;
+  }
+  return 'en';
+}
+
+export let locale: Locale = 'en';
+export let t: Strings = en;
+
+export function setLocale(next: Locale): void {
+  locale = next;
+  t = LOCALES[next];
+  if (typeof document !== 'undefined') document.documentElement.lang = next;
+}

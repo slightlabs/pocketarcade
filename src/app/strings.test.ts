@@ -1,0 +1,37 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { en } from './i18n/en';
+import { LOCALES, pickLocale, setLocale, t } from './strings';
+
+/** Every leaf key of a dictionary, e.g. "set.forget". */
+const keys = (o: object, prefix = ''): string[] =>
+  Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
+
+describe('strings', () => {
+  afterEach(() => setLocale('en'));
+
+  it('picks an explicit choice, else the first supported device language, else English', () => {
+    expect(pickLocale('es', ['en-GB'])).toBe('es');
+    expect(pickLocale('auto', ['fr-FR', 'es-MX', 'en'])).toBe('es');
+    expect(pickLocale('auto', ['en-US', 'es'])).toBe('en');
+    expect(pickLocale('auto', ['fr', 'de'])).toBe('en');
+    expect(pickLocale('xx', [])).toBe('en');
+  });
+
+  it('every language has the same keys as English, with no empty text', () => {
+    for (const [code, dict] of Object.entries(LOCALES)) {
+      expect(keys(dict).sort(), code).toEqual(keys(en).sort());
+      for (const k of keys(dict)) {
+        const v = k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown>)[p], dict);
+        const text = typeof v === 'function' ? (v as (...a: unknown[]) => string)(2, 'X', 'Y') : v;
+        expect(typeof text === 'string' && text.trim().length > 0, `${code}: ${k}`).toBe(true);
+      }
+    }
+  });
+
+  it('switches the live strings', () => {
+    setLocale('es');
+    expect(t.settings).toBe('Ajustes');
+    setLocale('en');
+    expect(t.settings).toBe('Settings');
+  });
+});

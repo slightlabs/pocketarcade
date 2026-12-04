@@ -6,7 +6,7 @@ import { games, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
 import { usePreferences } from './preferences';
 import { href } from './router';
-import { t } from './strings';
+import { LANGUAGE_NAMES, LOCALES, t, type Locale } from './strings';
 
 /** Games with a best score, and a short summary such as "Normal 300 · Hard 120". */
 function bestScores(): { game: GameMeta; summary: string }[] {
@@ -16,7 +16,8 @@ function bestScores(): { game: GameMeta; summary: string }[] {
     const parts = choices.flatMap((c) => {
       const key = !game.variants || c.id === game.variants.default ? game.id : `${game.id}:${c.id}`;
       const v = scores[key];
-      return v ? [c.label ? `${c.label}: ${v.toLocaleString()}` : v.toLocaleString()] : [];
+      const label = c.label && (t.difficulty[c.id] ?? c.label);
+      return v ? [label ? `${label}: ${v.toLocaleString()}` : v.toLocaleString()] : [];
     });
     return parts.length ? [{ game, summary: parts.join(' · ') }] : [];
   });
@@ -30,12 +31,12 @@ function BestScores() {
 
   return (
     <section className="danger-zone" aria-labelledby="best-h">
-      <h2 id="best-h">Best scores</h2>
+      <h2 id="best-h">{t.set.bestHeading}</h2>
       <p role="status" className={forgot ? '' : 'sr-only'}>
-        {forgot && `Forgot your best scores for ${forgot}.`}
+        {forgot && t.set.forgot(forgot)}
       </p>
       {list.length === 0 ? (
-        <p className="muted">No best scores yet. Play a game and they will show up here.</p>
+        <p className="muted">{t.set.bestNone}</p>
       ) : (
         <ul className="score-list">
           {list.map(({ game, summary }) => (
@@ -56,7 +57,7 @@ function BestScores() {
                       setVersion((v) => v + 1);
                     }}
                   >
-                    Yes, forget
+                    {t.set.forgetYes}
                   </button>
                   <button
                     type="button"
@@ -64,20 +65,20 @@ function BestScores() {
                     ref={(el) => el?.focus()}
                     onClick={() => setConfirming(null)}
                   >
-                    Cancel
+                    {t.set.cancel}
                   </button>
                 </span>
               ) : (
                 <button
                   type="button"
                   className="btn btn-ghost"
-                  aria-label={`Forget best score for ${game.title}…`}
+                  aria-label={t.set.forgetLabel(game.title)}
                   onClick={() => {
                     setConfirming(game.id);
                     setForgot('');
                   }}
                 >
-                  Forget…
+                  {t.set.forget}
                 </button>
               )}
             </li>
@@ -102,32 +103,47 @@ export function Settings() {
       <form className="settings" onSubmit={(e) => e.preventDefault()}>
         <label className="setting">
           <span>
-            <strong>Sound effects</strong>
-            <span className="muted small">Short synthesized beeps during play.</span>
+            <strong>{t.set.language}</strong>
+            <span className="muted small">{t.set.languageHint}</span>
+          </span>
+          <select value={prefs.language in LOCALES ? prefs.language : 'auto'} onChange={(e) => update({ language: e.target.value })}>
+            <option value="auto">{t.set.languageAuto}</option>
+            {(Object.keys(LOCALES) as Locale[]).map((code) => (
+              <option key={code} value={code} lang={code}>
+                {LANGUAGE_NAMES[code]}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="setting">
+          <span>
+            <strong>{t.set.sound}</strong>
+            <span className="muted small">{t.set.soundHint}</span>
           </span>
           <input type="checkbox" checked={prefs.sound} onChange={(e) => update({ sound: e.target.checked })} />
         </label>
 
         <label className="setting">
           <span>
-            <strong>Motion</strong>
-            <span className="muted small">Reduce interface animations.</span>
+            <strong>{t.set.motion}</strong>
+            <span className="muted small">{t.set.motionHint}</span>
           </span>
           <select
             value={prefs.motion}
             onChange={(e) => update({ motion: e.target.value as typeof prefs.motion })}
           >
-            <option value="system">Follow system</option>
-            <option value="reduced">Reduced</option>
-            <option value="full">Full</option>
+            <option value="system">{t.set.motionSystem}</option>
+            <option value="reduced">{t.set.motionReduced}</option>
+            <option value="full">{t.set.motionFull}</option>
           </select>
         </label>
 
         {canVibrate() && (
           <label className="setting">
             <span>
-              <strong>Vibration</strong>
-              <span className="muted small">Short buzzes when you score, lose a life or finish.</span>
+              <strong>{t.set.vibration}</strong>
+              <span className="muted small">{t.set.vibrationHint}</span>
             </span>
             <input
               type="checkbox"
@@ -139,16 +155,16 @@ export function Settings() {
 
         <label className="setting">
           <span>
-            <strong>On-screen arrow pad</strong>
-            <span className="muted small">Arrow buttons for Snake and Tile Fuse on touch screens. Swiping always works.</span>
+            <strong>{t.set.dpad}</strong>
+            <span className="muted small">{t.set.dpadHint}</span>
           </span>
           <input type="checkbox" checked={prefs.showDpad} onChange={(e) => update({ showDpad: e.target.checked })} />
         </label>
 
         <label className="setting">
           <span>
-            <strong>Show controls help</strong>
-            <span className="muted small">Display the controls hint beneath each game.</span>
+            <strong>{t.set.controlsHelp}</strong>
+            <span className="muted small">{t.set.controlsHelpHint}</span>
           </span>
           <input
             type="checkbox"
@@ -161,13 +177,10 @@ export function Settings() {
       {!cleared && <BestScores />}
 
       <section className="danger-zone" aria-labelledby="data-h">
-        <h2 id="data-h">Your data</h2>
-        <p className="muted">
-          Best scores, recently played games and these settings are stored only on this device. Clearing your browser
-          data will also remove them.
-        </p>
+        <h2 id="data-h">{t.set.dataHeading}</h2>
+        <p className="muted">{t.set.dataNote}</p>
         {cleared ? (
-          <p role="status">Local data cleared.</p>
+          <p role="status">{t.set.cleared}</p>
         ) : confirming ? (
           <div className="row">
             <button
@@ -180,15 +193,15 @@ export function Settings() {
                 setCleared(true);
               }}
             >
-              Yes, delete scores &amp; settings
+              {t.set.clearYes}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)}>
-              Cancel
+              {t.set.cancel}
             </button>
           </div>
         ) : (
           <button type="button" className="btn btn-ghost" onClick={() => setConfirming(true)}>
-            Clear local data…
+            {t.set.clear}
           </button>
         )}
       </section>

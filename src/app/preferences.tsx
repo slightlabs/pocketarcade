@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getPreferences, savePreferences, type Preferences } from '../storage/preferences';
+import { pickLocale, setLocale } from './strings';
 
 interface PreferencesValue {
   prefs: Preferences;
@@ -26,6 +27,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState<Preferences>(getPreferences);
   const system = useSystemReducedMotion();
   const reducedMotion = prefs.motion === 'system' ? system : prefs.motion === 'reduced';
+  const [deviceLanguages, setDeviceLanguages] = useState(() => navigator.languages ?? [navigator.language]);
+  useEffect(() => {
+    const on = () => setDeviceLanguages(navigator.languages ?? [navigator.language]);
+    window.addEventListener('languagechange', on);
+    return () => window.removeEventListener('languagechange', on);
+  }, []);
+  // Switch before children render, so they read the new strings.
+  const lang = pickLocale(prefs.language, deviceLanguages);
+  useMemo(() => setLocale(lang), [lang]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reducedMotion);
@@ -45,7 +55,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     }),
     [prefs, reducedMotion],
   );
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  // Keyed by language: a change re-renders every component with the new strings.
+  return (
+    <Ctx.Provider value={value}>
+      <Fragment key={lang}>{children}</Fragment>
+    </Ctx.Provider>
+  );
 }
 
 export function usePreferences(): PreferencesValue {

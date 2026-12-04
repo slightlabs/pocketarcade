@@ -10,7 +10,7 @@ export function Header() {
         <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="28" height="28" />
         <span>{t.appName}</span>
       </a>
-      <nav className="header-actions" aria-label="App">
+      <nav className="header-actions" aria-label={t.nav.app}>
         {install.canPrompt && (
           <button type="button" className="btn btn-accent" onClick={() => void install.promptInstall()}>
             {t.install}

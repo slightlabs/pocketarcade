@@ -5,7 +5,7 @@ import { t } from './strings';
 export function Footer() {
   return (
     <footer className="site-footer">
-      <nav aria-label="Footer">
+      <nav aria-label={t.nav.footer}>
         <a href={href.about()}>{t.about}</a>
         <a href={href.about('help')}>{t.footer.help}</a>
         <a href={href.about('accessibility')}>{t.footer.accessibility}</a>
@@ -19,7 +19,7 @@ export function Footer() {
         )}
       </nav>
       <p className="muted small">
-        {t.appName} v{APP_VERSION} · Free &amp; open source (MIT) · No accounts, no ads, no tracking.
+        {t.appName} v{APP_VERSION} · {t.footer.tagline}
       </p>
     </footer>
   );

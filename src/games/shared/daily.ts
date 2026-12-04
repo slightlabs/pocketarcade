@@ -6,7 +6,7 @@ export function dailySeed(date = new Date()): number {
 }
 
 export function dailyLabel(date = new Date()): string {
-  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString((typeof document !== 'undefined' && document.documentElement.lang) || undefined, { month: 'short', day: 'numeric' });
 }
 
 /** A random number generator that is the same for everyone on a given day ('YYYY-MM-DD'). */

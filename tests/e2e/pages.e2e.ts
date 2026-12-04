@@ -52,3 +52,21 @@ test('settings can forget one game\'s best scores', async ({ page }) => {
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:scores') ?? '{}'));
   expect(stored).toEqual({ 'snake:daily:2026-12-04': 70, pong: 30 });
 });
+
+test.describe('on a Spanish-language device', () => {
+  test.use({ locale: 'es-ES' });
+
+  test('menus follow the device language, and Settings can switch it', async ({ page }) => {
+    await page.goto('./#/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('heading', { name: 'Todos los juegos' })).toBeVisible();
+
+    await page.goto('./#/settings');
+    await expect(page.getByRole('heading', { name: 'Ajustes' })).toBeVisible();
+    await page.getByLabel('Idioma').selectOption('en');
+    await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  });
+});

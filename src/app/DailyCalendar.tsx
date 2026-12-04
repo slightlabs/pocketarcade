@@ -32,7 +32,7 @@ export function DailyCalendar() {
     const m = view.year * 12 + view.month + d;
     setView({ year: Math.floor(m / 12), month: m % 12 });
   };
-  const monthName = new Date(view.year, view.month, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const monthName = new Date(view.year, view.month, 1).toLocaleDateString(document.documentElement.lang || undefined, { month: 'long', year: 'numeric' });
   const selName = dailyLabel(parseDay(selected)!);
   const streak = getStreak('daily');
 
