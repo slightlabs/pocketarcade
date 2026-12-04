@@ -4,6 +4,7 @@ import { palette, prepareContext, roundRectPath } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
+import { dailyRng } from '../shared/daily';
 import { createWordState, hint, lineCells, submit, type WordState } from './logic';
 
 export const W = 360;
@@ -16,7 +17,7 @@ const fmtTime = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60
 
 export default function createWordSearch(ctx: GameContext): Game {
   const rng = createRng();
-  let s: WordState = createWordState(rng, toDifficulty(ctx.variant()));
+  let s: WordState = createWordState(ctx.daily ? dailyRng(ctx.daily, 'word-search') : rng, toDifficulty(ctx.variant()));
   let drag: { c0: number; r0: number; c1: number; r1: number; moved: boolean } | null = null;
   let anchor: { c: number; r: number } | null = null; // first tap of tap-tap selection
   let cursor = { c: 0, r: 0 };
@@ -186,7 +187,7 @@ export default function createWordSearch(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createWordState(rng, toDifficulty(ctx.variant()));
+    s = createWordState(ctx.daily ? dailyRng(ctx.daily, 'word-search') : rng, toDifficulty(ctx.variant()));
     drag = null;
     anchor = null;
     flash = null;

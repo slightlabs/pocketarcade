@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouse
 import type { Direction, Game, GameSettings, InputAction } from '../games/shared/contract';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
-import { getGame, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
+import { dailyKey, getGame, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
-import { recordDay } from '../storage/streaks';
-import { gameUrl, shareResult, type ShareOutcome } from './share';
+import { dayKey, recordDay } from '../storage/streaks';
+import { dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { useFullscreen, useWakeLock } from './device';
 import { usePreferences } from './preferences';
 import { href } from './router';
@@ -14,9 +14,9 @@ import { t } from './strings';
 
 type Status = 'loading' | 'error' | 'ready' | 'running' | 'paused' | 'over';
 
-export function GamePage({ gameId }: { gameId: string }) {
+export function GamePage({ gameId, daily = false }: { gameId: string; daily?: boolean }) {
   const meta = getGame(gameId);
-  if (!meta) {
+  if (!meta || (daily && !meta.daily)) {
     return (
       <main id="main" className="page">
         <h1>{t.notFound}</h1>
@@ -26,13 +26,14 @@ export function GamePage({ gameId }: { gameId: string }) {
       </main>
     );
   }
-  return <GameHost meta={meta} />;
+  // The day is fixed when the page opens, so a puzzle doesn't change at midnight mid-game.
+  return <GameHost meta={meta} day={daily ? dayKey(new Date()) : null} />;
 }
 
 const isInteractive = (el: EventTarget | null) =>
   el instanceof HTMLElement && !!el.closest('button, a, input, select, textarea');
 
-function GameHost({ meta }: { meta: GameMeta }) {
+function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
   const { prefs, reducedMotion, update } = usePreferences();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -44,9 +45,12 @@ function GameHost({ meta }: { meta: GameMeta }) {
 
   const [status, setStatusState] = useState<Status>('loading');
   const [score, setScore] = useState(0);
-  const [variant, setVariant] = useState(() => variantFor(meta, prefs.variants));
+  // The daily puzzle is always played at the default level.
+  const [variant, setVariant] = useState(() => (day ? (meta.variants?.default ?? '') : variantFor(meta, prefs.variants)));
   const variantRef = useRef(variant);
-  const [best, setBest] = useState(() => getBestScore(scoreKey(meta, variant)));
+  /** Where best scores go: per level normally, per day for the daily puzzle. */
+  const bestKey = useCallback((v: string) => (day ? dailyKey(meta.id, day) : scoreKey(meta, v)), [day, meta]);
+  const [best, setBest] = useState(() => getBestScore(bestKey(variant)));
   const [hudStatus, setHudStatus] = useState('');
   const [newBest, setNewBest] = useState(false);
   const [shareText, setShareText] = useState<string | null>(null);
@@ -104,7 +108,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
     if (id === variantRef.current) return;
     variantRef.current = id;
     setVariant(id);
-    setBest(getBestScore(scoreKey(meta, id)));
+    setBest(getBestScore(bestKey(id)));
     update({ variants: { ...prefs.variants, [meta.id]: id } });
     if (statusRef.current === 'ready') gameRef.current?.reset();
   };
@@ -159,11 +163,16 @@ function GameHost({ meta }: { meta: GameMeta }) {
           onScore: setScore,
           onStatus: setHudStatus,
           onShareText: setShareText,
+          daily: day ?? undefined,
           onGameOver(finalScore) {
             recordDay('play');
+            if (day) {
+              recordDay('daily');
+              recordDay(`daily:${meta.id}`);
+            }
             setStreakDays(recordDay(`game:${meta.id}`).count);
             setScore(finalScore);
-            const key = scoreKey(meta, variantRef.current);
+            const key = bestKey(variantRef.current);
             const isBest = finalScore > 0 && submitScore(key, finalScore);
             setNewBest(isBest);
             setBest(getBestScore(key));
@@ -180,7 +189,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
       gameRef.current?.dispose();
       gameRef.current = null;
     };
-  }, [meta, setStatus, sizeCanvas]);
+  }, [meta, day, bestKey, setStatus, sizeCanvas]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {
@@ -300,7 +309,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
     </button>
   );
 
-  const level = variantLabel(meta, variant);
+  const level = day ? t.today : variantLabel(meta, variant);
   /** A button you hold: sends the press on touch-down and the release on lift. */
   const holdProps = (press: InputAction, release: InputAction) => ({
     onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -321,8 +330,14 @@ function GameHost({ meta }: { meta: GameMeta }) {
   });
   const padOn = !!meta.input.pad && prefs.showDpad;
 
-  const baseShare = shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title);
-  const picker = meta.variants && (
+  const baseShare = day
+    ? t.shareDaily(score, meta.title, day)
+    : (shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title));
+  const picker = day ? (
+    <p className="daily-note">
+      <span className="eyebrow">{t.dailyPuzzle}</span> {t.dailyNote}
+    </p>
+  ) : meta.variants && (
     <fieldset className="variant-picker">
       <legend className="sr-only">{meta.variants.label}</legend>
       <div className="segmented">
@@ -347,7 +362,11 @@ function GameHost({ meta }: { meta: GameMeta }) {
   const fullShareText = streakDays >= 2 ? `${baseShare}\n${t.streak(streakDays)}` : baseShare;
   const share = async () => {
     setShareOutcome(
-      await shareResult({ title: `${meta.title} · PocketArcade`, text: fullShareText, url: gameUrl(meta.id) }),
+      await shareResult({
+        title: `${meta.title} · PocketArcade`,
+        text: fullShareText,
+        url: day ? dailyUrl(meta.id) : gameUrl(meta.id),
+      }),
     );
   };
 

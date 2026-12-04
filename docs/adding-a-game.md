@@ -102,6 +102,8 @@ Add an entry to `games` in `src/registry/index.tsx`:
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
   input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }, { pad: true }
+  category: 'puzzle',             // home-screen group: 'cards', 'puzzle' or 'arcade'
+  daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
   preview: svg(<>…</>),           // small original SVG on a 120×80 viewBox
@@ -112,6 +114,11 @@ Add an entry to `games` in `src/registry/index.tsx`:
 Each variant keeps its own best score. The default choice uses the plain game id, so adding variants to an
 existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
 (Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
+
+With `daily: true`, the game appears under *Today's puzzles* on the home screen and opens at `#/daily/<id>`. There
+`ctx.daily` is today's date (`YYYY-MM-DD`) and `ctx.variant()` is the default level: build the puzzle from
+`dailyRng(ctx.daily, '<id>')` (in `src/games/shared/daily.ts`) instead of your usual random generator, in both setup and
+`reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 
 Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0). Sudoku uses them.
 

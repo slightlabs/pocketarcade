@@ -10,6 +10,8 @@ describe('router', () => {
     expect(parseHash('#/settings')).toEqual({ name: 'settings' });
     expect(parseHash('#/about/install')).toEqual({ name: 'about', section: 'install' });
     expect(parseHash('#/unknown')).toEqual({ name: 'home' });
+    expect(parseHash('#/daily/sudoku')).toEqual({ name: 'play', gameId: 'sudoku', daily: true });
+    expect(parseHash('#/daily')).toEqual({ name: 'home' });
   });
 
   it('round-trips links', () => {

@@ -5,6 +5,11 @@ export function gameUrl(gameId: string): string {
   return `${location.origin}${location.pathname}#/play/${encodeURIComponent(gameId)}`;
 }
 
+/** Link to today's daily puzzle for a game. */
+export function dailyUrl(gameId: string): string {
+  return `${location.origin}${location.pathname}#/daily/${encodeURIComponent(gameId)}`;
+}
+
 /**
  * Share via the system share sheet where available (phones), otherwise copy
  * to the clipboard. Never opens browser dialogs.

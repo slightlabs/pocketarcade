@@ -46,7 +46,9 @@ export function App() {
       {!playing && <Header />}
       {!playing && <Banners />}
       {route.name === 'home' && <Home />}
-      {route.name === 'play' && <GamePage key={route.gameId} gameId={route.gameId} />}
+      {route.name === 'play' && (
+        <GamePage key={`${route.gameId}${route.daily ? ':daily' : ''}`} gameId={route.gameId} daily={!!route.daily} />
+      )}
       {route.name === 'settings' && <Settings />}
       {route.name === 'about' && <About section={route.section} />}
       {!playing && <Footer />}

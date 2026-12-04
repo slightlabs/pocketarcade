@@ -4,6 +4,7 @@ import { palette, prepareContext, roundRectPath } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
+import { dailyRng } from '../shared/daily';
 import {
   createMahjongState,
   freeTiles,
@@ -109,7 +110,7 @@ function drawFace(g: CanvasRenderingContext2D, kind: number, cx: number, cy: num
 
 export default function createMahjong(ctx: GameContext): Game {
   const rng = createRng();
-  let s: MahjongState = createMahjongState(rng, toDifficulty(ctx.variant()));
+  let s: MahjongState = createMahjongState(ctx.daily ? dailyRng(ctx.daily, 'mahjong') : rng, toDifficulty(ctx.variant()));
   let vanish: { tile: Tile; t: number }[] = [];
   let hinted: number[] = [];
   let hintT = 0;
@@ -251,7 +252,7 @@ export default function createMahjong(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createMahjongState(rng, toDifficulty(ctx.variant()));
+    s = createMahjongState(ctx.daily ? dailyRng(ctx.daily, 'mahjong') : rng, toDifficulty(ctx.variant()));
     vanish = [];
     hinted = [];
     endT = -1;

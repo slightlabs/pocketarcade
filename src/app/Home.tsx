@@ -1,14 +1,53 @@
-import { featuredGame, games, getGame, scoreKey, variantFor, type GameMeta } from '../registry';
+import { useState } from 'react';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, scoreKey, variantFor, type Category, type GameMeta } from '../registry';
 import { getBestScore } from '../storage/scores';
 import { getRecentGames } from '../storage/recent';
-import { getStreak, playedToday } from '../storage/streaks';
+import { dayKey, getStreak, playedToday } from '../storage/streaks';
 import { GameCard } from './GameCard';
 import { href } from './router';
 import { t } from './strings';
 import { usePreferences } from './preferences';
 
+type Filter = 'all' | Category;
+
+/** Today's puzzles: games with a daily mode, plus Prism, whose puzzle is always the day's. */
+function DailyPuzzles() {
+  const today = dayKey(new Date());
+  const entries = [
+    ...games.filter((g) => g.daily).map((g) => ({ game: g, link: href.daily(g.id), best: getBestScore(dailyKey(g.id, today)), done: playedToday(`daily:${g.id}`) })),
+    ...games
+      .filter((g) => g.id === 'prism')
+      .map((g) => ({ game: g, link: href.play(g.id), best: 0, done: playedToday(`game:${g.id}`) })),
+  ];
+  const streak = getStreak('daily');
+  return (
+    <section aria-labelledby="daily-h" className="daily">
+      <div className="section-head">
+        <h2 id="daily-h">{t.dailyHeading}</h2>
+        {streak.count > 0 && <span className="muted small">{t.dailyStreak(streak.count)}</span>}
+      </div>
+      <ul className="daily-list">
+        {entries.map(({ game, link, best, done }) => (
+          <li key={game.id}>
+            <a className={`daily-card${done ? ' done' : ''}`} href={link} aria-label={`${t.dailyPuzzle}: ${game.title}${done ? `, ${t.dailyDone(best)}` : ''}`}>
+              <span className="daily-preview" aria-hidden="true">
+                {game.preview}
+              </span>
+              <span className="daily-title">{game.title}</span>
+              <span className={`daily-state small${done ? ' done' : ''}`}>
+                {done ? `✓ ${best > 0 ? t.dailyDone(best) : t.streakDone}` : `${t.dailyPlay} ›`}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Home() {
   const { prefs } = usePreferences();
+  const [filter, setFilter] = useState<Filter>('all');
   // Best score at the difficulty / board size the player last chose.
   const bestOf = (g: GameMeta) => getBestScore(scoreKey(g, variantFor(g, prefs.variants)));
   const featured = featuredGame();
@@ -17,6 +56,7 @@ export function Home() {
   const recent = getRecentGames()
     .map(getGame)
     .filter((g): g is NonNullable<typeof g> => !!g);
+  const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter);
 
   return (
     <main id="main" className="home">
@@ -30,10 +70,6 @@ export function Home() {
             {streak.best > streak.count && <span className="muted"> · {t.streakBest(streak.best)}</span>}
           </p>
         )}
-      </section>
-
-      <section aria-label={t.gameOfTheDay}>
-        <GameCard game={featured} best={bestOf(featured)} featured />
       </section>
 
       {recent.length > 0 && (
@@ -52,13 +88,39 @@ export function Home() {
         </section>
       )}
 
-      <section aria-labelledby="all-h">
-        <h2 id="all-h">{t.allGames}</h2>
-        <div className="game-grid">
-          {games.map((g) => (
-            <GameCard key={g.id} game={g} best={bestOf(g)} />
-          ))}
+      <DailyPuzzles />
+
+      <section aria-label={t.gameOfTheDay}>
+        <GameCard game={featured} best={bestOf(featured)} featured />
+      </section>
+
+      <section aria-label={t.allGames}>
+        <div className="section-head">
+          <h2>{t.allGames}</h2>
+          <fieldset className="filter">
+            <legend className="sr-only">{t.filterLabel}</legend>
+            <div className="segmented">
+              {[{ id: 'all' as Filter, label: t.filterAll }, ...CATEGORIES].map((c) => (
+                <label key={c.id} className={filter === c.id ? 'on' : undefined}>
+                  <input type="radio" name="game-filter" value={c.id} checked={filter === c.id} onChange={() => setFilter(c.id)} />
+                  {c.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
+        {groups.map((c) => (
+          <div key={c.id} className="category">
+            <h3 className="category-h">{c.label}</h3>
+            <div className="game-grid">
+              {games
+                .filter((g) => g.category === c.id)
+                .map((g) => (
+                  <GameCard key={g.id} game={g} best={bestOf(g)} />
+                ))}
+            </div>
+          </div>
+        ))}
       </section>
     </main>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { featuredGame, games, getGame, scoreKey, variantFor, variantLabel } from './index';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, scoreKey, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   it('has unique, url-safe ids', () => {
@@ -44,5 +44,13 @@ describe('game registry', () => {
     expect(variantFor(snake, { snake: 'easy' })).toBe('easy');
     expect(variantFor(snake, { snake: 'bogus' })).toBe('normal');
     expect(variantFor(getGame('prism')!, { prism: 'easy' })).toBe('');
+  });
+
+  it('puts every game in a category and offers daily puzzles', () => {
+    const ids = new Set(CATEGORIES.map((c) => c.id));
+    expect(games.every((g) => ids.has(g.category))).toBe(true);
+    for (const c of CATEGORIES) expect(games.some((g) => g.category === c.id)).toBe(true);
+    expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['mahjong', 'sudoku', 'word-search']);
+    expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
   });
 });

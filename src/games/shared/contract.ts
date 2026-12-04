@@ -47,6 +47,11 @@ export interface GameContext {
    * (e.g. a spoiler-free daily result). The host appends the game link.
    */
   onShareText?(text: string): void;
+  /**
+   * Set (as 'YYYY-MM-DD') when this is the daily puzzle: build the puzzle
+   * from dailyRng(daily, gameId) so everyone gets the same one that day.
+   */
+  daily?: string;
 }
 
 export interface Game {

@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.18.0] — 2026-12-04
+
+### Added
+
+- **Daily puzzles** for Sudoku, Mahjong and Word Search: the same puzzle for everyone each day, made on your device
+  (works offline). Open them from **Today's puzzles** on the home screen (Prism's daily is there too); each card shows a
+  tick and your score once done, and a daily streak counts days in a row. Daily scores are kept per day, apart from
+  your normal bests, and Share sends a link to today's puzzle.
+- **Categories** on the home screen: filter all games by Cards & tiles, Puzzles or Arcade.
+
 ## [0.17.0] — 2026-12-04
 
 ### Added

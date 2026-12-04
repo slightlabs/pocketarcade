@@ -4,6 +4,7 @@ import { palette, prepareContext, roundRectPath } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
+import { dailyRng } from '../shared/daily';
 import { createSudokuState, enter, hint, MAX_MISTAKES, placedCount, undo, type SudokuState } from './logic';
 
 export const W = 360;
@@ -27,7 +28,7 @@ const inside = (x: number, y: number, rx: number, ry: number, rw: number, rh: nu
 
 export default function createSudoku(ctx: GameContext): Game {
   const rng = createRng();
-  let s: SudokuState = createSudokuState(rng, toDifficulty(ctx.variant()));
+  let s: SudokuState = createSudokuState(ctx.daily ? dailyRng(ctx.daily, 'sudoku') : rng, toDifficulty(ctx.variant()));
   let flash: { cells: number[]; t: number } | null = null;
   let shake = 0;
   let endT = -1;
@@ -228,7 +229,7 @@ export default function createSudoku(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createSudokuState(rng, toDifficulty(ctx.variant()));
+    s = createSudokuState(ctx.daily ? dailyRng(ctx.daily, 'sudoku') : rng, toDifficulty(ctx.variant()));
     flash = null;
     endT = -1;
     ctx.onScore(0);

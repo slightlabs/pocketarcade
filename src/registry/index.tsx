@@ -35,12 +35,27 @@ export interface GameMeta {
    * plain game id so scores from before variants existed carry over.
    */
   variants?: Variants;
+  /** Home-screen group. */
+  category: Category;
+  /** Offers a daily puzzle (same for everyone each day) at #/daily/<id>. */
+  daily?: boolean;
   /** Unit used in score text, e.g. "points". */
   scoreLabel: string;
   preview: ReactNode;
   /** Lazy-loaded so each game is its own chunk. */
   load: () => Promise<GameModule>;
 }
+
+export type Category = 'cards' | 'puzzle' | 'arcade';
+
+export const CATEGORIES: { id: Category; label: string }[] = [
+  { id: 'cards', label: 'Cards & tiles' },
+  { id: 'puzzle', label: 'Puzzles' },
+  { id: 'arcade', label: 'Arcade' },
+];
+
+/** Storage key for a day's best on the daily puzzle. */
+export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
 
 export interface VariantChoice {
   id: string;
@@ -97,6 +112,7 @@ const svg = (children: ReactNode) => (
 export const games: GameMeta[] = [
   {
     id: 'snake',
+    category: 'arcade',
     title: 'Snake',
     description: 'Eat, grow, and don’t bite your own tail.',
     width: 480,
@@ -117,6 +133,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'brick-breaker',
+    category: 'arcade',
     title: 'Brick Breaker',
     description: 'Bounce the ball and clear every brick.',
     width: 480,
@@ -140,6 +157,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'pong',
+    category: 'arcade',
     title: 'Pong vs. CPU',
     description: 'Outplay the computer, set after set.',
     width: 480,
@@ -162,6 +180,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'tile-fuse',
+    category: 'puzzle',
     title: 'Tile Fuse',
     description: 'Slide the board, fuse matching tiles, climb the levels.',
     width: 480,
@@ -197,6 +216,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'orbit-hop',
+    category: 'arcade',
     title: 'Orbit Hop',
     description: 'Time your launch and hop from orbit to orbit.',
     width: 480,
@@ -222,6 +242,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'prism',
+    category: 'puzzle',
     title: 'Prism',
     description: 'Daily light puzzle: flip mirrors, mix beams, light every target.',
     width: 480,
@@ -244,6 +265,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'glowtail',
+    category: 'arcade',
     title: 'Glowtail',
     description: 'Swim through the deep, eat glowing orbs, and don’t tangle your tail.',
     width: 480,
@@ -279,6 +301,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'lumo-leap',
+    category: 'arcade',
     title: 'Lumo Leap',
     description: 'Run, jump and stomp through five worlds to light the beacon.',
     width: 480,
@@ -305,6 +328,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'neon-rally',
+    category: 'arcade',
     title: 'Neon Rally',
     description: 'Race three rivals through traffic for the cup. Three tracks, three nitros each.',
     width: 480,
@@ -332,6 +356,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'glow-chain',
+    category: 'puzzle',
     title: 'Glow Chain',
     description: 'Drop pairs of orbs. Link four of a colour to pop them, and set off chains.',
     width: 300,
@@ -359,6 +384,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'block-fit',
+    category: 'puzzle',
     title: 'Block Fit',
     description: 'Drag shapes onto the board. Fill a row or column to clear it.',
     width: 360,
@@ -388,6 +414,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'solitaire',
+    category: 'cards',
     title: 'Solitaire',
     description: 'The classic card game. Build the four suits from Ace to King.',
     width: 360,
@@ -419,6 +446,8 @@ export const games: GameMeta[] = [
   },
   {
     id: 'sudoku',
+    category: 'puzzle',
+    daily: true,
     title: 'Sudoku',
     description: 'Fill the grid so every row, column and box has 1 to 9. A new puzzle every game.',
     width: 360,
@@ -446,6 +475,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'mines',
+    category: 'puzzle',
     title: 'Mines',
     description: 'Clear the field without hitting a mine. Numbers tell you how many are next door.',
     width: 360,
@@ -471,6 +501,7 @@ export const games: GameMeta[] = [
   },
   {
     id: 'bubble-pop',
+    category: 'arcade',
     title: 'Bubble Pop',
     description: 'Aim, bounce and match three bubbles to pop them. Drop whole clusters for big points.',
     width: 360,
@@ -499,6 +530,8 @@ export const games: GameMeta[] = [
   },
   {
     id: 'mahjong',
+    category: 'cards',
+    daily: true,
     title: 'Mahjong',
     description: 'Match pairs of free tiles to clear the stack. Every deal can be solved.',
     width: 360,
@@ -526,6 +559,8 @@ export const games: GameMeta[] = [
   },
   {
     id: 'word-search',
+    category: 'puzzle',
+    daily: true,
     title: 'Word Search',
     description: 'Find the hidden words on a theme. Drag across the letters to circle them.',
     width: 360,
