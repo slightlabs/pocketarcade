@@ -18,6 +18,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | Game | Touch | Keyboard |
 | --- | --- | --- |
 | **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
+| **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
 | **Tile Fuse** — slide the board, fuse matching tiles, climb the levels | Swipe or on-screen arrow pad | Arrow keys / WASD |
@@ -53,7 +54,7 @@ you choose to.
 - **Offline-first** — after the first visit the app and all games are cached on your device.
 - **Private by default** — best scores and settings are stored only in your browser. No accounts, analytics or
   network calls are needed to play. (Clearing browser data removes them.)
-- **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse), with separate best scores for each.
+- **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse and Fuse Cube), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.

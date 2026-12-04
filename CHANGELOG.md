@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.28.0] — 2026-12-04
+
+### Added
+
+- **Fuse Cube**, Tile Fuse in three dimensions. Tiles live in a 3×3×3 or 4×4×4 cube, drawn as an exploded stack
+  of layers, and every move slides them along one of six directions: up or down between layers, or either way
+  along the cube's two diagonals. Matching tiles fuse across layers as well as within them. Swipe in the
+  direction you want, tap one of the six arrows below the cube, or use the keyboard: ↑ ↓ change layer, ← → and
+  Q E slide along the diagonals (7 8 9 / 1 2 3 work too, laid out like a number pad).
+- Games can now receive Q and E key presses (`{ type: 'key' }` input).
+
 ## [0.27.0] — 2026-12-04
 
 ### Added

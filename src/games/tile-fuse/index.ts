@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { clear, palette, prepareContext, roundRectPath } from '../shared/canvas';
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
+import { LEVEL_STYLES, styleFor } from '../shared/tiles';
 import { createFuseState, playTurn, type FuseState, type TurnResult } from './logic';
 
 const W = 480;
@@ -22,24 +23,6 @@ setBoardSize('5');
 const cellScale = () => CELL / ((W - PAD * 2 - GAP * 4) / 5);
 const SLIDE_S = 0.1;
 const POP_S = 0.12;
-
-/** Tile colours climb through the arcade palette; text colour keeps contrast. */
-const LEVEL_STYLES: { fill: string; text: string }[] = [
-  { fill: '#1e3a6e', text: '#e6edf7' }, // 1
-  { fill: '#2b5a9e', text: '#e6edf7' }, // 2
-  { fill: '#0f766e', text: '#e6edf7' }, // 3
-  { fill: '#14b8a6', text: '#062a26' }, // 4
-  { fill: '#2dd4bf', text: '#062a26' }, // 5
-  { fill: '#84cc16', text: '#1a2e05' }, // 6
-  { fill: '#fbbf24', text: '#3b2603' }, // 7
-  { fill: '#f59e0b', text: '#3b2603' }, // 8
-  { fill: '#f97316', text: '#2b1203' }, // 9
-  { fill: '#f87171', text: '#2b0505' }, // 10
-  { fill: '#e879f9', text: '#2e0533' }, // 11
-  { fill: '#a78bfa', text: '#1e1240' }, // 12+
-];
-
-const styleFor = (level: number) => LEVEL_STYLES[Math.min(level, LEVEL_STYLES.length) - 1]!;
 
 const cellXY = (idx: number) => ({
   x: PAD + (idx % SIZE) * (CELL + GAP),

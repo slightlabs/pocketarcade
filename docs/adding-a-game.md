@@ -121,6 +121,7 @@ With `daily: true`, the game appears under *Today's puzzles* on the home screen 
 `reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 
 Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0). Sudoku uses them.
+Q and E arrive as `{ type: 'key', key: 'q' | 'e' }` (presses only); Fuse Cube uses them for its two extra directions.
 
 `input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big
 labelled button on the right. They send `direction` left/right/up with `pressed: true` on touch-down and

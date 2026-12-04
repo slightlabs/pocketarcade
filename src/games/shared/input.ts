@@ -20,6 +20,9 @@ export function keyToAction(key: string, pressed: boolean): InputAction | null {
   if (dir) return { type: 'direction', dir, pressed };
   if (key === ' ') return pressed ? { type: 'primary' } : { type: 'primaryUp' };
   if (/^[0-9]$/.test(key)) return pressed ? { type: 'digit', value: Number(key) } : null;
+  if (key === 'q' || key === 'Q' || key === 'e' || key === 'E') {
+    return pressed ? { type: 'key', key: key.toLowerCase() as 'q' | 'e' } : null;
+  }
   if (key === 'Backspace' || key === 'Delete') return pressed ? { type: 'digit', value: 0 } : null;
   return null;
 }

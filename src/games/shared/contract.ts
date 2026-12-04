@@ -19,7 +19,9 @@ export type InputAction =
   /** Space released, or the on-screen Jump button let go (for variable-height jumps). */
   | { type: 'primaryUp' }
   /** Number keys 1–9; 0, Backspace and Delete send 0 (clear). Key presses only. */
-  | { type: 'digit'; value: number };
+  | { type: 'digit'; value: number }
+  /** Q or E pressed (Fuse Cube's two extra directions). Key presses only. */
+  | { type: 'key'; key: 'q' | 'e' };
 
 export interface GameSettings {
   sound: boolean;
