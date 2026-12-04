@@ -80,6 +80,7 @@ export const es: Strings = {
     source: 'Código fuente',
     docs: 'Documentación',
     releases: 'Novedades',
+    sponsor: 'Apoya el proyecto',
     tagline: 'Libre y de código abierto (MIT) · Sin cuentas, sin anuncios, sin rastreo.',
   },
   nav: { app: 'Aplicación', footer: 'Pie de página' },

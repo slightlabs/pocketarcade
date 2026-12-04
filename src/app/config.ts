@@ -11,3 +11,9 @@ export const links = REPO_URL
       issues: `${REPO_URL}/issues`,
     }
   : null;
+
+/** Ways to support the project. Static so they show even in local builds without VITE_REPO_URL. */
+export const sponsorLinks = {
+  github: 'https://github.com/sponsors/sujithsuranga',
+  coffee: 'https://buymeacoffee.com/sujithsuranga',
+} as const;

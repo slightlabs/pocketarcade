@@ -100,6 +100,13 @@ See [docs/getting-started.md](docs/getting-started.md) for more.
 Bug reports, game ideas and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). New games should be
 small, polished, and playable with both touch and keyboard.
 
+## Support
+
+PocketArcade is free and always will be — no ads, no tracking. If you enjoy it, you can help keep new games coming:
+
+- [Sponsor on GitHub](https://github.com/sponsors/sujithsuranga)
+- [Buy me a coffee](https://buymeacoffee.com/sujithsuranga)
+
 ## License
 
 [MIT](LICENSE). All artwork and sound effects are original and generated in code; there are no third-party assets.

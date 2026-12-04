@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.34.0] — 2026-12-05
+
+### Added
+
+- Ways to support the project: GitHub Sponsors and Buy Me a Coffee. They are linked from the repository's Sponsor
+  button, the README, and a new *Support the project* section on the About page, which the footer links to. The
+  app stays free, with no ads or nags.
+
 ## [0.33.0] — 2026-12-05
 
 ### Added
