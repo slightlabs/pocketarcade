@@ -675,6 +675,20 @@ const shots = {};
   }
   await page.waitForTimeout(300);
   shots.omi = await page.locator('canvas').screenshot();
+
+  // 304: our turn in the middle of a trick (pass in the bidding).
+  await openGame(page, '304');
+  await press(page, 'Space');
+  for (let k = 0; k < 400; k++) {
+    const st = await page.evaluate(() => window.__304());
+    const h = st.m.hand;
+    if (st.phase === 'play' && h.turn === 0 && h.trick.length >= 2) break;
+    if (st.phase === 'bid' && h.turn === 0) await press(page, 'ArrowDown');
+    else if (['play', 'indicator', 'notice', 'hand'].includes(st.phase)) await press(page, 'Space');
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(300);
+  shots['304'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -684,14 +698,15 @@ const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').
 // The first (landscape) game spans two tiles.
 const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front'];
 const gridOrder = [
-  'solitaire', 'omi', 'mahjong', 'lumen-ward',
-  'ember-front', 'block-fit', 'sudoku', 'bloom',
-  'market-day', 'three-lanes', 'drift-garden', 'number-forge',
-  'pattern-sense', 'quick-sums', 'balance-bench', 'bubble-pop',
-  'word-search', 'mines', 'lumo-leap', 'neon-rally',
-  'glow-chain', 'glowtail', 'orbit-hop', 'prism',
-  'tile-fuse', 'fuse-cube', 'clock-wise', 'spare-change',
-  'echo-grid', 'brick-breaker', 'snake', 'pong',
+  'solitaire', 'omi', '304', 'mahjong',
+  'lumen-ward', 'ember-front', 'block-fit', 'sudoku',
+  'bloom', 'market-day', 'three-lanes', 'drift-garden',
+  'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
+  'bubble-pop', 'word-search', 'mines', 'lumo-leap',
+  'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop',
+  'prism', 'tile-fuse', 'fuse-cube', 'clock-wise',
+  'spare-change', 'echo-grid', 'brick-breaker', 'snake',
+  'pong',
 ];
 const titles = {
   mahjong: 'Mahjong',
@@ -700,6 +715,7 @@ const titles = {
   'word-search': 'Word Search',
   solitaire: 'Solitaire',
   omi: 'Omi',
+  '304': '304',
   'block-fit': 'Block Fit',
   sudoku: 'Sudoku',
   'glow-chain': 'Glow Chain',

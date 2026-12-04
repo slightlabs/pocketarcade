@@ -2,6 +2,27 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.36.0] — 2026-12-05
+
+### Added
+
+- **304**, the Sri Lankan bidding and trick-taking game, in English and Spanish, with a computer partner against
+  two computer opponents. Jacks and nines rank highest in every suit (J 9 A 10 K Q 8 7, worth 30 20 11 10 3 2 0 0:
+  304 points in all).
+  - Bidding: first on four cards (160 to 240, with the usual rules for bidding under 200 and over your partner),
+    then a second round on all eight cards for bids of 250 or more.
+  - The winning bidder lays one card face down; its suit is trumps, and nobody else knows it. A player who can't
+    follow suit plays face down. Until trumps are out, the bidder can only cut with that hidden card, and can't lead
+    trumps to the first trick. When a face-down card turns out to be a trump, trumps are revealed and play is open.
+    A bid of 250 or more reveals trumps after the first trick.
+  - The bidding team needs card points equal to its bid. Each team starts with 11 stones and pays 1 to 4 per hand
+    by the traditional table, plus one for losing all eight tricks. A hand where the opponents hold no trumps is
+    spoilt and dealt again. A team with no stones left loses.
+  - On Easy the opponents bid cautiously and often play at random. On Normal they count the high cards played. On
+    Hard they bid more boldly and remember who is out of a suit.
+  - Rules follow pagat.com. Calling caps aloud, Partner Close Caps and the open-trump option are left out.
+- README and link previews show all 33 games.
+
 ## [0.35.0] — 2026-12-05
 
 ### Added

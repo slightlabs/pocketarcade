@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All thirty-two games: Solitaire, Omi, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All thirty-three games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -46,6 +46,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Solitaire** — classic Klondike, Draw 1 or Draw 3, with undo | Tap a card to move it, or drag; tap the deck to draw | ← → pick a pile, Space moves, ↓ draws, ↑ undoes |
 | **Omi** — the Sri Lankan trick-taking game: you and your partner against two computer players; call trumps, win five of eight tricks, first to 10 | Tap a suit to call trumps, tap a card to play | ← → pick a card, Space plays, 1–4 call trumps |
+| **304** — the Sri Lankan bidding game: bid for card points, lay a secret trump card, and win the jacks and nines with your partner; 11 stones each | Tap − + and Bid or Pass, tap a card to play | ← → set a bid or pick a card, Space bids or plays, ↓ passes |
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |

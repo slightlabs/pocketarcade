@@ -13,6 +13,7 @@ import glowChain from '../games/glow-chain/meta';
 import blockFit from '../games/block-fit/meta';
 import solitaire from '../games/solitaire/meta';
 import omi from '../games/omi/meta';
+import threeOhFour from '../games/304/meta';
 import sudoku from '../games/sudoku/meta';
 import mines from '../games/mines/meta';
 import bubblePop from '../games/bubble-pop/meta';
@@ -99,6 +100,7 @@ export const games: GameMeta[] = [
   blockFit,
   solitaire,
   omi,
+  threeOhFour,
   sudoku,
   mines,
   bubblePop,
