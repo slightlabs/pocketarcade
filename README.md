@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![Sixteen of the seventeen games: Solitaire, Mahjong, Block Fit, Sudoku, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker and Snake](docs/media/games.png)
+![Sixteen of the games: Solitaire, Mahjong, Block Fit, Sudoku, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker and Snake](docs/media/games.png)
 
 ## Games
 
@@ -25,6 +25,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
@@ -50,7 +51,7 @@ you choose to.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Daily puzzles** — Sudoku, Mahjong, Word Search and Prism each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
-- **Categories** — filter the home screen by Cards & tiles, Puzzles or Arcade.
+- **Categories** — filter the home screen by Cards & tiles, Puzzles, Strategy or Arcade.
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.
 

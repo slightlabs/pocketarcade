@@ -1039,10 +1039,17 @@ html.reduce-motion .game-card:hover {
   padding: 0;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
+}
+/* Wraps onto a second line on narrow phones, so every option stays visible. */
+.filter .segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-radius: 1.5rem;
 }
 .filter .segmented label {
   min-width: 0;
+  padding: 0 0.75rem;
   white-space: nowrap;
 }
 .category + .category {

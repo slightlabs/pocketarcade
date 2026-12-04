@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.21.0] — 2026-12-04
+
+### Added
+
+- **Lumen Ward**, the first strategy game: tower defence where your towers are also the maze. Shadows walk the
+  shortest open path to your lantern, so where you build decides their route (you can't seal it off completely).
+  Four towers (Beam, Pulse, Frost and Prism, which boosts its neighbours), upgrades to level 3, selling, twenty
+  waves with a boss every fifth, and a 2× speed button. Easy, Normal and Hard.
+- A **Strategy** category on the home screen.
+
+### Fixed
+
+- The home-screen category filter wraps onto two lines on narrow phones instead of hiding options off-screen.
+
 ## [0.20.0] — 2026-12-04
 
 ### Added

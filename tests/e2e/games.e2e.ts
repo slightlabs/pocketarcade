@@ -41,13 +41,14 @@ for (const id of GAME_IDS) {
     await page.waitForTimeout(800);
     expect(await canvasHasDrawing(page)).toBe(true);
 
-    // Pausing works unless the game already ended from the random input.
-    const over = await page.getByRole('heading', { name: /game over/i }).count();
-    if (!over) {
-      await page.getByRole('button', { name: /pause/i }).first().click();
-      // Fast games (Snake) may end in the meantime; either overlay is fine.
-      const resume = page.locator('.overlay').getByRole('button', { name: 'Resume' });
-      await expect(resume.or(page.getByRole('heading', { name: /game over/i }))).toBeVisible();
+    // Pausing works unless the random input ended the game (a mine, a crash…), which can
+    // happen at any moment, so accept either outcome at every step.
+    const gameOver = page.getByRole('heading', { name: /game over/i });
+    const pause = page.getByRole('button', { name: /pause/i }).first();
+    const resume = page.locator('.overlay').getByRole('button', { name: 'Resume' });
+    if (!(await gameOver.count()) && (await pause.isEnabled())) {
+      await pause.click({ timeout: 3000 }).catch(() => {});
+      await expect(resume.or(gameOver)).toBeVisible();
       if (await resume.count()) await resume.click();
     }
     check();
