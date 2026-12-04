@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] — 2026-12-04
+
+### Added
+
+- **Solitaire** (classic Klondike). Tap a card and it jumps to the best place (a foundation first, then a column), or
+  drag it where you want. Unlimited undo, Draw 1 or Draw 3, cards that glide into place, and the last cards play
+  themselves once everything is face up. It tells you when no moves are left.
+
 ## [0.11.0] — 2026-12-04
 
 ### Added
