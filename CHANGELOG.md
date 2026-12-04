@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.17.0] — 2026-12-04
+
+### Added
+
+- **Word Search**. A new puzzle every game from ten themes (Animals, Space, Ocean, Music…). Drag across a word, or tap
+  its first and last letters. Easy: 8×8, across and down; Normal: 10×10 with diagonals; Hard: 11×11 in any direction,
+  backwards too. Hints light up a word's first letter.
+- README and link-preview media now include Mahjong, Mines, Bubble Pop and Word Search.
+
 ## [0.16.0] — 2026-12-04
 
 ### Added

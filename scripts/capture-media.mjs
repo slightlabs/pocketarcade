@@ -313,6 +313,59 @@ const shots = {};
   await page.waitForTimeout(400);
   shots.sudoku = await page.locator('canvas').screenshot();
 
+  // Mahjong: a few pairs cleared and a hint showing.
+  await openGame(page, 'mahjong');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__mahjongState();
+    for (const [a, b] of s.solution.slice(0, 4)) for (const id of [a, b]) s.tiles[id].gone = true;
+  });
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(500);
+  shots.mahjong = await page.locator('canvas').screenshot();
+
+  // Mines: one tap opens an area, and a couple of flags.
+  await openGame(page, 'mines');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__minesState();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    void s;
+  });
+  await press(page, 'Space');
+  await page.waitForTimeout(600);
+  await page.evaluate(() => {
+    const s = window.__minesState();
+    let n = 0;
+    s.mine.forEach((m, i) => {
+      if (m && n < 3 && s.open.some((o, j) => o && Math.abs((j % s.cols) - (i % s.cols)) <= 1 && Math.abs(Math.floor(j / s.cols) - Math.floor(i / s.cols)) <= 1)) {
+        s.flag[i] = true;
+        n++;
+      }
+    });
+  });
+  await page.waitForTimeout(400);
+  shots.mines = await page.locator('canvas').screenshot();
+
+  // Bubble Pop: aiming up and to the left.
+  await openGame(page, 'bubble-pop');
+  await press(page, 'Space');
+  await page.evaluate(() => (window.__bubbleState().angle = 2.0));
+  await page.waitForTimeout(400);
+  shots['bubble-pop'] = await page.locator('canvas').screenshot();
+
+  // Word Search: two words found.
+  await openGame(page, 'word-search');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__wordState();
+    s.words[0].found = true;
+    s.words[2].found = true;
+    s.time = 41;
+  });
+  await page.waitForTimeout(400);
+  shots['word-search'] = await page.locator('canvas').screenshot();
+
   // Neon Rally: drive a few seconds into the first race, dodging traffic.
   await openGame(page, 'neon-rally');
   await page.evaluate(
@@ -386,9 +439,13 @@ const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
-const order = ['lumo-leap', 'solitaire', 'block-fit', 'sudoku', 'neon-rally'];
-const gridOrder = ['solitaire', 'block-fit', 'sudoku', 'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake'];
+const order = ['lumo-leap', 'solitaire', 'mahjong', 'block-fit', 'bubble-pop'];
+const gridOrder = ['solitaire', 'mahjong', 'block-fit', 'sudoku', 'bubble-pop', 'word-search', 'mines', 'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake'];
 const titles = {
+  mahjong: 'Mahjong',
+  mines: 'Mines',
+  'bubble-pop': 'Bubble Pop',
+  'word-search': 'Word Search',
   solitaire: 'Solitaire',
   'block-fit': 'Block Fit',
   sudoku: 'Sudoku',
@@ -452,7 +509,7 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">${cards}</div></body></html>`,
     1200,
-    1060,
+    1400,
     'docs/media/games.png',
   );
 }
