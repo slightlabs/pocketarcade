@@ -2,6 +2,19 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.35.0] — 2026-12-05
+
+### Added
+
+- **Omi**, the Sri Lankan trick-taking card game, in English and Spanish. You and a computer partner play two
+  computer opponents with a 32-card deck (7 to Ace). The player on the dealer's right sees four cards and calls
+  trumps, then everyone gets four more. Follow suit if you can; trumps beat everything else. Five tricks win the
+  hand: 1 point if your team called trumps, 2 for beating the team that called, 3 for all eight (kapothi). A 4–4 tie
+  scores nothing, the same dealer deals again, and the next hand's winner takes 1 extra. First to 10 wins.
+  Cards you can't play are greyed out. On Easy the opponents are relaxed. On Normal they count which high cards
+  are gone. On Hard they also remember who has run out of a suit and pull trumps when they called them.
+- README and link previews show all 32 games.
+
 ## [0.34.0] — 2026-12-05
 
 ### Added

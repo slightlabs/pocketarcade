@@ -12,6 +12,7 @@ import neonRally from '../games/neon-rally/meta';
 import glowChain from '../games/glow-chain/meta';
 import blockFit from '../games/block-fit/meta';
 import solitaire from '../games/solitaire/meta';
+import omi from '../games/omi/meta';
 import sudoku from '../games/sudoku/meta';
 import mines from '../games/mines/meta';
 import bubblePop from '../games/bubble-pop/meta';
@@ -97,6 +98,7 @@ export const games: GameMeta[] = [
   glowChain,
   blockFit,
   solitaire,
+  omi,
   sudoku,
   mines,
   bubblePop,
