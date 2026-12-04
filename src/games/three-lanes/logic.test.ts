@@ -63,5 +63,5 @@ describe('Three Lanes', () => {
       if (s.cpu.points > s.you.points) cpuAhead++;
     }
     expect(cpuAhead).toBeGreaterThanOrEqual(6);
-  });
+  }, 20_000); // simulates many full games; slow when the whole suite runs in parallel
 });
