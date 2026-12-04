@@ -40,6 +40,8 @@ export interface PointerBindingOptions {
   track: boolean;
   /** Fire `primary` on touch-down instead of on release (timing games). */
   tapOnDown?: boolean;
+  /** Set false to stop a tap on the board from sending `primary`. */
+  tap?: boolean;
   /** Only react to touches that start on the canvas itself (grid puzzles). */
   precise?: boolean;
 }
@@ -101,7 +103,7 @@ export function bindPointer(
     if (!start || start.id !== e.pointerId) return;
     if (opts.track) emit({ type: 'pointer', ...toLogical(e), phase: 'up' });
     const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-    if (!opts.tapOnDown && !start.swiped && moved < 10) emit({ type: 'primary' });
+    if (opts.tap !== false && !opts.tapOnDown && !start.swiped && moved < 10) emit({ type: 'primary' });
     start = null;
   };
   const cancel = () => {

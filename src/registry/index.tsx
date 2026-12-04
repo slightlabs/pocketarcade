@@ -21,8 +21,13 @@ export interface GameMeta {
     tapOnDown?: boolean;
     /** Only accept touches on the board itself (grid puzzles). */
     precise?: boolean;
-    /** Hold-to-run pad on touch screens: ◀ ▶ on the left, a big Jump button on the right (platformers). */
-    pad?: boolean;
+    /**
+     * Touch buttons you hold: `move` adds ◀ ▶ on the left (left/right directions);
+     * `action` labels a big button on the right that sends direction 'up'.
+     */
+    pad?: { move?: boolean; action?: string };
+    /** Don't treat a tap on the board as the primary action (drag-to-steer games). */
+    noTap?: boolean;
   };
   /**
    * Optional player choice shown on the start screen (difficulty or board
@@ -279,7 +284,7 @@ export const games: GameMeta[] = [
     width: 480,
     height: 320,
     controls: { touch: 'Hold ◀ ▶ to run, tap Jump (hold for higher)', keyboard: '← → run, Space or ↑ jumps (hold for higher)' },
-    input: { pad: true },
+    input: { pad: { move: true, action: 'Jump' } },
     variants: difficulty('5 lives, slower enemies', '3 lives', '2 lives, faster enemies'),
     scoreLabel: 'points',
     preview: svg(
@@ -297,6 +302,33 @@ export const games: GameMeta[] = [
       </>,
     ),
     load: () => import('../games/lumo-leap'),
+  },
+  {
+    id: 'neon-rally',
+    title: 'Neon Rally',
+    description: 'Race three rivals through traffic for the cup. Three tracks, three nitros each.',
+    width: 480,
+    height: 640,
+    controls: { touch: 'Drag anywhere to steer, tap Nitro for a boost', keyboard: '← → steer, Space or ↑ for nitro' },
+    input: { track: true, noTap: true, pad: { action: 'Nitro' } },
+    variants: difficulty('Slower rivals, light traffic', 'A fair fight', 'Fast rivals, heavy traffic'),
+    scoreLabel: 'points',
+    preview: svg(
+      <>
+        <rect x="0" y="0" width="120" height="80" fill="#166534" />
+        <rect x="34" y="0" width="52" height="80" fill="#334155" />
+        <rect x="30" y="0" width="4" height="80" fill="#ef4444" />
+        <rect x="86" y="0" width="4" height="80" fill="#ef4444" />
+        <rect x="59" y="4" width="2" height="12" fill="#e2e8f0" />
+        <rect x="59" y="30" width="2" height="12" fill="#e2e8f0" />
+        <rect x="59" y="56" width="2" height="12" fill="#e2e8f0" />
+        <rect x="68" y="12" width="12" height="20" rx="3" fill="#e879f9" />
+        <rect x="42" y="46" width="12" height="20" rx="3" fill={C.cyan} />
+        <rect x="47" y="46" width="2" height="20" fill="#f8fafc" />
+        <rect x="45" y="66" width="6" height="8" fill={C.amber} />
+      </>,
+    ),
+    load: () => import('../games/neon-rally'),
   },
 ];
 

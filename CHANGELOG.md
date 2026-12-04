@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] — 2026-12-04
+
+### Added
+
+- **Neon Rally**, an original top-down racer. A three-race cup (Harbor Loop, Dune Run, Neon Night) against three CPU
+  rivals on winding roads full of traffic. Drag anywhere to steer (or ← →), three nitro boosts per race plus boost pads.
+  Points for your finishing place, overtakes, cars passed and near misses. Easy / Normal / Hard change the rivals' pace
+  and the traffic.
+- Touch pads can now show just a labelled action button (`pad: { action: 'Nitro' }`), and games can opt out of
+  tap-on-board as the primary action (`noTap`).
+
 ## [0.8.0] — 2026-12-04
 
 ### Added

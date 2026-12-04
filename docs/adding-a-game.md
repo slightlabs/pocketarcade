@@ -113,9 +113,10 @@ Each variant keeps its own best score. The default choice uses the plain game id
 existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
 (Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
 
-`input.pad` shows a hold-to-run pad on touch screens (◀ ▶ on the left, Jump on the right). It sends `direction`
-left/right/up with `pressed: true` on touch-down and `pressed: false` on release, so players can run and jump at the
-same time. Lumo Leap uses it.
+`input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big
+labelled button on the right. They send `direction` left/right/up with `pressed: true` on touch-down and
+`pressed: false` on release, so players can use both at once. Lumo Leap uses `{ move: true, action: 'Jump' }`; Neon Rally
+uses `{ action: 'Nitro' }` with drag steering and `noTap: true`, so a tap on the road isn't treated as the action.
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.
 

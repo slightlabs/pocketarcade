@@ -266,6 +266,31 @@ const shots = {};
   }
   shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
+  // Neon Rally: drive a few seconds into the first race, dodging traffic.
+  await openGame(page, 'neon-rally');
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+        const end = performance.now() + 9500;
+        const tick = async () => {
+          const s = window.__rallyState?.();
+          if (!s || performance.now() > end) return resolve();
+          const { roadCenter } = await import('/src/games/neon-rally/logic.ts');
+          const c = roadCenter(s.track, s.z);
+          const room = (lx) => {
+            const b = s.cars.filter((o) => Math.abs(o.lx - lx) < 40 && o.z > s.z - 10 && o.z < s.z + 420);
+            return b.length ? Math.min(...b.map((o) => o.z - s.z)) : 9999;
+          };
+          const lane = [-84, 0, 84].sort((a, b) => room(b) - room(a))[0];
+          s.target = c + lane;
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+  shots['neon-rally'] = await page.locator('canvas').screenshot();
+
   // Lumo Leap: run into the first world and grab the opening sparks.
   await openGame(page, 'lumo-leap');
   await press(page, 'Space');
@@ -314,9 +339,10 @@ const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
-const order = ['lumo-leap', 'prism', 'glowtail', 'orbit-hop', 'tile-fuse'];
-const gridOrder = ['lumo-leap', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
+const order = ['lumo-leap', 'neon-rally', 'prism', 'glowtail', 'orbit-hop'];
+const gridOrder = ['lumo-leap', 'neon-rally', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
 const titles = {
+  'neon-rally': 'Neon Rally',
   'lumo-leap': 'Lumo Leap',
   glowtail: 'Glowtail',
   'orbit-hop': 'Orbit Hop',
@@ -366,16 +392,16 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   const cards = gridOrder
     .map(
       (id) => `<figure style="margin:0;background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
-        <div style="height:290px;background:#070e22;display:flex;align-items:center;justify-content:center">
+        <div style="height:270px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
         <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
     )
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">${cards}</div></body></html>`,
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">${cards}</div></body></html>`,
     1200,
-    740,
+    1020,
     'docs/media/games.png',
   );
 }

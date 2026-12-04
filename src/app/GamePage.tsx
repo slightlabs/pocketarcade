@@ -257,6 +257,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
         track: !!meta.input.track,
         tapOnDown: !!meta.input.tapOnDown,
         precise: !!meta.input.precise,
+        tap: !meta.input.noTap,
       },
       (a) => {
         if (a.type === 'primary' && statusRef.current === 'ready') start();
@@ -527,6 +528,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
 
         {padOn && (
           <>
+            {meta.input.pad?.move && (
             <div className="pad pad-move" role="group" aria-label="Move">
               <button
                 type="button"
@@ -545,16 +547,18 @@ function GameHost({ meta }: { meta: GameMeta }) {
                 <span aria-hidden="true">▶</span>
               </button>
             </div>
-            <div className="pad pad-jump" role="group" aria-label="Jump">
-              <button
-                type="button"
-                className="pad-btn pad-btn-jump"
-                aria-label="Jump"
-                {...holdProps({ type: 'direction', dir: 'up', pressed: true }, { type: 'direction', dir: 'up', pressed: false })}
-              >
-                Jump
-              </button>
-            </div>
+            )}
+            {meta.input.pad?.action && (
+              <div className="pad pad-jump" role="group" aria-label={meta.input.pad.action}>
+                <button
+                  type="button"
+                  className="pad-btn pad-btn-jump"
+                  {...holdProps({ type: 'direction', dir: 'up', pressed: true }, { type: 'direction', dir: 'up', pressed: false })}
+                >
+                  {meta.input.pad.action}
+                </button>
+              </div>
+            )}
           </>
         )}
 
