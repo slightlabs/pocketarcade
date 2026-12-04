@@ -266,6 +266,19 @@ const shots = {};
   }
   shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
+  // Glow Chain: a mid-game stack with the next pair falling.
+  await openGame(page, 'glow-chain');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__chainState();
+    const rows = ['..4...', '.13...', '.2431.', '22431.', '313441', '213221', '114332'];
+    s.board.fill(0);
+    rows.forEach((r, i) => [...r].forEach((ch, c) => (s.board[(12 - rows.length + i) * 6 + c] = ch === '.' ? 0 : Number(ch))));
+    s.pair = { col: 2, row: 1, rot: 1, a: 2, b: 4 };
+  });
+  await page.waitForTimeout(500);
+  shots['glow-chain'] = await page.locator('canvas').screenshot();
+
   // Neon Rally: drive a few seconds into the first race, dodging traffic.
   await openGame(page, 'neon-rally');
   await page.evaluate(
@@ -339,9 +352,10 @@ const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
-const order = ['lumo-leap', 'neon-rally', 'prism', 'glowtail', 'orbit-hop'];
-const gridOrder = ['lumo-leap', 'neon-rally', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
+const order = ['lumo-leap', 'neon-rally', 'glow-chain', 'prism', 'glowtail'];
+const gridOrder = ['lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
 const titles = {
+  'glow-chain': 'Glow Chain',
   'neon-rally': 'Neon Rally',
   'lumo-leap': 'Lumo Leap',
   glowtail: 'Glowtail',
@@ -392,16 +406,16 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   const cards = gridOrder
     .map(
       (id) => `<figure style="margin:0;background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
-        <div style="height:270px;background:#070e22;display:flex;align-items:center;justify-content:center">
+        <div style="height:250px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
         <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
     )
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">${cards}</div></body></html>`,
-    1200,
-    1020,
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">${cards}</div></body></html>`,
+    1400,
+    680,
     'docs/media/games.png',
   );
 }

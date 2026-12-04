@@ -351,7 +351,8 @@ function GameHost({ meta }: { meta: GameMeta }) {
     );
   };
 
-  const hideCursor = status === 'running' && !!meta.input.track && !meta.input.precise;
+  // Paddle and steering games hide the cursor; games you click on (noTap/precise) keep it.
+  const hideCursor = status === 'running' && !!meta.input.track && !meta.input.precise && !meta.input.noTap;
 
   return (
     <main id="main" className="game-page">

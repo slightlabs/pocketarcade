@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All nine games: Lumo Leap, Neon Rally, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker, Snake and Pong](docs/media/games.png)
+![All ten games: Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker, Snake and Pong](docs/media/games.png)
 
 ## Games
 
@@ -25,6 +25,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 
 In every game: <kbd>Space</kbd> starts, <kbd>P</kbd>/<kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts, <kbd>M</kbd> toggles sound and

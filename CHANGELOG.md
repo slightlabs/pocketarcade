@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] — 2026-12-04
+
+### Added
+
+- **Glow Chain**, an original colour-chain puzzle. Pairs of orbs fall into a 6×12 well; link four or more of one
+  colour to pop them, and orbs that fall into new groups set off chains (each chain step scores ×1, ×4, ×9…). Drag to
+  move, tap to turn, flick down to drop; a landing guide shows where each orb will end up. Every colour has its own
+  symbol, so it works without telling colours apart. Easy / Normal / Hard: slower or faster falling, and five colours
+  on Hard.
+
+### Changed
+
+- The mouse cursor stays visible in games you click on (Glow Chain, Neon Rally).
+
 ## [0.9.0] — 2026-12-04
 
 ### Added
