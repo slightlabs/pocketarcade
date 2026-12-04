@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![Sixteen of the games: Solitaire, Mahjong, Block Fit, Sudoku, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker and Snake](docs/media/games.png)
+![All twenty-two games: Solitaire, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 

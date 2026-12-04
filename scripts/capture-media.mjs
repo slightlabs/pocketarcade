@@ -432,6 +432,101 @@ const shots = {};
   }
   await page.waitForTimeout(200);
   shots.prism = await page.locator('canvas').screenshot();
+
+  const tapAt = async (x, y) => {
+    const box = await page.locator('canvas').boundingBox();
+    await page.touchscreen.tap(box.x + (x / 360) * box.width, box.y + (y / 640) * box.height);
+    await page.waitForTimeout(90);
+  };
+
+  // Lumen Ward: a small maze of towers holding back wave 6.
+  await openGame(page, 'lumen-ward');
+  await press(page, 'Space');
+  await page.evaluate(async () => {
+    const L = await import('/src/games/lumen-ward/logic.ts');
+    const s = window.__wardState();
+    s.gold = 9999;
+    const plan = [
+      ['beam', 1, 3], ['frost', 2, 3], ['beam', 3, 3], ['pulse', 4, 3], ['beam', 5, 3], ['prism', 6, 3],
+      ['beam', 3, 7], ['pulse', 4, 7], ['beam', 5, 7], ['frost', 6, 7], ['beam', 7, 7], ['prism', 8, 7],
+      ['pulse', 2, 10], ['beam', 4, 10],
+    ];
+    for (const [k, c, r] of plan) L.build(s, k, c, r);
+    L.upgrade(s, 4, 3);
+    L.upgrade(s, 4, 7);
+    L.upgrade(s, 3, 3);
+    s.gold = 86;
+    s.wave = 5;
+    L.startWave(s);
+  });
+  await page.waitForTimeout(11000);
+  shots['lumen-ward'] = await page.locator('canvas').screenshot();
+
+  // Bloom: a few rounds into a game on Normal.
+  await openGame(page, 'bloom');
+  await press(page, 'Space');
+  await page.evaluate(async () => {
+    const B = await import('/src/games/bloom/logic.ts');
+    const s = window.__bloomState();
+    let seed = 7;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (const i of [16, 32, 18, 30, 24, 10]) if (s.board[i] === B.EMPTY) B.plant(s, i, rng);
+  });
+  await page.waitForTimeout(1500);
+  shots.bloom = await page.locator('canvas').screenshot();
+
+  // Ember Front: after an opening move each, with a unit selected to show its options.
+  await openGame(page, 'ember-front');
+  await press(page, 'Space');
+  const ember = (c, r) => tapAt(((360 - 64 * 5) / 2) + c * 64 + 32, 58 + r * 64 + 32);
+  const mine = () =>
+    page.evaluate(() => window.__emberState().units.filter((u) => u.side === 0 && u.hp > 0).map((u) => ({ c: u.c, r: u.r, kind: u.kind })));
+  {
+    const units = await mine();
+    const front = units.find((u) => u.kind === 'guard') ?? units[0];
+    await ember(front.c, front.r);
+    await ember(front.c, front.r - 1);
+    if (await page.evaluate(() => window.__emberState().turn === 0)) await tapAt(20 + 110 + 105, 640 - 58 + 23);
+    await page.waitForTimeout(1800);
+    const next = (await mine()).find((u) => u.kind === 'archer') ?? (await mine())[1];
+    await ember(next.c, next.r);
+    await page.waitForTimeout(300);
+  }
+  shots['ember-front'] = await page.locator('canvas').screenshot();
+
+  // Market Day: a few days in, with cloth in the cart and news on the board.
+  await openGame(page, 'market-day');
+  await press(page, 'Space');
+  await page.evaluate(async () => {
+    const M = await import('/src/games/market-day/logic.ts');
+    const s = window.__marketState();
+    M.buyMax(s, 0);
+    M.nextDay(s);
+    M.sellAll(s, 0);
+    M.buyMax(s, 1);
+    for (let d = 0; d < 3 && !M.knownEvents(s).length; d++) M.nextDay(s);
+    M.nextDay(s);
+  });
+  await page.waitForTimeout(500);
+  shots['market-day'] = await page.locator('canvas').screenshot();
+
+  // Three Lanes: five rounds in, with the next card picked.
+  await openGame(page, 'three-lanes');
+  await press(page, 'Space');
+  {
+    const handX = (360 - 36 * 9 - 4 * 8) / 2;
+    const card = (n) => tapAt(handX + (n - 1) * 40 + 18, 556);
+    const laneW = (360 - 24 - 16) / 3;
+    const lane = (i) => tapAt(12 + i * (laneW + 8) + laneW / 2, 200);
+    for (const [c, l] of [[9, 0], [2, 1], [6, 2], [1, 1], [8, 2]]) {
+      await card(c);
+      await lane(l);
+      await page.waitForTimeout(900);
+    }
+    await card(7);
+    await page.waitForTimeout(300);
+  }
+  shots['three-lanes'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -439,8 +534,15 @@ const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
-const order = ['lumo-leap', 'solitaire', 'mahjong', 'block-fit', 'bubble-pop'];
-const gridOrder = ['solitaire', 'mahjong', 'block-fit', 'sudoku', 'bubble-pop', 'word-search', 'mines', 'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake'];
+const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front'];
+const gridOrder = [
+  'solitaire', 'mahjong', 'lumen-ward', 'ember-front',
+  'block-fit', 'sudoku', 'bloom', 'market-day',
+  'three-lanes', 'bubble-pop', 'word-search', 'mines',
+  'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail',
+  'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker',
+  'snake', 'pong',
+];
 const titles = {
   mahjong: 'Mahjong',
   mines: 'Mines',
@@ -459,6 +561,11 @@ const titles = {
   'brick-breaker': 'Brick Breaker',
   snake: 'Snake',
   pong: 'Pong vs. CPU',
+  'lumen-ward': 'Lumen Ward',
+  bloom: 'Bloom',
+  'ember-front': 'Ember Front',
+  'market-day': 'Market Day',
+  'three-lanes': 'Three Lanes',
 };
 
 // ---------------------------------------------------------------- 2. preview images
@@ -499,7 +606,7 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
 {
   const cards = gridOrder
     .map(
-      (id) => `<figure style="margin:0;background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
+      (id) => `<figure style="margin:0;box-sizing:border-box;width:calc((100% - 48px) / 4);background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
         <div style="height:270px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
         <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
@@ -507,9 +614,9 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">${cards}</div></body></html>`,
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">${cards}</div></body></html>`,
     1200,
-    1400,
+    Math.ceil(gridOrder.length / 4) * 336 + 32,
     'docs/media/games.png',
   );
 }
