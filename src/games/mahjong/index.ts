@@ -19,6 +19,8 @@ import {
   type MahjongState,
   type Tile,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 600;
@@ -109,6 +111,7 @@ function drawFace(g: CanvasRenderingContext2D, kind: number, cx: number, cy: num
 }
 
 export default function createMahjong(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: MahjongState = createMahjongState(ctx.daily ? dailyRng(ctx.daily, 'mahjong') : rng, toDifficulty(ctx.variant()));
   let vanish: { tile: Tile; t: number }[] = [];
@@ -134,14 +137,14 @@ export default function createMahjong(ctx: GameContext): Game {
   };
   const drawOrder = () => [...s.tiles].sort((a, b) => a.z - b.z || a.y - b.y || a.x - b.x);
   const pairsLeft = () => s.tiles.filter((t) => !t.gone).length / 2;
-  const status = () => ctx.onStatus?.(`Pairs left ${pairsLeft()}${s.combo > 1 ? ` · Combo ×${s.combo}` : ''}`);
+  const status = () => ctx.onStatus?.(S.status(pairsLeft(), s.combo));
 
   const checkStuck = () => {
     banner = '';
     if (!s.stuck || s.won) return;
-    if (s.shuffles < MAX_SHUFFLES) banner = 'No pairs left: tap Shuffle';
+    if (s.shuffles < MAX_SHUFFLES) banner = S.noPairs;
     else {
-      banner = 'No moves left';
+      banner = S.noMoves;
       endT = 0;
     }
   };
@@ -174,7 +177,7 @@ export default function createMahjong(ctx: GameContext): Game {
     g.font = '600 14px system-ui, sans-serif';
     g.fillStyle = palette.muted;
     g.textAlign = 'left';
-    g.fillText(`Pairs ${pairsLeft()}`, 12, 28);
+    g.fillText(S.pairs(pairsLeft()), 12, 28);
     g.textAlign = 'right';
     g.fillText(`${Math.floor(s.time / 60)}:${String(Math.floor(s.time % 60)).padStart(2, '0')}`, W - 12, 28);
     if (s.combo > 1) {
@@ -232,11 +235,11 @@ export default function createMahjong(ctx: GameContext): Game {
       g.fillStyle = glow ? '#042f2e' : off ? 'rgba(230,237,247,0.3)' : palette.text;
       g.font = '600 14px system-ui, sans-serif';
       g.textAlign = 'center';
-      const label = b === 'undo' ? '↶ Undo' : b === 'hint' ? '✷ Hint' : `⇄ Shuffle ${MAX_SHUFFLES - s.shuffles}`;
+      const label = b === 'undo' ? S.undo : b === 'hint' ? S.hint : S.shuffle(MAX_SHUFFLES - s.shuffles);
       g.fillText(label, x + bw / 2, BAR.y + 25);
     });
 
-    const msg = s.won ? 'Cleared!' : banner;
+    const msg = s.won ? S.cleared : banner;
     if (msg) {
       g.fillStyle = 'rgba(2,6,23,0.7)';
       roundRectPath(g, 30, H / 2 - 34, W - 60, 56, 14);

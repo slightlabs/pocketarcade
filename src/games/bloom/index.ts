@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { CPU, createBloomState, count, EMPTY, finalScore, plant, preview, ROCK, SIZE, undo, YOU, type BloomState, type Cell } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 600;
@@ -21,6 +23,7 @@ const COL = { you: '#2dd4bf', youDark: '#0f766e', cpu: '#fb7185', cpuDark: '#9f1
 const T = { cpuSeed: 0.3, grow: 0.65, done: 1.1 };
 
 export default function createBloom(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   const fresh = () => createBloomState(rng, toDifficulty(ctx.variant()));
   let s: BloomState = fresh();
@@ -31,7 +34,7 @@ export default function createBloom(ctx: GameContext): Game {
   let endT = -1;
 
   const scoreNow = () => count(s.board, YOU) * 10;
-  const status = () => ctx.onStatus?.(`Round ${s.round} · You ${count(s.board, YOU)} – ${count(s.board, CPU)} CPU`);
+  const status = () => ctx.onStatus?.(S.status(s.round, count(s.board, YOU), count(s.board, CPU)));
 
   const update = (dt: number) => {
     time += dt;
@@ -55,8 +58,8 @@ export default function createBloom(ctx: GameContext): Game {
         const won = you > cpu;
         beep(ctx.settings.sound, won ? 1046 : 196, 400, 'triangle');
         haptic(ctx.settings.vibration, won ? [30, 40, 30, 40, 60] : 80);
-        const level = { easy: 'Easy', normal: 'Normal', hard: 'Hard' }[s.difficulty];
-        ctx.onShareText?.(`PocketArcade Bloom · ${won ? 'won' : you === cpu ? 'drew' : 'lost'} ${you}–${cpu} on ${level} · ${finalScore(s)} points`);
+        const level = S.levels[s.difficulty]!;
+        ctx.onShareText?.(S.share(won ? 'won' : you === cpu ? 'drew' : 'lost', you, cpu, level, finalScore(s)));
       }
       endT += dt;
       if (endT > 1.8) {
@@ -142,14 +145,14 @@ export default function createBloom(ctx: GameContext): Game {
     g.font = '800 20px system-ui, sans-serif';
     g.textAlign = 'left';
     g.fillStyle = COL.you;
-    g.fillText(`You ${anim && !growing ? count(anim.before, YOU) : youN}`, GX, 40);
+    g.fillText(S.you(anim && !growing ? count(anim.before, YOU) : youN), GX, 40);
     g.textAlign = 'right';
     g.fillStyle = COL.cpu;
     g.fillText(`${anim && !growing ? count(anim.before, CPU) : cpuN} CPU`, W - GX, 40);
     g.textAlign = 'center';
     g.fillStyle = palette.muted;
     g.font = '600 13px system-ui, sans-serif';
-    g.fillText(s.done && !anim ? 'Garden full' : `Round ${s.round}`, W / 2, 38);
+    g.fillText(s.done && !anim ? S.full : S.round(s.round), W / 2, 38);
 
     // Preview of growth for the selected cell.
     const pv = sel !== null && !anim && !s.done && s.board[sel] === EMPTY ? preview(s.board, sel) : null;
@@ -227,22 +230,22 @@ export default function createBloom(ctx: GameContext): Game {
     g.textAlign = 'center';
     g.fillStyle = palette.text;
     g.font = '700 15px system-ui, sans-serif';
-    let line = 'Tap soil to see what it would grow';
-    if (anim) line = anim.t < T.grow ? 'The computer plants…' : s.changed.size ? `The garden grows: ${s.changed.size} changed` : 'The garden grows';
-    else if (s.done) line = youN > cpuN ? `You win ${youN}–${cpuN}!` : youN === cpuN ? `A draw, ${youN}–${cpuN}` : `The computer wins ${cpuN}–${youN}`;
+    let line = S.tapSoil;
+    if (anim) line = anim.t < T.grow ? S.cpuPlants : S.grows(s.changed.size);
+    else if (s.done) line = youN > cpuN ? S.win(youN, cpuN) : youN === cpuN ? S.draw(youN, cpuN) : S.lose(cpuN, youN);
     else if (pv) {
       const gain = count(pv, YOU) - youN - 1;
-      line = `Tap again to plant${gain > 0 ? `: +${gain} more if left alone` : ''}`;
+      line = S.plant(gain);
     }
     g.fillText(line, W / 2, BOARD_BOTTOM + 34);
     g.fillStyle = palette.muted;
     g.font = '500 12.5px system-ui, sans-serif';
-    g.fillText('Soil blooms with 3+ neighbours of one colour.', W / 2, BOARD_BOTTOM + 64);
-    g.fillText('A flower turns when 4+ rivals outnumber its friends by 2.', W / 2, BOARD_BOTTOM + 84);
-    g.fillText('Dashed soil would bloom for you if left alone.', W / 2, BOARD_BOTTOM + 104);
+    g.fillText(S.rules[0]!, W / 2, BOARD_BOTTOM + 64);
+    g.fillText(S.rules[1]!, W / 2, BOARD_BOTTOM + 84);
+    g.fillText(S.rules[2]!, W / 2, BOARD_BOTTOM + 104);
 
-    btn(g, UNDO_X, '↶ Undo', palette.panel, !!s.history.length && !anim && !s.done);
-    btn(g, PLANT_X, '✿ Plant', '#0f766e', sel !== null && !anim && !s.done && s.board[sel] === EMPTY);
+    btn(g, UNDO_X, S.undo, palette.panel, !!s.history.length && !anim && !s.done);
+    btn(g, PLANT_X, S.plantBtn, '#0f766e', sel !== null && !anim && !s.done && s.board[sel] === EMPTY);
   };
 
   const loop = createLoop(update, render);

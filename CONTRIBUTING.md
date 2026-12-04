@@ -43,14 +43,15 @@ The device language is picked automatically; players can override it in Settings
 
 ### Translating a game
 
-Games are translated one at a time; untranslated ones simply stay in English. So far the Brain & maths games
-(Number Forge, Pattern Sense, Quick Sums, Balance Bench) are in Spanish.
+Every game is in English and Spanish. A game without a translation for some language simply stays in English, so
+new languages can arrive one game at a time.
 
 1. Text drawn on the canvas goes in the game's `strings.ts`: add your language next to `en`, typed `typeof en` so
    TypeScript flags anything missing. Sentences built from parts (like Balance Bench's working) are functions, so
    each language can get its grammar right rather than patching English.
-2. The description, controls and option hints go in the game's `meta.tsx`, under `l10n: { <code>: { … } }`.
-   Game titles are names and stay as they are.
+2. The description, controls, option hints and the touch action button (`padAction`) go in the game's `meta.tsx`,
+   under `l10n: { <code>: { … } }`. Game titles are names and stay as they are.
+   Content that is language-specific, like Word Search's word lists, lives in `strings.ts` too.
 3. Check the game at phone width in your language: canvas text doesn't wrap by itself, so shorten it if it
    overflows.
 

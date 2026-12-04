@@ -74,4 +74,15 @@ describe('game registry', () => {
       }
     }
   });
+
+  it('every game has Spanish start-screen text for each of its options', () => {
+    for (const g of games) {
+      const es = g.l10n?.es;
+      expect(es?.description, g.id).toBeTruthy();
+      expect(es?.controls?.touch, g.id).toBeTruthy();
+      expect(es?.scoreLabel, g.id).toBeTruthy();
+      if (g.variants) for (const c of g.variants.choices) expect(es?.choices?.[c.id]?.hint ?? (c.hint ? undefined : ''), `${g.id}:${c.id}`).toBeDefined();
+      if (g.input.pad?.action && g.input.pad.action !== 'Nitro') expect(es?.padAction, g.id).toBeTruthy();
+    }
+  });
 });

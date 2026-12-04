@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { canPlace, cellsOf, createFitState, extent, place, SIZE, wouldClear, type FitState, type Piece } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 600;
@@ -42,6 +44,7 @@ interface Drag {
 }
 
 export default function createBlockFit(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: FitState = createFitState(rng, toDifficulty(ctx.variant()));
   let drag: Drag | null = null;
@@ -53,7 +56,7 @@ export default function createBlockFit(ctx: GameContext): Game {
   let popups: { text: string; x: number; y: number; t: number; big: boolean }[] = [];
   let overT = -1;
 
-  const status = () => ctx.onStatus?.(`Lines ${s.lines}${s.combo > 1 ? ` · Combo ×${s.combo}` : ''}`);
+  const status = () => ctx.onStatus?.(S.status(s.lines, s.combo));
 
   const firstSlot = () => {
     const i = s.tray.findIndex((p) => p);
@@ -87,12 +90,12 @@ export default function createBlockFit(ctx: GameContext): Game {
       beep(sound, 520 + lines * 120, 140, 'triangle');
       haptic(ctx.settings.vibration, lines > 1 ? [15, 30, 15] : 15);
       popups.push({ text: `+${res.points}`, x: cx, y: cy, t: 0, big: false });
-      if (res.combo > 1) popups.push({ text: `Combo ×${res.combo}!`, x: W / 2, y: BY + 140, t: 0, big: true });
-      else if (lines >= 2) popups.push({ text: lines >= 3 ? 'Amazing!' : 'Great!', x: W / 2, y: BY + 140, t: 0, big: true });
+      if (res.combo > 1) popups.push({ text: S.combo(res.combo), x: W / 2, y: BY + 140, t: 0, big: true });
+      else if (lines >= 2) popups.push({ text: lines >= 3 ? S.amazing : S.great, x: W / 2, y: BY + 140, t: 0, big: true });
     } else {
       beep(sound, 240, 40, 'square');
     }
-    if (s.board.every((v) => v === 0)) popups.push({ text: 'Clear board!', x: W / 2, y: BY + 190, t: 0, big: true });
+    if (s.board.every((v) => v === 0)) popups.push({ text: S.clear, x: W / 2, y: BY + 190, t: 0, big: true });
     selected = firstSlot();
     status();
     if (s.over) overT = 0;
@@ -136,7 +139,7 @@ export default function createBlockFit(ctx: GameContext): Game {
     g.fillStyle = palette.muted;
     g.font = '600 14px system-ui, sans-serif';
     g.textAlign = 'left';
-    g.fillText(`Lines ${s.lines}`, BX, 44);
+    g.fillText(S.lines(s.lines), BX, 44);
     if (s.combo > 1) {
       g.textAlign = 'right';
       g.fillStyle = palette.amber;

@@ -10,7 +10,7 @@
  */
 import type { Difficulty } from '../shared/difficulty';
 
-export const THEMES: { name: string; words: string[] }[] = [
+export const THEMES: Theme[] = [
   { name: 'Animals', words: ['TIGER', 'ZEBRA', 'PANDA', 'OTTER', 'MOOSE', 'CAMEL', 'KOALA', 'LLAMA', 'RABBIT', 'BADGER', 'FALCON', 'TURTLE', 'BEAVER', 'GIRAFFE', 'DONKEY', 'WALRUS', 'LIZARD', 'HAMSTER'] },
   { name: 'Fruit', words: ['APPLE', 'MANGO', 'LEMON', 'GRAPE', 'PEACH', 'MELON', 'CHERRY', 'BANANA', 'ORANGE', 'PAPAYA', 'GUAVA', 'KIWI', 'PLUM', 'LIME', 'APRICOT', 'COCONUT', 'FIG', 'PEAR'] },
   { name: 'Space', words: ['PLANET', 'COMET', 'GALAXY', 'ORBIT', 'ROCKET', 'METEOR', 'NEBULA', 'MOON', 'STAR', 'SATURN', 'VENUS', 'MARS', 'COSMOS', 'ECLIPSE', 'GRAVITY', 'ASTEROID', 'LUNAR', 'SOLAR'] },
@@ -33,7 +33,12 @@ export const SETTINGS: Record<Difficulty, { size: number; words: number; dirs: [
   },
 };
 
-const FILL = 'EEEEAAAIIIOOONNRRSSTTLLDDUCMPGHBYFWKV';
+export const FILL = 'EEEEAAAIIIOOONNRRSSTTLLDDUCMPGHBYFWKV';
+
+export interface Theme {
+  name: string;
+  words: string[];
+}
 
 export interface Placed {
   word: string;
@@ -67,7 +72,7 @@ const shuffled = <T>(a: T[], rng: () => number) => {
   return out;
 };
 
-function tryBuild(rng: () => number, d: Difficulty, theme: (typeof THEMES)[number]): WordState | null {
+function tryBuild(rng: () => number, d: Difficulty, theme: Theme, fill: string): WordState | null {
   const { size, words: count, dirs } = SETTINGS[d];
   const grid = new Array<string>(size * size).fill('');
   const pick = shuffled(theme.words.filter((w) => w.length <= size), rng).slice(0, count);
@@ -94,15 +99,16 @@ function tryBuild(rng: () => number, d: Difficulty, theme: (typeof THEMES)[numbe
     }
     if (!ok) return null;
   }
-  for (let i = 0; i < grid.length; i++) if (!grid[i]) grid[i] = FILL[Math.floor(rng() * FILL.length)]!;
+  for (let i = 0; i < grid.length; i++) if (!grid[i]) grid[i] = fill[Math.floor(rng() * fill.length)]!;
   placed.sort((a, b) => a.word.localeCompare(b.word));
   return { size, grid, theme: theme.name, words: placed, score: 0, time: 0, hints: 0, hinted: -1, done: false, difficulty: d };
 }
 
-export function createWordState(rng: () => number, difficulty: Difficulty = 'normal'): WordState {
+/** A new puzzle; other languages pass their own themes and filler letters. */
+export function createWordState(rng: () => number, difficulty: Difficulty = 'normal', themes: Theme[] = THEMES, fill = FILL): WordState {
   for (;;) {
-    const theme = THEMES[Math.floor(rng() * THEMES.length)]!;
-    const s = tryBuild(rng, difficulty, theme);
+    const theme = themes[Math.floor(rng() * themes.length)]!;
+    const s = tryBuild(rng, difficulty, theme, fill);
     if (s) return s;
   }
 }

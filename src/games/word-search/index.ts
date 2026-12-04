@@ -6,6 +6,8 @@ import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { dailyRng } from '../shared/daily';
 import { createWordState, hint, lineCells, submit, type WordState } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 600;
@@ -16,8 +18,11 @@ const COLORS = ['#f87171', '#fbbf24', '#4ade80', '#60a5fa', '#c084fc', '#2dd4bf'
 const fmtTime = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 export default function createWordSearch(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
-  let s: WordState = createWordState(ctx.daily ? dailyRng(ctx.daily, 'word-search') : rng, toDifficulty(ctx.variant()));
+  const build = () =>
+    createWordState(ctx.daily ? dailyRng(ctx.daily, 'word-search') : rng, toDifficulty(ctx.variant()), S.themes ?? undefined, S.fill ?? undefined);
+  let s: WordState = build();
   let drag: { c0: number; r0: number; c1: number; r1: number; moved: boolean } | null = null;
   let anchor: { c: number; r: number } | null = null; // first tap of tap-tap selection
   let cursor = { c: 0, r: 0 };
@@ -31,7 +36,7 @@ export default function createWordSearch(ctx: GameContext): Game {
     return { cell, gx: (W - cell * s.size) / 2 };
   };
   const found = () => s.words.filter((w) => w.found).length;
-  const status = () => ctx.onStatus?.(`${s.theme} · ${found()}/${s.words.length} found`);
+  const status = () => ctx.onStatus?.(S.status(s.theme, found(), s.words.length));
 
   const trySubmit = (c0: number, r0: number, c1: number, r1: number) => {
     const cells = lineCells(s.size, c0, r0, c1, r1);
@@ -171,7 +176,7 @@ export default function createWordSearch(ctx: GameContext): Game {
     g.fillStyle = palette.text;
     g.font = '600 14px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText('✷ Hint', W / 2, HINT.y + 24);
+    g.fillText(S.hint, W / 2, HINT.y + 24);
 
     if (s.done) {
       g.fillStyle = 'rgba(2,6,23,0.7)';
@@ -179,7 +184,7 @@ export default function createWordSearch(ctx: GameContext): Game {
       g.fill();
       g.fillStyle = palette.amber;
       g.font = '800 26px system-ui, sans-serif';
-      g.fillText(`All found in ${fmtTime(s.time)}!`, W / 2, GY + (cell * s.size) / 2 + 6);
+      g.fillText(S.allFound(fmtTime(s.time)), W / 2, GY + (cell * s.size) / 2 + 6);
     }
   };
 
@@ -187,7 +192,7 @@ export default function createWordSearch(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createWordState(ctx.daily ? dailyRng(ctx.daily, 'word-search') : rng, toDifficulty(ctx.variant()));
+    s = build();
     drag = null;
     anchor = null;
     flash = null;

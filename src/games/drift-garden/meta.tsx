@@ -32,6 +32,13 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
+  l10n: {
+    es: {
+      description: 'Puzle deslizante diario: cada gesto mueve todas las semillas. Planta cada una en su maceta.',
+      controls: { touch: 'Desliza o usa las flechas · Deshacer y Reiniciar bajo el jardín', keyboard: 'Flechas o WASD · 0 o Retroceso para deshacer' },
+      scoreLabel: 'puntos',
+    },
+  },
 };
 
 export default meta;

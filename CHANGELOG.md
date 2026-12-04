@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.32.0] — 2026-12-05
+
+### Added
+
+- **Every game in Spanish.** The remaining 24 games now follow the app's language: in-game text and buttons,
+  status lines, messages, share text and the start screen. Some needed more than swapping words:
+  - Word Search has its own Spanish themes and word lists (written without accents, as Spanish word searches are)
+    and Spanish filler letters, Ñ included.
+  - Market Day's news, Lumen Ward's build messages and wave previews, and Ember Front's unit names and abilities
+    are worded per language rather than built from English.
+  - The big touch button is translated too (Lumo Leap's *Saltar*).
+
+  Checked at phone width in Spanish; a few lines were shortened to fit (Lumen Ward's *Hielo* tower, Drift
+  Garden's intro).
+
 ## [0.31.0] — 2026-12-05
 
 ### Added

@@ -394,14 +394,16 @@ export function routeFromEntry(s: WardState): { c: number; r: number }[] {
   return out;
 }
 
-export function describeWave(w: number): string {
+export const ENEMY_NAMES: Record<EnemyKind, [string, string]> = {
+  wisp: ['wisp', 'wisps'],
+  runner: ['runner', 'runners'],
+  brute: ['brute', 'brutes'],
+  boss: ['BOSS', 'BOSSES'],
+};
+
+/** "6 wisps · 1 brute"; other languages pass their own singular and plural names. */
+export function describeWave(w: number, names: Record<EnemyKind, [string, string]> = ENEMY_NAMES): string {
   const counts = new Map<EnemyKind, number>();
   for (const e of waveList(w)) counts.set(e.kind, (counts.get(e.kind) ?? 0) + 1);
-  const names: Record<EnemyKind, [string, string]> = {
-    wisp: ['wisp', 'wisps'],
-    runner: ['runner', 'runners'],
-    brute: ['brute', 'brutes'],
-    boss: ['BOSS', 'BOSSES'],
-  };
   return [...counts].map(([k, n]) => `${n} ${names[k][n === 1 ? 0 : 1]}`).join(' · ');
 }

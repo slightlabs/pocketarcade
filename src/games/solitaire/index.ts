@@ -19,6 +19,8 @@ import {
   type SolState,
   type Src,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 640;
@@ -105,6 +107,7 @@ function drawSlot(g: CanvasRenderingContext2D, x: number, y: number, label = '')
 }
 
 export default function createSolitaire(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   const drawCount = () => (ctx.variant() === '3' ? 3 : 1);
   let s: SolState = deal(rng, drawCount());
@@ -119,7 +122,7 @@ export default function createSolitaire(ctx: GameContext): Game {
   let cursor = 2;
   let keyboard = false;
 
-  const status = () => ctx.onStatus?.(`Moves ${s.moves}${s.draw === 3 ? ' · Draw 3' : ''}`);
+  const status = () => ctx.onStatus?.(S.status(s.moves, s.draw === 3));
 
   /** Target position of every card, plus draw order. */
   const layout = (): { card: Card; x: number; y: number }[] => {
@@ -148,12 +151,12 @@ export default function createSolitaire(ctx: GameContext): Game {
     status();
     if (s.won) {
       endT = 0;
-      endText = 'You win!';
+      endText = S.win;
       beep(ctx.settings.sound, 880, 300, 'triangle');
       haptic(ctx.settings.vibration, [20, 40, 20, 40, 40]);
     } else if (!canAutoFinish(s) && isStuck(s)) {
       endT = 0;
-      endText = 'No moves left';
+      endText = S.noMoves;
     }
   };
 
@@ -266,7 +269,7 @@ export default function createSolitaire(ctx: GameContext): Game {
     g.font = '600 15px system-ui, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText('↶ Undo', W / 2, UNDO.y + UNDO.h / 2 + 1);
+    g.fillText(S.undo, W / 2, UNDO.y + UNDO.h / 2 + 1);
     g.textBaseline = 'alphabetic';
 
     if (endT >= 0 || (endText && !loop.running)) {

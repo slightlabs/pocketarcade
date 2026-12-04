@@ -26,6 +26,8 @@ import {
   upgradeCart,
   type MarketState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 640;
@@ -87,6 +89,7 @@ function drawIcon(g: CanvasRenderingContext2D, i: number, x: number, y: number) 
 }
 
 export default function createMarketDay(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   const fresh = () => createMarket(ctx.daily ? dailyRng(ctx.daily, 'market-day') : rng, toDifficulty(ctx.variant()));
   let s: MarketState = fresh();
@@ -97,7 +100,7 @@ export default function createMarketDay(ctx: GameContext): Game {
   let toast = { text: '', t: 0 };
   let endT = -1;
 
-  const status = () => ctx.onStatus?.(`Day ${s.day}/${DAYS} · ◆ ${s.gold} · Cart ${load(s)}/${space(s)}`);
+  const status = () => ctx.onStatus?.(S.status(s.day, DAYS, s.gold, load(s), space(s)));
   const say = (text: string) => (toast = { text, t: 1.6 });
 
   const update = (dt: number) => {
@@ -137,13 +140,13 @@ export default function createMarketDay(ctx: GameContext): Game {
     g.font = '800 18px system-ui, sans-serif';
     g.textAlign = 'left';
     g.fillStyle = palette.text;
-    g.fillText(s.done ? 'Market closed' : `Day ${s.day} of ${DAYS}`, PAD, 30);
+    g.fillText(s.done ? S.closed : S.day(s.day, DAYS), PAD, 30);
     g.textAlign = 'right';
     g.fillStyle = palette.amber;
     g.fillText(`◆ ${s.gold}`, W - PAD, 30);
     g.font = '600 12px system-ui, sans-serif';
     g.fillStyle = palette.muted;
-    g.fillText(`Cart ${load(s)}/${space(s)}${s.stall ? ` · Stall +${STALL.income}/day` : ''}`, W - PAD, 46);
+    g.fillText(S.cart(load(s), space(s), s.stall ? STALL.income : 0), W - PAD, 46);
 
     // News.
     g.fillStyle = '#16264d';
@@ -152,14 +155,14 @@ export default function createMarketDay(ctx: GameContext): Game {
     g.textAlign = 'left';
     g.font = '700 11px system-ui, sans-serif';
     g.fillStyle = palette.muted;
-    g.fillText('MARKET NEWS', PAD + 10, NEWS_Y + 17);
+    g.fillText(S.newsTitle, PAD + 10, NEWS_Y + 17);
     const upcoming = knownEvents(s);
     const lines = upcoming.slice(0, 3).map((e) => {
       const d = e.day - s.day;
-      const when = d <= 0 ? 'Now' : d === 1 ? 'Tomorrow' : `In ${d} days`;
-      return { text: `${when}: ${e.text}`, up: e.mult > 1, now: d <= 0 };
+      const when = S.when(d);
+      return { text: `${when}: ${S.news[e.news]?.(S.goods[e.good]!.toLowerCase()) ?? e.text}`, up: e.mult > 1, now: d <= 0 };
     });
-    if (!lines.length) lines.push({ text: 'A quiet market. No news yet.', up: true, now: false });
+    if (!lines.length) lines.push({ text: S.quiet, up: true, now: false });
     lines.forEach((l, k) => {
       g.font = `${l.now ? 800 : 600} 13px system-ui, sans-serif`;
       g.fillStyle = upcoming.length ? (l.up ? '#fbbf24' : '#7dd3fc') : palette.muted;
@@ -183,7 +186,7 @@ export default function createMarketDay(ctx: GameContext): Game {
       drawIcon(g, i, PAD + 18, y + 19);
       g.font = '800 15px system-ui, sans-serif';
       g.fillStyle = COLOR[i]!;
-      g.fillText(good.name, PAD + 34, y + 24);
+      g.fillText(S.goods[i] ?? good.name, PAD + 34, y + 24);
       // Price trend sparkline.
       const h = history[i]!.slice(-6);
       const lo = Math.min(...h);
@@ -204,20 +207,20 @@ export default function createMarketDay(ctx: GameContext): Game {
       const was = s.yesterday[i]!;
       g.font = '700 13px system-ui, sans-serif';
       g.fillStyle = palette.text;
-      g.fillText(`Buy ${buyPrice(s, i)} · Sell ${sellPrice(s, i)}`, PAD + 8, y + 46);
+      g.fillText(S.prices(buyPrice(s, i), sellPrice(s, i)), PAD + 8, y + 46);
       if (today !== was) {
         g.fillStyle = today > was ? '#4ade80' : '#f87171';
-        g.fillText(today > was ? '▲' : '▼', PAD + 8 + g.measureText(`Buy ${buyPrice(s, i)} · Sell ${sellPrice(s, i)} `).width, y + 46);
+        g.fillText(today > was ? '▲' : '▼', PAD + 8 + g.measureText(S.prices(buyPrice(s, i), sellPrice(s, i)) + ' ').width, y + 46);
       }
       g.font = '600 12px system-ui, sans-serif';
       g.fillStyle = palette.muted;
-      g.fillText(s.cargo[i] ? `You have ${s.cargo[i]} · paid ~${Math.round(s.paid[i]!)}` : `Usually about ${good.base}`, PAD + 8, y + 64);
+      g.fillText(s.cargo[i] ? S.have(s.cargo[i]!, Math.round(s.paid[i]!)) : S.usually(good.base), PAD + 8, y + 64);
 
       const can = !s.done && endT < 0;
-      button(g, BX, y + 4, BTN.w, BTN.h, '− Sell 1', '#7f1d1d', can && s.cargo[i]! > 0);
-      button(g, BX + BTN.w + BTN.gap, y + 4, BTN.w, BTN.h, '+ Buy 1', '#14532d', can && s.gold >= buyPrice(s, i) && load(s) < space(s));
-      button(g, BX, y + 40, BTN.w, BTN.h, 'Sell all', '#3f1d2e', can && s.cargo[i]! > 0, 13);
-      button(g, BX + BTN.w + BTN.gap, y + 40, BTN.w, BTN.h, 'Buy max', '#1e3a2f', can && s.gold >= buyPrice(s, i) && load(s) < space(s), 13);
+      button(g, BX, y + 4, BTN.w, BTN.h, S.sell1, '#7f1d1d', can && s.cargo[i]! > 0);
+      button(g, BX + BTN.w + BTN.gap, y + 4, BTN.w, BTN.h, S.buy1, '#14532d', can && s.gold >= buyPrice(s, i) && load(s) < space(s));
+      button(g, BX, y + 40, BTN.w, BTN.h, S.sellAll, '#3f1d2e', can && s.cargo[i]! > 0, 13);
+      button(g, BX + BTN.w + BTN.gap, y + 40, BTN.w, BTN.h, S.buyMax, '#1e3a2f', can && s.gold >= buyPrice(s, i) && load(s) < space(s), 13);
     });
 
     // Upgrades.
@@ -229,17 +232,17 @@ export default function createMarketDay(ctx: GameContext): Game {
       UPG.y,
       half,
       UPG.h,
-      nextCart ? `Bigger cart ◆${nextCart.cost}` : 'Biggest cart',
+      nextCart ? S.biggerCart(nextCart.cost) : S.biggestCart,
       '#312e81',
       !!nextCart && s.gold >= nextCart.cost && !s.done,
       13,
     );
-    button(g, PAD + half + 8, UPG.y, half, UPG.h, s.stall ? 'Stall owned ✓' : `Stall ◆${STALL.cost}`, '#713f12', !s.stall && s.gold >= STALL.cost && !s.done, 13);
+    button(g, PAD + half + 8, UPG.y, half, UPG.h, s.stall ? S.stallOwned : S.stall(STALL.cost), '#713f12', !s.stall && s.gold >= STALL.cost && !s.done, 13);
     g.font = '500 11px system-ui, sans-serif';
     g.fillStyle = palette.muted;
     g.textAlign = 'center';
-    g.fillText(nextCart ? `Room for ${nextCart.space} goods` : `Room for ${space(s)} goods`, PAD + half / 2, UPG.y + UPG.h + 14);
-    g.fillText(`Earns ◆${STALL.income} every morning`, PAD + half + 8 + half / 2, UPG.y + UPG.h + 14);
+    g.fillText(S.room(nextCart ? nextCart.space : space(s)), PAD + half / 2, UPG.y + UPG.h + 14);
+    g.fillText(S.earns(STALL.income), PAD + half + 8 + half / 2, UPG.y + UPG.h + 14);
 
     const last = s.day >= DAYS;
     const left = leftoverValue(s);
@@ -249,7 +252,7 @@ export default function createMarketDay(ctx: GameContext): Game {
       NEXT.y,
       W - PAD * 2,
       NEXT.h,
-      s.done ? `Final: ◆ ${s.gold}` : last ? `Close the market${left ? ` (leftovers +◆${left})` : ''}` : `Next day ▶`,
+      s.done ? S.final(s.gold) : last ? S.close(left) : S.nextDay,
       s.done ? '#334155' : '#0f766e',
       true,
       16,
@@ -305,18 +308,18 @@ export default function createMarketDay(ctx: GameContext): Game {
     if (s.done || endT >= 0) return;
     if (kind === 'buy') {
       const ok = buy(s, i);
-      if (!ok) say(load(s) >= space(s) ? 'Your cart is full' : 'Not enough gold');
+      if (!ok) say(load(s) >= space(s) ? S.cartFull : S.noGold);
       changed(i, false, ok, 520);
     } else if (kind === 'sell') changed(i, true, sell(s, i), 760);
     else if (kind === 'max') {
       const n = buyMax(s, i);
-      if (n) say(`Bought ${n} ${GOODS[i]!.name.toLowerCase()}`);
-      else say(load(s) >= space(s) ? 'Your cart is full' : 'Not enough gold');
+      if (n) say(S.bought(n, S.goods[i]!.toLowerCase()));
+      else say(load(s) >= space(s) ? S.cartFull : S.noGold);
       changed(i, false, n > 0, 520);
     } else {
       const before = s.gold;
       const n = sellAll(s, i);
-      if (n) say(`Sold ${n} for ◆${s.gold - before}`);
+      if (n) say(S.sold(n, s.gold - before));
       changed(i, true, n > 0, 880);
     }
   };
@@ -326,16 +329,16 @@ export default function createMarketDay(ctx: GameContext): Game {
     const before = s.gold;
     nextDay(s);
     if (s.done) {
-      if (s.gold > before) say(`Leftovers sold for ◆${s.gold - before}`);
+      if (s.gold > before) say(S.leftovers(s.gold - before));
       beep(ctx.settings.sound, 1046, 300, 'triangle');
       haptic(ctx.settings.vibration, [30, 40, 60]);
       ctx.onShareText?.(
-        ctx.daily ? `PocketArcade Market Day · ${ctx.daily} · ◆ ${s.gold} gold` : `PocketArcade Market Day · ◆ ${s.gold} gold after ${DAYS} days`,
+        ctx.daily ? S.shareDaily(ctx.daily, s.gold) : S.share(s.gold, DAYS),
       );
       endT = 0;
     } else {
       GOODS.forEach((_, i) => history[i]!.push(s.morning[i]!));
-      if (s.stall) say(`Your stall earned ◆${STALL.income}`);
+      if (s.stall) say(S.stallEarned(STALL.income));
       beep(ctx.settings.sound, 440, 80, 'triangle');
     }
     ctx.onScore(s.gold);
@@ -358,10 +361,10 @@ export default function createMarketDay(ctx: GameContext): Game {
         if (y >= UPG.y && y <= UPG.y + UPG.h) {
           if (s.done) return;
           if (x < W / 2) {
-            if (upgradeCart(s)) say(`Cart now holds ${space(s)}`);
-            else say(CARTS[s.cart + 1] ? 'Not enough gold' : 'Already the biggest cart');
-          } else if (buyStall(s)) say(`Stall bought: +◆${STALL.income} every morning`);
-          else say(s.stall ? 'You already own a stall' : 'Not enough gold');
+            if (upgradeCart(s)) say(S.cartHolds(space(s)));
+            else say(CARTS[s.cart + 1] ? S.noGold : S.biggestAlready);
+          } else if (buyStall(s)) say(S.stallBought(STALL.income));
+          else say(s.stall ? S.ownStall : S.noGold);
           ctx.onScore(s.gold);
           status();
           if (!loop.running) render();

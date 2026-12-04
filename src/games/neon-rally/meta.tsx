@@ -27,6 +27,18 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
+  l10n: {
+    es: {
+      description: 'Corre contra tres rivales entre el tráfico para ganar la copa. Tres circuitos, tres nitros en cada uno.',
+      controls: { touch: 'Arrastra en cualquier sitio para girar, toca Nitro para acelerar', keyboard: '← → giran, Espacio o ↑ para el nitro' },
+      scoreLabel: 'puntos',
+      choices: {
+        easy: { hint: 'Rivales más lentos, poco tráfico' },
+        normal: { hint: 'Una carrera igualada' },
+        hard: { hint: 'Rivales rápidos, mucho tráfico' },
+      },
+    },
+  },
 };
 
 export default meta;

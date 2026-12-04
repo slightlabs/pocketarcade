@@ -31,6 +31,8 @@ import {
   type TowerKind,
   type WardState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 640;
@@ -50,6 +52,7 @@ const cx = (c: number) => GX + c * CELL + CELL / 2;
 const cy = (r: number) => GY + r * CELL + CELL / 2;
 
 export default function createLumenWard(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   const fresh = () => createWardState(ctx.daily ? dailyRng(ctx.daily, 'lumen-ward') : rng, toDifficulty(ctx.variant()));
   let s: WardState = fresh();
@@ -64,7 +67,7 @@ export default function createLumenWard(ctx: GameContext): Game {
   let lastLives = s.lives;
 
   const say = (text: string) => (toast = { text, t: 1.8 });
-  const status = () => ctx.onStatus?.(`Wave ${s.wave}/${WAVES} · ♥ ${s.lives} · ◆ ${s.gold}`);
+  const status = () => ctx.onStatus?.(S.status(s.wave, WAVES, s.lives, s.gold));
 
   const update = (dt: number) => {
     time += dt;
@@ -81,7 +84,7 @@ export default function createLumenWard(ctx: GameContext): Game {
     lastLives = s.lives;
     if (before.phase === 'wave' && s.phase === 'build') {
       beep(ctx.settings.sound, 880, 120, 'triangle');
-      say(`Wave ${s.wave} held! +${20 + 4 * s.wave} gold`);
+      say(S.held(s.wave, 20 + 4 * s.wave));
       speed = 1;
     }
     if (before.gold !== s.gold || before.phase !== s.phase) {
@@ -94,8 +97,8 @@ export default function createLumenWard(ctx: GameContext): Game {
       haptic(ctx.settings.vibration, s.phase === 'won' ? [30, 40, 30, 40, 60] : 120);
       ctx.onShareText?.(
         s.phase === 'won'
-          ? `PocketArcade Lumen Ward · held all ${WAVES} waves with ♥ ${s.lives} left · ${s.score} points`
-          : `PocketArcade Lumen Ward · the lantern fell on wave ${s.wave} · ${s.score} points`,
+          ? S.shareWon(WAVES, s.lives, s.score)
+          : S.shareLost(s.wave, s.score),
       );
     }
     if (endT >= 0) {
@@ -207,7 +210,7 @@ export default function createLumenWard(ctx: GameContext): Game {
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
     g.fillStyle = palette.text;
-    g.fillText(`Wave ${s.wave}/${WAVES}`, GX, 26);
+    g.fillText(S.wave(s.wave, WAVES), GX, 26);
     g.textAlign = 'right';
     g.fillStyle = palette.amber;
     g.fillText(`◆ ${s.gold}`, W - GX, 26);
@@ -335,8 +338,8 @@ export default function createLumenWard(ctx: GameContext): Game {
       button(g, slotX(1), SLOT.y, SLOT.w, SLOT.h, '#3f1d2e');
       g.fillStyle = palette.text;
       g.font = '700 14px system-ui, sans-serif';
-      g.fillText(up ? 'Upgrade' : 'Max level', slotX(0) + SLOT.w / 2, SLOT.y + 25);
-      g.fillText('Sell', slotX(1) + SLOT.w / 2, SLOT.y + 25);
+      g.fillText(up ? S.upgrade : S.maxLevel, slotX(0) + SLOT.w / 2, SLOT.y + 25);
+      g.fillText(S.sell, slotX(1) + SLOT.w / 2, SLOT.y + 25);
       g.font = '600 13px system-ui, sans-serif';
       g.fillStyle = palette.amber;
       if (up) g.fillText(`◆ ${up}`, slotX(0) + SLOT.w / 2, SLOT.y + 44);
@@ -346,11 +349,11 @@ export default function createLumenWard(ctx: GameContext): Game {
       g.textAlign = 'left';
       g.fillStyle = COLOR[selTower.kind];
       g.font = '800 15px system-ui, sans-serif';
-      g.fillText(`${info.name} · level ${selTower.level}/${MAX_LEVEL}`, slotX(2) + 4, SLOT.y + 22);
+      g.fillText(S.towerLevel(S.towers[selTower.kind]?.name ?? info.name, selTower.level, MAX_LEVEL), slotX(2) + 4, SLOT.y + 22);
       g.fillStyle = palette.muted;
       g.font = '600 12px system-ui, sans-serif';
       g.fillText(
-        selTower.kind === 'prism' ? 'Boosts towers next to it' : `Damage ${Math.round(st.dmg)} · range ${st.range.toFixed(1)}`,
+        selTower.kind === 'prism' ? S.boosts : S.stats(Math.round(st.dmg), st.range.toFixed(1)),
         slotX(2) + 4,
         SLOT.y + 42,
       );
@@ -369,13 +372,13 @@ export default function createLumenWard(ctx: GameContext): Game {
         g.textAlign = 'left';
         g.fillStyle = afford ? palette.text : palette.muted;
         g.font = '700 12px system-ui, sans-serif';
-        g.fillText(t.name, slotX(i) + 39, SLOT.y + 20);
+        g.fillText(S.towers[k]?.name ?? t.name, slotX(i) + 39, SLOT.y + 20);
         g.fillStyle = palette.amber;
         g.fillText(`◆${t.cost}`, slotX(i) + 39, SLOT.y + 36);
         g.fillStyle = palette.muted;
         g.font = '600 10px system-ui, sans-serif';
         g.textAlign = 'center';
-        g.fillText(t.blurb, slotX(i) + SLOT.w / 2, SLOT.y + 52);
+        g.fillText(S.towers[k]?.blurb ?? t.blurb, slotX(i) + SLOT.w / 2, SLOT.y + 52);
       });
     }
 
@@ -386,12 +389,12 @@ export default function createLumenWard(ctx: GameContext): Game {
     g.fillStyle = palette.text;
     g.font = '800 15px system-ui, sans-serif';
     if (canStart) {
-      g.fillText(`▶ Start wave ${s.wave + 1}`, START.x + START.w / 2, ACT.y + 21);
+      g.fillText(S.start(s.wave + 1), START.x + START.w / 2, ACT.y + 21);
       g.font = '600 11px system-ui, sans-serif';
       g.fillStyle = '#ccfbf1';
-      g.fillText(describeWave(s.wave + 1), START.x + START.w / 2, ACT.y + 38);
+      g.fillText(describeWave(s.wave + 1, S.enemies ?? undefined), START.x + START.w / 2, ACT.y + 38);
     } else {
-      g.fillText(s.phase === 'wave' ? `Wave ${s.wave} incoming…` : s.phase === 'won' ? 'The lantern holds!' : 'The lantern fell', START.x + START.w / 2, ACT.y + 29);
+      g.fillText(s.phase === 'wave' ? S.incoming(s.wave) : s.phase === 'won' ? S.holds : S.fell, START.x + START.w / 2, ACT.y + 29);
     }
     button(g, SPEED.x, ACT.y, SPEED.w, ACT.h, speed > 1 ? '#7c2d12' : palette.panel);
     g.fillStyle = palette.text;
@@ -416,7 +419,7 @@ export default function createLumenWard(ctx: GameContext): Game {
       g.fillRect(GX, GY, CELL * COLS, CELL * ROWS);
       g.fillStyle = s.phase === 'won' ? palette.amber : '#fb7185';
       g.font = '800 28px system-ui, sans-serif';
-      g.fillText(s.phase === 'won' ? 'The lantern holds!' : 'The lantern fell', W / 2, GY + (CELL * ROWS) / 2);
+      g.fillText(s.phase === 'won' ? S.holds : S.fell, W / 2, GY + (CELL * ROWS) / 2);
     }
   };
 
@@ -454,12 +457,12 @@ export default function createLumenWard(ctx: GameContext): Game {
   const tryBuild = (kind: TowerKind, c: number, r: number) => {
     const problem = placeProblem(s, c, r);
     if (problem) {
-      say(problem);
+      say(S.problems[problem] ?? problem);
       beep(ctx.settings.sound, 160, 60, 'triangle');
       return false;
     }
     if (s.gold < TOWERS[kind].cost) {
-      say(`Need ◆ ${TOWERS[kind].cost}`);
+      say(S.need(TOWERS[kind].cost));
       beep(ctx.settings.sound, 160, 60, 'triangle');
       return false;
     }
@@ -473,8 +476,8 @@ export default function createLumenWard(ctx: GameContext): Game {
   const doUpgrade = (c: number, r: number) => {
     const t = towerAt(s, c, r);
     if (!t) return;
-    if (!upgradeCost(t)) return say('Already at max level');
-    if (!upgrade(s, c, r)) return say(`Need ◆ ${upgradeCost(t)}`);
+    if (!upgradeCost(t)) return say(S.atMax);
+    if (!upgrade(s, c, r)) return say(S.need(upgradeCost(t)));
     beep(ctx.settings.sound, 760, 80, 'triangle');
     after();
   };
@@ -516,7 +519,7 @@ export default function createLumenWard(ctx: GameContext): Game {
       return;
     }
     pick = pick === kind ? null : kind;
-    if (pick) say(`Tap the board to build ${TOWERS[pick].name}`);
+    if (pick) say(S.tapToBuild(S.towers[pick]?.name ?? TOWERS[pick].name));
   };
 
   return {

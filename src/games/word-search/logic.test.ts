@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
+import { STRINGS } from './strings';
 import { createWordState, hint, lineCells, SETTINGS, submit, THEMES, timeBonus, type Placed, type WordState } from './logic';
 
 const cellsOf = (w: Placed) => Array.from({ length: w.word.length }, (_, k) => ({ c: w.c + w.dc * k, r: w.r + w.dr * k }));
@@ -26,6 +27,22 @@ describe('word search puzzles', () => {
       expect(t.words.every((w) => /^[A-Z]{3,8}$/.test(w))).toBe(true);
       expect(t.words.filter((w) => w.length <= 8).length).toBeGreaterThanOrEqual(SETTINGS.easy.words);
     }
+  });
+
+  it('builds Spanish puzzles from Spanish themes and letters', () => {
+    const { themes, fill } = STRINGS.es;
+    expect(themes!.length).toBeGreaterThanOrEqual(THEMES.length);
+    for (const t of themes!) {
+      expect(new Set(t.words).size).toBe(t.words.length);
+      expect(t.words.every((w) => /^[A-ZÑ]{3,8}$/.test(w))).toBe(true);
+    }
+    for (const d of ['easy', 'normal', 'hard'] as const)
+      for (let seed = 1; seed <= 10; seed++) {
+        const s = createWordState(createRng(seed), d, themes!, fill!);
+        expect(themes!.some((t) => t.name === s.theme)).toBe(true);
+        expect(s.grid.every((ch) => fill!.includes(ch) || s.words.some((w) => w.word.includes(ch)))).toBe(true);
+        for (const w of s.words) expect(read(s, w)).toBe(w.word);
+      }
   });
 });
 

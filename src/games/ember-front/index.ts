@@ -23,6 +23,8 @@ import {
   type Kind,
   type Unit,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 640;
@@ -54,6 +56,7 @@ const ABILITY: Record<Kind, string> = {
 const centre = (c: number, r: number) => ({ x: GX + c * CELL + CELL / 2, y: GY + r * CELL + CELL / 2 });
 
 export default function createEmberFront(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   const difficulty = () => toDifficulty(ctx.variant());
   let s: EmberState = createBattle(rng, 1, difficulty());
@@ -71,7 +74,7 @@ export default function createEmberFront(ctx: GameContext): Game {
   let time = 0;
 
   const status = () =>
-    ctx.onStatus?.(`Battle ${s.battle}/${BATTLES} · ${s.turn === 0 ? 'Your turn' : 'Computer’s turn'} · Turn ${Math.floor(s.plies / 2) + 1}`);
+    ctx.onStatus?.(S.status(s.battle, BATTLES, s.turn === 0, Math.floor(s.plies / 2) + 1));
 
   const syncDisplay = (snap = false) => {
     const next = new Map<number, { x: number; y: number }>();
@@ -126,8 +129,8 @@ export default function createEmberFront(ctx: GameContext): Game {
     if (phase !== 'won') {
       ctx.onShareText?.(
         phase === 'campaign'
-          ? `PocketArcade Ember Front · won all ${BATTLES} battles · ${s.score} points`
-          : `PocketArcade Ember Front · fell in battle ${s.battle} of ${BATTLES} · ${s.score} points`,
+          ? S.shareWon(BATTLES, s.score)
+          : S.shareLost(s.battle, BATTLES, s.score),
       );
       endT = 0;
     }
@@ -278,7 +281,7 @@ export default function createEmberFront(ctx: GameContext): Game {
     g.font = '800 17px system-ui, sans-serif';
     g.textAlign = 'left';
     g.fillStyle = palette.text;
-    g.fillText(`Battle ${s.battle}/${BATTLES}`, GX, 28);
+    g.fillText(S.battle(s.battle, BATTLES), GX, 28);
     g.textAlign = 'right';
     g.fillStyle = palette.amber;
     g.fillText(`${s.score}`, W - GX, 28);
@@ -286,7 +289,7 @@ export default function createEmberFront(ctx: GameContext): Game {
     g.textAlign = 'center';
     g.fillStyle = s.turn === 0 ? '#5eead4' : '#fdba74';
     const turnText =
-      phase !== 'play' ? '' : s.turn === 0 ? `Your turn · ${Math.max(0, TURN_LIMIT - s.plies)} moves left` : 'The computer is thinking…';
+      phase !== 'play' ? '' : s.turn === 0 ? S.yourTurn(Math.max(0, TURN_LIMIT - s.plies)) : S.thinking;
     g.fillText(turnText, W / 2, 48);
 
     // Field.
@@ -315,9 +318,9 @@ export default function createEmberFront(ctx: GameContext): Game {
     g.font = '700 10px system-ui, sans-serif';
     g.fillStyle = 'rgba(253,186,116,0.7)';
     g.textAlign = 'left';
-    g.fillText('ENEMY LINE', GX + 4, GY + 12);
+    g.fillText(S.enemyLine, GX + 4, GY + 12);
     g.fillStyle = 'rgba(94,234,212,0.7)';
-    g.fillText('YOUR LINE', GX + 4, BOARD_BOTTOM - 4);
+    g.fillText(S.yourLine, GX + 4, BOARD_BOTTOM - 4);
 
     const opt = options();
     for (const p of opt.move) {
@@ -393,20 +396,20 @@ export default function createEmberFront(ctx: GameContext): Game {
     if (phase === 'play' && info) {
       g.fillStyle = SIDE[info.side]!.ring;
       g.font = '800 16px system-ui, sans-serif';
-      g.fillText(`${info.side === 0 ? '' : 'Enemy '}${UNITS[info.kind].name} · ${info.hp}/${UNITS[info.kind].hp} HP`, GX, BOARD_BOTTOM + 26);
+      g.fillText(S.unitInfo(info.side !== 0, S.units[info.kind] ?? UNITS[info.kind].name, info.hp, UNITS[info.kind].hp), GX, BOARD_BOTTOM + 26);
       g.fillStyle = palette.muted;
       g.font = '500 13px system-ui, sans-serif';
-      g.fillText(ABILITY[info.kind], GX, BOARD_BOTTOM + 46);
+      g.fillText(S.ability[info.kind] ?? ABILITY[info.kind], GX, BOARD_BOTTOM + 46);
     } else if (phase === 'play') {
       g.fillStyle = palette.muted;
       g.font = '500 13px system-ui, sans-serif';
-      g.fillText(s.turn === 0 ? 'Tap one of your units to move it, then attack.' : 'Watch the computer’s move…', GX, BOARD_BOTTOM + 26);
-      g.fillText('Reach the enemy line, or defeat every enemy.', GX, BOARD_BOTTOM + 46);
+      g.fillText(s.turn === 0 ? S.tapUnit : S.watch, GX, BOARD_BOTTOM + 26);
+      g.fillText(S.goal, GX, BOARD_BOTTOM + 46);
     }
 
     if (phase === 'play') {
-      button(g, BACK.x, BACK.w, '↶ Back', palette.panel, !!sel);
-      const label = opt.burst ? '✷ Burst' : pending ? 'End turn' : sel ? 'Stay & end turn' : 'Select a unit';
+      button(g, BACK.x, BACK.w, S.back, palette.panel, !!sel);
+      const label = opt.burst ? S.burst : pending ? S.endTurn : sel ? S.stay : S.select;
       button(g, MAIN.x, MAIN.w, label, opt.burst ? '#b45309' : '#0f766e', !!sel && s.turn === 0);
     }
 
@@ -416,15 +419,15 @@ export default function createEmberFront(ctx: GameContext): Game {
       g.textAlign = 'center';
       g.fillStyle = phase === 'lost' ? '#fb7185' : palette.amber;
       g.font = '800 28px system-ui, sans-serif';
-      const title = phase === 'won' ? `Battle ${s.battle} won!` : phase === 'campaign' ? 'Campaign won!' : 'Defeat';
+      const title = phase === 'won' ? S.battleWon(s.battle) : phase === 'campaign' ? S.campaign : S.defeat;
       g.fillText(title, W / 2, GY + 170);
       g.fillStyle = palette.text;
       g.font = '600 15px system-ui, sans-serif';
-      const why = s.reason === 'breakthrough' ? 'Broke through the line' : s.reason === 'rout' ? 'Every enemy defeated' : 'Time ran out: the stronger army wins';
-      g.fillText(phase === 'lost' ? (s.reason === 'breakthrough' ? 'The enemy broke through' : s.reason === 'rout' ? 'Your army was defeated' : why) : why, W / 2, GY + 204);
+      const why = s.reason === 'breakthrough' ? S.brokeThrough : s.reason === 'rout' ? S.routed : S.timeUp;
+      g.fillText(phase === 'lost' ? (s.reason === 'breakthrough' ? S.enemyBroke : s.reason === 'rout' ? S.armyLost : why) : why, W / 2, GY + 204);
       if (phase === 'won') {
-        g.fillText(`+${battleScore(s)} points`, W / 2, GY + 230);
-        button(g, GX + 40, CELL * COLS - 80, `Battle ${s.battle + 1} ›`, '#0f766e');
+        g.fillText(S.points(battleScore(s)), W / 2, GY + 230);
+        button(g, GX + 40, CELL * COLS - 80, S.nextBattle(s.battle + 1), '#0f766e');
       }
     }
   };

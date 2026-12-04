@@ -11,7 +11,6 @@ import {
   H,
   liveScore,
   NITRO_CHARGES,
-  ordinal,
   PLACE_POINTS,
   PLAYER_Y,
   ROAD_HALF,
@@ -22,6 +21,8 @@ import {
   W,
   type RallyState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 interface Theme {
   grass: [string, string];
@@ -162,13 +163,14 @@ const hash = (n: number) => {
 };
 
 export default function createNeonRally(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   let s: RallyState = createRallyState(toDifficulty(ctx.variant()));
   let shake = 0;
   let popup: { text: string; t: number } | null = null;
 
   const status = () => {
     const dots = '●'.repeat(s.nitro) + '○'.repeat(NITRO_CHARGES - s.nitro);
-    ctx.onStatus?.(`Race ${s.race + 1}/${TRACKS.length} · ${ordinal(s.place)} · Nitro ${dots}`);
+    ctx.onStatus?.(S.status(s.race + 1, TRACKS.length, S.ordinal(s.place), dots));
   };
 
   let lastPlace = s.place;
@@ -200,11 +202,11 @@ export default function createNeonRally(ctx: GameContext): Game {
           if (!ctx.settings.reducedMotion) shake = 0.25;
           break;
         case 'near':
-          popup = { text: 'Near miss +10', t: 0 };
+          popup = { text: S.nearMiss, t: 0 };
           beep(sound, 1046, 50, 'sine');
           break;
         case 'overtake':
-          popup = { text: 'Overtake +20', t: 0 };
+          popup = { text: S.overtake, t: 0 };
           beep(sound, 784, 80, 'triangle');
           break;
         case 'finish':
@@ -217,7 +219,7 @@ export default function createNeonRally(ctx: GameContext): Game {
           const wins = s.results.filter((p) => p === 1).length;
           const line = s.results.map((p) => ['🥇', '🥈', '🥉', '4️⃣'][p - 1]).join(' ');
           ctx.onShareText?.(
-            `Neon Rally cup ${line}${wins === TRACKS.length ? ' — clean sweep!' : ''}\n${s.score} points in PocketArcade`,
+            S.share(line, wins === TRACKS.length, s.score),
           );
           ctx.onScore(s.score);
           loop.stop();
@@ -397,11 +399,11 @@ export default function createNeonRally(ctx: GameContext): Game {
       }
     };
     if (s.phase === 'countdown' && s.time > 0) {
-      card(String(Math.ceil(3 - s.phaseT)), `Race ${s.race + 1} · ${s.track.name}`);
+      card(String(Math.ceil(3 - s.phaseT)), S.raceCard(s.race + 1, S.tracks[s.race] ?? s.track.name));
     } else if (s.phase === 'race' && s.phaseT < 0.8 && s.race >= 0 && s.time > 0) {
-      card('GO!');
+      card(S.go);
     } else if (s.phase === 'finish') {
-      card(`${ordinal(s.place)}!`, `+${PLACE_POINTS[s.place - 1]} · ${s.race + 1 < TRACKS.length ? 'next race…' : 'cup over'}`);
+      card(S.finish(S.ordinal(s.place)), S.after(PLACE_POINTS[s.place - 1]!, s.race + 1 < TRACKS.length));
     }
     if (popup && s.phase === 'race') {
       g.globalAlpha = 1 - popup.t / 0.9;

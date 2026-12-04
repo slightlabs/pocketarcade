@@ -17,6 +17,8 @@ import {
   type Garden,
   type Slide,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 500;
@@ -50,6 +52,7 @@ function shape(g: CanvasRenderingContext2D, kind: number, x: number, y: number, 
 }
 
 export default function createDriftGarden(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const date = (ctx.daily && parseDay(ctx.daily)) || new Date();
   const seed = dailySeed(date);
   const gardens: Garden[] = [];
@@ -71,7 +74,7 @@ export default function createDriftGarden(ctx: GameContext): Game {
 
   const total = () => results.reduce((a, r) => a + r.points, 0);
   const garden = () => gardenAt(slot);
-  const status = () => ctx.onStatus?.(`Garden ${slot + 1}/${DAILY_SPECS.length} · ${swipes} swipes · par ${garden().par}`);
+  const status = () => ctx.onStatus?.(S.status(slot + 1, DAILY_SPECS.length, swipes, garden().par));
 
   const cell = () => BOARD.size / board.size;
   const center = (i: number) => {
@@ -199,11 +202,11 @@ export default function createDriftGarden(ctx: GameContext): Game {
     g.textAlign = 'left';
     g.fillStyle = palette.text;
     g.font = '800 17px system-ui, sans-serif';
-    g.fillText(`Garden ${slot + 1}/${DAILY_SPECS.length}`, 12, 32);
+    g.fillText(S.garden(slot + 1, DAILY_SPECS.length), 12, 32);
     g.textAlign = 'right';
     g.font = '700 14px system-ui, sans-serif';
     g.fillStyle = swipes > gd.par ? '#fca5a5' : '#86efac';
-    g.fillText(`Swipes ${swipes}`, W - 92, 32);
+    g.fillText(S.swipes(swipes), W - 92, 32);
     g.fillStyle = palette.muted;
     g.fillText(`Par ${gd.par}`, W - 12, 32);
 
@@ -306,14 +309,14 @@ export default function createDriftGarden(ctx: GameContext): Game {
 
     // Buttons and progress.
     const live = history.length > 0 && !anim && banner < 0 && endT < 0;
-    button(g, UNDO.x, UNDO.w, '↶ Undo', live);
-    button(g, RESET.x, RESET.w, '⟲ Restart garden', live);
+    button(g, UNDO.x, UNDO.w, S.undo, live);
+    button(g, RESET.x, RESET.w, S.restart, live);
     g.textAlign = 'center';
     g.font = '600 13px system-ui, sans-serif';
     g.fillStyle = palette.muted;
     const marks = DAILY_SPECS.map((_, i) => (results[i] ? (results[i]!.swipes <= results[i]!.par ? '✿' : '❀') : i === slot ? '◉' : '○')).join('  ');
     g.fillText(
-      slot === 0 && swipes === 0 ? 'Every seed slides. Each stops in its own pot.' : `${marks}   ·   ${total()} points`,
+      slot === 0 && swipes === 0 ? S.intro : S.progress(marks, total()),
       W / 2,
       BTN.y + BTN.h + 28,
     );
@@ -325,14 +328,14 @@ export default function createDriftGarden(ctx: GameContext): Game {
       g.fill();
       g.fillStyle = r.swipes <= r.par ? palette.amber : '#86efac';
       g.font = '800 24px system-ui, sans-serif';
-      g.fillText(r.swipes <= r.par ? 'In full bloom!' : 'Garden planted', W / 2, BOARD.y + BOARD.size / 2 - 18);
+      g.fillText(r.swipes <= r.par ? S.bloom : S.planted, W / 2, BOARD.y + BOARD.size / 2 - 18);
       g.fillStyle = palette.text;
       g.font = '600 15px system-ui, sans-serif';
-      g.fillText(`${r.swipes} swipes · par ${r.par} · +${r.points}`, W / 2, BOARD.y + BOARD.size / 2 + 12);
+      g.fillText(S.result(r.swipes, r.par, r.points), W / 2, BOARD.y + BOARD.size / 2 + 12);
       if (slot + 1 < DAILY_SPECS.length) {
         g.fillStyle = palette.muted;
         g.font = '600 13px system-ui, sans-serif';
-        g.fillText('Next garden…', W / 2, BOARD.y + BOARD.size / 2 + 38);
+        g.fillText(S.next, W / 2, BOARD.y + BOARD.size / 2 + 38);
       }
     }
   };

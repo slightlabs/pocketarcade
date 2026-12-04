@@ -1,3 +1,4 @@
+import { STRINGS } from './strings';
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
 import {
@@ -119,5 +120,15 @@ describe('Market Day', () => {
       if (planned > idle * 1.5) better++;
     }
     expect(better).toBeGreaterThanOrEqual(9);
+  });
+
+  it('every piece of news can be worded in each language', () => {
+    const s = createMarket(createRng(4));
+    for (let d = 0; d < 14; d++) nextDay(s);
+    expect(s.events.length).toBeGreaterThan(0);
+    for (const e of s.events) {
+      expect(STRINGS.en.news[e.news]!(STRINGS.en.goods[e.good]!.toLowerCase())).toBe(e.text);
+      expect(STRINGS.es.news[e.news]!(STRINGS.es.goods[e.good]!.toLowerCase())).toMatch(/[a-z]/);
+    }
   });
 });

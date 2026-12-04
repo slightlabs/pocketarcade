@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { CARDS, cpuChoice, createLanes, HANDS, LANE_CAP, matchScore, nextHand, playRound, scoreLanes, total, type LanesState } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 640;
@@ -22,6 +24,7 @@ const CPU = { fill: '#7c2d12', ring: '#fb923c' };
 const laneX = (i: number) => PAD + i * (LANE_W + GAP);
 
 export default function createThreeLanes(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: LanesState = createLanes(rng, toDifficulty(ctx.variant()));
   let pick: number | null = null;
@@ -30,7 +33,7 @@ export default function createThreeLanes(ctx: GameContext): Game {
   let reveal = -1; // seconds since the last reveal
   let endT = -1;
 
-  const status = () => ctx.onStatus?.(`Hand ${s.handNo}/${HANDS} · Hands won ${s.you.hands}–${s.cpu.hands}`);
+  const status = () => ctx.onStatus?.(S.status(s.handNo, HANDS, s.you.hands, s.cpu.hands));
 
   const update = (dt: number) => {
     if (reveal >= 0) {
@@ -77,12 +80,12 @@ export default function createThreeLanes(ctx: GameContext): Game {
     g.font = '800 17px system-ui, sans-serif';
     g.textAlign = 'left';
     g.fillStyle = palette.text;
-    g.fillText(`Hand ${s.handNo}/${HANDS}`, PAD, 30);
+    g.fillText(S.hand(s.handNo, HANDS), PAD, 30);
     g.textAlign = 'right';
     g.font = '700 14px system-ui, sans-serif';
     g.fillStyle = YOU.ring;
     const lead = scoreLanes(h.lanes);
-    g.fillText(`You ${lead.you}`, W - PAD - 70, 30);
+    g.fillText(S.you(lead.you), W - PAD - 70, 30);
     g.fillStyle = CPU.ring;
     g.fillText(`CPU ${lead.cpu}`, W - PAD, 30);
 
@@ -110,17 +113,17 @@ export default function createThreeLanes(ctx: GameContext): Game {
       g.textAlign = 'center';
       g.fillStyle = palette.amber;
       g.font = '800 20px system-ui, sans-serif';
-      g.fillText(`${l.value} ${l.value === 1 ? 'pt' : 'pts'}`, x + LANE_W / 2, MID + 7);
+      g.fillText(S.pts(l.value), x + LANE_W / 2, MID + 7);
       if (l.low) {
         g.font = '800 11px system-ui, sans-serif';
         g.fillStyle = '#c4b5fd';
-        g.fillText('☾ LOW WINS', x + LANE_W / 2, MID + 24);
+        g.fillText(S.lowWins, x + LANE_W / 2, MID + 24);
       }
       g.font = '700 13px system-ui, sans-serif';
       g.fillStyle = CPU.ring;
       g.fillText(`CPU ${b}`, x + LANE_W / 2, MID - 18);
       g.fillStyle = YOU.ring;
-      g.fillText(`You ${a}`, x + LANE_W / 2, MID + (l.low ? 44 : 34));
+      g.fillText(S.you(a), x + LANE_W / 2, MID + (l.low ? 44 : 34));
       g.strokeStyle = 'rgba(255,255,255,0.1)';
       g.lineWidth = 1;
       g.beginPath();
@@ -165,11 +168,11 @@ export default function createThreeLanes(ctx: GameContext): Game {
     const hint = s.handOver
       ? ''
       : pick === null
-        ? `Round ${h.round} of 9 · pick a card`
-        : `Now tap a lane for your ${pick}`;
+        ? S.pickCard(h.round)
+        : S.pickLane(pick);
     g.fillText(hint, W / 2, HAND.y + HAND.h + 30);
     if (!s.handOver) {
-      g.fillText(`The computer has ${h.cpuCards.length} cards left: ${h.cpuCards.join(' ')}`, W / 2, LANE.y + LANE.h + 24);
+      g.fillText(S.cpuLeft(h.cpuCards.length, h.cpuCards.join(' ')), W / 2, LANE.y + LANE.h + 24);
     }
 
     if (s.handOver) {
@@ -179,18 +182,18 @@ export default function createThreeLanes(ctx: GameContext): Game {
       g.fill();
       g.fillStyle = r.you > r.cpu ? palette.amber : r.you === r.cpu ? palette.text : '#fb7185';
       g.font = '800 24px system-ui, sans-serif';
-      g.fillText(r.you > r.cpu ? 'Hand won!' : r.you === r.cpu ? 'Hand drawn' : 'Hand lost', W / 2, MID - 40);
+      g.fillText(r.you > r.cpu ? S.won : r.you === r.cpu ? S.drawn : S.lost, W / 2, MID - 40);
       g.fillStyle = palette.text;
       g.font = '600 15px system-ui, sans-serif';
-      g.fillText(`Lane points ${r.you}–${r.cpu}`, W / 2, MID - 12);
-      g.fillText(`Match: hands ${s.you.hands}–${s.cpu.hands} · ${matchScore(s)} points`, W / 2, MID + 12);
+      g.fillText(S.lanePoints(r.you, r.cpu), W / 2, MID - 12);
+      g.fillText(S.match(s.you.hands, s.cpu.hands, matchScore(s)), W / 2, MID + 12);
       if (!s.done) {
         g.fillStyle = '#0f766e';
         roundRectPath(g, W / 2 - 80, MID + 30, 160, 40, 12);
         g.fill();
         g.fillStyle = palette.text;
         g.font = '800 15px system-ui, sans-serif';
-        g.fillText(`Hand ${s.handNo + 1} ›`, W / 2, MID + 56);
+        g.fillText(S.nextHand(s.handNo + 1), W / 2, MID + 56);
       }
     }
   };
@@ -231,7 +234,7 @@ export default function createThreeLanes(ctx: GameContext): Game {
       const r = scoreLanes(s.hand.lanes);
       setTimeout(() => beep(ctx.settings.sound, r.you > r.cpu ? 880 : 220, 250, 'triangle'), 450);
       if (s.done) {
-        ctx.onShareText?.(`PocketArcade Three Lanes · hands ${s.you.hands}–${s.cpu.hands} · ${matchScore(s)} points`);
+        ctx.onShareText?.(S.share(s.you.hands, s.cpu.hands, matchScore(s)));
         endT = 0;
       }
     }

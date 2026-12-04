@@ -6,6 +6,8 @@ import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { dailyRng } from '../shared/daily';
 import { createSudokuState, enter, hint, MAX_MISTAKES, placedCount, undo, type SudokuState } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 590;
@@ -27,13 +29,14 @@ const inside = (x: number, y: number, rx: number, ry: number, rw: number, rh: nu
   x >= rx && x <= rx + rw && y >= ry && y <= ry + rh;
 
 export default function createSudoku(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: SudokuState = createSudokuState(ctx.daily ? dailyRng(ctx.daily, 'sudoku') : rng, toDifficulty(ctx.variant()));
   let flash: { cells: number[]; t: number } | null = null;
   let shake = 0;
   let endT = -1;
 
-  const status = () => ctx.onStatus?.(`Mistakes ${s.mistakes}/${MAX_MISTAKES}${s.hints ? ` · Hints ${s.hints}` : ''}`);
+  const status = () => ctx.onStatus?.(S.status(s.mistakes, MAX_MISTAKES, s.hints));
 
   /** Rows, columns and boxes through cell i that are now complete. */
   const completedUnits = (i: number): number[] => {
@@ -106,7 +109,7 @@ export default function createSudoku(ctx: GameContext): Game {
     g.font = '600 14px system-ui, sans-serif';
     g.textAlign = 'left';
     g.fillStyle = s.mistakes ? palette.red : palette.muted;
-    g.fillText(`Mistakes ${s.mistakes}/${MAX_MISTAKES}`, GX, 30);
+    g.fillText(S.mistakes(s.mistakes, MAX_MISTAKES), GX, 30);
     g.textAlign = 'right';
     g.fillStyle = palette.muted;
     g.fillText(fmtTime(s.time), W - GX, 30);
@@ -179,10 +182,10 @@ export default function createSudoku(ctx: GameContext): Game {
 
     // Tools.
     const labels: Record<(typeof TOOLS)[number], [string, string]> = {
-      undo: ['↶', 'Undo'],
-      erase: ['⌫', 'Erase'],
-      notes: ['✎', s.notesMode ? 'Notes on' : 'Notes'],
-      hint: ['✷', 'Hint'],
+      undo: ['↶', S.undo],
+      erase: ['⌫', S.erase],
+      notes: ['✎', s.notesMode ? S.notesOn : S.notes],
+      hint: ['✷', S.hint],
     };
     TOOLS.forEach((t, k) => {
       const on = t === 'notes' && s.notesMode;
@@ -221,7 +224,7 @@ export default function createSudoku(ctx: GameContext): Game {
       g.fillStyle = s.done ? palette.amber : palette.red;
       g.font = '800 30px ui-monospace, Menlo, monospace';
       g.textAlign = 'center';
-      g.fillText(s.done ? `Solved in ${fmtTime(s.time)}!` : 'Three mistakes', W / 2, GY + CELL * 4.6);
+      g.fillText(s.done ? S.solved(fmtTime(s.time)) : S.three, W / 2, GY + CELL * 4.6);
     }
   };
 

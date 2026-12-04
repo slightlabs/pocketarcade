@@ -49,6 +49,8 @@ export interface MarketEvent {
   days: number;
   mult: number;
   text: string;
+  /** Which kind of news (index into NEWS), so the screen can word it in any language. */
+  news: number;
 }
 
 export interface MarketState {
@@ -109,7 +111,7 @@ function scheduleNews(s: MarketState) {
   const strength = (0.6 + s.rng() * 0.5) * storm;
   const mult = kind.up ? 1 + strength : 1 / (1 + strength);
   const text = kind.text(GOODS[good]!.name.toLowerCase());
-  s.events.push({ good, day, days: 1 + Math.floor(s.rng() * 2), mult, text });
+  s.events.push({ good, day, days: 1 + Math.floor(s.rng() * 2), mult, text, news: NEWS.indexOf(kind) });
   s.news.push(`${when(lead)}: ${text}`);
 }
 
