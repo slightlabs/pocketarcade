@@ -15,7 +15,9 @@ export type InputAction =
   /** Pointer position in logical game coordinates (0..width, 0..height). */
   | { type: 'pointer'; x: number; y: number; phase: 'down' | 'move' | 'up' }
   /** Primary action: Space, Enter-free tap on the canvas (e.g. launch ball). */
-  | { type: 'primary' };
+  | { type: 'primary' }
+  /** Space released, or the on-screen Jump button let go (for variable-height jumps). */
+  | { type: 'primaryUp' };
 
 export interface GameSettings {
   sound: boolean;

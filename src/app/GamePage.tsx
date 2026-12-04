@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Direction, Game, GameSettings, InputAction } from '../games/shared/contract';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
@@ -224,7 +224,7 @@ function GameHost({ meta }: { meta: GameMeta }) {
         if (isInteractive(e.target)) return;
         e.preventDefault();
         if (s === 'ready') start();
-        else send(action);
+        else if (!e.repeat) send(action);
         return;
       }
       if (s === 'running') {
@@ -234,7 +234,8 @@ function GameHost({ meta }: { meta: GameMeta }) {
     };
     const onKeyUp = (e: KeyboardEvent) => {
       const action = keyToAction(e.key, false);
-      if (action?.type === 'direction') gameRef.current?.handleInput(action);
+      // Releases always reach the game so nothing stays "held" after a pause.
+      if (action) gameRef.current?.handleInput(action);
     };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
@@ -299,6 +300,26 @@ function GameHost({ meta }: { meta: GameMeta }) {
   );
 
   const level = variantLabel(meta, variant);
+  /** A button you hold: sends the press on touch-down and the release on lift. */
+  const holdProps = (press: InputAction, release: InputAction) => ({
+    onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      e.currentTarget.classList.add('held');
+      send(press);
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLButtonElement>) => {
+      e.currentTarget.classList.remove('held');
+      gameRef.current?.handleInput(release);
+    },
+    onPointerCancel: (e: ReactPointerEvent<HTMLButtonElement>) => {
+      e.currentTarget.classList.remove('held');
+      gameRef.current?.handleInput(release);
+    },
+    onContextMenu: (e: ReactMouseEvent) => e.preventDefault(),
+  });
+  const padOn = !!meta.input.pad && prefs.showDpad;
+
   const baseShare = shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title);
   const picker = meta.variants && (
     <fieldset className="variant-picker">
@@ -395,7 +416,10 @@ function GameHost({ meta }: { meta: GameMeta }) {
       </div>
       {hudStatus && <p className="hud-status">{hudStatus}</p>}
 
-      <div className={`play-area${meta.input.dpad && prefs.showDpad ? ' has-dpad' : ''}`} ref={playRef}>
+      <div
+        className={`play-area${meta.input.dpad && prefs.showDpad ? ' has-dpad' : ''}${padOn ? ' has-pad' : ''}`}
+        ref={playRef}
+      >
         <div className="stage" ref={stageRef}>
           <div className={`canvas-wrap${hideCursor ? ' hide-cursor' : ''}`} ref={wrapRef}>
             <canvas
@@ -500,6 +524,39 @@ function GameHost({ meta }: { meta: GameMeta }) {
             )}
           </div>
         </div>
+
+        {padOn && (
+          <>
+            <div className="pad pad-move" role="group" aria-label="Move">
+              <button
+                type="button"
+                className="pad-btn"
+                aria-label="Left"
+                {...holdProps({ type: 'direction', dir: 'left', pressed: true }, { type: 'direction', dir: 'left', pressed: false })}
+              >
+                <span aria-hidden="true">◀</span>
+              </button>
+              <button
+                type="button"
+                className="pad-btn"
+                aria-label="Right"
+                {...holdProps({ type: 'direction', dir: 'right', pressed: true }, { type: 'direction', dir: 'right', pressed: false })}
+              >
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <div className="pad pad-jump" role="group" aria-label="Jump">
+              <button
+                type="button"
+                className="pad-btn pad-btn-jump"
+                aria-label="Jump"
+                {...holdProps({ type: 'direction', dir: 'up', pressed: true }, { type: 'direction', dir: 'up', pressed: false })}
+              >
+                Jump
+              </button>
+            </div>
+          </>
+        )}
 
         {meta.input.dpad && prefs.showDpad && (
           <div className="dpad" aria-label="Direction pad" role="group">

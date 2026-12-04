@@ -88,6 +88,7 @@ export default function createMyGame(ctx: GameContext): Game {
 | `{ type: 'direction', dir, pressed }` | Arrow keys / WASD (press and release), swipes and d-pad (press only) |
 | `{ type: 'pointer', x, y, phase }` | Pointer position in **logical** coordinates (only if `input.track`). Drags beside the board are reported too (values may fall outside the board; clamp them). Set `input.precise` to accept only touches on the board. |
 | `{ type: 'primary' }` | Space, or a tap on the canvas (on release; on touch-down with `input.tapOnDown`) |
+| `{ type: 'primaryUp' }` | Space released. Use it for hold-to-charge or variable-height jumps; most games ignore it. |
 
 ## 3. Register it
 
@@ -100,7 +101,7 @@ Add an entry to `games` in `src/registry/index.tsx`:
   description: 'One short sentence.',
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
-  input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }
+  input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }, { pad: true }
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
   preview: svg(<>…</>),           // small original SVG on a 120×80 viewBox
@@ -111,6 +112,10 @@ Add an entry to `games` in `src/registry/index.tsx`:
 Each variant keeps its own best score. The default choice uses the plain game id, so adding variants to an
 existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
 (Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
+
+`input.pad` shows a hold-to-run pad on touch screens (◀ ▶ on the left, Jump on the right). It sends `direction`
+left/right/up with `pressed: true` on touch-down and `pressed: false` on release, so players can run and jump at the
+same time. Lumo Leap uses it.
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.
 

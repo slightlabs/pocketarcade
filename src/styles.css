@@ -776,6 +776,92 @@ kbd {
   }
 }
 
+/* Platformer pad: hold ◀ ▶ with the left thumb, Jump with the right. */
+.play-area.has-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'stage stage'
+    'move jump';
+  column-gap: 0.75rem;
+}
+.play-area.has-pad .stage {
+  grid-area: stage;
+}
+.pad {
+  display: none;
+  gap: 10px;
+  align-items: center;
+}
+.pad-move {
+  grid-area: move;
+  justify-self: start;
+}
+.pad-jump {
+  grid-area: jump;
+  justify-self: end;
+}
+.pad-btn {
+  width: 76px;
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pad-btn-jump {
+  width: 104px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--on-accent);
+  border-color: transparent;
+  font-size: 1.1rem;
+}
+.pad-btn.held {
+  background: var(--panel-2);
+  border-color: var(--cyan);
+  transform: scale(0.96);
+}
+.pad-btn-jump.held {
+  background: var(--cyan-strong);
+}
+@media (pointer: coarse) {
+  .pad {
+    display: flex;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .play-area.has-pad {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'move stage jump';
+  }
+  .play-area.has-pad .pad {
+    flex-direction: column;
+    align-self: end;
+    padding-bottom: 0.5rem;
+  }
+  .play-area.has-pad .pad-move {
+    flex-direction: row;
+  }
+  .pad-btn {
+    width: 64px;
+    height: 60px;
+  }
+  .pad-btn-jump {
+    width: 88px;
+    height: 72px;
+  }
+}
+
 /* ---------- Motion preferences ---------- */
 html.reduce-motion *,
 html.reduce-motion *::before,

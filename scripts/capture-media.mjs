@@ -266,6 +266,19 @@ const shots = {};
   }
   shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
+  // Lumo Leap: run into the first world and grab the opening sparks.
+  await openGame(page, 'lumo-leap');
+  await press(page, 'Space');
+  await page.waitForTimeout(1900); // let the world title card fade
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(420);
+  await page.keyboard.down(' ');
+  await page.waitForTimeout(260);
+  await page.keyboard.up(' ');
+  await page.waitForTimeout(150);
+  await page.keyboard.up('ArrowRight');
+  shots['lumo-leap'] = await page.locator('canvas').screenshot();
+
   // Glowtail: chase until it has grown a good tail (retry if it tangles).
   for (let attempt = 0; attempt < 4; attempt++) {
     await openGame(page, 'glowtail');
@@ -299,10 +312,12 @@ const shots = {};
 
 const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
-// Link previews have room for six tiles; the README grid shows every game.
-const order = ['orbit-hop', 'prism', 'glowtail', 'tile-fuse', 'brick-breaker', 'snake'];
-const gridOrder = ['glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
+// Link previews show a selection; the README grid shows every game.
+// The first (landscape) game spans two tiles.
+const order = ['lumo-leap', 'prism', 'glowtail', 'orbit-hop', 'tile-fuse'];
+const gridOrder = ['lumo-leap', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
 const titles = {
+  'lumo-leap': 'Lumo Leap',
   glowtail: 'Glowtail',
   'orbit-hop': 'Orbit Hop',
   prism: 'Prism',
@@ -317,7 +332,7 @@ function previewHtml(w, h) {
   const tiles = order
     .map(
       (id, i) =>
-        `<img src="${dataUrl(shots[id])}" style="grid-area:t${i};width:100%;height:100%;min-height:0;object-fit:contain;background:#070e22;border-radius:14px;border:2px solid #2a3f73;box-shadow:0 10px 30px rgba(0,0,0,.45)">`,
+        `<img src="${dataUrl(shots[id])}" style="grid-area:t${i};width:100%;height:100%;min-height:0;object-fit:${i === 0 ? 'cover' : 'contain'};background:#070e22;border-radius:14px;border:2px solid #2a3f73;box-shadow:0 10px 30px rgba(0,0,0,.45)">`,
     )
     .join('');
   return `<!doctype html><html><body style="margin:0;width:${w}px;height:${h}px;overflow:hidden;
@@ -331,7 +346,7 @@ function previewHtml(w, h) {
       <div style="margin-top:30px;display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#062a26;font-weight:700;font-size:24px">▶ Play in your browser</div>
     </div>
     <div style="flex:1;height:${Math.round(h * 0.84)}px;margin-right:${Math.round(w * 0.045)}px;display:grid;gap:14px;
-      grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);grid-template-areas:'t0 t1 t2' 't3 t4 t5'">${tiles}</div>
+      grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);grid-template-areas:'t0 t0 t1' 't2 t3 t4'">${tiles}</div>
   </body></html>`;
 }
 

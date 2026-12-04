@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] — 2026-12-04
+
+### Added
+
+- **Lumo Leap**, an original side-scrolling platformer. Five hand-made worlds with ledges, launch pads, thorns, spark
+  boxes, grubs to stomp and hovering wisps, checkpoint lanterns, and a beacon at the end of each world. Variable-height
+  jumps with forgiving timing (a short grace period after leaving a ledge, and jump presses just before landing still
+  count). Easy / Normal / Hard: 5 / 3 / 2 lives and slower or faster enemies.
+- **Hold-to-run touch pad** for platformers: ◀ ▶ under the left thumb, a big Jump button under the right, with
+  multi-touch so you can run and jump together. It sits beside the board when the phone is sideways.
+- Releasing Space is now sent to games (`primaryUp`), and holding Space no longer repeats presses.
+
 ## [0.7.0] — 2026-12-04
 
 ### Added
