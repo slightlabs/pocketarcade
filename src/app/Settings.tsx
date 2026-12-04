@@ -1,10 +1,92 @@
 import { useState } from 'react';
 import { clearAll, isPersistent } from '../storage/safeStorage';
 import { DEFAULT_PREFERENCES } from '../storage/preferences';
+import { clearBest, getAllScores } from '../storage/scores';
+import { games, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
 import { usePreferences } from './preferences';
 import { href } from './router';
 import { t } from './strings';
+
+/** Games with a best score, and a short summary such as "Normal 300 · Hard 120". */
+function bestScores(): { game: GameMeta; summary: string }[] {
+  const scores = getAllScores();
+  return games.flatMap((game) => {
+    const choices = game.variants?.choices ?? [{ id: '', label: '' }];
+    const parts = choices.flatMap((c) => {
+      const key = !game.variants || c.id === game.variants.default ? game.id : `${game.id}:${c.id}`;
+      const v = scores[key];
+      return v ? [c.label ? `${c.label}: ${v.toLocaleString()}` : v.toLocaleString()] : [];
+    });
+    return parts.length ? [{ game, summary: parts.join(' · ') }] : [];
+  });
+}
+
+function BestScores() {
+  const [, setVersion] = useState(0);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [forgot, setForgot] = useState('');
+  const list = bestScores();
+
+  return (
+    <section className="danger-zone" aria-labelledby="best-h">
+      <h2 id="best-h">Best scores</h2>
+      <p role="status" className={forgot ? '' : 'sr-only'}>
+        {forgot && `Forgot your best scores for ${forgot}.`}
+      </p>
+      {list.length === 0 ? (
+        <p className="muted">No best scores yet. Play a game and they will show up here.</p>
+      ) : (
+        <ul className="score-list">
+          {list.map(({ game, summary }) => (
+            <li key={game.id}>
+              <span>
+                <strong>{game.title}</strong>
+                <span className="muted small">{summary}</span>
+              </span>
+              {confirming === game.id ? (
+                <span className="row">
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={() => {
+                      clearBest(game.id);
+                      setConfirming(null);
+                      setForgot(game.title);
+                      setVersion((v) => v + 1);
+                    }}
+                  >
+                    Yes, forget
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    ref={(el) => el?.focus()}
+                    onClick={() => setConfirming(null)}
+                  >
+                    Cancel
+                  </button>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  aria-label={`Forget best score for ${game.title}…`}
+                  onClick={() => {
+                    setConfirming(game.id);
+                    setForgot('');
+                  }}
+                >
+                  Forget…
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 export function Settings() {
   const { prefs, update } = usePreferences();
@@ -75,6 +157,8 @@ export function Settings() {
           />
         </label>
       </form>
+
+      {!cleared && <BestScores />}
 
       <section className="danger-zone" aria-labelledby="data-h">
         <h2 id="data-h">Your data</h2>

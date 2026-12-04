@@ -31,3 +31,24 @@ test('unknown games show a friendly message', async ({ page }) => {
   await page.goto('./#/play/not-a-game');
   await expect(page.getByText('Game not found.')).toBeVisible();
 });
+
+test('settings can forget one game\'s best scores', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem(
+      'pocketarcade:v1:scores',
+      JSON.stringify({ snake: 50, 'snake:hard': 20, 'snake:daily:2026-12-04': 70, pong: 30 }),
+    );
+  });
+  await page.goto('./#/settings');
+  const list = page.locator('.score-list');
+  await expect(list.getByText('Normal: 50 · Hard: 20')).toBeVisible();
+  await page.getByRole('button', { name: 'Forget best score for Snake…' }).click();
+  await page.getByRole('button', { name: 'Yes, forget' }).click();
+  await expect(page.getByRole('status')).toContainText('Forgot your best scores for Snake.');
+  await expect(list.getByText('Snake')).toHaveCount(0);
+  await expect(list.getByText('Pong vs. CPU')).toBeVisible();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:scores') ?? '{}'));
+  expect(stored).toEqual({ 'snake:daily:2026-12-04': 70, pong: 30 });
+});

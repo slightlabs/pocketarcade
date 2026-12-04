@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { clearAll, initStorage, isPersistent, type KeyValueStore } from './safeStorage';
-import { getBestScore, submitScore } from './scores';
+import { clearBest, getBestScore, submitScore } from './scores';
 import { getRecentGames, markPlayed } from './recent';
 import { DEFAULT_PREFERENCES, getPreferences, savePreferences } from './preferences';
 
@@ -30,6 +30,21 @@ describe('storage', () => {
     expect(submitScore('snake', 50)).toBe(true);
     expect(submitScore('snake', 30)).toBe(false);
     expect(getBestScore('snake')).toBe(50);
+  });
+
+  it('forgets one game\'s best scores and leaves the rest alone', () => {
+    submitScore('snake', 50);
+    submitScore('snake:hard', 20);
+    submitScore('snake:daily:2026-12-04', 70);
+    submitScore('snake-two', 5);
+    submitScore('pong', 30);
+    clearBest('snake');
+    expect(getBestScore('snake')).toBe(0);
+    expect(getBestScore('snake:hard')).toBe(0);
+    expect(getBestScore('snake:daily:2026-12-04')).toBe(70);
+    expect(getBestScore('snake-two')).toBe(5);
+    expect(getBestScore('pong')).toBe(30);
+    expect(submitScore('snake', 10)).toBe(true);
   });
 
   it('tracks recent games, most recent first, without duplicates', () => {
