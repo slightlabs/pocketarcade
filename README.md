@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All twenty-two games: Solitaire, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All twenty-three games: Solitaire, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -30,6 +30,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
 | **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
 | **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
+| **Drift Garden** — daily sliding puzzle: every swipe moves every seed; plant each one in its pot in as few swipes as possible | Swipe or arrow pad | Arrow keys or WASD, 0 to undo |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
@@ -55,7 +56,7 @@ you choose to.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. More languages welcome (see CONTRIBUTING).
-- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
+- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by Cards & tiles, Puzzles, Strategy or Arcade.
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.

@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.27.0] — 2026-12-04
+
+### Added
+
+- **Drift Garden**, a daily sliding puzzle (#5). Swiping moves *every* seed until it hits a rock, the edge, a
+  flower or another seed; a seed that slides onto a pot of its own colour and shape stops there and blooms, and
+  then blocks like a rock. Plant them all in as few swipes as you can: each garden scores 100 at par, 15 fewer per
+  extra swipe. Three gardens a day, the same for everyone, in *Today's puzzles* and the calendar. Par is the true
+  minimum, found by a solver that also proves every garden can be solved. Undo and Restart are free; one drag is
+  always one swipe.
+
 ## [0.26.0] — 2026-12-04
 
 ### Added

@@ -97,7 +97,7 @@ export const es: Strings = {
     vibration: 'Vibración',
     vibrationHint: 'Vibraciones cortas al puntuar, perder una vida o terminar.',
     dpad: 'Flechas en pantalla',
-    dpadHint: 'Botones de flecha para Snake y Tile Fuse en pantallas táctiles. Deslizar siempre funciona.',
+    dpadHint: 'Botones de flecha para juegos de deslizar, como Snake, en pantallas táctiles. Deslizar siempre funciona.',
     controlsHelp: 'Mostrar ayuda de controles',
     controlsHelpHint: 'Muestra los controles debajo de cada juego.',
     bestHeading: 'Récords',

@@ -527,6 +527,30 @@ const shots = {};
     await page.waitForTimeout(300);
   }
   shots['three-lanes'] = await page.locator('canvas').screenshot();
+
+  // Drift Garden: today's second garden, one seed planted and the rest on their way.
+  await openGame(page, 'drift-garden');
+  await press(page, 'Space');
+  const driftMoves = () =>
+    page.evaluate(async () => {
+      const L = await import('/src/games/drift-garden/logic.ts');
+      return L.solve(L.cloneBoard(window.__driftState().board)).moves;
+    });
+  const KEY = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+  for (const m of await driftMoves()) {
+    await press(page, KEY[m]);
+    await page.waitForTimeout(420);
+  }
+  await page.waitForTimeout(2000);
+  {
+    const moves = await driftMoves();
+    for (const m of moves.slice(0, Math.max(1, moves.length - 2))) {
+      await press(page, KEY[m]);
+      await page.waitForTimeout(420);
+    }
+  }
+  await page.waitForTimeout(500);
+  shots['drift-garden'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -538,7 +562,7 @@ const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front']
 const gridOrder = [
   'solitaire', 'mahjong', 'lumen-ward', 'ember-front',
   'block-fit', 'sudoku', 'bloom', 'market-day',
-  'three-lanes', 'bubble-pop', 'word-search', 'mines',
+  'three-lanes', 'drift-garden', 'bubble-pop', 'word-search', 'mines',
   'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker',
   'snake', 'pong',
@@ -566,6 +590,7 @@ const titles = {
   'ember-front': 'Ember Front',
   'market-day': 'Market Day',
   'three-lanes': 'Three Lanes',
+  'drift-garden': 'Drift Garden',
 };
 
 // ---------------------------------------------------------------- 2. preview images

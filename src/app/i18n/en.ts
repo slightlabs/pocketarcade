@@ -101,7 +101,7 @@ export const en = {
     vibration: 'Vibration',
     vibrationHint: 'Short buzzes when you score, lose a life or finish.',
     dpad: 'On-screen arrow pad',
-    dpadHint: 'Arrow buttons for Snake and Tile Fuse on touch screens. Swiping always works.',
+    dpadHint: 'Arrow buttons for swipe games such as Snake on touch screens. Swiping always works.',
     controlsHelp: 'Show controls help',
     controlsHelpHint: 'Display the controls hint beneath each game.',
     bestHeading: 'Best scores',
