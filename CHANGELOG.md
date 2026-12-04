@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] — 2026-12-04
+
+### Added
+
+- **Sudoku**. Every game is a new puzzle made on your device, always with exactly one solution: 40, 32 or 26 clues on
+  Easy, Normal and Hard. Tap a cell, then a number; pencil notes (cleared automatically when you place a number),
+  hints, undo, a timer and finish bonus, and finished rows, columns and boxes light up. Three mistakes end the game.
+- Number keys reach games as a new `digit` input action.
+- README and link-preview media now show Solitaire, Block Fit and Sudoku.
+
 ## [0.12.0] — 2026-12-04
 
 ### Added

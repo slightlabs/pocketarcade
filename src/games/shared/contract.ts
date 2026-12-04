@@ -17,7 +17,9 @@ export type InputAction =
   /** Primary action: Space, Enter-free tap on the canvas (e.g. launch ball). */
   | { type: 'primary' }
   /** Space released, or the on-screen Jump button let go (for variable-height jumps). */
-  | { type: 'primaryUp' };
+  | { type: 'primaryUp' }
+  /** Number keys 1–9; 0, Backspace and Delete send 0 (clear). Key presses only. */
+  | { type: 'digit'; value: number };
 
 export interface GameSettings {
   sound: boolean;

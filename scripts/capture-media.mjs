@@ -279,6 +279,40 @@ const shots = {};
   await page.waitForTimeout(500);
   shots['glow-chain'] = await page.locator('canvas').screenshot();
 
+  // Block Fit: a board part-way through, with a row about to clear.
+  await openGame(page, 'block-fit');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__fitState();
+    const rows = ['........', '........', '..4.....', '..44..2.', '1.6..722', '15663.77', '1556337.', '3311.554'];
+    rows.forEach((r, y) => [...r].forEach((ch, x) => (s.board[y * 8 + x] = ch === '.' ? 0 : Number(ch))));
+    s.tray = [{ shape: 9, color: 6 }, { shape: 14, color: 3 }, { shape: 3, color: 2 }];
+  });
+  await page.waitForTimeout(400);
+  shots['block-fit'] = await page.locator('canvas').screenshot();
+
+  // Solitaire: a fresh deal after the cards have glided out, with a few cards drawn.
+  await openGame(page, 'solitaire');
+  await press(page, 'Space');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(1200);
+  shots.solitaire = await page.locator('canvas').screenshot();
+
+  // Sudoku: a puzzle with a few numbers filled in and a cell selected.
+  await openGame(page, 'sudoku');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__sudokuState();
+    let n = 0;
+    for (let i = 0; i < 81 && n < 6; i++) if (!s.values[i]) { s.values[i] = s.solution[i]; n++; }
+    s.selected = s.values.indexOf(0);
+    s.notes[s.values.indexOf(0, s.selected + 1)] = (1 << 2) | (1 << 6) | (1 << 7);
+    s.time = 94;
+  });
+  await page.waitForTimeout(400);
+  shots.sudoku = await page.locator('canvas').screenshot();
+
   // Neon Rally: drive a few seconds into the first race, dodging traffic.
   await openGame(page, 'neon-rally');
   await page.evaluate(
@@ -352,9 +386,12 @@ const dataUrl = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').toString('base64')}`;
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
-const order = ['lumo-leap', 'neon-rally', 'glow-chain', 'prism', 'glowtail'];
-const gridOrder = ['lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake', 'pong'];
+const order = ['lumo-leap', 'solitaire', 'block-fit', 'sudoku', 'neon-rally'];
+const gridOrder = ['solitaire', 'block-fit', 'sudoku', 'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker', 'snake'];
 const titles = {
+  solitaire: 'Solitaire',
+  'block-fit': 'Block Fit',
+  sudoku: 'Sudoku',
   'glow-chain': 'Glow Chain',
   'neon-rally': 'Neon Rally',
   'lumo-leap': 'Lumo Leap',
@@ -406,16 +443,16 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   const cards = gridOrder
     .map(
       (id) => `<figure style="margin:0;background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
-        <div style="height:250px;background:#070e22;display:flex;align-items:center;justify-content:center">
+        <div style="height:270px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
         <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
     )
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">${cards}</div></body></html>`,
-    1400,
-    680,
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">${cards}</div></body></html>`,
+    1200,
+    1060,
     'docs/media/games.png',
   );
 }
@@ -450,7 +487,7 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   // stall the page, so verify the result and retry the segment if a hop missed.
   for (let attempt = 1; attempt <= 3; attempt++) {
     const segment = frames.length;
-    if (attempt === 1) await page.getByRole('link', { name: 'Play Orbit Hop' }).click();
+    if (attempt === 1) await page.getByRole('region', { name: 'All games' }).getByRole('link', { name: 'Play Orbit Hop' }).click();
     else await page.goto(`${URL}#/play/orbit-hop`);
     await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
     await grab(700);

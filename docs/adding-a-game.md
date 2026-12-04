@@ -113,6 +113,8 @@ Each variant keeps its own best score. The default choice uses the plain game id
 existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
 (Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
 
+Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0). Sudoku uses them.
+
 `input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big
 labelled button on the right. They send `direction` left/right/up with `pressed: true` on touch-down and
 `pressed: false` on release, so players can use both at once. Lumo Leap uses `{ move: true, action: 'Jump' }`; Neon Rally
