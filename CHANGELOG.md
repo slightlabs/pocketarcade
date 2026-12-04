@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] — 2026-12-04
+
+### Added
+
+- **Block Fit**, a relaxed block-placement puzzle. Drag shapes from a tray of three onto an 8×8 board; fill a row or
+  column to clear it. Clearing several lines at once, and clearing on back-to-back moves (combos), scores much more.
+  While you drag, the lines a shape would clear light up. No timer; the game ends when no shape fits. Easy / Normal /
+  Hard deal smaller or bigger shapes.
+
 ## [0.10.0] — 2026-12-04
 
 ### Added

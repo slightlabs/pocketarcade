@@ -25,6 +25,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 
