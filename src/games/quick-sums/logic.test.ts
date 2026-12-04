@@ -70,6 +70,7 @@ describe('quick sums logic', () => {
     expect(solutionText(q)).toBe('7 × 8 = 56');
     expect(solutionText({ kind: 'typed', text: ['?', '×', '7', '=', '56'], answer: 8 })).toBe('8 × 7 = 56');
     expect(solutionText({ kind: 'choice', text: ['6/8', '='], options: ['1/2', '3/4'], answer: 1 })).toBe('6/8 = 3/4');
+    expect(solutionText({ kind: 'choice', text: ['3/4', 'of', '20'], options: ['15'], answer: 0 }, 'de')).toBe('3/4 de 20 = 15');
   });
 
   it('gets harder as you go and rewards streaks', () => {

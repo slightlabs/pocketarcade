@@ -1,4 +1,7 @@
 import type { Difficulty } from '../shared/difficulty';
+import { STRINGS, type StepWords } from './strings';
+
+const EN = STRINGS.en.steps;
 
 /**
  * Balance Bench rules (algebra with pictures):
@@ -104,17 +107,17 @@ export function generatePuzzle(rng: () => number, diff: Difficulty, index: numbe
     if (scales.length < count) continue;
     if (diff !== 'hard' && !scales.some(isFoothold)) continue;
     // Easy and Normal go one shape at a time; Hard may need scales compared. Never guesswork.
-    if (!solveSteps({ weights, scales }, diff === 'hard')) continue;
+    const steps = solveSteps({ weights, scales }, diff === 'hard');
+    // At most one comparison more than there are shapes: longer chains are a slog (and overflow the panel).
+    if (!steps || steps.length > k + 1) continue;
     if (countSolutions(scales, k) !== 1) continue;
     return { weights, scales };
   }
 }
 
-const plural = (n: number, name: string) => (n === 1 ? `a ${name}` : `${n} ${name}s`);
-
-function sideText(s: Side, known: Set<number>, w: number[]): string {
+function sideText(s: Side, known: Set<number>, w: number[], words: StepWords): string {
   const parts: string[] = [];
-  s.shapes.forEach((n, i) => n && parts.push(plural(n, SHAPE_NAMES[i]!) + (known.has(i) ? ` (${n * w[i]!})` : '')));
+  s.shapes.forEach((n, i) => n && parts.push(words.some(i, n) + (known.has(i) ? ` (${n * w[i]!})` : '')));
   if (s.weight) parts.push(String(s.weight));
   return parts.join(' + ');
 }
@@ -128,8 +131,6 @@ function difference(sc: Scale, known: Set<number>, w: number[], k: number) {
   return { c, v: knownSide(sc.right) - knownSide(sc.left) };
 }
 
-const shapesText = (c: number[]) =>
-  c.map((n, i) => (n ? plural(n, SHAPE_NAMES[i]!) : '')).filter(Boolean).join(' + ');
 
 /**
  * Explain the puzzle step by step. Mostly one shape at a time: find a scale
@@ -138,13 +139,13 @@ const shapesText = (c: number[]) =>
  * subtracting equations) to get a simpler scale. Returns null if stuck.
  * Scales are numbered from 1, as drawn.
  */
-export function solveSteps(p: Puzzle, compare = true): string[] | null {
+export function solveSteps(p: Puzzle, compare = true, words: StepWords = EN): string[] | null {
   const k = p.weights.length;
   const known = new Set<number>();
   const steps: string[] = [];
   // Scales worked out by comparing, with the names used in the text.
   const extra: { sc: Scale; name: string }[] = [];
-  const all = () => [...p.scales.map((sc, i) => ({ sc, name: `scale ${i + 1}` })), ...extra];
+  const all = () => [...p.scales.map((sc, i) => ({ sc, name: words.scale(i + 1) })), ...extra];
   while (known.size < k) {
     let progressed = false;
     for (const { sc } of all()) {
@@ -156,37 +157,38 @@ export function solveSteps(p: Puzzle, compare = true): string[] | null {
       const other = onLeft ? sc.right : sc.left;
       const n = mine.shapes[u]!;
       const w = p.weights[u]!;
-      const name = SHAPE_NAMES[u]!;
-      const rhs = sideText(other, known, p.weights);
-      if (itemCount(mine) === 1 && n === 1) steps.push(`A ${name} balances ${rhs}, so it weighs ${w}.`);
-      else {
-        const so = n === 1 ? `a ${name} weighs ${w}` : `${n} ${name}s weigh ${n * w}, so one weighs ${w}`;
-        steps.push(capital(`${sideText(mine, known, p.weights)} = ${rhs}: ${so}.`));
-      }
+      const rhs = sideText(other, known, p.weights, words);
+      if (itemCount(mine) === 1 && n === 1) steps.push(words.alone(u, rhs, w));
+      else steps.push(capital(words.equation(sideText(mine, known, p.weights, words), rhs, u, n, w)));
       known.add(u);
       progressed = true;
     }
     if (progressed) continue;
     if (!compare) return null;
     // Compare two scales: if one holds everything the other does and more, the extra balances the difference.
+    // Prefer comparisons that leave a single kind of shape, since those finish a shape off at once.
     const list = all();
     const seen = new Set(list.map(({ sc }) => JSON.stringify(difference(sc, known, p.weights, k).c)));
-    outer: for (const A of list) {
+    let best: { A: (typeof list)[number]; B: (typeof list)[number]; d: number[]; v: number } | null = null;
+    const kinds = (d: number[]) => d.filter(Boolean).length * 100 + d.reduce((x, y) => x + y, 0);
+    for (const A of list) {
       for (const B of list) {
         if (A === B) continue;
         const a = difference(A.sc, known, p.weights, k);
         const b = difference(B.sc, known, p.weights, k);
         const d = a.c.map((x, i) => x - b.c[i]!);
         if (d.some((x) => x < 0) || d.every((x) => x === 0) || seen.has(JSON.stringify(d))) continue;
-        const v = a.v - b.v;
-        const items = d.reduce((x, y) => x + y, 0);
-        const extraText = d.map((n, i) => (n === 1 ? SHAPE_NAMES[i]! : n ? `${n} ${SHAPE_NAMES[i]}s` : '')).filter(Boolean).join(' and ');
-        const so = items === 1 ? `so a ${extraText} weighs ${v}` : `so ${shapesText(d)} = ${v}`;
-        steps.push(`Compare ${A.name} with ${B.name}: the extra ${extraText} on ${A.name} make${items === 1 ? 's' : ''} up a difference of ${v}, ${so}.`);
-        extra.push({ sc: { left: { shapes: d, weight: 0 }, right: { shapes: new Array<number>(k).fill(0), weight: v } }, name: 'that last result' });
-        progressed = true;
-        break outer;
+        if (!best || kinds(d) < kinds(best.d)) best = { A, B, d, v: a.v - b.v };
       }
+    }
+    if (best) {
+      const { A, B, d, v } = best;
+      steps.push(capital(words.compare(A.name, B.name, d, v)));
+      const only = d.findIndex((n) => n !== 0);
+      // One shape exactly: the step already says what it weighs. Otherwise keep the result as a new scale.
+      if (d.filter(Boolean).length === 1 && d[only] === 1) known.add(only);
+      else extra.push({ sc: { left: { shapes: d, weight: 0 }, right: { shapes: new Array<number>(k).fill(0), weight: v } }, name: words.lastResult });
+      progressed = true;
     }
     if (!progressed || steps.length > 12) return null;
   }

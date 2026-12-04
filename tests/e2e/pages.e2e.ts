@@ -69,4 +69,12 @@ test.describe('on a Spanish-language device', () => {
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
   });
+
+  test('translated games speak Spanish on the start screen and in play', async ({ page }) => {
+    await page.goto('./#/play/quick-sums');
+    await expect(page.getByText(/Sesenta segundos de cálculo mental/).first()).toBeVisible();
+    await expect(page.getByText('Tablas', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Empezar', exact: true }).click();
+    await expect(page.getByText('0 aciertos')).toBeVisible(); // the game's own status line
+  });
 });

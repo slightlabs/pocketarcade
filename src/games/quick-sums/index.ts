@@ -4,6 +4,8 @@ import { clear, palette, prepareContext, roundRectPath } from '../shared/canvas'
 import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, nextFocus, text, type Btn } from '../shared/ui';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 import { checkTyped, DURATION_S, makeQuestion, modeFromVariant, pointsFor, solutionText, type Mode, type Question } from './logic';
 
 const W = 400;
@@ -58,6 +60,7 @@ function drawTokens(g: CanvasRenderingContext2D, toks: string[], cx: number, y: 
 
 export default function createQuickSums(ctx: GameContext): Game {
   const rng = createRng();
+  let S = pickStrings(STRINGS, ctx.locale());
   let mode: Mode = 'mixed';
   let q: Question;
   let typed = '';
@@ -72,7 +75,7 @@ export default function createQuickSums(ctx: GameContext): Game {
   let over = false;
   const tapper = createTapper();
 
-  const status = () => ctx.onStatus?.(`${correct} correct${streak >= 3 ? ` · streak ${streak}` : ''}`);
+  const status = () => ctx.onStatus?.(S.status(correct, streak));
 
   const nextQuestion = () => {
     q = makeQuestion(mode, rng, correct);
@@ -137,7 +140,7 @@ export default function createQuickSums(ctx: GameContext): Game {
       loop.stop();
       render();
       beep(ctx.settings.sound, 330, 300, 'triangle');
-      ctx.onShareText?.(`PocketArcade Quick Sums (${mode}) · ${correct} correct in ${DURATION_S}s, best streak ${bestStreak}`);
+      ctx.onShareText?.(S.share(S.modes[mode], correct, DURATION_S, bestStreak));
       ctx.onGameOver(score);
     }
   };
@@ -156,8 +159,8 @@ export default function createQuickSums(ctx: GameContext): Game {
     roundRectPath(g, 30, 22, Math.max(12, 270 * frac), 12, 6);
     g.fill();
     text(g, `${Math.ceil(time)}s`, 370, 28, `700 18px ${MONO}`, time < 10 ? palette.red : palette.text, 'right');
-    text(g, `${correct} correct`, 30, 54, `600 14px ${MONO}`, palette.muted, 'left');
-    if (streak >= 2) text(g, `Streak ${streak} · +${Math.min(streak, 10)}`, 370, 54, `600 14px ${MONO}`, palette.amber, 'right');
+    text(g, S.correct(correct), 30, 54, `600 14px ${MONO}`, palette.muted, 'left');
+    if (streak >= 2) text(g, S.streak(streak, Math.min(streak, 10)), 370, 54, `600 14px ${MONO}`, palette.amber, 'right');
 
     // Question card.
     g.fillStyle = palette.panel;
@@ -192,16 +195,16 @@ export default function createQuickSums(ctx: GameContext): Game {
         g.fill();
         text(g, shown, end + 58, 150, `800 34px ${MONO}`, wrong ? '#4ade80' : palette.amber);
       }
-      if (wrong) text(g, `Not quite: ${solutionText(q)}`, W / 2, 246, '600 16px system-ui, sans-serif', palette.red);
-      else text(g, 'Type the answer: it checks itself', W / 2, 246, '500 14px system-ui, sans-serif', palette.muted);
+      if (wrong) text(g, S.notQuite(solutionText(q, S.of)), W / 2, 246, '600 16px system-ui, sans-serif', palette.red);
+      else text(g, S.typeIt, W / 2, 246, '500 14px system-ui, sans-serif', palette.muted);
 
       PAD_LABELS.forEach((l, i) => {
         drawButton(g, PAD[i]!, l, { focus: focus === i, font: `800 ${l.length > 1 || l === 'C' || l === '⌫' ? 26 : 32}px ${MONO}`, state: wrong ? 'disabled' : 'normal' });
       });
     } else {
-      drawTokens(g, [...q.text, '?'], W / 2, 148, 40, palette.text);
-      if (wrong) text(g, `Not quite: ${solutionText(q)}`, W / 2, 252, '600 16px system-ui, sans-serif', palette.red);
-      else text(g, 'Pick the answer', W / 2, 252, '500 14px system-ui, sans-serif', palette.muted);
+      drawTokens(g, [...q.text.map((tok) => (tok === 'of' ? S.of : tok)), '?'], W / 2, 148, 40, palette.text);
+      if (wrong) text(g, S.notQuite(solutionText(q, S.of)), W / 2, 252, '600 16px system-ui, sans-serif', palette.red);
+      else text(g, S.pickIt, W / 2, 252, '500 14px system-ui, sans-serif', palette.muted);
       q.options.forEach((o, i) => {
         const b = CHOICES[i]!;
         const state = wrong ? (i === q.answer ? 'good' : i === wrong.picked ? 'bad' : 'disabled') : 'normal';
@@ -215,6 +218,7 @@ export default function createQuickSums(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
+    S = pickStrings(STRINGS, ctx.locale());
     mode = modeFromVariant(ctx.variant());
     time = DURATION_S;
     correct = 0;

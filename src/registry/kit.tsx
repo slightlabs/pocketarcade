@@ -49,6 +49,23 @@ export interface GameMeta {
   preview: ReactNode;
   /** Lazy-loaded so each game is its own chunk. */
   load: () => Promise<GameModule>;
+  /**
+   * Text for other languages, by language code (e.g. `es`). Anything left out
+   * stays in English. Game titles are names and usually stay as they are.
+   */
+  l10n?: Partial<Record<string, MetaText>>;
+}
+
+/** The translatable parts of a game's entry. */
+export interface MetaText {
+  title?: string;
+  description?: string;
+  controls?: { touch: string; keyboard: string };
+  scoreLabel?: string;
+  /** Legend for a non-difficulty picker, e.g. "Board". */
+  variantsLabel?: string;
+  /** Per choice id: a translated label and/or hint. */
+  choices?: Record<string, { label?: string; hint?: string }>;
 }
 
 export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';

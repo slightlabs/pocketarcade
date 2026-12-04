@@ -5,7 +5,9 @@ import { createRng } from '../shared/math';
 import { toDifficulty, type Difficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, text, wrapText, type Btn } from '../shared/ui';
-import { checkGuess, generatePuzzle, PUZZLES, puzzlePoints, SHAPE_NAMES, solveSteps, type Puzzle, type Side } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { checkGuess, generatePuzzle, PUZZLES, puzzlePoints, solveSteps, type Puzzle, type Side } from './logic';
+import { STRINGS } from './strings';
 
 const W = 400;
 const H = 700;
@@ -18,7 +20,7 @@ const padBtn = (i: number): Btn => ({ x: 30 + (i % 6) * 58, y: 562 + Math.floor(
 /** Keys 1–9 then erase; Check takes the last two places of the second row. */
 const PAD = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((_, i) => padBtn(i));
 const CHECK: Btn = { x: 30 + 4 * 58, y: 624, w: 108, h: 54 };
-const NEXT: Btn = { x: 120, y: 470, w: 160, h: 54 };
+const NEXT: Btn = { x: 120, y: 612, w: 160, h: 54 };
 
 function drawShape(g: CanvasRenderingContext2D, shape: number, cx: number, cy: number, r: number): void {
   g.fillStyle = SHAPE_COLORS[shape]!;
@@ -42,6 +44,7 @@ function drawShape(g: CanvasRenderingContext2D, shape: number, cx: number, cy: n
 
 export default function createBalanceBench(ctx: GameContext): Game {
   const rng = createRng();
+  let S = pickStrings(STRINGS, ctx.locale());
   let diff: Difficulty = 'normal';
   let index = 0;
   let puzzle: Puzzle;
@@ -60,7 +63,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
     const w = (340 - (k() - 1) * 10) / k();
     return { x: 30 + i * (w + 10), y: 470, w, h: 64 };
   };
-  const status = () => ctx.onStatus?.(`Puzzle ${Math.min(index + 1, PUZZLES)} of ${PUZZLES}`);
+  const status = () => ctx.onStatus?.(S.puzzle(Math.min(index + 1, PUZZLES), PUZZLES));
 
   const load = () => {
     puzzle = generatePuzzle(rng, diff, index);
@@ -94,7 +97,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
   const check = () => {
     if (banner) return;
     if (guess.some((g) => !g)) {
-      note = 'Give every shape a weight first';
+      note = S.fillAll;
       sel = guess.findIndex((g) => !g);
       return;
     }
@@ -103,7 +106,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
       wrongChecks++;
       marks = wrong;
       sel = wrong.findIndex(Boolean);
-      note = `${wrong.filter(Boolean).length} not right yet: the ✗ ones`;
+      note = S.notRight(wrong.filter(Boolean).length);
       beep(ctx.settings.sound, 170, 140, 'square');
       haptic(ctx.settings.vibration, 25);
       return;
@@ -111,7 +114,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
     const points = puzzlePoints(wrongChecks);
     results.push(points);
     ctx.onScore(total());
-    banner = { points, steps: solveSteps(puzzle) };
+    banner = { points, steps: solveSteps(puzzle, true, S.steps) };
     beep(ctx.settings.sound, 700, 140, 'triangle');
     haptic(ctx.settings.vibration, 15);
   };
@@ -158,8 +161,8 @@ export default function createBalanceBench(ctx: GameContext): Game {
     if (!g) return;
     clear(g, W, H);
 
-    text(g, `Puzzle ${Math.min(index + 1, PUZZLES)} of ${PUZZLES}`, 30, 22, `600 14px ${MONO}`, palette.muted, 'left');
-    text(g, 'Every scale balances', 370, 22, '600 14px system-ui, sans-serif', palette.muted, 'right');
+    text(g, S.puzzle(Math.min(index + 1, PUZZLES), PUZZLES), 30, 22, `600 14px ${MONO}`, palette.muted, 'left');
+    text(g, S.allBalance, 370, 22, '600 14px system-ui, sans-serif', palette.muted, 'right');
 
     const n = puzzle.scales.length;
     const rowH = Math.min(124, (SCALES_BOTTOM - SCALES_TOP) / n);
@@ -201,31 +204,31 @@ export default function createBalanceBench(ctx: GameContext): Game {
       text(g, `= ${guess[i] || '?'}`, b.x + b.w * 0.66, b.y + b.h / 2 + 1, `800 ${b.w > 90 ? 24 : 20}px ${MONO}`, guess[i] ? palette.text : palette.amber);
       if (marks?.[i]) text(g, '✗', b.x + b.w - 10, b.y + 12, '800 14px system-ui, sans-serif', palette.red);
     });
-    text(g, note || 'Pick a shape, then its weight (1–9), then Check', W / 2, 548, '500 13px system-ui, sans-serif', note ? palette.red : palette.muted);
+    text(g, note || S.hint, W / 2, 548, '500 13px system-ui, sans-serif', note ? palette.red : palette.muted);
 
     PAD.forEach((b, i) => drawButton(g, b, i < 9 ? String(i + 1) : '⌫', { font: `800 22px ${MONO}`, state: banner ? 'disabled' : 'normal' }));
-    drawButton(g, CHECK, 'Check', { state: banner ? 'disabled' : 'selected', font: '700 18px system-ui, sans-serif' });
+    drawButton(g, CHECK, S.check, { state: banner ? 'disabled' : 'selected', font: '700 18px system-ui, sans-serif' });
 
     if (banner) {
       g.fillStyle = 'rgba(11,21,48,0.9)';
       g.fillRect(0, 0, W, H);
       g.fillStyle = palette.panel;
-      roundRectPath(g, 24, 60, 352, 490, 18);
+      roundRectPath(g, 24, 40, 352, 644, 18);
       g.fill();
-      text(g, 'Balanced!', W / 2, 100, '800 28px system-ui, sans-serif', '#4ade80');
-      text(g, `+${banner.points} points${wrongChecks ? ` (${wrongChecks} wrong check${wrongChecks > 1 ? 's' : ''})` : ''}`, W / 2, 136, `700 16px ${MONO}`, palette.text);
-      text(g, 'How to work it out:', W / 2, 176, '700 15px system-ui, sans-serif', palette.muted);
+      text(g, S.balanced, W / 2, 84, '800 28px system-ui, sans-serif', '#4ade80');
+      text(g, S.points(banner.points, wrongChecks), W / 2, 120, `700 16px ${MONO}`, palette.text);
+      text(g, S.howTo, W / 2, 160, '700 15px system-ui, sans-serif', palette.muted);
       g.font = '500 15px system-ui, sans-serif';
       g.fillStyle = palette.text;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      let y = 206;
+      let y = 190;
       const steps = banner.steps ?? [
-        'Compare two scales that share shapes: the difference between them is what they don’t share.',
-        `The weights: ${puzzle.weights.map((w, i) => `${SHAPE_NAMES[i]} ${w}`).join(', ')}.`,
+        S.compareHint,
+        S.weights(puzzle.weights.map((w, i) => `${S.steps.name(i)} ${w}`).join(', ')),
       ];
       for (const s of steps) y = wrapText(g, s, W / 2, y, 316, 21) + 8;
-      drawButton(g, NEXT, index + 1 >= PUZZLES ? 'Finish' : 'Next puzzle', { state: 'selected', font: '700 18px system-ui, sans-serif' });
+      drawButton(g, NEXT, index + 1 >= PUZZLES ? S.finish : S.nextPuzzle, { state: 'selected', font: '700 18px system-ui, sans-serif' });
     }
   };
 
@@ -233,6 +236,7 @@ export default function createBalanceBench(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
+    S = pickStrings(STRINGS, ctx.locale());
     diff = toDifficulty(ctx.variant());
     index = 0;
     results = [];

@@ -39,8 +39,21 @@ CI runs the same checks on every pull request.
 3. Run `npm run typecheck && npm test`, then check the home page, a game's start screen and Settings at phone
    width: longer words must not overflow.
 
-The device language is picked automatically; players can override it in Settings. Game titles, descriptions and
-text drawn inside games are still English; those are a later step.
+The device language is picked automatically; players can override it in Settings.
+
+### Translating a game
+
+Games are translated one at a time; untranslated ones simply stay in English. So far the Brain & maths games
+(Number Forge, Pattern Sense, Quick Sums, Balance Bench) are in Spanish.
+
+1. Text drawn on the canvas goes in the game's `strings.ts`: add your language next to `en`, typed `typeof en` so
+   TypeScript flags anything missing. Sentences built from parts (like Balance Bench's working) are functions, so
+   each language can get its grammar right rather than patching English.
+2. The description, controls and option hints go in the game's `meta.tsx`, under `l10n: { <code>: { … } }`.
+   Game titles are names and stay as they are.
+3. Check the game at phone width in your language: canvas text doesn't wrap by itself, so shorten it if it
+   overflows.
+
 - **Assets:** only original work or assets under a license compatible with MIT. Record the source and license of any
   asset in the PR and in `docs/architecture.md#assets`. Never use trademarked game names, logos, artwork or sounds.
 - No analytics, trackers, ads, or network calls required for gameplay.

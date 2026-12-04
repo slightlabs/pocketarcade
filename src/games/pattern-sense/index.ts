@@ -5,7 +5,9 @@ import { createRng } from '../shared/math';
 import { toDifficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, nextFocus, text, wrapText, type Btn } from '../shared/ui';
+import { pickStrings } from '../shared/i18n';
 import { answer, createRun, makeQuestion, type Figure, type Question, type RunState } from './logic';
+import { STRINGS } from './strings';
 
 const W = 400;
 const H = 640;
@@ -70,15 +72,16 @@ function drawFigure(g: CanvasRenderingContext2D, f: Figure, x: number, y: number
 
 export default function createPatternSense(ctx: GameContext): Game {
   const rng = createRng();
+  let S = pickStrings(STRINGS, ctx.locale());
   let run: RunState = createRun('normal');
-  let q: Question = makeQuestion(rng, run.level);
+  let q: Question = makeQuestion(rng, run.level, S.rules);
   let chosen = -1;
   let gained = 0;
   let auto = 0;
   let focus = -1;
   const tapper = createTapper();
 
-  const status = () => ctx.onStatus?.(`Level ${run.level} · Lives ${run.lives}`);
+  const status = () => ctx.onStatus?.(S.status(run.level, run.lives));
 
   const nextQuestion = () => {
     if (run.over) {
@@ -87,7 +90,7 @@ export default function createPatternSense(ctx: GameContext): Game {
       ctx.onGameOver(run.score);
       return;
     }
-    q = makeQuestion(rng, run.level);
+    q = makeQuestion(rng, run.level, S.rules);
     chosen = -1;
     auto = 0;
     if (focus >= 0) focus = 0;
@@ -123,9 +126,9 @@ export default function createPatternSense(ctx: GameContext): Game {
     if (!g) return;
     clear(g, W, H);
 
-    text(g, `Level ${run.level}`, 30, 26, `700 15px ${MONO}`, palette.text, 'left');
-    text(g, run.streak >= 2 ? `Streak ${run.streak}` : '', W / 2, 26, `600 14px ${MONO}`, palette.amber);
-    text(g, `Lives ${run.lives}`, W - 96, 26, `600 14px ${MONO}`, palette.muted, 'right');
+    text(g, S.level(run.level), 30, 26, `700 15px ${MONO}`, palette.text, 'left');
+    text(g, run.streak >= 2 ? S.streak(run.streak) : '', W / 2, 26, `600 14px ${MONO}`, palette.amber);
+    text(g, S.lives(run.lives), W - 96, 26, `600 14px ${MONO}`, palette.muted, 'right');
     for (let i = 0; i < 3; i++) {
       g.fillStyle = i < run.lives ? palette.red : '#2a3757';
       const hx = W - 82 + i * 20;
@@ -136,7 +139,7 @@ export default function createPatternSense(ctx: GameContext): Game {
       g.fill();
     }
 
-    text(g, q.kind === 'seq' ? 'What comes next?' : 'Which piece completes the grid?', W / 2, 62, '700 19px system-ui, sans-serif');
+    text(g, q.kind === 'seq' ? S.whatNext : S.whichPiece, W / 2, 62, '700 19px system-ui, sans-serif');
 
     if (q.kind === 'seq') {
       const n = q.terms.length;
@@ -207,7 +210,7 @@ export default function createPatternSense(ctx: GameContext): Game {
       g.strokeStyle = right ? '#4ade80' : palette.red;
       g.lineWidth = 2;
       g.stroke();
-      text(g, right ? `Correct! +${gained}` : run.over ? 'Out of lives' : 'Not quite', W / 2, 428, '800 24px system-ui, sans-serif', right ? '#4ade80' : palette.red);
+      text(g, right ? S.correct(gained) : run.over ? S.outOfLives : S.notQuite, W / 2, 428, '800 24px system-ui, sans-serif', right ? '#4ade80' : palette.red);
       g.font = '500 16px system-ui, sans-serif';
       g.fillStyle = palette.text;
       g.textAlign = 'center';
@@ -217,8 +220,8 @@ export default function createPatternSense(ctx: GameContext): Game {
         y = wrapText(g, `${q.terms.slice(0, -1).join(', ')}, ${q.terms[q.terms.length - 1]}`, W / 2, y, 320, 22);
         y += 4;
       }
-      wrapText(g, q.explain || 'Look at what changes along each row.', W / 2, y, 316, 22);
-      drawButton(g, NEXT, run.over ? 'See score' : 'Next ▶', { state: 'selected', focus: focus === 4, font: '700 17px system-ui, sans-serif' });
+      wrapText(g, q.explain || S.lookAtRows, W / 2, y, 316, 22);
+      drawButton(g, NEXT, run.over ? S.seeScore : S.next, { state: 'selected', focus: focus === 4, font: '700 17px system-ui, sans-serif' });
       if (right && auto > 0) {
         g.fillStyle = palette.cyan;
         g.fillRect(NEXT.x, NEXT.y + NEXT.h + 6, NEXT.w * (auto / AUTO_NEXT_S), 3);
@@ -230,8 +233,9 @@ export default function createPatternSense(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
+    S = pickStrings(STRINGS, ctx.locale());
     run = createRun(toDifficulty(ctx.variant()));
-    q = makeQuestion(rng, run.level);
+    q = makeQuestion(rng, run.level, S.rules);
     chosen = -1;
     auto = 0;
     focus = -1;

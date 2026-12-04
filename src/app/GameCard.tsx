@@ -1,8 +1,9 @@
-import type { GameMeta } from '../registry';
+import { localized, type GameMeta } from '../registry';
 import { href } from './router';
-import { t } from './strings';
+import { locale, t } from './strings';
 
-export function GameCard({ game, best, featured = false }: { game: GameMeta; best: number; featured?: boolean }) {
+export function GameCard({ game: entry, best, featured = false }: { game: GameMeta; best: number; featured?: boolean }) {
+  const game = localized(entry, locale);
   return (
     <article className={`game-card${featured ? ' featured' : ''}`}>
       {/* The title is the link; its ::after covers the card so all of it is tappable. */}

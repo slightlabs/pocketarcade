@@ -1,4 +1,7 @@
 import type { Difficulty } from '../shared/difficulty';
+import { STRINGS, type RuleWords } from './strings';
+
+const EN = STRINGS.en.rules;
 
 /**
  * Pattern Sense rules (IQ-style reasoning):
@@ -57,7 +60,7 @@ function shuffle<T>(arr: T[], rng: () => number): T[] {
 
 interface SeqRule {
   level: number;
-  make(rng: () => number): { terms: number[]; explain: string } | null;
+  make(rng: () => number, w: RuleWords): { terms: number[]; explain: string } | null;
 }
 
 /** Six terms from a generator; the sixth is the answer. */
@@ -70,109 +73,109 @@ const run = (first: number, next: (prev: number[], i: number) => number, n = 6) 
 const SEQ_RULES: SeqRule[] = [
   {
     level: 1,
-    make: (rng) => {
+    make: (rng, w) => {
       const d = int(rng, 2, 6);
-      return { terms: run(int(rng, 1, 12), (p) => p[p.length - 1]! + d), explain: `Each number is ${d} more than the one before.` };
+      return { terms: run(int(rng, 1, 12), (p) => p[p.length - 1]! + d), explain: w.more(d) };
     },
   },
   {
     level: 1,
-    make: (rng) => {
+    make: (rng, w) => {
       const d = int(rng, 2, 5);
-      return { terms: run(d * 5 + int(rng, 5, 30), (p) => p[p.length - 1]! - d), explain: `Each number is ${d} less than the one before.` };
+      return { terms: run(d * 5 + int(rng, 5, 30), (p) => p[p.length - 1]! - d), explain: w.less(d) };
     },
   },
   {
     level: 2,
-    make: (rng) => {
+    make: (rng, w) => {
       const r = pick([2, 3], rng);
-      return { terms: run(int(rng, 1, r === 2 ? 5 : 2), (p) => p[p.length - 1]! * r), explain: `Each number is ${r === 2 ? 'double' : 'three times'} the one before.` };
+      return { terms: run(int(rng, 1, r === 2 ? 5 : 2), (p) => p[p.length - 1]! * r), explain: w.times(r) };
     },
   },
   {
     level: 2,
-    make: (rng) => {
+    make: (rng, w) => {
       const d = int(rng, 7, 15);
-      return { terms: run(int(rng, 3, 40), (p) => p[p.length - 1]! + d), explain: `Each number is ${d} more than the one before.` };
+      return { terms: run(int(rng, 3, 40), (p) => p[p.length - 1]! + d), explain: w.more(d) };
     },
   },
   {
     level: 3,
-    make: (rng) => {
+    make: (rng, w) => {
       const a = int(rng, 1, 6);
       let b = int(rng, 1, 6);
       if (b === a) b = a + 2;
-      return { terms: run(int(rng, 1, 10), (p, i) => p[p.length - 1]! + (i % 2 ? a : b)), explain: `The steps take turns: add ${a}, then add ${b}.` };
+      return { terms: run(int(rng, 1, 10), (p, i) => p[p.length - 1]! + (i % 2 ? a : b)), explain: w.alternate(a, b) };
     },
   },
   {
     level: 3,
-    make: (rng) => {
+    make: (rng, w) => {
       const s = int(rng, 1, 5);
-      return { terms: run(s * s, (_p, i) => (s + i) ** 2), explain: `These are square numbers: ${s}×${s}, ${s + 1}×${s + 1}, … ${s + 5}×${s + 5}.` };
+      return { terms: run(s * s, (_p, i) => (s + i) ** 2), explain: w.squares(s) };
     },
   },
   {
     level: 3,
-    make: (rng) => {
+    make: (rng, w) => {
       const d = int(rng, 1, 3);
-      return { terms: run(int(rng, 1, 10), (p, i) => p[p.length - 1]! + d + i - 1), explain: `The gaps grow by one each time: +${d}, +${d + 1}, +${d + 2}, …` };
+      return { terms: run(int(rng, 1, 10), (p, i) => p[p.length - 1]! + d + i - 1), explain: w.growing(d) };
     },
   },
   {
     level: 4,
-    make: (rng) => {
+    make: (rng, w) => {
       const a = int(rng, 1, 4);
       const t = [a, a + int(rng, 0, 3)];
       while (t.length < 6) t.push(t[t.length - 1]! + t[t.length - 2]!);
-      return { terms: t, explain: 'Each number is the sum of the two before it.' };
+      return { terms: t, explain: w.sumOfTwo };
     },
   },
   {
     level: 4,
-    make: (rng) => ({ terms: run(int(rng, 1, 4), (p) => p[p.length - 1]! * 2 + 1), explain: 'Each number is double the one before, plus 1.' }),
+    make: (rng, w) => ({ terms: run(int(rng, 1, 4), (p) => p[p.length - 1]! * 2 + 1), explain: w.doublePlusOne }),
   },
   {
     level: 5,
-    make: (rng) => {
+    make: (rng, w) => {
       const a = int(rng, 2, 5);
       const b = int(rng, 1, 4);
       const x = int(rng, 1, 9);
       const y = int(rng, 20, 40);
       // Two sequences woven together: odd places climb, even places fall.
       const t = [x, y, x + a, y - b, x + 2 * a, y - 2 * b];
-      return { terms: t, explain: `Two sequences take turns: one goes up by ${a}, the other down by ${b}.` };
+      return { terms: t, explain: w.woven(a, b) };
     },
   },
   {
     level: 5,
-    make: (rng) => {
+    make: (rng, w) => {
       const s = int(rng, 1, 4);
       const tri = (n: number) => (n * (n + 1)) / 2;
-      return { terms: run(tri(s), (_p, i) => tri(s + i)), explain: 'The gaps grow by one each time (these are triangle numbers).' };
+      return { terms: run(tri(s), (_p, i) => tri(s + i)), explain: w.triangle };
     },
   },
   {
     level: 6,
-    make: (rng) => {
+    make: (rng, w) => {
       const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
       const s = int(rng, 0, primes.length - 6);
-      return { terms: primes.slice(s, s + 6), explain: 'These are prime numbers: each can only be divided by 1 and itself.' };
+      return { terms: primes.slice(s, s + 6), explain: w.primes };
     },
   },
   {
     level: 6,
-    make: (rng) => {
+    make: (rng, w) => {
       const m = pick([2, 3], rng);
       const d = int(rng, 1, 3);
-      return { terms: run(int(rng, 1, 3), (p, i) => (i % 2 ? p[p.length - 1]! * m : p[p.length - 1]! + d)), explain: `The steps take turns: multiply by ${m}, then add ${d}.` };
+      return { terms: run(int(rng, 1, 3), (p, i) => (i % 2 ? p[p.length - 1]! * m : p[p.length - 1]! + d)), explain: w.multiplyAdd(m, d) };
     },
   },
   {
     level: 7,
-    make: (rng) => {
+    make: (rng, w) => {
       const s = int(rng, 1, 3);
-      return { terms: run(s ** 3, (_p, i) => (s + i) ** 3), explain: `These are cube numbers: ${s}×${s}×${s}, ${s + 1}×${s + 1}×${s + 1}, …` };
+      return { terms: run(s ** 3, (_p, i) => (s + i) ** 3), explain: w.cubes(s) };
     },
   },
 ];
@@ -188,13 +191,13 @@ function seqDistractors(terms: number[], rng: () => number): number[] {
   return out;
 }
 
-export function makeSequence(rng: () => number, level: number): SeqQuestion {
+export function makeSequence(rng: () => number, level: number, w: RuleWords = EN): SeqQuestion {
   const rules = SEQ_RULES.filter((r) => r.level <= level);
   // Favour the rules that just unlocked so each level feels new.
   const fresh = rules.filter((r) => r.level >= level - 1);
   for (;;) {
     const rule = rng() < 0.6 && fresh.length ? pick(fresh, rng) : pick(rules, rng);
-    const made = rule.make(rng);
+    const made = rule.make(rng, w);
     if (!made || made.terms.some((t) => t <= 0 || t > 9999)) continue;
     const answer = made.terms[made.terms.length - 1]!;
     const options = shuffle([answer, ...seqDistractors(made.terms, rng)], rng);
@@ -222,12 +225,6 @@ export function ruleValue(rule: AttrRule, r: number, c: number, flip: boolean): 
   }
 }
 
-const RULE_TEXT: Record<Attr, Record<AttrRule, string>> = {
-  shape: { same: '', rows: 'each row keeps one shape', cols: 'each column keeps one shape', latin: 'every row has each shape once' },
-  count: { same: '', rows: 'each row keeps the same number', cols: 'the count goes 1, 2, 3 across each row', latin: 'every row has 1, 2 and 3 once' },
-  fill: { same: '', rows: 'each row keeps one fill', cols: 'each column keeps one fill', latin: 'every row has each fill once' },
-};
-
 function gridRules(level: number, rng: () => number): Record<Attr, AttrRule> {
   const attrs = shuffle<Attr>(['shape', 'count', 'fill'], rng);
   const simple = (): AttrRule => pick(['rows', 'cols'] as const, rng);
@@ -249,7 +246,7 @@ function gridRules(level: number, rng: () => number): Record<Attr, AttrRule> {
 
 const sameFigure = (a: Figure, b: Figure) => a.shape === b.shape && a.count === b.count && a.fill === b.fill;
 
-export function makeGrid(rng: () => number, level: number): GridQuestion {
+export function makeGrid(rng: () => number, level: number, w: RuleWords = EN): GridQuestion {
   const rules = gridRules(level, rng);
   const shapes = shuffle([0, 1, 2, 3], rng).slice(0, 3);
   const fills = shuffle([0, 1, 2], rng);
@@ -278,7 +275,7 @@ export function makeGrid(rng: () => number, level: number): GridQuestion {
     if (!wrong.some((w) => sameFigure(w, f))) wrong.push(f);
   }
   const options = shuffle([answer, ...wrong], rng);
-  const parts = (['shape', 'count', 'fill'] as Attr[]).filter((a) => rules[a] !== 'same').map((a) => RULE_TEXT[a][rules[a]]);
+  const parts = (['shape', 'count', 'fill'] as Attr[]).filter((a) => rules[a] !== 'same').map((a) => w.grid[a][rules[a] as Exclude<AttrRule, 'same'>]);
   const explain = parts.length ? `${parts.join('; ')}.` : '';
   return {
     kind: 'grid',
@@ -289,8 +286,8 @@ export function makeGrid(rng: () => number, level: number): GridQuestion {
   };
 }
 
-export function makeQuestion(rng: () => number, level: number): Question {
-  return rng() < 0.5 ? makeSequence(rng, level) : makeGrid(rng, level);
+export function makeQuestion(rng: () => number, level: number, w: RuleWords = EN): Question {
+  return rng() < 0.5 ? makeSequence(rng, level, w) : makeGrid(rng, level, w);
 }
 
 // ---------------------------------------------------------------- run state

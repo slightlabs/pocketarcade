@@ -2,16 +2,16 @@ import { useState } from 'react';
 import { clearAll, isPersistent } from '../storage/safeStorage';
 import { DEFAULT_PREFERENCES } from '../storage/preferences';
 import { clearBest, getAllScores } from '../storage/scores';
-import { games, type GameMeta } from '../registry';
+import { games, localized, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
 import { usePreferences } from './preferences';
 import { href } from './router';
-import { LANGUAGE_NAMES, LOCALES, t, type Locale } from './strings';
+import { LANGUAGE_NAMES, locale, LOCALES, t, type Locale } from './strings';
 
 /** Games with a best score, and a short summary such as "Normal 300 · Hard 120". */
 function bestScores(): { game: GameMeta; summary: string }[] {
   const scores = getAllScores();
-  return games.flatMap((game) => {
+  return games.map((g) => localized(g, locale)).flatMap((game) => {
     const choices = game.variants?.choices ?? [{ id: '', label: '' }];
     const parts = choices.flatMap((c) => {
       const key = !game.variants || c.id === game.variants.default ? game.id : `${game.id}:${c.id}`;

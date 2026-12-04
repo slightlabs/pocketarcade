@@ -143,6 +143,25 @@ uses `{ action: 'Nitro' }` with drag steering and `noTap: true`, so a tap on the
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.
 
+## Text in other languages
+
+Read the player's language with `ctx.locale()` (in the factory and in `reset()`), and keep canvas text in a
+`strings.ts` beside the game:
+
+```ts
+const en = { level: (n: number) => `Level ${n}`, next: 'Next' };
+const es: typeof en = { level: (n) => `Nivel ${n}`, next: 'Siguiente' };
+export const STRINGS = { en, es };
+```
+
+```ts
+import { pickStrings } from '../shared/i18n';
+let S = pickStrings(STRINGS, ctx.locale()); // falls back to English
+```
+
+Translate the start-screen text in `meta.tsx` with `l10n: { es: { description, controls, scoreLabel, choices } }`.
+See CONTRIBUTING for the checklist.
+
 ## 4. Test and document
 
 - Add `logic.test.ts` covering scoring, losing and any progression.

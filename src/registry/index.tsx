@@ -60,6 +60,24 @@ export function variantLabel(meta: GameMeta, variant: string): string {
   return meta.variants.choices.find((c) => c.id === variant)?.label ?? '';
 }
 
+/** A game's entry with its text in `locale`, where translated; the same object when nothing is. */
+export function localized(meta: GameMeta, locale: string): GameMeta {
+  const l = meta.l10n?.[locale];
+  if (!l) return meta;
+  return {
+    ...meta,
+    title: l.title ?? meta.title,
+    description: l.description ?? meta.description,
+    controls: l.controls ?? meta.controls,
+    scoreLabel: l.scoreLabel ?? meta.scoreLabel,
+    variants: meta.variants && {
+      ...meta.variants,
+      label: l.variantsLabel ?? meta.variants.label,
+      choices: meta.variants.choices.map((c) => ({ ...c, label: l.choices?.[c.id]?.label ?? c.label, hint: l.choices?.[c.id]?.hint ?? c.hint })),
+    },
+  };
+}
+
 /** Every game, in home-screen order. Each entry lives in `src/games/<id>/meta.tsx`. */
 export const games: GameMeta[] = [
   snake,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
+import { STRINGS } from './strings';
 import { answer, createRun, LIVES, makeGrid, makeSequence, MAX_LEVEL, pointsFor, ruleValue, type Figure } from './logic';
 
 const same = (a: Figure, b: Figure) => a.shape === b.shape && a.count === b.count && a.fill === b.fill;
@@ -77,5 +78,18 @@ describe('pattern sense logic', () => {
     expect(run.over).toBe(true);
     expect(answer(run, true)).toBe(0);
     expect(createRun('hard').level).toBeGreaterThan(createRun('normal').level);
+  });
+
+  it('explains every kind of question in Spanish', () => {
+    const rng = createRng(8);
+    const english = /\b(each|every|the|number|row|column|steps)\b/i;
+    for (let level = 1; level <= MAX_LEVEL; level++) {
+      for (let k = 0; k < 100; k++) {
+        for (const q of [makeSequence(rng, level, STRINGS.es.rules), makeGrid(rng, level, STRINGS.es.rules)]) {
+          expect(q.explain.length).toBeGreaterThan(10);
+          expect(q.explain).not.toMatch(english);
+        }
+      }
+    }
   });
 });

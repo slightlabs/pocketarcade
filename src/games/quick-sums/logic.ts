@@ -185,10 +185,11 @@ export function checkTyped(q: TypedQuestion, typed: string): 'right' | 'wrong' |
 
 export const pointsFor = (streak: number) => 10 + Math.min(streak, 10);
 
-/** Full worked line, e.g. '7 × 8 = 56', '8 × 7 = 56' for '? × 7 = 56', or '6/8 = 3/4'. */
-export function solutionText(q: Question): string {
+/** Full worked line (with `of` translated), e.g. '7 × 8 = 56', '8 × 7 = 56' for '? × 7 = 56', or '6/8 = 3/4'. */
+export function solutionText(q: Question, of = 'of'): string {
   const ans = q.kind === 'typed' ? String(q.answer) : q.options[q.answer]!;
-  if (q.text.includes('?')) return `${q.text.join(' ').replace('?', ans)}`;
-  if (q.text[q.text.length - 1] === '=') return `${q.text.join(' ')} ${ans}`;
-  return `${q.text.join(' ')} = ${ans}`;
+  const tokens = q.text.map((tok) => (tok === 'of' ? of : tok));
+  if (tokens.includes('?')) return tokens.join(' ').replace('?', ans);
+  if (tokens[tokens.length - 1] === '=') return `${tokens.join(' ')} ${ans}`;
+  return `${tokens.join(' ')} = ${ans}`;
 }

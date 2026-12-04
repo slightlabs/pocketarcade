@@ -60,7 +60,7 @@ you choose to.
   network calls are needed to play. (Clearing browser data removes them.)
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse and Fuse Cube), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
-- **English and Spanish** — menus follow your device's language, or pick one in Settings. More languages welcome (see CONTRIBUTING).
+- **English and Spanish** — menus follow your device's language, or pick one in Settings. The Brain & maths games are fully in Spanish too, working and explanations included; other games are being translated one at a time. More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by Cards & tiles, Puzzles, Brain & maths, Strategy or Arcade.
 - **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, or how to solve the scales step by step.

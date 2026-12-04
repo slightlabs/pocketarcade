@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { games } from '../registry';
+import { games, localized } from '../registry';
 import { APP_VERSION, links } from './config';
 import { href } from './router';
-import { t } from './strings';
+import { locale, t } from './strings';
 
 export function About({ section }: { section?: string }) {
   useEffect(() => {
@@ -20,7 +20,7 @@ export function About({ section }: { section?: string }) {
 
       <h2 id="help">Controls &amp; help</h2>
       <ul>
-        {games.map((g) => (
+        {games.map((entry) => localized(entry, locale)).map((g) => (
           <li key={g.id}>
             <strong>{g.title}</strong> — {t.touch}: {g.controls.touch}. {t.keyboard}: {g.controls.keyboard}.
           </li>

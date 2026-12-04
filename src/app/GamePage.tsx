@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouse
 import type { Direction, Game, GameSettings, InputAction } from '../games/shared/contract';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
-import { dailyKey, getGame, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
+import { dailyKey, getGame, localized, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { dayKey, recordDay } from '../storage/streaks';
@@ -12,7 +12,7 @@ import { dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { useFullscreen, useWakeLock } from './device';
 import { usePreferences } from './preferences';
 import { href } from './router';
-import { t } from './strings';
+import { locale, t } from './strings';
 
 type Status = 'loading' | 'error' | 'ready' | 'running' | 'paused' | 'over';
 
@@ -165,6 +165,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
           canvas,
           settings: settingsRef.current,
           variant: () => variantRef.current,
+          locale: () => locale,
           onScore: setScore,
           onStatus: setHudStatus,
           onShareText: setShareText,
@@ -319,7 +320,9 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
 
   const isToday = day === dayKey(new Date());
   const dayName = day ? dailyLabel(parseDay(day) ?? new Date()) : '';
-  const vLabel = variantLabel(meta, variant);
+  /** The game's entry with its text in the player's language. */
+  const text = localized(meta, locale);
+  const vLabel = variantLabel(text, variant);
   const level = day ? (isToday ? t.today : dayName) : vLabel && (t.difficulty[variant] ?? vLabel);
   /** A button you hold: sends the press on touch-down and the release on lift. */
   const holdProps = (press: InputAction, release: InputAction) => ({
@@ -348,11 +351,11 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
     <p className="daily-note">
       <span className="eyebrow">{t.dailyPuzzle}</span> {isToday ? t.dailyNote : t.pastDailyNote(dayName)}
     </p>
-  ) : meta.variants && (
+  ) : text.variants && (
     <fieldset className="variant-picker">
-      <legend className="sr-only">{meta.variants.label === 'Difficulty' ? t.difficulty.label : meta.variants.label}</legend>
+      <legend className="sr-only">{meta.variants?.label === 'Difficulty' ? t.difficulty.label : text.variants.label}</legend>
       <div className="segmented">
-        {meta.variants.choices.map((c) => (
+        {text.variants.choices.map((c) => (
           <label key={c.id} className={c.id === variant ? 'on' : undefined}>
             <input
               type="radio"
@@ -366,7 +369,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
         ))}
       </div>
       <p className="small muted overlay-extra variant-hint">
-        {meta.variants.choices.find((c) => c.id === variant)?.hint}
+        {text.variants.choices.find((c) => c.id === variant)?.hint}
       </p>
     </fieldset>
   );
@@ -459,7 +462,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
               ref={canvasRef}
               className="game-canvas"
               tabIndex={0}
-              aria-label={`${meta.title} game area. ${meta.controls.keyboard}.`}
+              aria-label={`${meta.title} game area. ${text.controls.keyboard}.`}
             />
 
             {status !== 'running' && (
@@ -476,15 +479,15 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                 {status === 'ready' && (
                   <>
                     <h2 id="overlay-title">{meta.title}</h2>
-                    <p className="muted overlay-extra">{meta.description}</p>
+                    <p className="muted overlay-extra">{text.description}</p>
                     {picker}
                     <button type="button" className="btn btn-accent btn-lg" onClick={start} autoFocus>
                       {t.start}
                     </button>
                     <p className="small muted overlay-extra">
-                      <span className="touch-only">{meta.controls.touch}</span>
+                      <span className="touch-only">{text.controls.touch}</span>
                       <span className="pointer-only">
-                        {meta.controls.keyboard}
+                        {text.controls.keyboard}
                         <br />
                         {t.shortcutsHint}
                       </span>
@@ -511,7 +514,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                   <>
                     <h2 id="overlay-title">{t.gameOver}</h2>
                     <p className="final-score">
-                      {score} <span className="muted small">{meta.scoreLabel}</span>
+                      {score} <span className="muted small">{text.scoreLabel}</span>
                     </p>
                     {newBest ? (
                       <p className="new-best">★ {t.newBest}</p>
@@ -606,9 +609,9 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
 
       {prefs.showControlsHelp && (
         <p className="controls-help small muted">
-          <span className="touch-only">{meta.controls.touch}</span>
+          <span className="touch-only">{text.controls.touch}</span>
           <span className="pointer-only">
-            {meta.controls.keyboard} · {t.shortcutsHint}
+            {text.controls.keyboard} · {t.shortcutsHint}
           </span>
         </p>
       )}

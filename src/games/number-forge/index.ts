@@ -5,7 +5,9 @@ import { createRng } from '../shared/math';
 import { dailyLabel, dailyRng, parseDay } from '../shared/daily';
 import { toDifficulty, type Difficulty } from '../shared/difficulty';
 import { beep, haptic } from '../shared/sound';
+import { pickStrings } from '../shared/i18n';
 import { createTapper, drawButton, hit, nextFocus, text, wrapText, type Btn } from '../shared/ui';
+import { STRINGS } from './strings';
 import {
   closest,
   generatePuzzle,
@@ -39,6 +41,7 @@ const NEXT: Btn = { x: 120, y: 470, w: 160, h: 54 };
 const BUTTONS: Btn[] = [...[0, 1, 2, 3, 4, 5].map(tileBtn), ...OPS.map((_, i) => opBtn(i)), UNDO, RESET, DONE];
 
 export default function createNumberForge(ctx: GameContext): Game {
+  let S = pickStrings(STRINGS, ctx.locale());
   let diff: Difficulty = 'normal';
   let rng = createRng();
   let roundNo = 0;
@@ -54,7 +57,7 @@ export default function createNumberForge(ctx: GameContext): Game {
   const tapper = createTapper();
 
   const total = () => results.reduce((a, b) => a + b, 0);
-  const status = () => ctx.onStatus?.(`Round ${Math.min(roundNo + 1, ROUNDS)} of ${ROUNDS}`);
+  const status = () => ctx.onStatus?.(S.round(Math.min(roundNo + 1, ROUNDS), ROUNDS));
 
   const startRound = () => {
     round = newRound(generatePuzzle(rng, diff));
@@ -108,8 +111,8 @@ export default function createNumberForge(ctx: GameContext): Game {
         const b = round.tiles[i]!;
         message =
           op === '÷'
-            ? `${Math.max(a, b)} ÷ ${Math.min(a, b)} isn't a whole number`
-            : `${Math.max(a, b)} − ${Math.min(a, b)} would leave nothing`;
+            ? S.notWhole(Math.max(a, b), Math.min(a, b))
+            : S.leavesNothing(Math.max(a, b), Math.min(a, b));
         shake = 0.3;
         beep(ctx.settings.sound, 160, 90, 'square');
         return;
@@ -127,7 +130,7 @@ export default function createNumberForge(ctx: GameContext): Game {
 
   const tapOp = (k: number) => {
     if (selected < 0) {
-      message = 'Pick a number first';
+      message = S.pickFirst;
       return;
     }
     op = op === OPS[k] ? null : OPS[k]!;
@@ -166,7 +169,7 @@ export default function createNumberForge(ctx: GameContext): Game {
     clear(g, W, H);
     const t = round.puzzle.target;
 
-    text(g, ctx.daily ? `Daily · round ${roundNo + 1} of ${ROUNDS}` : `Round ${Math.min(roundNo + 1, ROUNDS)} of ${ROUNDS}`, 30, 30, `600 14px ${MONO}`, palette.muted, 'left');
+    text(g, ctx.daily ? S.dailyRound(roundNo + 1, ROUNDS) : S.round(Math.min(roundNo + 1, ROUNDS), ROUNDS), 30, 30, `600 14px ${MONO}`, palette.muted, 'left');
     for (let i = 0; i < ROUNDS; i++) {
       const r = results[i];
       g.fillStyle = r === undefined ? palette.panel : r === 100 ? palette.cyan : r > 0 ? palette.amber : '#33415f';
@@ -179,11 +182,11 @@ export default function createNumberForge(ctx: GameContext): Game {
     g.fillStyle = palette.panel;
     roundRectPath(g, 30, 52, 340, 104, 16);
     g.fill();
-    text(g, 'TARGET', W / 2, 74, `700 13px ${MONO}`, palette.muted);
+    text(g, S.target, W / 2, 74, `700 13px ${MONO}`, palette.muted);
     text(g, String(t), W / 2, 116, `800 52px ${MONO}`, palette.amber);
     const best = closest(round);
     const away = Math.abs(best - t);
-    text(g, away === 0 ? 'Bullseye!' : `Closest so far: ${best} (${away} away)`, W / 2, 182, '600 15px system-ui, sans-serif', away === 0 ? palette.cyan : palette.muted);
+    text(g, away === 0 ? S.bullseye : S.closest(best, away), W / 2, 182, '600 15px system-ui, sans-serif', away === 0 ? palette.cyan : palette.muted);
 
     const dx = shake > 0 && !ctx.settings.reducedMotion ? Math.sin(shake * 60) * 4 : 0;
     round.tiles.forEach((v, i) => {
@@ -224,16 +227,16 @@ export default function createNumberForge(ctx: GameContext): Game {
     if (message) {
       text(g, message, W / 2, 482, '600 15px system-ui, sans-serif', palette.red);
     } else if (selected >= 0) {
-      text(g, op ? `${round.tiles[selected]} ${op} … now pick another number` : `${round.tiles[selected]} … now pick + − × or ÷`, W / 2, 482, '600 15px system-ui, sans-serif', palette.text);
+      text(g, op ? S.pickAnother(round.tiles[selected]!, op) : S.pickOp(round.tiles[selected]!), W / 2, 482, '600 15px system-ui, sans-serif', palette.text);
     } else if (!round.history.length) {
-      text(g, 'Tap a number, an operation, then another number', W / 2, 482, '500 14px system-ui, sans-serif', palette.muted);
+      text(g, S.howTo, W / 2, 482, '500 14px system-ui, sans-serif', palette.muted);
     }
     const log = round.history.slice(-3).map((h) => stepText(h.step));
     log.forEach((l, k) => text(g, l, W / 2, 510 + k * 18, `500 14px ${MONO}`, palette.muted));
 
-    drawButton(g, UNDO, '↶ Undo', { state: round.history.length ? 'normal' : 'disabled', focus: focus === 10, font: '700 16px system-ui, sans-serif' });
-    drawButton(g, RESET, '⟲ Restart', { state: round.history.length ? 'normal' : 'disabled', focus: focus === 11, font: '700 16px system-ui, sans-serif' });
-    drawButton(g, DONE, 'Done ✓', { focus: focus === 12, font: '700 16px system-ui, sans-serif' });
+    drawButton(g, UNDO, S.undo, { state: round.history.length ? 'normal' : 'disabled', focus: focus === 10, font: '700 16px system-ui, sans-serif' });
+    drawButton(g, RESET, S.restart, { state: round.history.length ? 'normal' : 'disabled', focus: focus === 11, font: '700 16px system-ui, sans-serif' });
+    drawButton(g, DONE, S.done, { focus: focus === 12, font: '700 16px system-ui, sans-serif' });
 
     if (banner) {
       g.fillStyle = 'rgba(11,21,48,0.88)';
@@ -242,9 +245,9 @@ export default function createNumberForge(ctx: GameContext): Game {
       roundRectPath(g, 24, 150, 352, 400, 18);
       g.fill();
       const exact = banner.points === 100;
-      text(g, exact ? 'Bullseye!' : `${banner.best} — ${Math.abs(banner.best - t)} away`, W / 2, 196, '800 28px system-ui, sans-serif', exact ? palette.cyan : palette.amber);
-      text(g, `+${banner.points} points`, W / 2, 236, `700 20px ${MONO}`, palette.text);
-      text(g, exact ? 'Your way:' : 'One way to make ' + t + ':', W / 2, 284, '600 15px system-ui, sans-serif', palette.muted);
+      text(g, exact ? S.bullseye : S.away(banner.best, Math.abs(banner.best - t)), W / 2, 196, '800 28px system-ui, sans-serif', exact ? palette.cyan : palette.amber);
+      text(g, S.points(banner.points), W / 2, 236, `700 20px ${MONO}`, palette.text);
+      text(g, exact ? S.yourWay : S.oneWay(t), W / 2, 284, '600 15px system-ui, sans-serif', palette.muted);
       const steps = exact ? round.history.map((h) => h.step) : round.puzzle.solution;
       g.font = `600 17px ${MONO}`;
       g.fillStyle = palette.text;
@@ -253,7 +256,7 @@ export default function createNumberForge(ctx: GameContext): Game {
       for (const s of steps.slice(0, 5)) {
         y = wrapText(g, stepText(s), W / 2, y, 320, 26);
       }
-      drawButton(g, NEXT, roundNo + 1 >= ROUNDS ? 'Finish' : 'Next round', { state: 'selected', focus: focus >= 0, font: '700 18px system-ui, sans-serif' });
+      drawButton(g, NEXT, roundNo + 1 >= ROUNDS ? S.finish : S.nextRound, { state: 'selected', focus: focus >= 0, font: '700 18px system-ui, sans-serif' });
     }
   };
 
@@ -261,6 +264,7 @@ export default function createNumberForge(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
+    S = pickStrings(STRINGS, ctx.locale());
     diff = ctx.daily ? 'normal' : toDifficulty(ctx.variant());
     rng = ctx.daily ? dailyRng(ctx.daily, 'number-forge') : createRng();
     roundNo = 0;

@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.30.0] — 2026-12-05
+
+### Added
+
+- **The Brain & maths games in Spanish**: Number Forge, Pattern Sense, Quick Sums and Balance Bench now follow the
+  app's language, inside the game as well as on the start screen. That includes the teaching text: Pattern
+  Sense's rules and Balance Bench's step-by-step working are written for each language (articles, plurals and
+  all), not patched English. Fractions read "3/4 de 20".
+- Games can be translated one at a time: `ctx.locale()` and `pickStrings()` for canvas text, and `l10n` in each
+  game's `meta.tsx` for its description, controls and option hints (see CONTRIBUTING).
+
+### Changed
+
+- Balance Bench explains Hard puzzles more directly: it prefers comparing scales that settle a single shape, no
+  longer repeats a weight it has just found, and every puzzle can be explained in at most one step more than it
+  has shapes. The explanation panel is taller, so long workings no longer run under the button.
+
 ## [0.29.1] — 2026-12-05
 
 ### Changed

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, scoreKey, variantFor, variantLabel } from './index';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, localized, scoreKey, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   it('has unique, url-safe ids', () => {
@@ -52,5 +52,24 @@ describe('game registry', () => {
     for (const c of CATEGORIES) expect(games.some((g) => g.category === c.id)).toBe(true);
     expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['drift-garden', 'mahjong', 'market-day', 'number-forge', 'prism', 'sudoku', 'word-search']);
     expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
+  });
+
+  it('applies translations where given and keeps English elsewhere', () => {
+    const sums = getGame('quick-sums')!;
+    const es = localized(sums, 'es');
+    expect(es.description).not.toBe(sums.description);
+    expect(es.title).toBe(sums.title);
+    expect(es.variants!.label).toBe('Práctica');
+    expect(es.variants!.choices.find((c) => c.id === 'tables')!.label).toBe('Tablas');
+    expect(es.variants!.default).toBe(sums.variants!.default);
+    expect(localized(sums, 'en')).toBe(sums);
+    const snake = getGame('snake')!;
+    expect(localized(snake, 'es')).toBe(snake); // not translated yet
+    // Translations only name choices the game really has.
+    for (const g of games) {
+      for (const l of Object.values(g.l10n ?? {})) {
+        for (const id of Object.keys(l!.choices ?? {})) expect(g.variants?.choices.some((c) => c.id === id)).toBe(true);
+      }
+    }
   });
 });

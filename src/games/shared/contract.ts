@@ -41,6 +41,11 @@ export interface GameContext {
    * building state: the host calls reset() after the player changes it.
    */
   variant(): string;
+  /**
+   * The player's language code (e.g. 'en', 'es'). Pick the game's strings
+   * with pickStrings() from shared/i18n.ts when building state.
+   */
+  locale(): string;
   /** Report the current score whenever it changes. */
   onScore(score: number): void;
   /** Report the end of a run. The host shows the game-over overlay. */
