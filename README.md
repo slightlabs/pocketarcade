@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All twenty-eight games: Solitaire, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All thirty-one games: Solitaire, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -21,6 +21,9 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
 | **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
 | **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
+| **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
+| **Spare Change** — give customers the right change with the fewest coins; learn to count up like a shopkeeper | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
+| **Echo Grid** — watch a path light up and tap it back from memory, one step longer each round | Tap the squares in order | Arrows + Space |
 | **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
@@ -63,7 +66,7 @@ you choose to.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists. More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by Cards & tiles, Puzzles, Brain & maths, Strategy or Arcade.
-- **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, or how to solve the scales step by step. After each game, *Your progress* charts your recent scores and says what's going well and what's worth practising (say, the 7 times table).
+- **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, how to solve the scales, what each clock hand tells you, or how to count up the change. After each game, *Your progress* charts your recent scores and says what's going well and what's worth practising (say, the 7 times table).
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.
 

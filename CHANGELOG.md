@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.33.0] — 2026-12-05
+
+### Added
+
+- Three new **Brain & maths** games, in English and Spanish from the start, each with a *Your progress* panel:
+  - **Clock Wise**: learn to tell the time. Read an analogue clock and pick the time from four. The wrong options
+    are the classic slips: the hour hand read as the next hour, quarter past and quarter to swapped, the long
+    hand's number read as minutes. Every answer explains what each hand shows and gives the time in words
+    ("quarter to four", "las cuatro menos cuarto"). Later questions ask what time it will be after some minutes,
+    and the explanation counts on to the next o'clock. Progress shows which kinds of time trip you up.
+  - **Spare Change**: run the till. Give each customer the right change by tapping coins and notes, with a bonus
+    for the fewest coins. The working counts up from the price like a shopkeeper (81 → 83 → 85 → 90 → 100).
+    There is no currency, just amounts, so it works anywhere.
+  - **Echo Grid**: memory. Watch a path light up across the grid, then tap it back. It gets one step longer each
+    round, and on Hard every third round has to be tapped backwards. A slip shows which square was next and
+    gives a memory tip (chunking, seeing the path as a shape).
+- README and link previews show all 31 games.
+
 ## [0.32.0] — 2026-12-05
 
 ### Added

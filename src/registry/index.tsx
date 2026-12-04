@@ -27,6 +27,9 @@ import numberForge from '../games/number-forge/meta';
 import patternSense from '../games/pattern-sense/meta';
 import quickSums from '../games/quick-sums/meta';
 import balanceBench from '../games/balance-bench/meta';
+import clockWise from '../games/clock-wise/meta';
+import spareChange from '../games/spare-change/meta';
+import echoGrid from '../games/echo-grid/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -109,6 +112,9 @@ export const games: GameMeta[] = [
   patternSense,
   quickSums,
   balanceBench,
+  clockWise,
+  spareChange,
+  echoGrid,
 ];
 
 export const getGame = (id: string): GameMeta | undefined => games.find((g) => g.id === id);

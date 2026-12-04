@@ -624,6 +624,43 @@ const shots = {};
     await page.waitForTimeout(i < 32 ? 40 : 260);
   }
   shots['fuse-cube'] = await page.locator('canvas').screenshot();
+
+  // Clock Wise: a question answered, with the working shown.
+  await openGame(page, 'clock-wise');
+  await press(page, 'Space');
+  {
+    const { q } = await page.evaluate(() => window.__clock());
+    await press(page, String(((q.answer + 1) % 4) + 1));
+  }
+  await page.waitForTimeout(300);
+  shots['clock-wise'] = await page.locator('canvas').screenshot();
+
+  // Spare Change: change counted out, before giving it.
+  await openGame(page, 'spare-change');
+  await press(page, 'Space');
+  {
+    const { sale, coins } = await page.evaluate(() => window.__change());
+    let left = sale.paid - sale.price;
+    for (const c of [...coins].sort((a, b) => b - a)) {
+      while (left >= c) {
+        await press(page, String(coins.indexOf(c) + 1));
+        left -= c;
+      }
+    }
+  }
+  await page.waitForTimeout(300);
+  shots['spare-change'] = await page.locator('canvas').screenshot();
+
+  // Echo Grid: mid-way through playing a path back.
+  await openGame(page, 'echo-grid');
+  await press(page, 'Space');
+  for (let k = 0; k < 80; k++) {
+    const st = await page.evaluate(() => window.__echo());
+    if (st.phase === 'show' && k > 4) break;
+    await page.waitForTimeout(100);
+  }
+  await page.waitForTimeout(250);
+  shots['echo-grid'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -639,7 +676,8 @@ const gridOrder = [
   'quick-sums', 'balance-bench', 'bubble-pop', 'word-search',
   'mines', 'lumo-leap', 'neon-rally', 'glow-chain',
   'glowtail', 'orbit-hop', 'prism', 'tile-fuse',
-  'fuse-cube', 'brick-breaker', 'snake', 'pong',
+  'fuse-cube', 'clock-wise', 'spare-change', 'echo-grid',
+  'brick-breaker', 'snake', 'pong',
 ];
 const titles = {
   mahjong: 'Mahjong',
@@ -670,6 +708,9 @@ const titles = {
   'quick-sums': 'Quick Sums',
   'balance-bench': 'Balance Bench',
   'fuse-cube': 'Fuse Cube',
+  'clock-wise': 'Clock Wise',
+  'spare-change': 'Spare Change',
+  'echo-grid': 'Echo Grid',
 };
 
 // ---------------------------------------------------------------- 2. preview images
