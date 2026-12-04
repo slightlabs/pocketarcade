@@ -63,8 +63,10 @@ describe('game registry', () => {
     expect(es.variants!.choices.find((c) => c.id === 'tables')!.label).toBe('Tablas');
     expect(es.variants!.default).toBe(sums.variants!.default);
     expect(localized(sums, 'en')).toBe(sums);
-    const snake = getGame('snake')!;
-    expect(localized(snake, 'es')).toBe(snake); // not translated yet
+    const plain = { ...sums, l10n: undefined };
+    expect(localized(plain, 'es')).toBe(plain); // no translation: unchanged
+    const leap = localized(getGame('lumo-leap')!, 'es');
+    expect(leap.input.pad?.action).toBe('Saltar');
     // Translations only name choices the game really has.
     for (const g of games) {
       for (const l of Object.values(g.l10n ?? {})) {

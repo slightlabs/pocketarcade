@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { LEVEL_STYLES, styleFor } from '../shared/tiles';
 import { createFuseState, playTurn, type FuseState, type TurnResult } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const W = 480;
 const H = 480;
@@ -53,13 +55,14 @@ function drawTile(g: CanvasRenderingContext2D, x: number, y: number, level: numb
 }
 
 export default function createTileFuse(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   setBoardSize(ctx.variant());
   let s: FuseState = createFuseState(SIZE, rng);
   let anim: { t: number; turn: TurnResult } | null = null;
   let pendingOver = false;
 
-  const status = () => ctx.onStatus?.(`Highest tile: ${s.highest}`);
+  const status = () => ctx.onStatus?.(S.status(s.highest));
 
   const finishAnimation = () => {
     anim = null;

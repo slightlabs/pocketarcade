@@ -23,6 +23,8 @@ import {
   W,
   type BubbleState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export { W, H };
 
@@ -82,6 +84,7 @@ function drawBubble(g: CanvasRenderingContext2D, color: number, x: number, y: nu
 }
 
 export default function createBubblePop(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: BubbleState = createBubbleState(rng, toDifficulty(ctx.variant()));
   let aiming = false;
@@ -92,7 +95,7 @@ export default function createBubblePop(ctx: GameContext): Game {
 
   const status = () => {
     const left = TUNING[s.difficulty].misses - s.misses;
-    ctx.onStatus?.(`Level ${s.level} · Ceiling drops in ${left}`);
+    ctx.onStatus?.(S.status(s.level, left));
   };
 
   const update = (dt: number) => {
@@ -114,7 +117,7 @@ export default function createBubblePop(ctx: GameContext): Game {
         shake = 0.35;
       } else if (e === 'clear') {
         beep(sound, 1046, 300, 'triangle');
-        popups.push({ text: 'Board clear!', x: W / 2, y: H / 2 - 60, t: 0 });
+        popups.push({ text: S.clear, x: W / 2, y: H / 2 - 60, t: 0 });
       } else if (e === 'over') {
         beep(sound, 100, 500, 'sawtooth');
         endT = 0;
@@ -210,7 +213,7 @@ export default function createBubblePop(ctx: GameContext): Game {
     g.fillStyle = palette.muted;
     g.font = '600 11px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText('Next · tap to swap', NEXT.x + 10, NEXT.y + 26);
+    g.fillText(S.next, NEXT.x + 10, NEXT.y + 26);
 
     // Ceiling warning: dots for shots left before it drops.
     const total = TUNING[s.difficulty].misses;

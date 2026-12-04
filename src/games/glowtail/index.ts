@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { createGlowState, GOLD_TTL, H, HEAD_R, ORB_R, setTarget, stepGlow, TUNING, W, type GlowState } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const BODY = { head: '#5eead4', tail: '#6d28d9' };
 
@@ -17,6 +19,7 @@ function mix(a: string, b: string, t: number): string {
 }
 
 export default function createGlowtail(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   // Decorative plankton with a fixed seed, so it never affects orb placement.
   const bgRng = createRng(11);
@@ -26,7 +29,7 @@ export default function createGlowtail(ctx: GameContext): Game {
   let marker: { x: number; y: number } | null = null;
   let pop: { x: number; y: number; t: number; gold: boolean } | null = null;
 
-  const status = () => ctx.onStatus?.(`Orbs ${s.eaten}`);
+  const status = () => ctx.onStatus?.(S.status(s.eaten));
 
   const update = (dt: number) => {
     const events = stepGlow(s, dt);

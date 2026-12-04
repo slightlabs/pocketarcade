@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createOrbitState, H, launch, STAR_RADIUS, stepOrbit, W, type OrbitState } from './logic';
 import { toDifficulty } from '../shared/difficulty';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const PLANET_COLORS = [
   { body: '#2dd4bf', shade: '#0f766e' },
@@ -22,6 +24,7 @@ interface BgStar {
 }
 
 export default function createOrbitHop(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   // Decorative starfield has its own fixed seed so it never affects level generation.
   const bgRng = createRng(7);
@@ -35,7 +38,7 @@ export default function createOrbitHop(ctx: GameContext): Game {
   let trail: { x: number; y: number }[] = [];
   let flash = 0;
 
-  const status = () => ctx.onStatus?.(`Planets ${s.maxIndex}`);
+  const status = () => ctx.onStatus?.(S.status(s.maxIndex));
 
   const update = (dt: number) => {
     const events = stepOrbit(s, dt);
@@ -178,7 +181,7 @@ export default function createOrbitHop(ctx: GameContext): Game {
       g.fillStyle = palette.muted;
       g.font = '600 18px system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText('Tap or press Space to launch', W / 2, H - 40);
+      g.fillText(S.launch, W / 2, H - 40);
     }
   };
 

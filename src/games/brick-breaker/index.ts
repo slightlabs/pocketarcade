@@ -14,14 +14,17 @@ import {
   type BrickState,
 } from './logic';
 import { toDifficulty } from '../shared/difficulty';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const ROW_COLORS = [palette.red, palette.orange, palette.amber, palette.cyan, palette.teal, palette.violet];
 
 export default function createBrickBreaker(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   let s: BrickState = createBrickState(toDifficulty(ctx.variant()));
   let lastScore = -1;
 
-  const status = () => ctx.onStatus?.(`Level ${s.level} · Lives ${s.lives}`);
+  const status = () => ctx.onStatus?.(S.status(s.level, s.lives));
 
   const update = (dt: number) => {
     const events = stepBricks(s, dt);
@@ -74,7 +77,7 @@ export default function createBrickBreaker(ctx: GameContext): Game {
       g.fillStyle = palette.muted;
       g.font = '600 18px system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText('Tap or press Space to launch', W / 2, PADDLE_Y - 60);
+      g.fillText(S.launch, W / 2, PADDLE_Y - 60);
     }
   };
 

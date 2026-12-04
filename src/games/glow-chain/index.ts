@@ -17,6 +17,8 @@ import {
   stepChain,
   type ChainState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 300;
 export const H = 600;
@@ -92,6 +94,7 @@ const cellX = (c: number) => BX + c * CELL + CELL / 2;
 const cellY = (r: number) => BY + r * CELL + CELL / 2;
 
 export default function createGlowChain(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: ChainState = createChainState(rng, toDifficulty(ctx.variant()));
   let popup: { text: string; t: number } | null = null;
@@ -101,7 +104,7 @@ export default function createGlowChain(ctx: GameContext): Game {
   let drag: { x: number; y: number; col: number; t: number; moved: boolean } | null = null;
   let time = 0;
 
-  const status = () => ctx.onStatus?.(`Level ${s.level} · Best chain ×${Math.max(1, s.bestChain)}`);
+  const status = () => ctx.onStatus?.(S.status(s.level, Math.max(1, s.bestChain)));
 
   const sideways = (d: number) => {
     if (move(s, d)) beep(ctx.settings.sound, 300, 20, 'square');
@@ -131,7 +134,7 @@ export default function createGlowChain(ctx: GameContext): Game {
       } else if (e === 'chain') {
         beep(sound, 660 + s.chain * 110, 120, 'triangle');
         haptic(ctx.settings.vibration, [15, 30, 15]);
-        popup = { text: `Chain ×${s.chain}!`, t: 0 };
+        popup = { text: S.chain(s.chain), t: 0 };
       } else if (e === 'level') {
         beep(sound, 988, 160, 'triangle');
       } else if (e === 'over') {
@@ -161,12 +164,12 @@ export default function createGlowChain(ctx: GameContext): Game {
     g.fillStyle = palette.muted;
     g.font = '600 13px system-ui, sans-serif';
     g.textAlign = 'left';
-    g.fillText('Next', BX, 36);
+    g.fillText(S.next, BX, 36);
     drawOrb(g, s.next[1], BX + 62, 22, 0.55);
     drawOrb(g, s.next[0], BX + 62, 42, 0.55);
     g.textAlign = 'right';
     g.fillStyle = palette.muted;
-    g.fillText(`Level ${s.level}`, BX + CELL * COLS, 36);
+    g.fillText(S.level(s.level), BX + CELL * COLS, 36);
 
     // Well.
     g.fillStyle = '#081129';

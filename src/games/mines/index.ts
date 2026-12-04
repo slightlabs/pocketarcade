@@ -5,6 +5,8 @@ import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { toDifficulty } from '../shared/difficulty';
 import { createMinesState, flagsLeft, reveal, toggleFlag, type MinesState } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export const W = 360;
 export const H = 620;
@@ -51,6 +53,7 @@ function drawMine(g: CanvasRenderingContext2D, x: number, y: number, size: numbe
 }
 
 export default function createMines(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let s: MinesState = createMinesState(rng, toDifficulty(ctx.variant()));
   let flagMode = false;
@@ -65,7 +68,7 @@ export default function createMines(ctx: GameContext): Game {
     const bx = (W - cell * s.cols) / 2;
     return { cell, bx, by: TOP };
   };
-  const status = () => ctx.onStatus?.(`Mines ${flagsLeft(s)}`);
+  const status = () => ctx.onStatus?.(S.status(flagsLeft(s)));
 
   const doReveal = (i: number) => {
     const res = reveal(s, i);
@@ -144,7 +147,7 @@ export default function createMines(ctx: GameContext): Game {
     if (s.won || s.lost) {
       g.textAlign = 'center';
       g.fillStyle = s.won ? palette.amber : palette.red;
-      g.fillText(s.won ? 'Cleared!' : 'Boom!', W / 2, 32);
+      g.fillText(s.won ? S.cleared : S.boom, W / 2, 32);
     }
 
     const n = s.cols * s.rows;
@@ -204,12 +207,12 @@ export default function createMines(ctx: GameContext): Game {
       g.fillStyle = on ? '#042f2e' : palette.text;
       g.font = '700 15px system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText(k ? '⚑ Flag' : '⛏ Dig', bx + k * half + half / 2, MODE.y + 26);
+      g.fillText(k ? S.flag : S.dig, bx + k * half + half / 2, MODE.y + 26);
     });
     if (!s.started) {
       g.fillStyle = palette.muted;
       g.font = '13px system-ui, sans-serif';
-      g.fillText('Tap any cell to start. Hold to flag.', W / 2, MODE.y - 8);
+      g.fillText(S.start, W / 2, MODE.y - 8);
     }
   };
 

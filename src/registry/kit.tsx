@@ -66,6 +66,8 @@ export interface MetaText {
   variantsLabel?: string;
   /** Per choice id: a translated label and/or hint. */
   choices?: Record<string, { label?: string; hint?: string }>;
+  /** Label of the big touch button (`input.pad.action`), e.g. "Jump". */
+  padAction?: string;
 }
 
 export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';

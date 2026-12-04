@@ -16,6 +16,8 @@ import {
   type CubeState,
   type TurnResult,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const W = 480;
 const H = 720;
@@ -60,6 +62,7 @@ const KEY_DIRS: Record<Direction, CubeDir> = { right: 'x+', left: 'y+', up: 'z+'
 const DIGIT_DIRS: Record<number, CubeDir> = { 7: 'x-', 8: 'z+', 9: 'y-', 1: 'y+', 2: 'z-', 3: 'x+' };
 
 export default function createFuseCube(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
   let geo = geometry(sizeFromVariant(ctx.variant()));
   let vectors = screenVectors(geo.a, geo.b);
@@ -82,7 +85,7 @@ export default function createFuseCube(ctx: GameContext): Game {
     return { x: PAD_X + Math.cos(angle) * PAD_R, y: PAD_Y + Math.sin(angle) * PAD_R };
   };
 
-  const status = () => ctx.onStatus?.(`Highest tile: ${s.highest}`);
+  const status = () => ctx.onStatus?.(S.status(s.highest));
 
   const finishAnimation = () => {
     anim = null;
@@ -139,7 +142,7 @@ export default function createFuseCube(ctx: GameContext): Game {
     g.font = '600 13px ui-monospace, Menlo, Consolas, monospace';
     g.textAlign = 'right';
     g.textBaseline = 'middle';
-    g.fillText(`L${z + 1}`, left.x - 8, left.y + th / 2);
+    g.fillText(S.layer(z + 1), left.x - 8, left.y + th / 2);
   };
 
   const drawTile = (g: CanvasRenderingContext2D, x: number, y: number, z: number, level: number, scale = 1) => {

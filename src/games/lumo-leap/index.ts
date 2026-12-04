@@ -18,6 +18,8 @@ import {
   type Enemy,
   type LeapState,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 /** Dusk palettes per level: sky top, sky bottom, far hills, near hills. */
 const SKIES = [
@@ -32,11 +34,12 @@ const starRng = createRng(21);
 const STARS = Array.from({ length: 34 }, () => ({ x: starRng() * VIEW_W, y: starRng() * 150, big: starRng() < 0.2 }));
 
 export default function createLumoLeap(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   let s: LeapState = createLeapState(toDifficulty(ctx.variant()));
   let bannerT = 0;
 
   const status = () =>
-    ctx.onStatus?.(`World ${s.levelIndex + 1}/${LEVELS.length} · ♥ ${Math.max(s.lives, 0)} · ✦ ${s.sparks}`);
+    ctx.onStatus?.(S.status(s.levelIndex + 1, LEVELS.length, Math.max(s.lives, 0), s.sparks));
 
   const update = (dt: number) => {
     bannerT += dt;
@@ -88,7 +91,7 @@ export default function createLumoLeap(ctx: GameContext): Game {
           ctx.onScore(s.score);
           status();
           if (e === 'won') {
-            ctx.onShareText?.(`I reached the top of Beacon Summit in Lumo Leap! ${s.score} points`);
+            ctx.onShareText?.(S.share(s.score));
           }
           loop.stop();
           render();
@@ -407,9 +410,9 @@ export default function createLumoLeap(ctx: GameContext): Game {
         g.fillText(sub, VIEW_W / 2, 58);
       }
     };
-    if (s.phase === 'clear') title('World clear!', '+300');
+    if (s.phase === 'clear') title(S.clear, '+300');
     else if (bannerT < BANNER_S && s.phase === 'play' && s.time > 0)
-      title(`World ${s.levelIndex + 1}`, s.level.name);
+      title(S.world(s.levelIndex + 1), S.levels[s.levelIndex] ?? s.level.name);
   };
 
   const loop = createLoop(update, render);

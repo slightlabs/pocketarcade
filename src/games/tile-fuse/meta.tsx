@@ -35,6 +35,19 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
+  l10n: {
+    es: {
+      description: 'Desliza el tablero, fusiona fichas iguales y sube de nivel.',
+      controls: { touch: 'Desliza o usa las flechas', keyboard: 'Flechas o WASD' },
+      scoreLabel: 'puntos',
+      variantsLabel: 'Tablero',
+      choices: {
+        '4': { hint: 'Tablero justo, más difícil' },
+        '5': { hint: 'El tablero clásico' },
+        '6': { hint: 'Amplio y tranquilo' },
+      },
+    },
+  },
 };
 
 export default meta;

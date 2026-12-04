@@ -70,6 +70,7 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
     description: l.description ?? meta.description,
     controls: l.controls ?? meta.controls,
     scoreLabel: l.scoreLabel ?? meta.scoreLabel,
+    input: l.padAction && meta.input.pad?.action ? { ...meta.input, pad: { ...meta.input.pad, action: l.padAction } } : meta.input,
     variants: meta.variants && {
       ...meta.variants,
       label: l.variantsLabel ?? meta.variants.label,

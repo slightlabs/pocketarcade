@@ -23,6 +23,18 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
+  l10n: {
+    es: {
+      description: 'Haz rebotar la bola y rompe todos los ladrillos.',
+      controls: { touch: 'Arrastra para mover · toca para lanzar', keyboard: '← → para moverte · Espacio para lanzar' },
+      scoreLabel: 'puntos',
+      choices: {
+        easy: { hint: '5 vidas, pala más ancha, bola más lenta' },
+        normal: { hint: '3 vidas' },
+        hard: { hint: '2 vidas, pala estrecha, bola más rápida' },
+      },
+    },
+  },
 };
 
 export default meta;

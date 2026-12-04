@@ -602,14 +602,14 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
               </button>
             </div>
             )}
-            {meta.input.pad?.action && (
-              <div className="pad pad-jump" role="group" aria-label={meta.input.pad.action}>
+            {text.input.pad?.action && (
+              <div className="pad pad-jump" role="group" aria-label={text.input.pad.action}>
                 <button
                   type="button"
                   className="pad-btn pad-btn-jump"
                   {...holdProps({ type: 'direction', dir: 'up', pressed: true }, { type: 'direction', dir: 'up', pressed: false })}
                 >
-                  {meta.input.pad.action}
+                  {text.input.pad.action}
                 </button>
               </div>
             )}

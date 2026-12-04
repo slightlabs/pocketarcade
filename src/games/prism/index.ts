@@ -17,6 +17,8 @@ import {
   trace,
   type TraceResult,
 } from './logic';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 const W = 480;
 const H = 480;
@@ -34,6 +36,7 @@ const LIGHT: Record<number, string> = {
 };
 
 export default function createPrism(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   // Today's puzzles, or a past day's when opened from the daily calendar.
   const today = (ctx.daily && parseDay(ctx.daily)) || new Date();
   const seed = dailySeed(today);
@@ -65,7 +68,7 @@ export default function createPrism(ctx: GameContext): Game {
 
   const status = () =>
     ctx.onStatus?.(
-      finished ? `Daily ${label} complete` : `Daily ${label} · Puzzle ${slot + 1}/5 · Moves ${moves} · Par ${puzzle.par}`,
+      finished ? S.complete(label) : S.status(label, slot + 1, moves, puzzle.par),
     );
 
   const loadSlot = (i: number) => {
@@ -274,10 +277,10 @@ export default function createPrism(ctx: GameContext): Game {
       g.font = '700 40px ui-monospace, Menlo, Consolas, monospace';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText('Solved!', W / 2, H / 2 - 16);
+      g.fillText(S.solved, W / 2, H / 2 - 16);
       g.font = '600 18px system-ui, sans-serif';
       g.fillStyle = palette.cyan;
-      g.fillText(`+${puzzlePoints(moves, puzzle.par)} points`, W / 2, H / 2 + 24);
+      g.fillText(S.points(puzzlePoints(moves, puzzle.par)), W / 2, H / 2 + 24);
     }
   };
 

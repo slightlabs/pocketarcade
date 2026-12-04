@@ -15,11 +15,14 @@ import {
   type PongState,
 } from './logic';
 import { toDifficulty } from '../shared/difficulty';
+import { pickStrings } from '../shared/i18n';
+import { STRINGS } from './strings';
 
 export default function createPong(ctx: GameContext): Game {
+  const S = pickStrings(STRINGS, ctx.locale());
   let s: PongState = createPongState(Math.random, toDifficulty(ctx.variant()));
 
-  const status = () => ctx.onStatus?.(`Set ${s.set} · You ${s.playerPoints} – ${s.cpuPoints} CPU`);
+  const status = () => ctx.onStatus?.(S.status(s.set, s.playerPoints, s.cpuPoints));
 
   const update = (dt: number) => {
     const events = stepPong(s, dt);
@@ -72,7 +75,7 @@ export default function createPong(ctx: GameContext): Game {
     g.fillStyle = palette.muted;
     g.textAlign = 'left';
     g.fillText('CPU', 10, CPU_Y + 6);
-    g.fillText('YOU', 10, PLAYER_Y + 6);
+    g.fillText(S.you, 10, PLAYER_Y + 6);
   };
 
   const loop = createLoop(update, render);
