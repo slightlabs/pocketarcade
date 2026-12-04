@@ -87,5 +87,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse
-          path: .lighthouseci
+          # Outside .lighthouseci: the desktop run clears that folder, and hidden folders aren't uploaded.
+          path: lighthouse-reports
           retention-days: 7

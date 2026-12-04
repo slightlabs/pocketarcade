@@ -9,10 +9,10 @@ src/
   app/                 # shell: routing, pages, header/footer, banners, strings, preferences
   games/
     shared/            # game contract, fixed-step loop, input, canvas, sound, math helpers
-    snake/             # logic.ts (pure rules + tests) and index.ts (rendering, input, lifecycle)
+    snake/             # logic.ts (pure rules + tests), index.ts (rendering, input, lifecycle), meta.tsx (registry entry)
     brick-breaker/
     pong/
-  registry/            # game catalogue: metadata, previews, lazy loaders
+  registry/            # game catalogue: collects each game's meta.tsx; kit.tsx has the shared types and helpers
   storage/             # safe localStorage wrapper, scores, recent games, preferences
   pwa/                 # service-worker registration, install prompt, online status
 public/
@@ -25,7 +25,7 @@ public/
 | Layer | Responsibility |
 | --- | --- |
 | App shell (`src/app`) | Hash routing, home, settings, about, install/update UI. |
-| Game registry (`src/registry`) | Metadata and `load()` for each game; adding a game is one entry. |
+| Game registry (`src/registry`) | Collects each game's `meta.tsx` (metadata, preview, `load()`) in home-screen order; adding a game is one import. |
 | Game contract (`src/games/shared/contract.ts`) | Lifecycle + normalised input shared by all games. |
 | Game implementation (`src/games/<id>`) | Rules, collisions, scoring, rendering for one game. |
 | Persistence (`src/storage`) | Best scores (one per game and difficulty / board size), preferences, recent games, streaks; falls back to memory if storage is blocked. |

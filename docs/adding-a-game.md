@@ -1,6 +1,7 @@
 # Adding a game
 
-A game is a folder under `src/games/<id>/` plus one entry in `src/registry/index.tsx`.
+A game is a folder under `src/games/<id>/` (rules, rendering and its `meta.tsx`) plus one line in
+`src/registry/index.tsx`.
 
 ## 1. Write the rules as pure logic
 
@@ -25,7 +26,7 @@ import { createLoop } from '../shared/loop';
 import { clear, palette, prepareContext } from '../shared/canvas';
 import { createMyState, stepMy } from './logic';
 
-const W = 480; // logical size — must match the registry entry
+const W = 480; // logical size — must match width/height in meta.tsx
 const H = 640;
 
 export default function createMyGame(ctx: GameContext): Game {
@@ -92,10 +93,12 @@ export default function createMyGame(ctx: GameContext): Game {
 
 ## 3. Register it
 
-Add an entry to `games` in `src/registry/index.tsx`:
+Describe the game in `src/games/my-game/meta.tsx`:
 
 ```tsx
-{
+import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
+
+const meta: GameMeta = {
   id: 'my-game',                  // url + storage key; lowercase and dashes
   title: 'My Game',
   description: 'One short sentence.',
@@ -107,8 +110,18 @@ Add an entry to `games` in `src/registry/index.tsx`:
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
   preview: svg(<>…</>),           // small original SVG on a 120×80 viewBox
-  load: () => import('../games/my-game'),
-},
+  load: () => import('./index'),  // keeps the game in its own lazily loaded chunk
+};
+
+export default meta;
+```
+
+Then import it in `src/registry/index.tsx` and add it to `games` where it should appear on the home screen:
+
+```ts
+import myGame from '../games/my-game/meta';
+// …
+export const games: GameMeta[] = [snake, /* … */ myGame];
 ```
 
 Each variant keeps its own best score. The default choice uses the plain game id, so adding variants to an

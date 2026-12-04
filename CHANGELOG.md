@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.29.1] — 2026-12-05
+
+### Changed
+
+- Each game's registry entry (title, controls, preview and so on) now lives in its own folder as
+  `src/games/<id>/meta.tsx`, with shared types and helpers in `src/registry/kit.tsx`. Adding a game is a new
+  folder plus one import, instead of editing a 950-line file. No change for players.
+- Fresh screenshots, demo GIF and link previews with all twenty-eight games.
+
+### Fixed
+
+- CI keeps the Lighthouse reports again (mobile and desktop): they were written to a hidden folder, which the
+  upload step skips, and the desktop run wiped the mobile reports.
+
 ## [0.29.0] — 2026-12-04
 
 ### Added

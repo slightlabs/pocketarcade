@@ -1,0 +1,87 @@
+import type { ReactNode } from 'react';
+import type { GameModule } from '../games/shared/contract';
+
+/**
+ * Types and small helpers for game metadata. Each game's `meta.tsx` builds
+ * its registry entry from these; `index.tsx` collects them.
+ */
+
+export interface GameMeta {
+  /** URL-safe id, also used as the storage key for scores. */
+  id: string;
+  title: string;
+  description: string;
+  /** Logical playfield size; the canvas keeps this aspect ratio. */
+  width: number;
+  height: number;
+  controls: { touch: string; keyboard: string };
+  input: {
+    /** Translate swipes on the canvas into directions. */
+    swipe?: boolean;
+    /** Send pointer positions (paddle games). */
+    track?: boolean;
+    /** Show an on-screen d-pad on touch devices. */
+    dpad?: boolean;
+    /** Fire the primary action on touch-down (timing games). */
+    tapOnDown?: boolean;
+    /** Only accept touches on the board itself (grid puzzles). */
+    precise?: boolean;
+    /**
+     * Touch buttons you hold: `move` adds ◀ ▶ on the left (left/right directions);
+     * `action` labels a big button on the right that sends direction 'up'.
+     */
+    pad?: { move?: boolean; action?: string };
+    /** Don't treat a tap on the board as the primary action (drag-to-steer games). */
+    noTap?: boolean;
+  };
+  /**
+   * Optional player choice shown on the start screen (difficulty or board
+   * size). Each choice keeps its own best score; the default choice uses the
+   * plain game id so scores from before variants existed carry over.
+   */
+  variants?: Variants;
+  /** Home-screen group. */
+  category: Category;
+  /** Offers a daily puzzle (same for everyone each day) at #/daily/<id>. */
+  daily?: boolean;
+  /** Unit used in score text, e.g. "points". */
+  scoreLabel: string;
+  preview: ReactNode;
+  /** Lazy-loaded so each game is its own chunk. */
+  load: () => Promise<GameModule>;
+}
+
+export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
+
+export interface VariantChoice {
+  id: string;
+  label: string;
+  /** One short line explaining the choice. */
+  hint: string;
+}
+
+export interface Variants {
+  /** Legend for the picker, e.g. "Difficulty". */
+  label: string;
+  choices: VariantChoice[];
+  default: string;
+}
+
+export const difficulty = (easy: string, normal: string, hard: string): Variants => ({
+  label: 'Difficulty',
+  default: 'normal',
+  choices: [
+    { id: 'easy', label: 'Easy', hint: easy },
+    { id: 'normal', label: 'Normal', hint: normal },
+    { id: 'hard', label: 'Hard', hint: hard },
+  ],
+});
+
+export const C = { bg: '#0b1530', cyan: '#2dd4bf', teal: '#14b8a6', amber: '#fbbf24', red: '#f87171', text: '#e6edf7', panel: '#16264d' };
+
+export const svg = (children: ReactNode) => (
+  <svg viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+    <rect width="120" height="80" fill={C.bg} />
+    {children}
+  </svg>
+);

@@ -1,16 +1,25 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 
-/** Every game id in the registry, read from the source so a new game is tested automatically. */
-export const GAME_IDS: string[] = [
-  ...readFileSync(new URL('../../src/registry/index.tsx', import.meta.url), 'utf8').matchAll(/^ {4}id: '([a-z0-9-]+)',$/gm),
-].map((m) => m[1]!);
+/** Each game's registry entry, read from `src/games/<id>/meta.tsx` so a new game is tested automatically. */
+const GAMES_DIR = new URL('../../src/games/', import.meta.url);
+const METAS: { id: string; src: string }[] = readdirSync(GAMES_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && readdirSync(new URL(`${d.name}/`, GAMES_DIR)).includes('meta.tsx'))
+  .map((d) => {
+    const src = readFileSync(new URL(`${d.name}/meta.tsx`, GAMES_DIR), 'utf8');
+    return { id: /^ {2}id: '([a-z0-9-]+)',$/m.exec(src)?.[1] ?? '', src };
+  });
 
-/** Daily-puzzle games (registry entries with `daily: true`). */
-export const DAILY_IDS: string[] = (() => {
-  const src = readFileSync(new URL('../../src/registry/index.tsx', import.meta.url), 'utf8');
-  return GAME_IDS.filter((id) => new RegExp(`id: '${id}',\\n(?: {4}\\w+: [^\\n]+\\n)*? {4}daily: true`).test(src));
-})();
+// Fail loudly rather than silently testing nothing if the layout changes again.
+if (METAS.length < 20 || METAS.some((m) => !m.id)) {
+  throw new Error(`Expected a meta.tsx with an id in every game folder; found ${METAS.length}.`);
+}
+
+/** Every game id in the registry. */
+export const GAME_IDS: string[] = METAS.map((m) => m.id);
+
+/** Daily-puzzle games (entries with `daily: true`). */
+export const DAILY_IDS: string[] = METAS.filter((m) => /^ {2}daily: true,$/m.test(m.src)).map((m) => m.id);
 
 /** Collect page errors and console errors; call the returned check at the end of a test. */
 export function watchErrors(page: Page): () => void {

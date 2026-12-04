@@ -551,6 +551,79 @@ const shots = {};
   }
   await page.waitForTimeout(500);
   shots['drift-garden'] = await page.locator('canvas').screenshot();
+
+  // Brain & maths games tap buttons drawn on the canvas, in logical coordinates.
+  const tapLogical = async (lx, ly, lw, lh) => {
+    const b = await page.locator('canvas').boundingBox();
+    await page.touchscreen.tap(b.x + (lx / lw) * b.width, b.y + (ly / lh) * b.height);
+    await page.waitForTimeout(90);
+  };
+
+  // Number Forge: the first step of the recipe forged, the second one half-picked.
+  await openGame(page, 'number-forge');
+  await press(page, 'Space');
+  {
+    const OPS = ['+', '−', '×', '÷'];
+    const forge = () => page.evaluate(() => window.__forge().round);
+    const tile = (i) => [30 + (i % 3) * 118 + 52, 206 + Math.floor(i / 3) * 86 + 36];
+    const { puzzle } = await forge();
+    const [s0, s1] = puzzle.solution;
+    let tiles = (await forge()).tiles;
+    const i = tiles.indexOf(s0.a);
+    await tapLogical(...tile(i), 400, 640);
+    await tapLogical(68 + OPS.indexOf(s0.op) * 88, 422, 400, 640);
+    await tapLogical(...tile(tiles.findIndex((v, n) => v === s0.b && n !== i)), 400, 640);
+    if (s1) {
+      tiles = (await forge()).tiles;
+      await tapLogical(...tile(tiles.indexOf(s1.a)), 400, 640);
+      await tapLogical(68 + OPS.indexOf(s1.op) * 88, 422, 400, 640);
+    }
+  }
+  await page.waitForTimeout(400);
+  shots['number-forge'] = await page.locator('canvas').screenshot();
+
+  // Pattern Sense: answer until a shape grid comes up.
+  await openGame(page, 'pattern-sense');
+  await press(page, 'Space');
+  for (let k = 0; k < 15; k++) {
+    const { q } = await page.evaluate(() => window.__pattern());
+    if (q.kind === 'grid' && k >= 2) break;
+    await press(page, String(q.answer + 1));
+    await page.waitForTimeout(200);
+    await press(page, 'Space');
+    await page.waitForTimeout(200);
+  }
+  await page.waitForTimeout(300);
+  shots['pattern-sense'] = await page.locator('canvas').screenshot();
+
+  // Quick Sums: a streak going, mixed mode.
+  await openGame(page, 'quick-sums');
+  await press(page, 'Space');
+  for (let k = 0; k < 7; k++) {
+    const { q } = await page.evaluate(() => window.__sums());
+    for (const ch of String(q.answer)) await press(page, ch);
+    await page.waitForTimeout(300);
+  }
+  shots['quick-sums'] = await page.locator('canvas').screenshot();
+
+  // Balance Bench: every weight but the last worked out.
+  await openGame(page, 'balance-bench');
+  await press(page, 'Space');
+  {
+    const { puzzle } = await page.evaluate(() => window.__balance());
+    for (const w of puzzle.weights.slice(0, -1)) await press(page, String(w));
+  }
+  await page.waitForTimeout(300);
+  shots['balance-bench'] = await page.locator('canvas').screenshot();
+
+  // Fuse Cube: a few dozen moves in.
+  await openGame(page, 'fuse-cube');
+  await press(page, 'Space');
+  for (let i = 0; i < 36; i++) {
+    await press(page, ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'q', 'ArrowDown', 'e'][i % 6]);
+    await page.waitForTimeout(i < 32 ? 40 : 260);
+  }
+  shots['fuse-cube'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -562,10 +635,11 @@ const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front']
 const gridOrder = [
   'solitaire', 'mahjong', 'lumen-ward', 'ember-front',
   'block-fit', 'sudoku', 'bloom', 'market-day',
-  'three-lanes', 'drift-garden', 'bubble-pop', 'word-search', 'mines',
-  'lumo-leap', 'neon-rally', 'glow-chain', 'glowtail',
-  'orbit-hop', 'prism', 'tile-fuse', 'brick-breaker',
-  'snake', 'pong',
+  'three-lanes', 'drift-garden', 'number-forge', 'pattern-sense',
+  'quick-sums', 'balance-bench', 'bubble-pop', 'word-search',
+  'mines', 'lumo-leap', 'neon-rally', 'glow-chain',
+  'glowtail', 'orbit-hop', 'prism', 'tile-fuse',
+  'fuse-cube', 'brick-breaker', 'snake', 'pong',
 ];
 const titles = {
   mahjong: 'Mahjong',
@@ -591,6 +665,11 @@ const titles = {
   'market-day': 'Market Day',
   'three-lanes': 'Three Lanes',
   'drift-garden': 'Drift Garden',
+  'number-forge': 'Number Forge',
+  'pattern-sense': 'Pattern Sense',
+  'quick-sums': 'Quick Sums',
+  'balance-bench': 'Balance Bench',
+  'fuse-cube': 'Fuse Cube',
 };
 
 // ---------------------------------------------------------------- 2. preview images
