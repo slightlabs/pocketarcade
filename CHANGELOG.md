@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.15.0] — 2026-12-04
+
+### Added
+
+- **Bubble Pop**, an original bubble shooter. Drag to aim (a dotted guide shows the bounce), let go to fire. Match
+  three or more to pop them; bubbles cut loose fall for double points. Every few shots that pop nothing, the ceiling
+  drops a row; clear the board for a bonus and a fresh board. Tap your bubble to swap it with the next one. Each colour
+  has a symbol too. Easy / Normal / Hard: 4, 5 or 6 colours and how fast the ceiling comes down.
+
 ## [0.14.0] — 2026-12-04
 
 ### Added
