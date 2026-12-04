@@ -228,11 +228,19 @@ export default function createPrism(ctx: GameContext): Game {
         g.stroke();
         g.setLineDash([]);
         if (got && !ok) {
-          // Show what is arriving now, so players can reason about mixes.
+          // Show what is arriving now as both colour and letter, so players with CVD can reason about mixes.
+          const bx = cx + s * 0.24;
+          const by = cy - s * 0.24;
+          const br = Math.max(7, s * 0.14);
           g.fillStyle = LIGHT[got]!;
           g.beginPath();
-          g.arc(cx + s * 0.24, cy - s * 0.24, s * 0.08, 0, Math.PI * 2);
+          g.arc(bx, by, br, 0, Math.PI * 2);
           g.fill();
+          g.fillStyle = '#070e22';
+          g.font = `700 ${Math.max(9, Math.round(s * 0.18))}px ui-monospace, Menlo, Consolas, monospace`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(COLOR_LETTER[got] ?? '?', bx, by + 0.5);
         }
         g.fillStyle = ok ? '#070e22' : col;
         if (ok) {
