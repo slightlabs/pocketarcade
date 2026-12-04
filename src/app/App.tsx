@@ -6,6 +6,7 @@ import { GamePage } from './GamePage';
 import { Header } from './Header';
 import { Home } from './Home';
 import { Settings } from './Settings';
+import { DailyCalendar } from './DailyCalendar';
 import { useRoute } from './router';
 import { getGame } from '../registry';
 import { t } from './strings';
@@ -18,7 +19,9 @@ export function App() {
     const title =
       route.name === 'play'
         ? getGame(route.gameId)?.title
-        : route.name === 'settings'
+        : route.name === 'calendar'
+          ? t.calendarTitle
+          : route.name === 'settings'
           ? t.settings
           : route.name === 'about'
             ? t.about
@@ -47,8 +50,14 @@ export function App() {
       {!playing && <Banners />}
       {route.name === 'home' && <Home />}
       {route.name === 'play' && (
-        <GamePage key={`${route.gameId}${route.daily ? ':daily' : ''}`} gameId={route.gameId} daily={!!route.daily} />
+        <GamePage
+          key={`${route.gameId}${route.daily ? `:daily:${route.day ?? ''}` : ''}`}
+          gameId={route.gameId}
+          daily={!!route.daily}
+          day={route.day}
+        />
       )}
+      {route.name === 'calendar' && <DailyCalendar />}
       {route.name === 'settings' && <Settings />}
       {route.name === 'about' && <About section={route.section} />}
       {!playing && <Footer />}

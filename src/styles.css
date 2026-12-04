@@ -1025,3 +1025,133 @@ html.reduce-motion .game-card:hover {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+
+/* ---------- Daily calendar ---------- */
+.daily-count {
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 0.25rem;
+}
+.daily-count.all {
+  color: var(--cyan-strong);
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 28rem;
+  margin: 1rem 0 0.5rem;
+}
+.cal-head h2 {
+  margin: 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  max-width: 28rem;
+}
+.cal-weekday {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 3.1rem;
+  padding: 0.25rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cal-day:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.cal-day.today {
+  border-color: var(--amber);
+}
+.cal-day.all {
+  background: rgba(45, 212, 191, 0.18);
+}
+.cal-day.on {
+  background: var(--cyan);
+  color: var(--on-accent);
+  border-color: var(--cyan);
+}
+.cal-day:focus-visible {
+  box-shadow: var(--focus);
+  outline: none;
+}
+.cal-dots {
+  display: flex;
+  gap: 2px;
+}
+.cal-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(159, 176, 208, 0.35);
+}
+.cal-dots i.done {
+  background: var(--cyan-strong);
+}
+.cal-day.on .cal-dots i {
+  background: rgba(6, 42, 38, 0.3);
+}
+.cal-day.on .cal-dots i.done {
+  background: var(--on-accent);
+}
+.cal-day-panel {
+  margin-top: 1.5rem;
+  max-width: 28rem;
+}
+.cal-games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.cal-game {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.cal-game.done {
+  border-color: rgba(45, 212, 191, 0.5);
+}
+.cal-game:focus-visible {
+  box-shadow: var(--focus);
+  outline: none;
+}
+.cal-game-preview {
+  display: block;
+  aspect-ratio: 120 / 84;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cal-game-preview svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cal-game-title {
+  font-weight: 700;
+}

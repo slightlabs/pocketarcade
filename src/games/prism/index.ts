@@ -1,7 +1,7 @@
 import type { Game, GameContext, InputAction } from '../shared/contract';
 import { createLoop } from '../shared/loop';
 import { palette, prepareContext, roundRectPath } from '../shared/canvas';
-import { dailyLabel, dailySeed } from '../shared/daily';
+import { dailyLabel, dailySeed, parseDay } from '../shared/daily';
 import { clamp, createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import {
@@ -34,7 +34,8 @@ const LIGHT: Record<number, string> = {
 };
 
 export default function createPrism(ctx: GameContext): Game {
-  const today = new Date();
+  // Today's puzzles, or a past day's when opened from the daily calendar.
+  const today = (ctx.daily && parseDay(ctx.daily)) || new Date();
   const seed = dailySeed(today);
   const label = dailyLabel(today);
 

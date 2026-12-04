@@ -3,6 +3,7 @@ import { CATEGORIES, dailyKey, featuredGame, games, getGame, scoreKey, variantFo
 import { getBestScore } from '../storage/scores';
 import { getRecentGames } from '../storage/recent';
 import { dayKey, getStreak, playedToday } from '../storage/streaks';
+import { dailyGames, isDailyDone } from './dailyStatus';
 import { GameCard } from './GameCard';
 import { href } from './router';
 import { t } from './strings';
@@ -13,18 +14,24 @@ type Filter = 'all' | Category;
 /** Today's puzzles: games with a daily mode, plus Prism, whose puzzle is always the day's. */
 function DailyPuzzles() {
   const today = dayKey(new Date());
-  const entries = [
-    ...games.filter((g) => g.daily).map((g) => ({ game: g, link: href.daily(g.id), best: getBestScore(dailyKey(g.id, today)), done: playedToday(`daily:${g.id}`) })),
-    ...games
-      .filter((g) => g.id === 'prism')
-      .map((g) => ({ game: g, link: href.play(g.id), best: 0, done: playedToday(`game:${g.id}`) })),
-  ];
+  const entries = dailyGames().map((g) => ({
+    game: g,
+    link: href.daily(g.id),
+    best: getBestScore(dailyKey(g.id, today)),
+    done: isDailyDone(today, g.id),
+  }));
+  const doneCount = entries.filter((e) => e.done).length;
   const streak = getStreak('daily');
   return (
     <section aria-labelledby="daily-h" className="daily">
       <div className="section-head">
-        <h2 id="daily-h">{t.dailyHeading}</h2>
-        {streak.count > 0 && <span className="muted small">{t.dailyStreak(streak.count)}</span>}
+        <h2 id="daily-h">
+          {t.dailyHeading} <span className={`daily-count small${doneCount === entries.length ? ' all' : ''}`}>{t.doneCount(doneCount, entries.length)}</span>
+        </h2>
+        <span className="small">
+          {streak.count > 0 && <span className="muted">{t.dailyStreak(streak.count)} · </span>}
+          <a href={href.calendar()}>{t.calendarLink} ›</a>
+        </span>
       </div>
       <ul className="daily-list">
         {entries.map(({ game, link, best, done }) => (

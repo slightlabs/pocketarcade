@@ -116,7 +116,7 @@ existing game keeps players' old records. For a non-difficulty choice, pass your
 (Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
 
 With `daily: true`, the game appears under *Today's puzzles* on the home screen and opens at `#/daily/<id>`. There
-`ctx.daily` is today's date (`YYYY-MM-DD`) and `ctx.variant()` is the default level: build the puzzle from
+`ctx.daily` is the puzzle's date (`YYYY-MM-DD`; today, or a past day picked in the calendar at `#/daily`) and `ctx.variant()` is the default level: build the puzzle from
 `dailyRng(ctx.daily, '<id>')` (in `src/games/shared/daily.ts`) instead of your usual random generator, in both setup and
 `reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 

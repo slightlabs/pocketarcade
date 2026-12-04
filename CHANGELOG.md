@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.19.0] — 2026-12-04
+
+### Added
+
+- **Daily calendar** (`#/daily`): a month view where every day shows which daily puzzles you finished. Tap any past day
+  to play that day's Sudoku, Mahjong, Word Search or Prism, the same puzzles everyone got that day. Scores are kept per
+  day; only today's puzzles count towards the daily streak.
+- The home screen shows today's progress ("1 of 4 done") with a link to the calendar.
+- Prism joins the daily puzzles properly, including past days.
+
+No new permissions, no server: everything is generated and stored on your device.
+
 ## [0.18.0] — 2026-12-04
 
 ### Added

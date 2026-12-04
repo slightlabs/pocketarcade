@@ -6,8 +6,8 @@ export function gameUrl(gameId: string): string {
 }
 
 /** Link to today's daily puzzle for a game. */
-export function dailyUrl(gameId: string): string {
-  return `${location.origin}${location.pathname}#/daily/${encodeURIComponent(gameId)}`;
+export function dailyUrl(gameId: string, day?: string): string {
+  return `${location.origin}${location.pathname}#/daily/${encodeURIComponent(gameId)}${day ? `/${day}` : ''}`;
 }
 
 /**

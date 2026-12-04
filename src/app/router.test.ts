@@ -11,7 +11,9 @@ describe('router', () => {
     expect(parseHash('#/about/install')).toEqual({ name: 'about', section: 'install' });
     expect(parseHash('#/unknown')).toEqual({ name: 'home' });
     expect(parseHash('#/daily/sudoku')).toEqual({ name: 'play', gameId: 'sudoku', daily: true });
-    expect(parseHash('#/daily')).toEqual({ name: 'home' });
+    expect(parseHash('#/daily')).toEqual({ name: 'calendar' });
+    expect(parseHash('#/daily/sudoku/2026-12-01')).toEqual({ name: 'play', gameId: 'sudoku', daily: true, day: '2026-12-01' });
+    expect(parseHash(href.daily('mahjong', '2026-11-30'))).toEqual({ name: 'play', gameId: 'mahjong', daily: true, day: '2026-11-30' });
   });
 
   it('round-trips links', () => {

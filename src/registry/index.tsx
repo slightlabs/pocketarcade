@@ -243,6 +243,7 @@ export const games: GameMeta[] = [
   {
     id: 'prism',
     category: 'puzzle',
+    daily: true,
     title: 'Prism',
     description: 'Daily light puzzle: flip mirrors, mix beams, light every target.',
     width: 480,

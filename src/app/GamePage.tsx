@@ -6,6 +6,8 @@ import { dailyKey, getGame, scoreKey, variantFor, variantLabel, type GameMeta } 
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { dayKey, recordDay } from '../storage/streaks';
+import { markDailyDone } from '../storage/daily';
+import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { useFullscreen, useWakeLock } from './device';
 import { usePreferences } from './preferences';
@@ -14,7 +16,7 @@ import { t } from './strings';
 
 type Status = 'loading' | 'error' | 'ready' | 'running' | 'paused' | 'over';
 
-export function GamePage({ gameId, daily = false }: { gameId: string; daily?: boolean }) {
+export function GamePage({ gameId, daily = false, day }: { gameId: string; daily?: boolean; day?: string }) {
   const meta = getGame(gameId);
   if (!meta || (daily && !meta.daily)) {
     return (
@@ -27,7 +29,10 @@ export function GamePage({ gameId, daily = false }: { gameId: string; daily?: bo
     );
   }
   // The day is fixed when the page opens, so a puzzle doesn't change at midnight mid-game.
-  return <GameHost meta={meta} day={daily ? dayKey(new Date()) : null} />;
+  // Past days come from the calendar; anything invalid or in the future means today.
+  const today = dayKey(new Date());
+  const chosen = day && parseDay(day) && day >= FIRST_DAY && day <= today ? day : today;
+  return <GameHost meta={meta} day={daily ? chosen : null} />;
 }
 
 const isInteractive = (el: EventTarget | null) =>
@@ -166,7 +171,10 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
           daily: day ?? undefined,
           onGameOver(finalScore) {
             recordDay('play');
-            if (day) {
+            // Games that are always the day's puzzle (Prism) count from their normal page too.
+            const playedDay = day ?? (meta.daily && !meta.variants ? dayKey(new Date()) : null);
+            if (playedDay) markDailyDone(playedDay, meta.id);
+            if (playedDay === dayKey(new Date())) {
               recordDay('daily');
               recordDay(`daily:${meta.id}`);
             }
@@ -309,7 +317,9 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
     </button>
   );
 
-  const level = day ? t.today : variantLabel(meta, variant);
+  const isToday = day === dayKey(new Date());
+  const dayName = day ? dailyLabel(parseDay(day) ?? new Date()) : '';
+  const level = day ? (isToday ? t.today : dayName) : variantLabel(meta, variant);
   /** A button you hold: sends the press on touch-down and the release on lift. */
   const holdProps = (press: InputAction, release: InputAction) => ({
     onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -331,11 +341,11 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
   const padOn = !!meta.input.pad && prefs.showDpad;
 
   const baseShare = day
-    ? t.shareDaily(score, meta.title, day)
+    ? (shareText ?? t.shareDaily(score, meta.title, day))
     : (shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title));
   const picker = day ? (
     <p className="daily-note">
-      <span className="eyebrow">{t.dailyPuzzle}</span> {t.dailyNote}
+      <span className="eyebrow">{t.dailyPuzzle}</span> {isToday ? t.dailyNote : t.pastDailyNote(dayName)}
     </p>
   ) : meta.variants && (
     <fieldset className="variant-picker">
@@ -365,7 +375,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
       await shareResult({
         title: `${meta.title} · PocketArcade`,
         text: fullShareText,
-        url: day ? dailyUrl(meta.id) : gameUrl(meta.id),
+        url: day ? dailyUrl(meta.id, day) : gameUrl(meta.id),
       }),
     );
   };

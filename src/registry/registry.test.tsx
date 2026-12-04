@@ -50,7 +50,7 @@ describe('game registry', () => {
     const ids = new Set(CATEGORIES.map((c) => c.id));
     expect(games.every((g) => ids.has(g.category))).toBe(true);
     for (const c of CATEGORIES) expect(games.some((g) => g.category === c.id)).toBe(true);
-    expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['mahjong', 'sudoku', 'word-search']);
+    expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['mahjong', 'prism', 'sudoku', 'word-search']);
     expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
   });
 });
