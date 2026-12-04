@@ -48,8 +48,12 @@ jobs:
         with:
           name: dist
           path: dist
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      # GitHub's runners come with Google Chrome; use it rather than spending minutes
+      # installing Playwright's Chromium and its system packages.
+      - name: Find Chrome
+        run: |
+          if command -v google-chrome >/dev/null; then echo "PW_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else npx playwright install --with-deps chromium; fi
       - run: npm run e2e
       - name: Upload report
         if: failure()

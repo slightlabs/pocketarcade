@@ -27,8 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      # GitHub's runners come with Google Chrome; use it rather than spending minutes
+      # installing Playwright's Chromium and its system packages.
+      - name: Find Chrome
+        run: |
+          if command -v google-chrome >/dev/null; then echo "PW_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else npx playwright install --with-deps chromium; fi
       - name: Wait for the new version to be served
         if: github.event_name == 'workflow_run'
         run: sleep 60

@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.22.0] — 2026-12-04
+
+### Added
+
+- **Bloom**, a territory game against the computer. Each round you plant a seed, the computer plants one, then
+  the garden grows: empty soil blooms into a colour when three or more neighbours share it, and a flower changes
+  sides when rivals outnumber its friends by two. Fill the garden with more of your colour to win. Tap a cell to
+  preview what it would grow before you commit. Three computer levels, the hardest looking a round ahead.
+
+### Changed
+
+- Browser tests in CI use the Chrome that GitHub's runners already have, instead of spending about six minutes
+  installing Playwright's Chromium.
+
 ## [0.21.0] — 2026-12-04
 
 ### Added
