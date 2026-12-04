@@ -102,7 +102,7 @@ Add an entry to `games` in `src/registry/index.tsx`:
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
   input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }, { pad: true }
-  category: 'puzzle',             // home-screen group: 'cards', 'puzzle', 'strategy' or 'arcade'
+  category: 'puzzle',             // home-screen group: 'cards', 'puzzle', 'brain', 'strategy' or 'arcade'
   daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
@@ -120,7 +120,7 @@ With `daily: true`, the game appears under *Today's puzzles* on the home screen 
 `dailyRng(ctx.daily, '<id>')` (in `src/games/shared/daily.ts`) instead of your usual random generator, in both setup and
 `reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 
-Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0). Sudoku uses them.
+Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0, with `erase: true` for Backspace and Delete). Sudoku uses them; Quick Sums uses `erase` to tell 0 from Backspace.
 Q and E arrive as `{ type: 'key', key: 'q' | 'e' }` (presses only); Fuse Cube uses them for its two extra directions.
 
 `input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big

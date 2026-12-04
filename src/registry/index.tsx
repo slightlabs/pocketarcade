@@ -46,11 +46,12 @@ export interface GameMeta {
   load: () => Promise<GameModule>;
 }
 
-export type Category = 'cards' | 'puzzle' | 'strategy' | 'arcade';
+export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
 
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'cards', label: 'Cards & tiles' },
   { id: 'puzzle', label: 'Puzzles' },
+  { id: 'brain', label: 'Brain & maths' },
   { id: 'strategy', label: 'Strategy' },
   { id: 'arcade', label: 'Arcade' },
 ];
@@ -810,6 +811,130 @@ export const games: GameMeta[] = [
       </>,
     ),
     load: () => import('../games/drift-garden'),
+  },
+  {
+    id: 'number-forge',
+    category: 'brain',
+    daily: true,
+    title: 'Number Forge',
+    description: 'Combine six numbers with + − × ÷ to hit the target. Five rounds, or a daily set.',
+    width: 400,
+    height: 640,
+    controls: { touch: 'Tap a number, an operation, then another number', keyboard: '1–6 pick numbers · arrows and Space for everything else · 0 undoes' },
+    input: { track: true, noTap: true },
+    variants: difficulty('Small numbers, targets up to 60', 'Targets 101–500 with big numbers', 'Targets up to 999, one big number'),
+    scoreLabel: 'points',
+    preview: svg(
+      <>
+        <rect x="30" y="6" width="60" height="22" rx="5" fill={C.panel} />
+        <text x="60" y="22" textAnchor="middle" fontSize="15" fontWeight="800" fill={C.amber} fontFamily="monospace">347</text>
+        {[25, 7, 3, 8, 50, 2].map((n, i) => (
+          <g key={i}>
+            <rect x={22 + (i % 3) * 27} y={34 + Math.floor(i / 3) * 21} width="23" height="17" rx="3" fill={i === 1 ? '#134e4a' : C.panel} stroke={i === 1 ? C.cyan : 'none'} />
+            <text x={33.5 + (i % 3) * 27} y={46.5 + Math.floor(i / 3) * 21} textAnchor="middle" fontSize="10" fontWeight="700" fill={C.text} fontFamily="monospace">{n}</text>
+          </g>
+        ))}
+      </>,
+    ),
+    load: () => import('../games/number-forge'),
+  },
+  {
+    id: 'pattern-sense',
+    category: 'brain',
+    title: 'Pattern Sense',
+    description: 'IQ-style puzzles: find the next number or the missing piece. Learn the rule after each answer.',
+    width: 400,
+    height: 640,
+    controls: { touch: 'Tap one of the four answers', keyboard: '1–4 answer · arrows and Space also work' },
+    input: { track: true, noTap: true },
+    variants: difficulty('Starts with simple steps', 'Starts at level 2', 'Starts at level 4: primes, woven sequences'),
+    scoreLabel: 'points',
+    preview: svg(
+      <>
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2].map((c) => (
+            <rect key={`${r}${c}`} x={33 + c * 19} y={8 + r * 22} width="17" height="20" rx="3" fill={r === 2 && c === 2 ? '#101c3a' : C.panel} stroke={r === 2 && c === 2 ? C.amber : 'none'} strokeDasharray="2 2" />
+          )),
+        )}
+        <circle cx="41.5" cy="18" r="5" fill={C.cyan} />
+        <path d="M60.5 13l5 9h-10z" fill={C.amber} />
+        <rect x="75" y="14" width="8" height="8" fill="#a78bfa" />
+        <path d="M41.5 35l5 9h-10z" fill="none" stroke={C.amber} strokeWidth="1.5" />
+        <rect x="56.5" y="36" width="8" height="8" fill="none" stroke="#a78bfa" strokeWidth="1.5" />
+        <circle cx="79" cy="40" r="5" fill="none" stroke={C.cyan} strokeWidth="1.5" />
+        <rect x="37.5" y="58" width="8" height="8" fill={C.panel} stroke="#a78bfa" strokeWidth="1.5" strokeDasharray="1.5 1.5" />
+        <circle cx="60.5" cy="62" r="5" fill={C.panel} stroke={C.cyan} strokeWidth="1.5" strokeDasharray="1.5 1.5" />
+        <text x="79" y="66" textAnchor="middle" fontSize="11" fontWeight="800" fill={C.amber} fontFamily="monospace">?</text>
+      </>,
+    ),
+    load: () => import('../games/pattern-sense'),
+  },
+  {
+    id: 'quick-sums',
+    category: 'brain',
+    title: 'Quick Sums',
+    description: 'Sixty seconds of mental maths: times tables, mixed sums or fractions. Keep the streak going.',
+    width: 400,
+    height: 640,
+    controls: { touch: 'Tap the number pad (answers check themselves) or one of four answers', keyboard: 'Type the answer · Backspace fixes a digit · 1–4 for fractions' },
+    input: { track: true, noTap: true },
+    variants: {
+      label: 'Practice',
+      default: 'mixed',
+      choices: [
+        { id: 'tables', label: 'Tables', hint: 'Times tables and their division facts' },
+        { id: 'mixed', label: 'Mixed', hint: '+ − × ÷, harder as you go' },
+        { id: 'fractions', label: 'Fractions', hint: 'Simplify, add and take parts of numbers' },
+      ],
+    },
+    scoreLabel: 'points',
+    preview: svg(
+      <>
+        <rect x="14" y="8" width="70" height="5" rx="2.5" fill={C.panel} />
+        <rect x="14" y="8" width="46" height="5" rx="2.5" fill={C.cyan} />
+        <text x="104" y="14" textAnchor="end" fontSize="8" fontWeight="700" fill={C.text} fontFamily="monospace">42s</text>
+        <text x="48" y="40" textAnchor="middle" fontSize="16" fontWeight="800" fill={C.text} fontFamily="monospace">7×8=</text>
+        <rect x="76" y="26" width="30" height="20" rx="4" fill="#101c3a" />
+        <text x="91" y="41" textAnchor="middle" fontSize="14" fontWeight="800" fill={C.amber} fontFamily="monospace">56</text>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x={24 + (i % 3) * 25} y={53 + Math.floor(i / 3) * 12} width="22" height="10" rx="2" fill={C.panel} />
+        ))}
+      </>,
+    ),
+    load: () => import('../games/quick-sums'),
+  },
+  {
+    id: 'balance-bench',
+    category: 'brain',
+    title: 'Balance Bench',
+    description: 'Algebra with pictures: read the balanced scales and work out what each shape weighs.',
+    width: 400,
+    height: 700,
+    controls: { touch: 'Tap a shape below the scales, tap its weight, then Check', keyboard: '← → pick a shape · 1–9 its weight · Space checks' },
+    input: { track: true, noTap: true },
+    variants: difficulty('Two or three shapes, a clear place to start', 'Three shapes; later, shapes on both sides', 'Up to four shapes; compare scales to crack them'),
+    scoreLabel: 'points',
+    preview: svg(
+      <>
+        {[22, 54].map((y) => (
+          <g key={y}>
+            <path d={`M60 ${y + 2}l7 14h-14z`} fill="#33415f" />
+            <rect x="16" y={y} width="88" height="3" rx="1.5" fill="#8a9bbd" />
+          </g>
+        ))}
+        <path d="M26 20l5-9 5 9z" fill={C.amber} />
+        <path d="M38 20l5-9 5 9z" fill={C.amber} />
+        <path d="M80 11h8l2 9h-12z" fill="#64748b" />
+        <text x="84" y="19" textAnchor="middle" fontSize="7" fontWeight="800" fill="#f8fafc" fontFamily="monospace">10</text>
+        <path d="M26 52l5-9 5 9z" fill={C.amber} />
+        <circle cx="43" cy="47.5" r="4.5" fill={C.cyan} />
+        <path d="M80 43h8l2 9h-12z" fill="#64748b" />
+        <text x="84" y="51" textAnchor="middle" fontSize="7" fontWeight="800" fill="#f8fafc" fontFamily="monospace">8</text>
+        <circle cx="52" cy="73" r="3.5" fill={C.cyan} />
+        <text x="66" y="76" textAnchor="middle" fontSize="8" fontWeight="800" fill={C.amber} fontFamily="monospace">=?</text>
+      </>,
+    ),
+    load: () => import('../games/balance-bench'),
   },
 ];
 

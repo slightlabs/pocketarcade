@@ -18,8 +18,11 @@ export type InputAction =
   | { type: 'primary' }
   /** Space released, or the on-screen Jump button let go (for variable-height jumps). */
   | { type: 'primaryUp' }
-  /** Number keys 1–9; 0, Backspace and Delete send 0 (clear). Key presses only. */
-  | { type: 'digit'; value: number }
+  /**
+   * Number keys 1–9; 0, Backspace and Delete send 0 (clear). Key presses only.
+   * `erase` is true for Backspace and Delete, for games where 0 is a real digit.
+   */
+  | { type: 'digit'; value: number; erase?: boolean }
   /** Q or E pressed (Fuse Cube's two extra directions). Key presses only. */
   | { type: 'key'; key: 'q' | 'e' };
 

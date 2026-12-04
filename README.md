@@ -17,6 +17,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Number Forge** — combine six numbers with + − × ÷ to hit the target; five rounds, or the daily set | Tap a number, an operation, then another number | 1–6 pick numbers, arrows + Space, 0 undoes |
+| **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
+| **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
+| **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
 | **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
@@ -57,8 +61,9 @@ you choose to.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse and Fuse Cube), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. More languages welcome (see CONTRIBUTING).
-- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
-- **Categories** — filter the home screen by Cards & tiles, Puzzles, Strategy or Arcade.
+- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
+- **Categories** — filter the home screen by Cards & tiles, Puzzles, Brain & maths, Strategy or Arcade.
+- **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, or how to solve the scales step by step.
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.
 

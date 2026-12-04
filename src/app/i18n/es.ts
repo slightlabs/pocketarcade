@@ -82,7 +82,7 @@ export const es: Strings = {
   pad: { move: 'Mover', directions: 'Cruceta', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
   homeIntro: 'Juegos clásicos gratis. Sin cuenta ni anuncios, y siguen funcionando sin conexión.',
   difficulty: { label: 'Dificultad', easy: 'Fácil', normal: 'Normal', hard: 'Difícil' },
-  categories: { cards: 'Cartas y fichas', puzzle: 'Puzles', strategy: 'Estrategia', arcade: 'Arcade' },
+  categories: { cards: 'Cartas y fichas', puzzle: 'Puzles', brain: 'Mente y números', strategy: 'Estrategia', arcade: 'Arcade' },
   set: {
     language: 'Idioma',
     languageHint: 'Menús y botones. El texto de los juegos está en inglés por ahora.',

@@ -23,7 +23,7 @@ export function keyToAction(key: string, pressed: boolean): InputAction | null {
   if (key === 'q' || key === 'Q' || key === 'e' || key === 'E') {
     return pressed ? { type: 'key', key: key.toLowerCase() as 'q' | 'e' } : null;
   }
-  if (key === 'Backspace' || key === 'Delete') return pressed ? { type: 'digit', value: 0 } : null;
+  if (key === 'Backspace' || key === 'Delete') return pressed ? { type: 'digit', value: 0, erase: true } : null;
   return null;
 }
 

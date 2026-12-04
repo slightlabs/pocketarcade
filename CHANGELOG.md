@@ -2,6 +2,26 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.29.0] — 2026-12-04
+
+### Added
+
+- **Brain & maths**, a new home-screen group of four educational games for everyone (Easy suits about 8 and up,
+  Hard challenges adults). Each one shows the working after an answer, so mistakes teach something.
+  - **Number Forge**: combine six numbers with + − × ÷ to hit a target, five rounds a run. Only whole numbers;
+    Undo and Restart are free. Missing the target shows one way to make it. Also a daily set, the same for
+    everyone, with a spoiler-free share.
+  - **Pattern Sense**: IQ-style questions, number sequences and 3×3 grids of shapes (shape, count and fill; colour
+    is never the clue). Levels rise every three right answers, three mistakes end the run, and every answer
+    explains the rule. Each grid is checked to have exactly one fitting answer.
+  - **Quick Sums**: sixty seconds of mental maths with a streak bonus. Times tables, mixed sums that get harder
+    as you go, or fractions drawn the way they're written in school. Answers check themselves: no Enter key.
+  - **Balance Bench**: algebra with pictures. Balanced scales hold mystery shapes; work out each one's weight.
+    Every puzzle has exactly one answer and can be solved step by step without guessing (Hard ones by comparing
+    scales, like subtracting equations), and the steps are shown afterwards.
+- Backspace and Delete now arrive with `erase: true`, so games can tell them apart from the 0 key.
+- A small shared canvas UI kit (`src/games/shared/ui.ts`): buttons, taps and arrow-key focus.
+
 ## [0.28.0] — 2026-12-04
 
 ### Added
