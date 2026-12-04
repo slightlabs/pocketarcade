@@ -194,10 +194,17 @@ export function tracePath(s: BubbleState, angle: number, maxLen = 900): { x: num
 }
 
 function nearestEmpty(s: BubbleState, x: number, y: number): [number, number] {
-  let best: [number, number] = [0, 0];
-  let bestD = Infinity;
   const rGuess = Math.round((y - ceilingY(s) - R) / ROW_H);
-  for (let r = Math.max(0, rGuess - 1); r <= rGuess + 1; r++) {
+  // Very rarely nothing nearby is free: then look at every row rather than overwrite a bubble.
+  return (
+    searchRows(s, x, y, Math.max(0, rGuess - 1), rGuess + 1) ?? searchRows(s, x, y, 0, s.grid.length) ?? [s.grid.length, 0]
+  );
+}
+
+function searchRows(s: BubbleState, x: number, y: number, from: number, to: number): [number, number] | null {
+  let best: [number, number] | null = null;
+  let bestD = Infinity;
+  for (let r = from; r <= to; r++) {
     for (let c = 0; c < rowLen(r); c++) {
       if (get(s, r, c)) continue;
       // Must hang from the ceiling or touch a bubble.

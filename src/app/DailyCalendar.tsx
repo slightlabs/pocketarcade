@@ -54,7 +54,7 @@ export function DailyCalendar() {
         </button>
       </div>
 
-      <div className="cal-grid" role="grid" aria-label={monthName}>
+      <div className="cal-grid" role="group" aria-label={monthName}>
         {WEEKDAYS.map((w) => (
           <span key={w} className="cal-weekday" aria-hidden="true">
             {w.slice(0, 2)}

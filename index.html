@@ -44,11 +44,20 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
+    <style>
+      /* The plain list below is for crawlers and no-JS browsers; hiding it when scripts run
+         stops the page jumping when the app replaces it. */
+      @media (scripting: enabled) {
+        .prerender {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root">
       <!-- Shown until the app loads (and to crawlers that don't run JavaScript). -->
-      <main style="max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #e6edf7; font-family: system-ui, sans-serif">
+      <main class="prerender" style="max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #e6edf7; font-family: system-ui, sans-serif">
         <h1>PocketArcade — Tiny games. Play anywhere.</h1>
         <p>
           A free, open-source arcade you can install on your phone or computer. Play instantly, no account needed, and

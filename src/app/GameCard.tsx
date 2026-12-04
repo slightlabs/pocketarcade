@@ -5,11 +5,16 @@ import { t } from './strings';
 export function GameCard({ game, best, featured = false }: { game: GameMeta; best: number; featured?: boolean }) {
   return (
     <article className={`game-card${featured ? ' featured' : ''}`}>
-      <a className="card-link" href={href.play(game.id)} aria-label={`${t.play} ${game.title}`}>
+      {/* The title is the link; its ::after covers the card so all of it is tappable. */}
+      <div className="card-link">
         <div className="preview">{game.preview}</div>
         <div className="card-body">
           {featured && <p className="eyebrow">{t.gameOfTheDay}</p>}
-          <h3>{game.title}</h3>
+          <h3>
+            <a className="card-title-link" href={href.play(game.id)}>
+              {game.title}
+            </a>
+          </h3>
           <p>{game.description}</p>
           <p className="controls-hint">
             <strong>{t.touch}:</strong> {game.controls.touch}
@@ -23,7 +28,7 @@ export function GameCard({ game, best, featured = false }: { game: GameMeta; bes
             </span>
           </div>
         </div>
-      </a>
+      </div>
     </article>
   );
 }

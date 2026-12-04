@@ -5,9 +5,16 @@ archives.
 
 ## Continuous deployment
 
-- `.github/workflows/ci.yml` — lint, type-check, test and build on every pull request and push to `main`.
-- `.github/workflows/deploy.yml` — on every push to `main`, builds with `BASE_PATH=/<repo>/` and deploys `dist/` to
-  GitHub Pages: https://slightlabs.github.io/pocketarcade/
+- `.github/workflows/ci.yml` — the quality gate, on every pull request and before every deploy:
+  - lint, type-check, unit tests, build, and a bundle-size budget (`scripts/check-size.mjs`);
+  - browser tests on a phone and a desktop (`tests/e2e/`): every game loads, starts, takes input and pauses; daily
+    puzzles are the same on every visit; the app and every game work offline; no serious accessibility problems (axe);
+  - Lighthouse on mobile and desktop, with minimum scores for performance, accessibility, best practices and SEO.
+- `.github/workflows/deploy.yml` — on every push to `main`, runs the CI gate, then builds with `BASE_PATH=/<repo>/`
+  and deploys `dist/` to GitHub Pages: https://slightlabs.github.io/pocketarcade/
+- `.github/workflows/live-check.yml` — after each deploy and every morning, runs the browser tests against the live
+  site and opens an issue if anything fails.
+- `.github/workflows/codeql.yml` — GitHub's security scan; `.github/dependabot.yml` — weekly dependency updates.
 
 One-time setup (already done for this repository): *Settings → Pages → Source: GitHub Actions*.
 

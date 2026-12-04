@@ -16,7 +16,7 @@ starting larger work.
 1. Fork and clone, then `npm install`.
 2. Create a branch: `git checkout -b feat/my-change`.
 3. Run `npm run dev` and make your change.
-4. Before pushing, run `npm run lint && npm run typecheck && npm test && npm run build`.
+4. Before pushing, run `npm run lint && npm run typecheck && npm test && npm run build && npm run size && npm run e2e`. CI runs the same checks plus Lighthouse on every pull request, and nothing deploys unless they pass.
 5. Open a pull request describing what changed and how you tested it (include the devices/browsers you tried).
 
 CI runs the same checks on every pull request.

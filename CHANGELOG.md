@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.20.0] — 2026-12-04
+
+### Added
+
+- **Automated quality checks** before every deploy: browser tests on phone and desktop for all 17 games, the daily
+  puzzles, offline play and accessibility; Lighthouse scores; a bundle-size budget. A daily check of the live site
+  opens an issue if anything breaks. CodeQL security scanning and Dependabot updates.
+
+### Fixed
+
+- The home page no longer jumps while loading (layout shift 0.14 → 0), and update banners float instead of pushing
+  the page down. Mobile Lighthouse performance is now 93–98; accessibility, best practices and SEO are 100.
+- Screen readers and voice control: game cards and daily cards are named by their visible titles, the calendar uses
+  the right roles, and the in-game Home button is called "Home".
+- Bubble Pop: a shot can no longer overwrite a bubble in a rare crowded case.
+
 ## [0.19.0] — 2026-12-04
 
 ### Added

@@ -386,8 +386,9 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
   return (
     <main id="main" className="game-page">
       <div className="hud" role="group" aria-label={`${meta.title} controls`}>
-        <a className="btn btn-ghost" href={href.home()} aria-label={t.backToHome}>
-          ← <span className="hide-narrow">{t.home}</span>
+        {/* The name matches the visible word, so voice control ("tap Home") works. */}
+        <a className="btn btn-ghost" href={href.home()} aria-label={t.home}>
+          <span aria-hidden="true">←</span> <span className="hide-narrow">{t.home}</span>
         </a>
         <h1 className="hud-title">{meta.title}</h1>
         <div className="hud-scores" aria-live="polite">

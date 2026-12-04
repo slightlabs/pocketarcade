@@ -544,7 +544,7 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   // stall the page, so verify the result and retry the segment if a hop missed.
   for (let attempt = 1; attempt <= 3; attempt++) {
     const segment = frames.length;
-    if (attempt === 1) await page.getByRole('region', { name: 'All games' }).getByRole('link', { name: 'Play Orbit Hop' }).click();
+    if (attempt === 1) await page.getByRole('region', { name: 'All games' }).getByRole('link', { name: 'Orbit Hop', exact: true }).click();
     else await page.goto(`${URL}#/play/orbit-hop`);
     await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
     await grab(700);

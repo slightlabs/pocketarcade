@@ -44,6 +44,8 @@ Then in Chrome DevTools → *Application* you can inspect the manifest and servi
 | `npm run typecheck` | TypeScript project check |
 | `npm run build` | Type-check and build to `dist/` (includes `sw.js`) |
 | `npm run preview` | Serve `dist/` locally |
+| `npm run size` | Check the built bundle against its size budget (after `npm run build`) |
+| `npm run e2e` | Browser tests on phone and desktop: every game, daily puzzles, offline, accessibility (after `npm run build`; first run `npx playwright install chromium`) |
 | `npm run icons` | Regenerate PNG/SVG icons from `scripts/generate-icons.mjs` |
 | `npm run media` | Regenerate the link-preview image, README GIF and screenshots (see below) |
 

@@ -36,7 +36,7 @@ function DailyPuzzles() {
       <ul className="daily-list">
         {entries.map(({ game, link, best, done }) => (
           <li key={game.id}>
-            <a className={`daily-card${done ? ' done' : ''}`} href={link} aria-label={`${t.dailyPuzzle}: ${game.title}${done ? `, ${t.dailyDone(best)}` : ''}`}>
+            <a className={`daily-card${done ? ' done' : ''}`} href={link}>
               <span className="daily-preview" aria-hidden="true">
                 {game.preview}
               </span>
