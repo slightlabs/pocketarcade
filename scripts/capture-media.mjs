@@ -404,6 +404,18 @@ const shots = {};
   await page.keyboard.up('ArrowRight');
   shots['lumo-leap'] = await page.locator('canvas').screenshot();
 
+  // Dino Chomp: run into Fern Forest and bite the crate.
+  await openGame(page, 'dino-chomp');
+  await press(page, 'Space');
+  await page.waitForTimeout(1900);
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(500);
+  await page.keyboard.up('ArrowRight');
+  await page.waitForTimeout(250);
+  await press(page, 'ArrowDown');
+  await page.waitForTimeout(70);
+  shots['dino-chomp'] = await page.locator('canvas').screenshot();
+
   // Glowtail: chase until it has grown a good tail (retry if it tangles).
   for (let attempt = 0; attempt < 4; attempt++) {
     await openGame(page, 'glowtail');
@@ -703,10 +715,10 @@ const gridOrder = [
   'bloom', 'market-day', 'three-lanes', 'drift-garden',
   'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
-  'neon-rally', 'glow-chain', 'glowtail', 'orbit-hop',
-  'prism', 'tile-fuse', 'fuse-cube', 'clock-wise',
-  'spare-change', 'echo-grid', 'brick-breaker', 'snake',
-  'pong',
+  'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
+  'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
+  'clock-wise', 'spare-change', 'echo-grid', 'brick-breaker',
+  'snake', 'pong',
 ];
 const titles = {
   mahjong: 'Mahjong',
@@ -721,6 +733,7 @@ const titles = {
   'glow-chain': 'Glow Chain',
   'neon-rally': 'Neon Rally',
   'lumo-leap': 'Lumo Leap',
+  'dino-chomp': 'Dino Chomp',
   glowtail: 'Glowtail',
   'orbit-hop': 'Orbit Hop',
   prism: 'Prism',

@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.37.0] — 2026-12-05
+
+### Added
+
+- **Dino Chomp**, a dinosaur platformer in English and Spanish, from a design drawn by Gayel. Run, jump and chomp
+  through four worlds to the trophy at the end of each:
+  - Fern Forest, Crumble Cliffs (pits, ledges and mushroom pads), Fierce Forest (fire, dangling spiders) and Star
+    Swirl, out in space, where gravity is lighter and jumps float.
+  - Chomp bites whatever is in front of you and breaks crates open for stars. Chomp in the air spins you round,
+    hitting everything close and slowing your fall, once per jump.
+  - Beetles, hopping mushrooms, spiders, birds, alien eyes and robots. Land on most of them to squash them; robots
+    are too tough to stomp, so you have to chomp them.
+  - Stars from the air, crates and egg blocks; every 30 gives an extra life. Nests are checkpoints.
+  - Easy / Normal / Hard set lives and how fast the creatures move.
+- Games can ask for a second touch button beside the main one (`input.pad.action2`, sent as ↓).
+- README and link previews show all 34 games.
+
 ## [0.36.0] — 2026-12-05
 
 ### Added

@@ -28,9 +28,10 @@ export interface GameMeta {
     precise?: boolean;
     /**
      * Touch buttons you hold: `move` adds ◀ ▶ on the left (left/right directions);
-     * `action` labels a big button on the right that sends direction 'up'.
+     * `action` labels a big button on the right that sends direction 'up';
+     * `action2` labels a second button beside it that sends direction 'down'.
      */
-    pad?: { move?: boolean; action?: string };
+    pad?: { move?: boolean; action?: string; action2?: string };
     /** Don't treat a tap on the board as the primary action (drag-to-steer games). */
     noTap?: boolean;
   };
@@ -68,6 +69,8 @@ export interface MetaText {
   choices?: Record<string, { label?: string; hint?: string }>;
   /** Label of the big touch button (`input.pad.action`), e.g. "Jump". */
   padAction?: string;
+  /** Label of the second touch button (`input.pad.action2`), e.g. "Chomp". */
+  padAction2?: string;
 }
 
 export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';

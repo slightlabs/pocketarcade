@@ -8,6 +8,7 @@ import orbitHop from '../games/orbit-hop/meta';
 import prism from '../games/prism/meta';
 import glowtail from '../games/glowtail/meta';
 import lumoLeap from '../games/lumo-leap/meta';
+import dinoChomp from '../games/dino-chomp/meta';
 import neonRally from '../games/neon-rally/meta';
 import glowChain from '../games/glow-chain/meta';
 import blockFit from '../games/block-fit/meta';
@@ -75,7 +76,17 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
     description: l.description ?? meta.description,
     controls: l.controls ?? meta.controls,
     scoreLabel: l.scoreLabel ?? meta.scoreLabel,
-    input: l.padAction && meta.input.pad?.action ? { ...meta.input, pad: { ...meta.input.pad, action: l.padAction } } : meta.input,
+    input:
+      meta.input.pad && (l.padAction || l.padAction2)
+        ? {
+            ...meta.input,
+            pad: {
+              ...meta.input.pad,
+              action: (meta.input.pad.action && l.padAction) || meta.input.pad.action,
+              action2: (meta.input.pad.action2 && l.padAction2) || meta.input.pad.action2,
+            },
+          }
+        : meta.input,
     variants: meta.variants && {
       ...meta.variants,
       label: l.variantsLabel ?? meta.variants.label,
@@ -95,6 +106,7 @@ export const games: GameMeta[] = [
   prism,
   glowtail,
   lumoLeap,
+  dinoChomp,
   neonRally,
   glowChain,
   blockFit,

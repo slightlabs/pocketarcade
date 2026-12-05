@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All thirty-three games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All thirty-four games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -32,6 +32,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
+| **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
 | **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
 | **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |

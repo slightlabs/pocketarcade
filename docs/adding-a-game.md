@@ -142,7 +142,9 @@ Q and E arrive as `{ type: 'key', key: 'q' | 'e' }` (presses only); Fuse Cube us
 
 `input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big
 labelled button on the right. They send `direction` left/right/up with `pressed: true` on touch-down and
-`pressed: false` on release, so players can use both at once. Lumo Leap uses `{ move: true, action: 'Jump' }`; Neon Rally
+`pressed: false` on release, so players can use both at once. Add `action2: 'Chomp'` for a second button beside it
+that sends `direction` down (translate it with `padAction2`). Lumo Leap uses `{ move: true, action: 'Jump' }`, Dino
+Chomp adds `action2: 'Chomp'`; Neon Rally
 uses `{ action: 'Nitro' }` with drag steering and `noTap: true`, so a tap on the road isn't treated as the action.
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.

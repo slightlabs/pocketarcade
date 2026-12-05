@@ -896,6 +896,21 @@ kbd {
 .pad-btn-jump.held {
   background: var(--cyan-strong);
 }
+.pad-btn-alt {
+  width: 88px;
+  background: var(--amber);
+}
+.pad-btn-alt.held {
+  background: var(--amber);
+  filter: brightness(0.85);
+}
+/* Two action buttons: slimmer, so four buttons fit a narrow phone. */
+.pad-jump:has(.pad-btn-alt) .pad-btn {
+  width: 80px;
+}
+.pad-move:has(+ .pad-jump .pad-btn-alt) .pad-btn {
+  width: 64px;
+}
 @media (pointer: coarse) {
   .pad {
     display: flex;

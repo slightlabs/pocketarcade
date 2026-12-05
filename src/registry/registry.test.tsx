@@ -83,6 +83,7 @@ describe('game registry', () => {
       expect(es?.scoreLabel, g.id).toBeTruthy();
       if (g.variants) for (const c of g.variants.choices) expect(es?.choices?.[c.id]?.hint ?? (c.hint ? undefined : ''), `${g.id}:${c.id}`).toBeDefined();
       if (g.input.pad?.action && g.input.pad.action !== 'Nitro') expect(es?.padAction, g.id).toBeTruthy();
+      if (g.input.pad?.action2) expect(es?.padAction2, g.id).toBeTruthy();
     }
   });
 });
