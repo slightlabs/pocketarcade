@@ -57,7 +57,15 @@ export default function createDinoChomp(ctx: GameContext): Game {
   let bannerT = 0;
   const still = () => ctx.settings.reducedMotion;
 
-  const status = () => ctx.onStatus?.(S.status(s.levelIndex + 1, LEVELS.length, Math.max(s.lives, 0), s.stars));
+  /** World and stage numbers (from 1) of the current stage. */
+  const where = () => {
+    const w = s.level.world;
+    return { world: w + 1, stage: LEVELS.slice(0, s.levelIndex + 1).filter((l) => l.world === w).length };
+  };
+  const status = () => {
+    const { world, stage } = where();
+    ctx.onStatus?.(S.status(world, stage, Math.max(s.lives, 0), s.stars));
+  };
 
   const doChomp = () => {
     const move = chomp(s);
@@ -129,7 +137,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
   };
 
   // ------------------------------------------------------------ backgrounds
-  const theme = () => THEMES[s.levelIndex % THEMES.length]!;
+  const theme = () => THEMES[s.level.world % THEMES.length]!;
 
   const drawBackground = (g: CanvasRenderingContext2D) => {
     const th = theme();
@@ -139,7 +147,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
     g.fillStyle = grad;
     g.fillRect(0, 0, VIEW_W, VIEW_H);
     const wrap = (x: number, span = VIEW_W) => ((x % span) + span) % span;
-    switch (s.levelIndex) {
+    switch (s.level.world) {
       case 0: {
         // Two rows of round-topped trees.
         const trees = (color: string, speed: number, base: number, size: number, gap: number) => {
@@ -287,7 +295,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
         g.fillStyle = th.ground;
         g.fillRect(x, y, TILE, TILE);
         g.fillStyle = th.speck;
-        if (s.levelIndex === 3) {
+        if (s.level.world === 3) {
           g.beginPath();
           g.arc(x + 10, y + 18, 4, 0, Math.PI * 2);
           g.moveTo(x + 26.5, y + 26);
@@ -302,7 +310,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
           g.fillRect(x, y, TILE, 7);
           g.fillStyle = th.topLight;
           g.fillRect(x, y, TILE, 2);
-          if (s.levelIndex === 0) {
+          if (s.level.world === 0) {
             // Grass tufts.
             g.fillStyle = th.top;
             g.fillRect(x + 5, y - 3, 2, 3);
@@ -389,7 +397,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
         break;
       }
       case '^': {
-        g.fillStyle = s.levelIndex === 3 ? '#cbd5e1' : '#e2e8f0';
+        g.fillStyle = s.level.world === 3 ? '#cbd5e1' : '#e2e8f0';
         for (let i = 0; i < 3; i++) {
           const bx = x + 2 + i * 10;
           g.beginPath();
@@ -862,7 +870,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
     };
     if (s.phase === 'clear') title(S.clear, '+300');
     else if (bannerT < BANNER_S && s.phase === 'play' && s.time > 0)
-      title(S.world(s.levelIndex + 1), S.levels[s.levelIndex] ?? s.level.name);
+      title(S.world(where().world, where().stage), S.levels[s.levelIndex] ?? s.level.name);
   };
 
   const loop = createLoop(update, render);

@@ -1,18 +1,28 @@
 const en = {
-  status: (world: number, of: number, lives: number, stars: number) => `World ${world}/${of} · ♥ ${lives} · ★ ${stars}`,
+  status: (world: number, stage: number, lives: number, stars: number) => `World ${world}-${stage} · ♥ ${lives} · ★ ${stars}`,
   share: (score: number) => `My dino chomped all the way to the space trophy in Dino Chomp! ${score} points`,
   clear: 'Trophy!',
-  world: (n: number) => `World ${n}`,
-  levels: ['Fern Forest', 'Crumble Cliffs', 'Fierce Forest', 'Star Swirl'],
+  world: (world: number, stage: number) => `World ${world}-${stage}`,
+  levels: [
+    'Fern Forest', 'Mossy Logs', 'Treetop Trail',
+    'Crumble Cliffs', 'Windy Ledges', 'Eagle Peak',
+    'Fierce Forest', 'Ember Hollow', 'Blaze Grove',
+    'Star Swirl', 'Moon Craters', 'Comet Run',
+  ],
   clank: 'clank!',
 };
 
 const es: typeof en = {
-  status: (world, of, lives, stars) => `Mundo ${world}/${of} · ♥ ${lives} · ★ ${stars}`,
+  status: (world, stage, lives, stars) => `Mundo ${world}-${stage} · ♥ ${lives} · ★ ${stars}`,
   share: (score) => `¡Mi dino llegó mordiendo hasta el trofeo del espacio en Dino Chomp! ${score} puntos`,
   clear: '¡Trofeo!',
-  world: (n) => `Mundo ${n}`,
-  levels: ['Bosque de Helechos', 'Acantilados', 'Bosque Feroz', 'Remolino de Estrellas'],
+  world: (world, stage) => `Mundo ${world}-${stage}`,
+  levels: [
+    'Bosque de Helechos', 'Troncos de Musgo', 'Sendero de las Copas',
+    'Acantilados', 'Cornisas del Viento', 'Pico del Águila',
+    'Bosque Feroz', 'Hondonada de Brasas', 'Arboleda en Llamas',
+    'Remolino de Estrellas', 'Cráteres Lunares', 'Carrera de Cometas',
+  ],
   clank: '¡clonc!',
 };
 

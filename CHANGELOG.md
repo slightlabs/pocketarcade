@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.38.0] — 2026-12-05
+
+### Added
+
+- **Dino Chomp** has three stages in every world, twelve in all, each harder than the last:
+  - Forest: Fern Forest, Mossy Logs, Treetop Trail.
+  - Cliffs: Crumble Cliffs, Windy Ledges, Eagle Peak.
+  - Fierce Forest: Fierce Forest, Ember Hollow, Blaze Grove.
+  - Space: Star Swirl, Moon Craters, Comet Run.
+  - The HUD and title card show the world and stage, e.g. "World 2-3".
+
 ## [0.37.0] — 2026-12-05
 
 ### Added

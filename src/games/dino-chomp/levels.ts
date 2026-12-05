@@ -1,10 +1,12 @@
 /**
- * Dino Chomp worlds (original). 10 rows each; the tile legend is in ./logic.ts.
+ * Dino Chomp stages (original): three per world, 10 rows each; the tile legend is in ./logic.ts.
  * Edit the text directly. logic.test.ts checks that every world can be finished
  * within the jump limits, so keep gaps at most 3 tiles and climbs at most 3 tiles.
  */
 export interface LevelDef {
   name: string;
+  /** 0 Forest, 1 Cliffs, 2 Fierce Forest, 3 Space: picks the look. */
+  world: number;
   /** Gravity scale (1 = normal; lighter in space). */
   gravity?: number;
   rows: string[];
@@ -13,6 +15,7 @@ export interface LevelDef {
 export const LEVELS: LevelDef[] = [
   {
     name: "Fern Forest",
+    world: 0,
     rows: [
       "                                                                                                                ",
       "                                                                                                                ",
@@ -27,7 +30,40 @@ export const LEVELS: LevelDef[] = [
     ],
   },
   {
+    name: "Mossy Logs",
+    world: 0,
+    rows: [
+      "                                                                                                                        ",
+      "                                                            ooo                                                         ",
+      "                                                               c                                                        ",
+      "                                                          v   ---                                                       ",
+      "                    ooo           v                 oooo          ooo                   v ooo           oo              ",
+      "             ?c?    ---             oo   ooo        ----                    ?=?     b                           ooo     ",
+      "      ooo                   ==           ---                                       ===                                  ",
+      "  S       b      m       b  ==  c   ^^        K  m    b     *          b  ^     m  ===         b  cc ^       m      T   ",
+      "####################   ##################   ######################   #####################   ###########  ##############",
+      "####################   ##################   ######################   #####################   ###########  ##############",
+    ],
+  },
+  {
+    name: "Treetop Trail",
+    world: 0,
+    rows: [
+      "                                                                                                                                ",
+      "                                                                                ooo                                             ",
+      "                                                                      v            ooo                                          ",
+      "                           ooo c                            ooo                    ---                                          ",
+      "              ooo ooo  v      ---             ooo    v             oooo     ooo               oo     v        ooo               ",
+      "                  ---    b            oo  ?=?                      ----                                   ?c?           ooo     ",
+      "      ooo               ====                             ==                                ==                                   ",
+      "  S      b          m   ====       b  ^^           K   m ==      b   ^  c       *   m   b  ==      b   ^^          m  b     T   ",
+      "##############   #############   #############   ###########   #############   ###############   #############   ###############",
+      "##############   #############   #############   ###########   #############   ###############   #############   ###############",
+    ],
+  },
+  {
     name: "Crumble Cliffs",
+    world: 1,
     rows: [
       "                                                                                                                ",
       "                                                                                                                ",
@@ -42,7 +78,40 @@ export const LEVELS: LevelDef[] = [
     ],
   },
   {
+    name: "Windy Ledges",
+    world: 1,
+    rows: [
+      "                                                                                                                        ",
+      "                                          ooo                                                                           ",
+      "                                             oo                                                                         ",
+      "                                  ooo       ---        v                              ooo                               ",
+      "          ooo    v    ooo                       oo        ooo           ooo  v                  v ooo                   ",
+      "                      ---     oo                                b       ---      ?=?                      oo    ooo     ",
+      "      ooo                     ==                               ===                            ==                        ",
+      "  S            b   ^       m  ==       b  *  ^       K        ==== m  ^        b    c      m  ==       b  ^^  m     T   ",
+      "##########   #########   #########   ###########   #######   ###########   ###########   #########   ###################",
+      "##########   #########   #########   ###########   #######   ###########   ###########   #########   ###################",
+    ],
+  },
+  {
+    name: "Eagle Peak",
+    world: 1,
+    rows: [
+      "                                                                                                                                ",
+      "                                                              ooo                                                               ",
+      "                                                                c                                                               ",
+      "            ooo      v                                ooo       ---             ooo           v                                 ",
+      "             v    oo      ooo    ooo    oo         oo              v                          ooo           ooo                 ",
+      "                  ==             ---     v                                  ?=?            b            oo          oo  ooo     ",
+      "     ooo        = ==                              ===                                     ===                                   ",
+      "  S      b      = ==  m ^      b    ^^       K  b ===      m  *        b  ^          m  b ===      ^  m          b  ^^      T   ",
+      "############   ###########   ###########   ###########   #########   ###########   ###########   ###########   #################",
+      "############   ###########   ###########   ###########   #########   ###########   ###########   ###########   #################",
+    ],
+  },
+  {
     name: "Fierce Forest",
+    world: 2,
     rows: [
       "                                                                                                                ",
       "                                                                                                                ",
@@ -57,7 +126,40 @@ export const LEVELS: LevelDef[] = [
     ],
   },
   {
+    name: "Ember Hollow",
+    world: 2,
+    rows: [
+      "                                                                                                                        ",
+      "                                                                                                                        ",
+      "                                                                 ooo                                                    ",
+      "                               ooo                          ooo                                                         ",
+      "        p       p ooo        p ---    oo     p                      p               ooo  p          oo        p         ",
+      "          ooo                                       ?c?                        oo                                ooo    ",
+      "     ooo                    cc                                             ==                   c                       ",
+      "  S       ~~~ b       m  ~~ cc ~~~ b       K   m  ~~  b  ~       *  ~~~ m  ==~~  b         ~ m  c        b  ~~  m   T   ",
+      "##################   #################   ###################   #####################   #############   #################",
+      "##################   #################   ###################   #####################   #############   #################",
+    ],
+  },
+  {
+    name: "Blaze Grove",
+    world: 2,
+    rows: [
+      "                                                                                                                                ",
+      "                                                                                                                                ",
+      "                                                                      ooo                                                       ",
+      "              ooo             ooo                 ooo             ooo    ooo                                                    ",
+      "          p           ooo p       p                           p          ---   p        ooo   p         oo   p                  ",
+      "                      ---                oo                ?c?                                                          ooo     ",
+      "     ooo                              ==                                           cc                               ==          ",
+      "  S     ~~  m     ~ b ~~~  m       ~~ ==~~~ b  K       m ~~    b      *  ~~~ m  ~~ cc~      b  ~~ m  ~        ~~ b  ==~     T   ",
+      "##############   #############   #################   #############   ###################   #############   #####################",
+      "##############   #############   #################   #############   ###################   #############   #####################",
+    ],
+  },
+  {
     name: "Star Swirl",
+    world: 3,
     gravity: 0.55,
     rows: [
       "                                                                                                                ",
@@ -70,6 +172,40 @@ export const LEVELS: LevelDef[] = [
       "  S       r         =  ^  r            c    ^^  K      r  === ^ *       r    cc    ^       r     == r       T   ",
       "################   ##############    #############   #############    ################   #######################",
       "################   ##############    #############   #############    ################   #######################",
+    ],
+  },
+  {
+    name: "Moon Craters",
+    world: 3,
+    gravity: 0.55,
+    rows: [
+      "                                                                                                                        ",
+      "                                                             ooo                                                        ",
+      "                                                               oo                                                       ",
+      "            ooo           ooo             oo            ooo    ---        ooo             ooo           oo              ",
+      "                a     oo       a                  a                a                a                       a           ",
+      "     ooo                              ?=?                                             oo           r            ooo     ",
+      "                     ==                                               ==                          ===                   ",
+      "  S      r        ^  == r        c  r   ^      K    r ^      *  r     ==^      r  cc           r  === ^       r     T   ",
+      "############   ###########   #############   ###########   ###############   #############   ###########   #############",
+      "############   ###########   #############   ###########   ###############   #############   ###########   #############",
+    ],
+  },
+  {
+    name: "Comet Run",
+    world: 3,
+    gravity: 0.55,
+    rows: [
+      "                                                                                                                                ",
+      "                                                                     oooo                                                       ",
+      "                                                                        ooo                                                     ",
+      "          ooo         ooo           ooo           oo            ooo     ---   ooo           ooo           ooo                   ",
+      "              a           a oo          a                a                 a             a              a           a           ",
+      "     ooo                                    ?c?                                        r              oo                ooo     ",
+      "                            ==                                                        ===                                       ",
+      "  S     r       ^  r        == r  ^       r    ^^      K   r  ^      *  ^^  r      r  ===        r  ^          r  ^^  r     T   ",
+      "##########   #########   ###########   ###########   ###########   ###########   ###########   ###########   ###################",
+      "##########   #########   ###########   ###########   ###########   ###########   ###########   ###########   ###################",
     ],
   },
 ];

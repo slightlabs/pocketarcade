@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS, type LevelDef } from './levels';
+import { STRINGS } from './strings';
 import {
   chomp,
   createDinoState,
@@ -34,7 +35,7 @@ const run = (s: DinoState, seconds: number, each?: (s: DinoState) => void): Dino
 
 function custom(rows: string[], gravity?: number): DinoState {
   const s = createDinoState();
-  const level: LevelDef = { name: 'Test', rows, gravity };
+  const level: LevelDef = { name: 'Test', world: 0, rows, gravity };
   LEVELS.push(level);
   loadLevel(s, LEVELS.length - 1);
   LEVELS.pop();
@@ -48,9 +49,16 @@ const flat = (mid: string[] = [], gravity?: number) => {
 };
 
 describe('dino chomp worlds', () => {
-  it('there are four worlds, the last one in space with light gravity', () => {
-    expect(LEVELS.map((l) => l.name)).toEqual(['Fern Forest', 'Crumble Cliffs', 'Fierce Forest', 'Star Swirl']);
-    expect(LEVELS[3]!.gravity).toBeLessThan(1);
+  it('four worlds of three stages each, in order, with light gravity only in space', () => {
+    expect(LEVELS).toHaveLength(12);
+    expect(LEVELS.map((l) => l.world)).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
+    for (const l of LEVELS) expect(l.gravity !== undefined && l.gravity < 1).toBe(l.world === 3);
+    expect(STRINGS.en.levels).toEqual(LEVELS.map((l) => l.name));
+    expect(STRINGS.es.levels).toHaveLength(LEVELS.length);
+  });
+
+  it('every stage has a checkpoint nest', () => {
+    for (const l of LEVELS) expect(l.rows.join('').includes('K'), l.name).toBe(true);
   });
 
   it('every world is 10 rows of equal width with one start and one trophy', () => {
