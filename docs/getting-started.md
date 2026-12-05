@@ -2,7 +2,7 @@
 
 ## Players
 
-Open **https://slightlabs.github.io/pocketarcade/** and pick a game. That's it.
+Open **https://pocketarcade.link/** and pick a game. That's it.
 
 To install:
 

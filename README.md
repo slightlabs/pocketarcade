@@ -5,7 +5,7 @@
 PocketArcade is a free, open-source, installable arcade for the web and mobile. Open it and play instantly — no
 account, no ads, no tracking. Add it to your home screen and it keeps working offline.
 
-▶ **Play now: https://slightlabs.github.io/pocketarcade/**
+▶ **Play now: https://pocketarcade.link/**
 
 <p align="center">
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">

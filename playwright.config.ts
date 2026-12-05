@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * - Locally and in CI they run against a production build (`vite preview`).
  * - Set BASE_URL to check a deployed site instead, e.g.
- *   BASE_URL=https://slightlabs.github.io/pocketarcade/ npm run e2e
+ *   BASE_URL=https://pocketarcade.link/ npm run e2e
  * - Set PW_CHROME to use an installed Chrome instead of Playwright's browser.
  */
 const remote = process.env.BASE_URL;

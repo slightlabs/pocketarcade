@@ -11,7 +11,7 @@ archives.
     puzzles are the same on every visit; the app and every game work offline; no serious accessibility problems (axe);
   - Lighthouse on mobile and desktop, with minimum scores for performance, accessibility, best practices and SEO.
 - `.github/workflows/deploy.yml` — on every push to `main`, runs the CI gate, then builds with `BASE_PATH=/<repo>/`
-  and deploys `dist/` to GitHub Pages: https://slightlabs.github.io/pocketarcade/
+  and deploys `dist/` to GitHub Pages: https://pocketarcade.link/
 - `.github/workflows/live-check.yml` — after each deploy and every morning, runs the browser tests against the live
   site and opens an issue if anything fails.
 - `.github/workflows/codeql.yml` — GitHub's security scan; `.github/dependabot.yml` — weekly dependency updates.

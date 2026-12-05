@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] — 2026-12-05
+
+PocketArcade goes live at its own home: **https://pocketarcade.link/**
+
+### Changed
+
+- The site is now served from the custom domain https://pocketarcade.link/. The old
+  https://slightlabs.github.io/pocketarcade/ address redirects there.
+- Deployment builds for the domain in the `CNAME` file (served from `/`), and falls back to the
+  `/<repo>/` path when there is no custom domain.
+- The daily live-site check now tests the custom domain.
+- Links in the README and docs point to the new address.
+
+### Fixed
+
+- pocketarcade.link showed a blank page because the build still loaded its files from `/pocketarcade/`.
+
 ## [0.38.0] — 2026-12-05
 
 ### Added

@@ -18,10 +18,12 @@ jobs:
   live:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    env:
-      BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v7
+      - name: Work out the site URL
+        run: |
+          if [ -s CNAME ]; then echo "BASE_URL=https://$(tr -d '[:space:]' < CNAME)/" >> "$GITHUB_ENV"
+          else echo "BASE_URL=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-node@v7
         with:
           node-version: 22

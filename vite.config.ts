@@ -8,8 +8,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 const base = process.env.BASE_PATH ?? '/';
 
 // Absolute site URL for link previews in index.html (%VITE_SITE_URL%).
-// CI sets it per repository; this default is the official deployment.
-process.env.VITE_SITE_URL ??= 'https://slightlabs.github.io/pocketarcade/';
+// CI sets it per repository (from CNAME if present); this default is the official deployment.
+process.env.VITE_SITE_URL ??= 'https://pocketarcade.link/';
 
 export default defineConfig({
   base,
