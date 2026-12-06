@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.27.0] — 2026-12-07
+
+### Added
+
+- **Spider** in Cards: two-deck patience in ten columns. Build King-to-Ace runs of one suit to clear them.
+  - 1, 2 or 4 suits. Standard rules: any card goes on one a rank higher, same-suit runs move together, finished
+    runs leave the table, and the stock deals ten (one per column) only when no column is empty; a reminder appears
+    if you try.
+  - Tap a card or run to send it to the best spot (a same-suit card first), or drag it; long columns squeeze to fit.
+    Unlimited undo. Score: start at 500, −1 per move or deal, +100 per finished run. English and Spanish (Araña).
+  - Tests cover the deal, runs, placement, collecting runs and winning, dealing rules, the best move and stuck
+    detection.
+- A shared card module (deck, shuffling, card faces and backs at any size, felt) for the new card games.
+
 ## [1.26.0] — 2026-12-07
 
 ### Added

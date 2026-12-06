@@ -58,6 +58,7 @@ import memoryMatch from '../games/memory-match/meta';
 import spotDifference from '../games/spot-difference/meta';
 import colourNumber from '../games/colour-number/meta';
 import countUp from '../games/count-up/meta';
+import spider from '../games/spider/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -169,6 +170,7 @@ export const games: GameMeta[] = [
   spotDifference,
   colourNumber,
   countUp,
+  spider,
   wordSearch,
   lumenWard,
   bloom,
