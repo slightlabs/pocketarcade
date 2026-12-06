@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.29.0] — 2026-12-07
+
+### Added
+
+- **Hearts** in Cards: four-player tricks against three computer players. Dodge the hearts and the Queen of
+  Spades; the lowest score wins.
+  - Standard rules: pass three cards (left, right, across, then hold), the 2♣ leads, follow suit, hearts can't be
+    led until broken, no points on the first trick, and shooting the moon gives everyone else 26. The game ends
+    when someone reaches 50, so it fits a short session.
+  - Easy players pass and play at random (legally); Normal ones pass danger cards, duck under the winning card and
+    dump the Queen when void; Hard ones also empty short suits when passing and lead low spades to flush the Queen.
+  - Cards you received glow teal; cards you can't play are dimmed. A summary shows each hand's points and totals.
+    Score: 130 minus your points, plus 100 for finishing lowest. English and Spanish (Corazones).
+  - Tests cover dealing and passing, the opening lead, following suit, broken hearts, trick winners, shooting the
+    moon, computer passing and play (legal at every level across whole hands) and the result.
+
 ## [1.28.0] — 2026-12-07
 
 ### Added
