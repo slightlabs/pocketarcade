@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All fifty-nine games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Four in a Row, Reversi, Checkers, Chess, Backgammon, Dominoes, Ultimate Tic-Tac-Toe, Dots & Boxes, Air Hockey, Nonogram, Kakuro, Bridges, Blackout, Waterworks, Memory Match, Spot the Difference, Colour by Number, Count Up, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All sixty-four games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Four in a Row, Reversi, Checkers, Chess, Backgammon, Dominoes, Ultimate Tic-Tac-Toe, Dots & Boxes, Air Hockey, Nonogram, Kakuro, Bridges, Blackout, Waterworks, Memory Match, Spot the Difference, Colour by Number, Count Up, Spider, FreeCell, Hearts, Crazy Eights, Blackjack, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -69,6 +69,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **FreeCell** — all cards face up; sort the suits home with 4, 3 or 2 free cells | Tap or drag cards | Arrows, Space, Down to a cell, Up undo |
 | **Hearts** — four-player tricks vs. three computer players; avoid hearts and the Q♠, first to 50 ends | Tap cards to pass, tap to play | Arrows, Space, Up passes |
 | **Crazy Eights** — match suit or number, eights wild; you vs. two computer players, first to 100 | Tap a card, tap the deck to draw | Arrows, Space, Down draws |
+| **Blackjack** — beat the dealer to 21 from 100 chips over 10 or 25 hands; a hint teaches basic strategy | Tap chips and Deal, then Hit/Stand/Double/Split | Arrows, Space, 1–4, Up hint |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

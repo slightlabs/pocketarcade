@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.31.0] — 2026-12-07
+
+### Added
+
+- **Blackjack** in Cards: beat the dealer to 21 without going over. Start with 100 chips; the score is what you
+  finish with.
+  - Six-deck shoe, dealer stands on all 17s, blackjack pays 3:2, and the dealer peeks with an Ace or ten showing.
+    Double on any two cards; split a pair once (split Aces get one card each).
+  - Sessions of 10 or 25 hands. Tap chips to build a bet (it carries over between hands), then Hit, Stand, Double
+    or Split. The dealer's cards are revealed one by one, and the result shows on each hand.
+  - **Hint** shows the basic-strategy play for your hand against the dealer's card, a gentle way to learn it.
+    English and Spanish.
+  - Tests cover hand values with soft Aces, naturals, dealer blackjack, the dealer drawing to 17, busting,
+    doubling, splitting (including Aces), basic strategy spots and bet limits.
+
+### Changed
+
+- Regenerated the screenshot grid, link preview and social image with the new card games: sixty-four games.
+
 ## [1.30.0] — 2026-12-07
 
 ### Added

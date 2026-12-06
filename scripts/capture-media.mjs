@@ -1093,6 +1093,50 @@ const shots = {};
   await press(page, 'Space');
   await page.waitForTimeout(1200);
   shots['count-up'] = await page.locator('canvas').screenshot();
+
+  // Cards: a few moves into Spider and FreeCell, a trick of Hearts, Crazy Eights and a Blackjack hand.
+  await openGame(page, 'spider');
+  await press(page, 'Space');
+  await press(page, 'Space');
+  for (let c = 0; c < 10; c++) {
+    await press(page, 'Space');
+    await press(page, 'ArrowRight');
+  }
+  await page.waitForTimeout(600);
+  shots['spider'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'freecell');
+  await press(page, 'Space');
+  await press(page, 'Space');
+  for (let c = 0; c < 12; c++) {
+    await press(page, 'Space');
+    await press(page, 'ArrowRight');
+  }
+  await page.waitForTimeout(800);
+  shots['freecell'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'hearts');
+  await press(page, 'Space');
+  await press(page, 'Space');
+  for (let k = 0; k < 3; k++) {
+    await press(page, 'Space');
+    await press(page, 'ArrowRight');
+  }
+  await press(page, 'ArrowUp');
+  await page.waitForFunction(() => window.__hearts().st.trick.length >= 2 || (window.__hearts().turn === 0 && window.__hearts().st.trick.length > 0), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(800);
+  shots['hearts'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'crazy-eights');
+  await press(page, 'Space');
+  await page.waitForTimeout(2500);
+  shots['crazy-eights'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'blackjack');
+  await press(page, 'Space');
+  await clickAt(360, 360 - 164 + 70, 564);
+  await page.waitForTimeout(900);
+  shots['blackjack'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -1111,6 +1155,7 @@ const gridOrder = [
   'ultimate-ttt', 'dots-boxes', 'air-hockey',
   'nonogram', 'kakuro', 'bridges', 'blackout', 'waterworks',
   'memory-match', 'spot-difference', 'colour-number', 'count-up',
+  'spider', 'freecell', 'hearts', 'crazy-eights', 'blackjack',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -1140,6 +1185,11 @@ const titles = {
   'spot-difference': 'Spot the Difference',
   'colour-number': 'Colour by Number',
   'count-up': 'Count Up',
+  spider: 'Spider',
+  freecell: 'FreeCell',
+  hearts: 'Hearts',
+  'crazy-eights': 'Crazy Eights',
+  blackjack: 'Blackjack',
   'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',
