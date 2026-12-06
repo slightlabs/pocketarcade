@@ -94,7 +94,7 @@ export const en = {
   homeIntro: 'Free classic games. No account, no ads — and they keep working offline.',
   /** Names for the shared difficulty choices and categories; other labels come from each game. */
   difficulty: { label: 'Difficulty', easy: 'Easy', normal: 'Normal', hard: 'Hard' } as Record<string, string>,
-  categories: { words: 'Words', board: 'Board games', versus: 'Two players', cards: 'Cards & tiles', puzzle: 'Puzzles', brain: 'Brain & maths', strategy: 'Strategy', arcade: 'Arcade' } as Record<string, string>,
+  categories: { words: 'Words', board: 'Board games', versus: 'Two players', cards: 'Cards & tiles', puzzle: 'Puzzles', kids: 'Kids', brain: 'Brain & maths', strategy: 'Strategy', arcade: 'Arcade' } as Record<string, string>,
   set: {
     language: 'Language',
     languageHint: 'Menus and buttons. Game text is in English for now.',

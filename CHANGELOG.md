@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.23.0] — 2026-12-07
+
+### Added
+
+- A **Kids** category on the home screen (Niños in Spanish).
+- **Memory Match** in Kids: turn over two cards at a time and remember where the shapes are to find every pair.
+  - 6, 8 or 10 pairs on big cards with ten bold, distinct shapes and colours (drawn on the canvas, so they look the
+    same on every device). No clock: mismatches turn back after a moment, or straight away on the next tap.
+  - Cards flip with a smooth turn and hop when a pair is found. Score: the level's base plus up to the same again
+    for finishing in few turns. English and Spanish (Parejas).
+  - Tests cover dealing, matching and misses, finishing and scoring.
+
 ## [1.22.0] — 2026-12-07
 
 ### Added

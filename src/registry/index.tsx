@@ -54,6 +54,7 @@ import kakuro from '../games/kakuro/meta';
 import bridges from '../games/bridges/meta';
 import blackout from '../games/blackout/meta';
 import waterworks from '../games/waterworks/meta';
+import memoryMatch from '../games/memory-match/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -63,6 +64,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'versus', label: 'Two players' },
   { id: 'cards', label: 'Cards & tiles' },
   { id: 'puzzle', label: 'Puzzles' },
+  { id: 'kids', label: 'Kids' },
   { id: 'brain', label: 'Brain & maths' },
   { id: 'strategy', label: 'Strategy' },
   { id: 'arcade', label: 'Arcade' },
@@ -160,6 +162,7 @@ export const games: GameMeta[] = [
   bridges,
   blackout,
   waterworks,
+  memoryMatch,
   wordSearch,
   lumenWard,
   bloom,
