@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] — 2026-12-07
+
+### Added
+
+- **Four in a Row** in a new **Board games** category: drop discs into a 7×6 grid and line up four across, down
+  or diagonally before your opponent.
+  - **Against the computer** (Easy, Normal or Hard; Hard looks six moves ahead), a run is a winning streak:
+    each win scores 100 / 200 / 400 plus 5 for every empty square left, a draw scores 50, and the run ends at
+    your first loss. You and the computer take turns to go first.
+  - **2P:** two players take turns on one device.
+  - Discs carry a mark as well as a colour (gold ● and teal ○), the winning four are ringed, and discs drop with
+    a little bounce of sound and vibration.
+  - Tap a column, or use ← → and Space, or 1–7. English and Spanish (Cuatro en Raya).
+  - Tests cover dropping, full columns, wins in all four directions, draws, the computer taking wins and
+    blocking threats, and scoring.
+
 ## [1.8.0] — 2026-12-07
 
 ### Added

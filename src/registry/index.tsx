@@ -40,11 +40,13 @@ import letterLadder from '../games/letter-ladder/meta';
 import blockDrop from '../games/block-drop/meta';
 import anagramRush from '../games/anagram-rush/meta';
 import wordFit from '../games/word-fit/meta';
+import fourRow from '../games/four-row/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'words', label: 'Words' },
+  { id: 'board', label: 'Board games' },
   { id: 'cards', label: 'Cards & tiles' },
   { id: 'puzzle', label: 'Puzzles' },
   { id: 'brain', label: 'Brain & maths' },
@@ -130,6 +132,7 @@ export const games: GameMeta[] = [
   letterLadder,
   anagramRush,
   wordFit,
+  fourRow,
   wordSearch,
   lumenWard,
   bloom,
