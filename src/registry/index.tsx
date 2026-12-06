@@ -41,6 +41,7 @@ import blockDrop from '../games/block-drop/meta';
 import anagramRush from '../games/anagram-rush/meta';
 import wordFit from '../games/word-fit/meta';
 import fourRow from '../games/four-row/meta';
+import reversi from '../games/reversi/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -133,6 +134,7 @@ export const games: GameMeta[] = [
   anagramRush,
   wordFit,
   fourRow,
+  reversi,
   wordSearch,
   lumenWard,
   bloom,

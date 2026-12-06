@@ -104,6 +104,29 @@ export const difficulty = (easy: string, normal: string, hard: string): Variants
   ],
 });
 
+/** Opponent picker for board games: three computer levels or two players on one device. */
+export const opponent = (easy: string, normal: string, hard: string): Variants => ({
+  label: 'Opponent',
+  default: 'normal',
+  choices: [
+    { id: 'easy', label: 'Easy', hint: easy },
+    { id: 'normal', label: 'Normal', hint: normal },
+    { id: 'hard', label: 'Hard', hint: hard },
+    { id: '2p', label: '2P', hint: 'Two players take turns on one device' },
+  ],
+});
+
+/** Spanish text for `opponent()`. */
+export const opponentEs = (easy: string, normal: string, hard: string): Pick<MetaText, 'variantsLabel' | 'choices'> => ({
+  variantsLabel: 'Rival',
+  choices: {
+    easy: { label: 'Fácil', hint: easy },
+    normal: { label: 'Normal', hint: normal },
+    hard: { label: 'Difícil', hint: hard },
+    '2p': { label: '2J', hint: 'Dos jugadores por turnos en un mismo dispositivo' },
+  },
+});
+
 export const C = { bg: '#0b1530', cyan: '#2dd4bf', teal: '#14b8a6', amber: '#fbbf24', red: '#f87171', text: '#e6edf7', panel: '#16264d' };
 
 export const svg = (children: ReactNode) => (

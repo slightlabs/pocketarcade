@@ -48,6 +48,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Word Fit** — a crossword with no clues: fit every listed word into the grid so the crossings agree | Tap a space, then a word | Arrows + Space pick a space, then a word; 0 clears |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Four in a Row** — line up four discs before the computer (three levels) or a friend (2P) | Tap a column | ← → and Space, or 1–7 |
+| **Reversi** — trap and flip your opponent’s discs; most discs wins. Against the computer or a friend (2P) | Tap a square | Arrows + Space |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

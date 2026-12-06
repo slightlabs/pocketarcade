@@ -1,4 +1,4 @@
-import { svg, type GameMeta } from '../../registry/kit';
+import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'four-row',
@@ -9,16 +9,7 @@ const meta: GameMeta = {
   height: 480,
   controls: { touch: 'Tap a column to drop a disc', keyboard: '← → pick a column, Space drops (or 1–7)' },
   input: { track: true, noTap: true },
-  variants: {
-    label: 'Opponent',
-    default: 'normal',
-    choices: [
-      { id: 'easy', label: 'Easy', hint: 'A relaxed computer' },
-      { id: 'normal', label: 'Normal', hint: 'Thinks a few moves ahead' },
-      { id: 'hard', label: 'Hard', hint: 'Thinks six moves ahead' },
-      { id: '2p', label: '2P', hint: 'Two players take turns on one device' },
-    ],
-  },
+  variants: opponent('A relaxed computer', 'Thinks a few moves ahead', 'Thinks six moves ahead'),
   scoreLabel: 'points',
   preview: svg(
     <>
@@ -39,13 +30,7 @@ const meta: GameMeta = {
       description: 'Deja caer fichas y alinea cuatro antes que tu rival. Vence al ordenador partida tras partida, o juega con alguien.',
       controls: { touch: 'Toca una columna para soltar una ficha', keyboard: '← → eligen columna, Espacio suelta (o 1–7)' },
       scoreLabel: 'puntos',
-      variantsLabel: 'Rival',
-      choices: {
-        easy: { label: 'Fácil', hint: 'Un ordenador tranquilo' },
-        normal: { label: 'Normal', hint: 'Piensa unas jugadas por delante' },
-        hard: { label: 'Difícil', hint: 'Piensa seis jugadas por delante' },
-        '2p': { label: '2J', hint: 'Dos jugadores por turnos en un mismo dispositivo' },
-      },
+      ...opponentEs('Un ordenador tranquilo', 'Piensa unas jugadas por delante', 'Piensa seis jugadas por delante'),
     },
   },
 };

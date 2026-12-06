@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] — 2026-12-07
+
+### Added
+
+- **Reversi** in Board games: place a disc to trap a line of your opponent’s discs between yours and flip them.
+  Most discs when neither side can move wins.
+  - Against the computer (Easy grabs the most discs, Normal looks two moves ahead, Hard four, and both always take
+    a corner when they can), or **2P** on one device. You play Dark and move first.
+  - Dashed rings show where you can play, a red dot marks the last move, and flipped discs turn over.
+    Passing is automatic and announced.
+  - Beating the computer scores 100 / 200 / 400 by level plus 10 for every disc you win by; a draw scores 50.
+  - Tap a square, or arrows and Space. English and Spanish.
+  - Tests cover the opening, flips in several directions, passing, game end, corners, a full self-played game and
+    scoring.
+
+### Changed
+
+- Board games share one opponent picker (Easy, Normal, Hard or 2P).
+
 ## [1.9.0] — 2026-12-07
 
 ### Added
