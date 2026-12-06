@@ -1,4 +1,6 @@
-import type { Shape } from './logic';
+/** Simple bold shapes drawn on the canvas (the same on every device). */
+export const SHAPES = ['circle', 'square', 'triangle', 'star', 'heart', 'diamond', 'moon', 'flower', 'drop', 'plus'] as const;
+export type Shape = (typeof SHAPES)[number];
 
 export const SHAPE_COLOURS: Record<Shape, string> = {
   circle: '#f87171',
@@ -14,9 +16,9 @@ export const SHAPE_COLOURS: Record<Shape, string> = {
 };
 
 /** Draw a filled shape centred on (x, y) fitting in a box of size s. */
-export function drawShape(g: CanvasRenderingContext2D, shape: Shape, x: number, y: number, s: number): void {
+export function drawShape(g: CanvasRenderingContext2D, shape: Shape, x: number, y: number, s: number, colour = SHAPE_COLOURS[shape]): void {
   const r = s / 2;
-  g.fillStyle = SHAPE_COLOURS[shape];
+  g.fillStyle = colour;
   g.beginPath();
   switch (shape) {
     case 'circle':

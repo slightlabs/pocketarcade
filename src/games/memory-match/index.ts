@@ -6,7 +6,7 @@ import { pickStrings } from '../shared/i18n';
 import { createRng } from '../shared/math';
 import type { Difficulty } from '../shared/difficulty';
 import { LAYOUT, SHAPES, deal, finished, hide, newState, pick, points, type State } from './logic';
-import { drawShape } from './shapes';
+import { drawShape } from '../shared/shapes';
 import { STRINGS } from './strings';
 
 export const W = 360;

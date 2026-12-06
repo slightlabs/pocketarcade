@@ -8,9 +8,9 @@
  *   is rewarded but there's no clock.
  */
 import type { Difficulty } from '../shared/difficulty';
+import { SHAPES } from '../shared/shapes';
 
-export const SHAPES = ['circle', 'square', 'triangle', 'star', 'heart', 'diamond', 'moon', 'flower', 'drop', 'plus'] as const;
-export type Shape = (typeof SHAPES)[number];
+export { SHAPES };
 
 export const LAYOUT: Record<Difficulty, { cols: number; rows: number }> = {
   easy: { cols: 3, rows: 4 },

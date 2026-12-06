@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.24.0] — 2026-12-07
+
+### Added
+
+- **Spot the Difference** in Kids: two pictures, a few changes. Tap everything that's different.
+  - Every puzzle is a fresh scene of bold shapes on sky and hills. The bottom picture has 3, 5 or 7 changes: an
+    object removed, recoloured, swapped for another shape, or resized. Objects are spaced apart, so a tap can only
+    mean one thing, with extra room for small fingers.
+  - Tap in either picture; found differences get a ring in both, wrong taps show a brief cross. **Hint** pulses a
+    ring around one. Score: the level's base plus up to the same again for speed, minus 5% per wrong tap and 10%
+    per hint. English and Spanish (Las diferencias).
+  - Tests cover the changes, object spacing, finding differences by position and scoring.
+
+### Changed
+
+- Memory Match's shapes moved to a shared module so other games can draw them.
+
 ## [1.23.0] — 2026-12-07
 
 ### Added
