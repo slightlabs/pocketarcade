@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-06
+
+### Added
+
+- **Gem Quarry**, an original sliding-merge puzzle with stones. Slide a 5×5 board to fuse matching gems into
+  higher levels. Every few moves a stone drops into an empty cell. Stones never move, so gems stop against them
+  and can't fuse across them. Each fusion beside a stone hits it, and a stone with no hits left crumbles for
+  bonus points.
+  - Easy: a stone every 12 moves, broken in one hit. Normal: every 9 moves, two hits. Hard: every 6 moves, two hits.
+  - Gems show their level and stones show pips for the hits they have left, so nothing relies on colour alone.
+  - The status line counts down to the next stone. The share text tells your best gem and how many stones you smashed.
+  - Swipe, arrow pad, arrow keys or WASD. English and Spanish.
+  - Tests cover sliding against stones, cracking and breaking stones (including two hits in one move),
+    walled-in empty cells, stone timing per difficulty and game over.
+- Media regenerated with all 35 games.
+
 ## [1.0.0] — 2026-12-05
 
 PocketArcade goes live at its own home: **https://pocketarcade.link/**

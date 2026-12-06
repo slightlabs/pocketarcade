@@ -4,6 +4,7 @@ import brickBreaker from '../games/brick-breaker/meta';
 import pong from '../games/pong/meta';
 import tileFuse from '../games/tile-fuse/meta';
 import fuseCube from '../games/fuse-cube/meta';
+import gemQuarry from '../games/gem-quarry/meta';
 import orbitHop from '../games/orbit-hop/meta';
 import prism from '../games/prism/meta';
 import glowtail from '../games/glowtail/meta';
@@ -102,6 +103,7 @@ export const games: GameMeta[] = [
   pong,
   tileFuse,
   fuseCube,
+  gemQuarry,
   orbitHop,
   prism,
   glowtail,

@@ -266,6 +266,15 @@ const shots = {};
   }
   shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
+  // Gem Quarry: a mid-game board with a few stones dropped in.
+  await openGame(page, 'gem-quarry');
+  await press(page, 'Space');
+  for (let i = 0; i < 45; i++) {
+    await press(page, ['ArrowLeft', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowDown'][i % 6]);
+    await page.waitForTimeout(i < 39 ? 30 : 260);
+  }
+  shots['gem-quarry'] = await page.locator('canvas').screenshot();
+
   // Glow Chain: a mid-game stack with the next pair falling.
   await openGame(page, 'glow-chain');
   await press(page, 'Space');
@@ -717,8 +726,8 @@ const gridOrder = [
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
-  'clock-wise', 'spare-change', 'echo-grid', 'brick-breaker',
-  'snake', 'pong',
+  'gem-quarry', 'clock-wise', 'spare-change', 'echo-grid',
+  'brick-breaker', 'snake', 'pong',
 ];
 const titles = {
   mahjong: 'Mahjong',
@@ -738,6 +747,7 @@ const titles = {
   'orbit-hop': 'Orbit Hop',
   prism: 'Prism',
   'tile-fuse': 'Tile Fuse',
+  'gem-quarry': 'Gem Quarry',
   'brick-breaker': 'Brick Breaker',
   snake: 'Snake',
   pong: 'Pong vs. CPU',
