@@ -43,6 +43,7 @@ import wordFit from '../games/word-fit/meta';
 import fourRow from '../games/four-row/meta';
 import reversi from '../games/reversi/meta';
 import checkers from '../games/checkers/meta';
+import chess from '../games/chess/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -137,6 +138,7 @@ export const games: GameMeta[] = [
   fourRow,
   reversi,
   checkers,
+  chess,
   wordSearch,
   lumenWard,
   bloom,

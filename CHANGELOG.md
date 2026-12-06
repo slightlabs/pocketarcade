@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] — 2026-12-07
+
+### Added
+
+- **Chess** in Board games: the full game against the computer or a friend.
+  - Every rule: castling (never out of, through or into check), en passant, promotion to any piece (a picker
+    appears), check, checkmate and stalemate, plus draws by the fifty-move rule, threefold repetition and
+    insufficient material.
+  - Computer levels: Easy plays like a beginner, Normal looks two moves ahead, Hard three plus a capture search.
+    Or **2P** on one device. You play White.
+  - Tap a piece to see its moves (dots, rings for captures); the last move and a king in check are highlighted;
+    captured pieces line up beside the board; the status line shows the last move in algebraic notation.
+  - Beating the computer scores 200 / 400 / 800 by level plus ten times your material left; a draw scores 50.
+    English and Spanish (Ajedrez).
+  - Tests include standard move-count checks (perft) from the start and from the "Kiwipete" position, castling,
+    en passant, promotion, every way a game ends, the computer finding mate and a hanging queen, and notation.
+
 ## [1.11.0] — 2026-12-07
 
 ### Added
