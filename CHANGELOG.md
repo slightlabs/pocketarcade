@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.18.0] — 2026-12-07
+
+### Added
+
+- **Nonogram** in Puzzles: use the row and column number clues to work out which cells are filled and reveal the
+  hidden pattern.
+  - Sizes 5×5, 8×8 and 10×10. Every grid is generated fresh and kept only if line-by-line logic can solve it, so
+    there's always exactly one answer and no guessing. Most grids are mirror-symmetric, so they read as patterns.
+  - Tap a cell, or drag along a row or column to paint several; switch to **Cross** to mark cells you know are
+    empty. Clues dim as their line is satisfied; heavier grid lines every five cells.
+  - **Hint** fixes one wrong cell, or reveals an unknown one. Score: 100 / 250 / 400 by size, up to the same again
+    for speed, minus 10% per hint. English and Spanish (Nonograma).
+  - Tests cover clues, single-line deduction (overlaps, anchors, contradictions), solving, generation at every
+    size, checking the player's grid and scoring.
+
 ## [1.17.0] — 2026-12-07
 
 ### Added

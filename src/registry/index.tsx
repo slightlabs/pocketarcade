@@ -49,6 +49,7 @@ import dominoes from '../games/dominoes/meta';
 import ultimateTtt from '../games/ultimate-ttt/meta';
 import dotsBoxes from '../games/dots-boxes/meta';
 import airHockey from '../games/air-hockey/meta';
+import nonogram from '../games/nonogram/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -150,6 +151,7 @@ export const games: GameMeta[] = [
   ultimateTtt,
   dotsBoxes,
   airHockey,
+  nonogram,
   wordSearch,
   lumenWard,
   bloom,
