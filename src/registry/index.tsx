@@ -37,6 +37,7 @@ import echoGrid from '../games/echo-grid/meta';
 import twoOhFourEight from '../games/2048/meta';
 import dailyFive from '../games/daily-five/meta';
 import letterLadder from '../games/letter-ladder/meta';
+import blockDrop from '../games/block-drop/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -140,6 +141,7 @@ export const games: GameMeta[] = [
   spareChange,
   echoGrid,
   twoOhFourEight,
+  blockDrop,
 ];
 
 export const getGame = (id: string): GameMeta | undefined => games.find((g) => g.id === id);

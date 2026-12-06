@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All thirty-six games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All thirty-nine games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Daily Five, Letter Ladder, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -55,6 +55,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
+| **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
 
 In every game: <kbd>Space</kbd> starts, <kbd>P</kbd>/<kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts, <kbd>M</kbd> toggles sound and
 <kbd>F</kbd> goes full screen. On phones you can swipe or drag anywhere around the board, turn sideways for a bigger

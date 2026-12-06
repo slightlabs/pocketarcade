@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Block Drop**, the classic falling-block game. Stack the seven tetrominoes on a 10×20 well,
+  clear lines and survive as the pieces fall faster every ten lines.
+  - Hold each piece once per drop — tap the HOLD box or press Q; E rotates the other way.
+  - Ghost piece shows where the piece will land; completed rows flash before clearing.
+  - Scoring follows the classic guide (100/300/500/800 × level) plus points for soft and hard drops.
+  - Seven-bag randomizer, wall-kick rotation, a lock delay and an Easy / Normal / Hard pace picker.
+  - Swipe, arrow pad, arrow keys or WASD; tap or Space hard-drops. English and Spanish.
+  - Tests cover movement and wall kicks, gravity and locking, soft/hard drop scoring, single and
+    Tetris clears, hold, game over and the pace levels.
+
 ## [1.5.0] — 2026-12-06
 
 ### Added
