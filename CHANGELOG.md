@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.19.0] — 2026-12-07
+
+### Added
+
+- **Kakuro** in Puzzles: a crossword of numbers. Fill each run with different digits 1–9 that add up to its clue.
+  - Three sizes (5×5, 7×7, 8×8 playable cells) with fresh, symmetric layouts; runs are 2–6 cells long.
+  - Every puzzle has exactly one answer: a solver checks it, and if two answers exist, a cell where they differ is
+    shown as a given (grey). Of several candidates, the one needing the fewest givens is kept, typically a handful.
+  - Selecting a cell highlights its runs and clues and lists the digit combinations still possible for each
+    (e.g. "Across 10/3: 145 · 235"). Repeated digits and wrong totals turn red.
+  - Number pad or keyboard; **Hint** fills the selected (or a random) cell. Score: 100 / 250 / 400 by size, up to
+    the same again for speed, minus 10% per hint. English and Spanish.
+  - Tests cover digit combinations, runs and clue cells, solution counting, generation at every size (unique, runs
+    of 2–6, few givens), conflicts and scoring.
+
 ## [1.18.0] — 2026-12-07
 
 ### Added

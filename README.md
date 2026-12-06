@@ -57,6 +57,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
 | **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
 | **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
+| **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

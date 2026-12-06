@@ -50,6 +50,7 @@ import ultimateTtt from '../games/ultimate-ttt/meta';
 import dotsBoxes from '../games/dots-boxes/meta';
 import airHockey from '../games/air-hockey/meta';
 import nonogram from '../games/nonogram/meta';
+import kakuro from '../games/kakuro/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -152,6 +153,7 @@ export const games: GameMeta[] = [
   dotsBoxes,
   airHockey,
   nonogram,
+  kakuro,
   wordSearch,
   lumenWard,
   bloom,
