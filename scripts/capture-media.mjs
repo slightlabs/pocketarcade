@@ -729,6 +729,70 @@ const shots = {};
   }
   await page.waitForTimeout(300);
   shots['304'] = await page.locator('canvas').screenshot();
+
+  // Daily Five: two guesses in, the third being typed.
+  await openGame(page, 'daily-five');
+  await press(page, 'Space');
+  await page.waitForFunction(() => window.__fiveState?.().answer);
+  for (const w of ['crane', 'sloth']) {
+    await page.keyboard.type(w);
+    await press(page, 'Enter');
+    await page.waitForTimeout(1500);
+  }
+  await page.keyboard.type('pi');
+  await page.waitForTimeout(200);
+  shots['daily-five'] = await page.locator('canvas').screenshot();
+
+  // Letter Ladder: two hints up the first ladder.
+  await openGame(page, 'letter-ladder');
+  await press(page, 'Space');
+  await page.waitForFunction(() => window.__ladderState?.());
+  await press(page, '1');
+  await page.waitForTimeout(1400);
+  shots['letter-ladder'] = await page.locator('canvas').screenshot();
+
+  // Anagram Rush: a handful of words found, one being spelled.
+  await openGame(page, 'anagram-rush');
+  await press(page, 'Space');
+  await page.waitForFunction(() => window.__rushState?.());
+  const rush = await page.evaluate(() => window.__rushState().possible.filter((w) => w.length < 6));
+  for (const w of [...rush.filter((w) => w.length === 5).slice(0, 3), ...rush.filter((w) => w.length === 4).slice(0, 4), ...rush.filter((w) => w.length === 3).slice(0, 4)]) {
+    await page.keyboard.type(w.toLowerCase());
+    await press(page, 'Enter');
+  }
+  await page.waitForTimeout(1200);
+  await page.keyboard.type(rush.find((w) => w.length === 4).slice(0, 3).toLowerCase());
+  await page.waitForTimeout(200);
+  shots['anagram-rush'] = await page.locator('canvas').screenshot();
+
+  // Word Fit: a few words placed and the next space chosen.
+  await openGame(page, 'word-fit');
+  await press(page, 'Space');
+  await page.waitForFunction(() => window.__fitState?.());
+  await page.evaluate(() => {
+    const s = window.__fitState();
+    let n = 0;
+    s.layout.slots.forEach((slot, i) => {
+      if (s.placed[i] !== -1 || n >= 3) return;
+      const w = s.words.findIndex((x, k) => x === slot.word && !s.placed.includes(k));
+      s.placed[i] = w;
+      n++;
+    });
+  });
+  await page.mouse.click(10, 10);
+  await page.waitForTimeout(300);
+  shots['word-fit'] = await page.locator('canvas').screenshot();
+
+  // Block Drop: a few pieces down.
+  await openGame(page, 'block-drop');
+  await press(page, 'Space');
+  for (const keys of [['ArrowLeft', 'ArrowLeft', 'ArrowLeft'], ['ArrowRight', 'ArrowRight', 'ArrowRight'], ['ArrowUp'], ['ArrowLeft'], []]) {
+    for (const k of keys) await press(page, k);
+    await press(page, 'Space');
+    await page.waitForTimeout(250);
+  }
+  await page.waitForTimeout(500);
+  shots['block-drop'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -739,9 +803,10 @@ const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').
 const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front'];
 const gridOrder = [
   'solitaire', 'omi', '304', 'mahjong',
-  'lumen-ward', 'ember-front', 'block-fit', 'sudoku',
+  'lumen-ward', 'ember-front', 'block-fit', 'block-drop', 'sudoku',
   'bloom', 'market-day', 'three-lanes', 'drift-garden',
   'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
+  'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -749,6 +814,11 @@ const gridOrder = [
   'brick-breaker', 'snake', 'pong',
 ];
 const titles = {
+  'daily-five': 'Daily Five',
+  'letter-ladder': 'Letter Ladder',
+  'anagram-rush': 'Anagram Rush',
+  'word-fit': 'Word Fit',
+  'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',
   'bubble-pop': 'Bubble Pop',

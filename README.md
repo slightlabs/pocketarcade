@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All thirty-nine games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Daily Five, Letter Ladder, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All forty-one games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -45,6 +45,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
 | **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
 | **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
+| **Word Fit** — a crossword with no clues: fit every listed word into the grid so the crossings agree | Tap a space, then a word | Arrows + Space pick a space, then a word; 0 clears |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |

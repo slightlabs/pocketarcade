@@ -39,6 +39,7 @@ import dailyFive from '../games/daily-five/meta';
 import letterLadder from '../games/letter-ladder/meta';
 import blockDrop from '../games/block-drop/meta';
 import anagramRush from '../games/anagram-rush/meta';
+import wordFit from '../games/word-fit/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -128,6 +129,7 @@ export const games: GameMeta[] = [
   dailyFive,
   letterLadder,
   anagramRush,
+  wordFit,
   wordSearch,
   lumenWard,
   bloom,

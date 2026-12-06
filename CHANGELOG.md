@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] — 2026-12-07
+
+### Added
+
+- **Word Fit**, a fill-in crossword in the Words category: a crossword with no clues. Every word in the grid is
+  listed below it; fit them all in so every crossing agrees.
+  - The longest word starts filled in. Tap a space, then a word (or a word, then a space). Only words of the right
+    length light up, and a word that clashes with a crossing letter won't go in.
+  - Tap a filled space again to clear it; tap a crossing square twice to switch between across and down.
+  - Difficulty: 6, 9 or 12 words. Also a daily puzzle at `#/daily/word-fit`.
+  - Points: 600 / 1,000 / 1,500 by difficulty, plus up to 600 for speed, minus 25 for each word that didn't fit.
+  - Grids are built fresh each game from the everyday four- and five-letter words, and tests check that they never
+    form stray words. English words; Spanish menus.
+
+### Changed
+
+- Screenshots, the demo GIF and the link preview are regenerated with all 41 games, now including the word games
+  and Block Drop.
+
 ## [1.7.0] — 2026-12-07
 
 ### Added
