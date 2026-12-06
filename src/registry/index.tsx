@@ -38,6 +38,7 @@ import twoOhFourEight from '../games/2048/meta';
 import dailyFive from '../games/daily-five/meta';
 import letterLadder from '../games/letter-ladder/meta';
 import blockDrop from '../games/block-drop/meta';
+import anagramRush from '../games/anagram-rush/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -126,6 +127,7 @@ export const games: GameMeta[] = [
   mahjong,
   dailyFive,
   letterLadder,
+  anagramRush,
   wordSearch,
   lumenWard,
   bloom,

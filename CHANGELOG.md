@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] — 2026-12-07
+
+### Added
+
+- **Anagram Rush**, a word game in the Words category: make as many words as you can from six letters before the
+  clock runs out.
+  - Words of 3 to 6 letters score 60, 120, 200 or 400 points. Columns show how many words of each length the
+    letters make, and fill in as you find them.
+  - Find a six-letter word to unlock the next round; go on early to bank 5 points for every second left. Run out
+    of time without one and the run ends, showing the word you missed and every word you could have made.
+  - Tap tiles (tap a used tile to drop it), or type; **Mix** (or 0) shuffles the tiles.
+  - Difficulty sets the clock: 2:30, 2:00 or 1:30 a round. Also a daily run at `#/daily/anagram-rush`.
+  - 144 hand-picked six-letter seed words, each making at least 20 words, checked against the same SCOWL lists as
+    the other word games, plus plurals. English words; Spanish menus.
+
+### Changed
+
+- Bundle limits raised to make room for the new games on the way: everything precached for offline play from
+  300 kB to 450 kB, and the main app from 110 kB to 120 kB (gzip). The limit for each game stays at 12 kB.
 ## [1.6.0] — 2026-12-06
 
 ### Added
