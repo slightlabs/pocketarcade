@@ -957,6 +957,82 @@ const shots = {};
     await page.waitForTimeout(50);
   }
   shots['air-hockey'] = await page.locator('canvas').screenshot();
+
+  // Logic puzzles: part-solved boards, read from the dev-only hooks.
+  await openGame(page, 'nonogram');
+  await press(page, 'Space');
+  {
+    const { p } = await page.evaluate(() => window.__nonogram());
+    const n = p.n;
+    for (let r = 0; r < Math.ceil(n * 0.6); r++) {
+      for (let c = 0; c < n; c++) {
+        if (p.solution[r * n + c]) await press(page, 'Digit1');
+        await press(page, 'ArrowRight');
+      }
+      await press(page, 'ArrowDown');
+    }
+  }
+  await page.waitForTimeout(300);
+  shots['nonogram'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'kakuro');
+  await press(page, 'Space');
+  {
+    const { p } = await page.evaluate(() => window.__kakuro());
+    const cell = Math.min(48, Math.floor(344 / p.n));
+    const gx = Math.round((360 - p.n * cell) / 2);
+    const open = p.white.flatMap((w, i) => (w && !p.givens[i] ? [i] : []));
+    const at = (i) => [gx + (i % p.n) * cell + cell / 2, 50 + Math.floor(i / p.n) * cell + cell / 2];
+    for (const i of open.slice(0, Math.floor(open.length * 0.6))) {
+      await clickAt(360, ...at(i));
+      await press(page, `Digit${p.solution[i]}`);
+    }
+    await clickAt(360, ...at(open[Math.floor(open.length * 0.6)]));
+  }
+  await page.waitForTimeout(300);
+  shots['kakuro'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'bridges');
+  await press(page, 'Space');
+  {
+    const { p, cell, gx } = await page.evaluate(() => window.__bridges());
+    const xy = (i) => [gx + p.islands[i].c * cell + cell / 2, 56 + p.islands[i].r * cell + cell / 2];
+    const want = p.edges.map((e, k) => [e, p.solution[k]]).filter(([, v]) => v);
+    for (const [e, v] of want.slice(0, Math.ceil(want.length * 0.6))) {
+      const [ax, ay] = xy(e.a);
+      const [bx, by] = xy(e.b);
+      for (let t = 0; t < v; t++) await clickAt(360, (ax + bx) / 2, (ay + by) / 2);
+    }
+  }
+  await page.waitForTimeout(300);
+  shots['bridges'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'blackout');
+  await press(page, 'Space');
+  await press(page, 'Digit1');
+  await page.waitForTimeout(600);
+  shots['blackout'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'waterworks');
+  await press(page, 'Space');
+  {
+    const { b, tiles } = await page.evaluate(() => window.__waterworks());
+    const n = b.n;
+    const sr = Math.floor(b.source / n);
+    const sc = b.source % n;
+    const near = tiles.map((_, i) => i).sort((x, y) => Math.abs(Math.floor(x / n) - sr) + Math.abs((x % n) - sc) - (Math.abs(Math.floor(y / n) - sr) + Math.abs((y % n) - sc)));
+    const rot = (m) => ((m << 1) | (m >> 3)) & 15;
+    const s = 328 / n;
+    for (const i of near.slice(0, Math.floor(n * n * 0.6))) {
+      let m = tiles[i];
+      while (m !== b.solution[i]) {
+        await clickAt(360, 16 + (i % n) * s + s / 2, 66 + Math.floor(i / n) * s + s / 2);
+        m = rot(m);
+      }
+    }
+  }
+  await page.waitForTimeout(500);
+  shots['waterworks'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -973,6 +1049,7 @@ const gridOrder = [
   'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
   'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
   'ultimate-ttt', 'dots-boxes', 'air-hockey',
+  'nonogram', 'kakuro', 'bridges', 'blackout', 'waterworks',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -993,6 +1070,11 @@ const titles = {
   'ultimate-ttt': 'Ultimate Tic-Tac-Toe',
   'dots-boxes': 'Dots & Boxes',
   'air-hockey': 'Air Hockey',
+  nonogram: 'Nonogram',
+  kakuro: 'Kakuro',
+  bridges: 'Bridges',
+  blackout: 'Blackout',
+  waterworks: 'Waterworks',
   'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',

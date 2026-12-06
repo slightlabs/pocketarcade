@@ -53,6 +53,7 @@ import nonogram from '../games/nonogram/meta';
 import kakuro from '../games/kakuro/meta';
 import bridges from '../games/bridges/meta';
 import blackout from '../games/blackout/meta';
+import waterworks from '../games/waterworks/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -158,6 +159,7 @@ export const games: GameMeta[] = [
   kakuro,
   bridges,
   blackout,
+  waterworks,
   wordSearch,
   lumenWard,
   bloom,

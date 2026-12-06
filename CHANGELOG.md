@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.22.0] — 2026-12-07
+
+### Added
+
+- **Waterworks** in Puzzles: turn the pipe tiles until water from the pump reaches every tap, with no leaks.
+  - 5×5, 7×7 and 9×9 boards. Each is a random spanning tree of pipes (every tile joined, no loops, no four-way
+    crosses) with every tile given a random turn. Any leak-free arrangement that waters every tile counts.
+  - Tap a tile to turn it clockwise, with a quick eased spin; water flows live, so connected pipes glow blue and
+    the counter shows how many tiles are flowing.
+  - **Hint** turns a tile next to the water into place and locks it. Score: the level's base plus up to the same
+    again for using no more turns than needed, minus 10% per hint. English and Spanish (Fontanería).
+  - Tests cover rotation, the spanning tree, water flow through matching openings, generation and scoring.
+
+### Changed
+
+- Regenerated the screenshot grid, link preview and social image to include the Logic puzzles (Nonogram, Kakuro,
+  Bridges, Blackout, Waterworks): fifty-five games.
+
 ## [1.21.0] — 2026-12-07
 
 ### Added
