@@ -51,6 +51,7 @@ import dotsBoxes from '../games/dots-boxes/meta';
 import airHockey from '../games/air-hockey/meta';
 import nonogram from '../games/nonogram/meta';
 import kakuro from '../games/kakuro/meta';
+import bridges from '../games/bridges/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -154,6 +155,7 @@ export const games: GameMeta[] = [
   airHockey,
   nonogram,
   kakuro,
+  bridges,
   wordSearch,
   lumenWard,
   bloom,

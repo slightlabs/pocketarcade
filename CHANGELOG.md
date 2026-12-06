@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.20.0] — 2026-12-07
+
+### Added
+
+- **Bridges** in Puzzles: link every island with straight bridges. Each island needs as many bridges as its number,
+  at most two join any pair, bridges never cross, and all islands must end up connected.
+  - Three seas (7×7 with about 9 islands, 9×9 with about 16, 11×11 with about 21). Each puzzle grows a random
+    network and is kept only if a solver finds exactly one answer.
+  - Drag from an island towards a neighbour, tap the gap between two islands, or tap one island then the other:
+    each adds a bridge, cycling one → two → none. A blocked (crossing) bridge flashes red.
+  - Islands turn teal when complete and red when over. **Hint** sets one bridge pair correctly. Score: 100 / 250 /
+    400 by size, up to the same again for speed, minus 10% per hint. English and Spanish (Puentes).
+  - Tests cover neighbours and crossings, the solver (impossible and unique cases), generation at every size, checking
+    and scoring.
+
 ## [1.19.0] — 2026-12-07
 
 ### Added
