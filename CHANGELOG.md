@@ -2,6 +2,32 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.14.0] — 2026-12-07
+
+### Added
+
+- **Dominoes** (the draw game, double-six set) in Board games: match tiles to the open ends and go out first.
+  - Seven tiles each; when nothing fits you draw from the boneyard, and pass once it's empty. Going out scores the
+    pips left in the other hand; a blocked round goes to the lighter hand. First to 100 wins the match.
+  - Round one is led by the highest double (or heaviest tile); after that the round's winner leads.
+  - The line of play snakes across the table; playable tiles are ringed, a freshly drawn tile glows, and a tile
+    that fits both ends asks Left or Right.
+  - Against the computer (Easy plays anything that fits, Normal dumps heavy tiles, Hard also remembers which
+    numbers you've drawn or passed on and blocks you) or **2P**, with a pass-the-device screen that hides each
+    hand between turns.
+  - Beating the computer scores your match points plus 50 / 100 / 200 by level. English and Spanish (Dominó).
+  - Tests cover the set and deal, the round-one lead, end matching and orientation, drawing, passing, blocked
+    and domino scoring, the computer's choices and thirty self-played rounds.
+
+### Changed
+
+- Regenerated the README games grid, link-preview image and demo with the six Board games (now forty-seven
+  games).
+
+### Fixed
+
+- Duplicate React keys in the Checkers preview.
+
 ## [1.13.0] — 2026-12-07
 
 ### Added

@@ -793,6 +793,110 @@ const shots = {};
   }
   await page.waitForTimeout(500);
   shots['block-drop'] = await page.locator('canvas').screenshot();
+
+  // Board games: click squares in game coordinates (canvas is W wide).
+  const clickAt = async (w, x, y) => {
+    const box = await page.locator('canvas').boundingBox();
+    const k = box.width / w;
+    await page.mouse.click(box.x + x * k, box.y + y * k);
+    await page.waitForTimeout(120);
+  };
+
+  // Four in a Row: a few drops against the computer.
+  await openGame(page, 'four-row');
+  await press(page, 'Space');
+  for (const c of [3, 3, 2, 4]) {
+    await clickAt(360, 12 + c * 48 + 24, 200);
+    await page.waitForTimeout(1400);
+  }
+  shots['four-row'] = await page.locator('canvas').screenshot();
+
+  // Reversi: play the first legal square found, four times.
+  await openGame(page, 'reversi');
+  await press(page, 'Space');
+  for (let turn = 0; turn < 4; turn++) {
+    const before = await page.evaluate(() => JSON.stringify(window.__reversi()));
+    let moved = false;
+    for (let i = 0; i < 64 && !moved; i++) {
+      await clickAt(360, 12 + (i % 8) * 42 + 21, 76 + Math.floor(i / 8) * 42 + 21);
+      moved = (await page.evaluate(() => JSON.stringify(window.__reversi()))) !== before;
+    }
+    await page.waitForTimeout(1600);
+  }
+  shots.reversi = await page.locator('canvas').screenshot();
+
+  // Checkers: three opening moves.
+  await openGame(page, 'checkers');
+  await press(page, 'Space');
+  for (const [[r0, c0], [r1, c1]] of [[[5, 2], [4, 3]], [[5, 4], [4, 5]], [[6, 1], [5, 2]]]) {
+    await clickAt(360, 12 + c0 * 42 + 21, 76 + r0 * 42 + 21);
+    await clickAt(360, 12 + c1 * 42 + 21, 76 + r1 * 42 + 21);
+    await page.waitForTimeout(1300);
+  }
+  shots.checkers = await page.locator('canvas').screenshot();
+
+  // Chess: an opening, then select a piece to show its moves.
+  await openGame(page, 'chess');
+  await press(page, 'Space');
+  const sq = (s) => [12 + 'abcdefgh'.indexOf(s[0]) * 42 + 21, 80 + (8 - Number(s[1])) * 42 + 21];
+  for (const [a, z] of [['e2', 'e4'], ['g1', 'f3'], ['f1', 'c4']]) {
+    await clickAt(360, ...sq(a));
+    await clickAt(360, ...sq(z));
+    await page.waitForTimeout(1500);
+  }
+  await clickAt(360, ...sq('d2'));
+  shots.chess = await page.locator('canvas').screenshot();
+
+  // Backgammon: play two of our turns using the legal steps the game offers.
+  await openGame(page, 'backgammon');
+  await press(page, 'Space');
+  const colX = (col) => 12 + col * 26 + 13 + (col >= 6 ? 24 : 0);
+  const pointXY = (a) => (a === 25 ? [180, 186] : a === 0 ? [258, 436] : a <= 12 ? [colX(12 - a), 386] : [colX(a - 13), 116]);
+  let rolls = 0;
+  for (let i = 0; i < 120 && rolls < 3; i++) {
+    const s = await page.evaluate(() => {
+      const d = window.__backgammon();
+      return { phase: d.phase, turn: d.st.turn, steps: d.steps };
+    });
+    if (s.phase === 'roll') {
+      if (rolls === 2) break;
+      await clickAt(360, 308, 485);
+      rolls++;
+      await page.waitForTimeout(700);
+    } else if (s.phase === 'move' && s.turn === 0 && s.steps.length) {
+      const m = s.steps[0];
+      if (m.from !== 25) await clickAt(360, ...pointXY(m.from));
+      await clickAt(360, ...pointXY(m.to));
+      await page.waitForTimeout(350);
+    } else if (s.phase === 'move' && s.turn === 0) {
+      await clickAt(360, 308, 485);
+      await page.waitForTimeout(300);
+    } else await page.waitForTimeout(300);
+  }
+  await clickAt(360, 308, 485);
+  await page.waitForTimeout(900);
+  shots.backgammon = await page.locator('canvas').screenshot();
+
+  // Dominoes: play tiles with the keyboard until the line has grown.
+  await openGame(page, 'dominoes');
+  await press(page, 'Space');
+  await page.waitForTimeout(400);
+  for (let i = 0; i < 80; i++) {
+    const s = await page.evaluate(() => {
+      const d = window.__dominoes();
+      return { turn: d.r.turn, line: d.r.line.length, phase: d.phase };
+    });
+    if (s.line >= 8 || s.phase !== 'play') break;
+    if (s.turn === 0) {
+      await press(page, 'ArrowRight');
+      await press(page, 'Space');
+      await page.waitForTimeout(120);
+      await press(page, 'Digit1');
+    }
+    await page.waitForTimeout(300);
+  }
+  await page.waitForTimeout(1500);
+  shots.dominoes = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -807,6 +911,7 @@ const gridOrder = [
   'bloom', 'market-day', 'three-lanes', 'drift-garden',
   'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
   'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
+  'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -818,6 +923,12 @@ const titles = {
   'letter-ladder': 'Letter Ladder',
   'anagram-rush': 'Anagram Rush',
   'word-fit': 'Word Fit',
+  'four-row': 'Four in a Row',
+  reversi: 'Reversi',
+  checkers: 'Checkers',
+  chess: 'Chess',
+  backgammon: 'Backgammon',
+  dominoes: 'Dominoes',
   'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',
