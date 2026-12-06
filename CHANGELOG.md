@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-12-06
+
+### Added
+
+- **Letter Ladder**, a word game in the Words category: turn one four-letter word into another by changing one
+  letter at a time, and every step must be a real word (COLD → CORD → WORD → WORM → WARM).
+  - Five ladders per run. Each has a par, the fewest steps using everyday words, and every puzzle is built so that
+    path exists.
+  - 100 points × par per ladder, minus 25 for each step over par and 50 for each hint.
+  - **Back** (or 0) takes off the last rung, and tapping an earlier rung climbs back down to it. **Hint** (or 1)
+    adds the next word of a shortest path.
+  - The letter that changed on each rung is highlighted and underlined.
+  - Difficulty: pars 2–4, 3–5 or 4–6. Also a daily set of five ladders (Normal) at `#/daily/letter-ladder`.
+  - English words (about 2,400, from the same SCOWL list as Daily Five, loaded on their own); Spanish menus.
+
 ## [1.4.0] — 2026-12-06
 
 ### Added

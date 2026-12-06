@@ -36,6 +36,7 @@ import spareChange from '../games/spare-change/meta';
 import echoGrid from '../games/echo-grid/meta';
 import twoOhFourEight from '../games/2048/meta';
 import dailyFive from '../games/daily-five/meta';
+import letterLadder from '../games/letter-ladder/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -123,6 +124,7 @@ export const games: GameMeta[] = [
   bubblePop,
   mahjong,
   dailyFive,
+  letterLadder,
   wordSearch,
   lumenWard,
   bloom,
