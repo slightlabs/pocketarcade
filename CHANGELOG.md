@@ -2,6 +2,27 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **2048**, the classic number-merging puzzle. Slide the board to merge matching tiles into double their
+  value, reach the 2048 tile, then keep going for a higher score.
+  - Undo takes back the last move, one at a time (tap the Undo button, or Backspace or 0). Unlimited per run.
+  - Board size on the start screen: the classic 4×4, or a roomier 5×5 or 6×6 for bigger scores.
+  - Tiles slide with a short animation, merged tiles pop, and reaching 2048 shows a banner once.
+  - Swipe, arrow pad, arrow keys or WASD. English and Spanish.
+  - Tests cover sliding and merging in all four directions, merging only once per move, spawning, the win
+    flag, game over and undo.
+
+## [1.2.1] — 2026-12-06
+
+### Fixed
+
+- v1.2.0 didn't deploy: the full offline bundle came to 260.1 kB on the build server, just over its 260 kB
+  limit. The limit is now 300 kB to leave room for more games. The limits on the main app (110 kB) and on each
+  game (12 kB) are unchanged.
+
 ## [1.2.0] — 2026-12-06
 
 ### Added

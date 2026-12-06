@@ -34,6 +34,7 @@ import balanceBench from '../games/balance-bench/meta';
 import clockWise from '../games/clock-wise/meta';
 import spareChange from '../games/spare-change/meta';
 import echoGrid from '../games/echo-grid/meta';
+import twoOhFourEight from '../games/2048/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -133,6 +134,7 @@ export const games: GameMeta[] = [
   clockWise,
   spareChange,
   echoGrid,
+  twoOhFourEight,
 ];
 
 export const getGame = (id: string): GameMeta | undefined => games.find((g) => g.id === id);

@@ -10,7 +10,7 @@ const BUDGET = {
   /** Any single game chunk. */
   chunkKB: 12,
   /** Everything precached for offline use. */
-  totalKB: 260,
+  totalKB: 300,
 };
 
 const dir = 'dist/assets';

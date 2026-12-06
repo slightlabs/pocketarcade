@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All thirty-five games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All thirty-six games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Clock Wise, Spare Change, Echo Grid, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -29,6 +29,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
 | **Tile Fuse** — slide the board, fuse matching tiles, reach the goal tile and keep going; three undos per run | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
+| **2048** — the classic number puzzle: slide to merge matching tiles and build the 2048 tile; undo any move | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
 | **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
@@ -65,7 +66,7 @@ you choose to.
 - **Offline-first** — after the first visit the app and all games are cached on your device.
 - **Private by default** — best scores, progress and settings are stored only in your browser. No accounts, analytics or
   network calls are needed to play. (Clearing browser data removes them.)
-- **Easy / Normal / Hard** — pick a level on the start screen (board size in Tile Fuse and Fuse Cube), with separate best scores for each.
+- **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048, Tile Fuse and Fuse Cube), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists. More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
