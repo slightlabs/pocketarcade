@@ -35,6 +35,9 @@ export default function createSpider(ctx: GameContext): Game {
   let flashT = 0;
   let endT = -1;
   let endText = '';
+  /** No moves left: the player can undo, or tap the banner to finish. */
+  let stuck = false;
+  const BANNER = { x: 24, y: H / 2 - 44, w: W - 48, h: 80 };
   let cursor = 0;
   let keyboard = false;
 
@@ -66,10 +69,8 @@ export default function createSpider(ctx: GameContext): Game {
       endText = S.win;
       beep(ctx.settings.sound, 880, 300, 'triangle');
       haptic(ctx.settings.vibration, [20, 40, 20, 40, 40]);
-    } else if (isStuck(s)) {
-      endT = 0;
-      endText = S.noMoves;
     }
+    stuck = isStuck(s);
   };
 
   const doMove = (from: number, index: number, to: number | null): boolean => {
@@ -102,6 +103,7 @@ export default function createSpider(ctx: GameContext): Game {
       beep(ctx.settings.sound, 260, 40, 'triangle');
       ctx.onScore(s.score);
       status();
+      stuck = isStuck(s);
     }
   };
 
@@ -229,6 +231,23 @@ export default function createSpider(ctx: GameContext): Game {
     }
     g.textBaseline = 'alphabetic';
 
+    if (stuck && endT < 0) {
+      g.fillStyle = 'rgba(2,6,23,0.8)';
+      roundRectPath(g, BANNER.x, BANNER.y, BANNER.w, BANNER.h, 14);
+      g.fill();
+      g.strokeStyle = palette.amber;
+      g.lineWidth = 2;
+      g.stroke();
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = palette.amber;
+      g.font = '800 20px system-ui, sans-serif';
+      g.fillText(S.noMoves, W / 2, BANNER.y + 28);
+      g.fillStyle = palette.text;
+      g.font = '14px system-ui, sans-serif';
+      g.fillText(S.stuckHelp, W / 2, BANNER.y + 56);
+      g.textBaseline = 'alphabetic';
+    }
     if (endT >= 0 || (endText && !loop.running)) {
       g.fillStyle = 'rgba(2,6,23,0.55)';
       g.fillRect(0, H / 2 - 50, W, 90);
@@ -249,6 +268,7 @@ export default function createSpider(ctx: GameContext): Game {
     drag = null;
     endT = -1;
     endText = '';
+    stuck = false;
     flashT = 0;
     ctx.onScore(s.score);
     status();
@@ -289,6 +309,12 @@ export default function createSpider(ctx: GameContext): Game {
         if (action.phase === 'down') {
           keyboard = false;
           if (inRect(x, y, UNDO)) return doUndo();
+          if (stuck && inRect(x, y, BANNER)) {
+            stuck = false;
+            endT = 0;
+            endText = S.noMoves;
+            return;
+          }
           const h = hitCard(x, y);
           if (h === 'stock') return doDeal();
           if (!h) return;

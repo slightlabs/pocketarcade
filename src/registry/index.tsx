@@ -59,6 +59,7 @@ import spotDifference from '../games/spot-difference/meta';
 import colourNumber from '../games/colour-number/meta';
 import countUp from '../games/count-up/meta';
 import spider from '../games/spider/meta';
+import freecell from '../games/freecell/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -171,6 +172,7 @@ export const games: GameMeta[] = [
   colourNumber,
   countUp,
   spider,
+  freecell,
   wordSearch,
   lumenWard,
   bloom,

@@ -66,6 +66,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
 | **Count Up** — count the shapes and tap the number; ten rounds up to 5, 10 or 15 (Kids) | Tap a number | Type the number, or arrows and Space |
 | **Spider** — two-deck patience with 1, 2 or 4 suits; clear eight King-to-Ace runs | Tap or drag cards, tap the stock to deal | Arrows, Space, Down deal, Up undo |
+| **FreeCell** — all cards face up; sort the suits home with 4, 3 or 2 free cells | Tap or drag cards | Arrows, Space, Down to a cell, Up undo |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.28.0] — 2026-12-07
+
+### Added
+
+- **FreeCell** in Cards: every card face up in eight columns; use the free cells to sort all four suits home.
+  - 4, 3 or 2 free cells. Columns build down in alternating colours; runs move at once when there's room to shuffle
+    them through the free cells and empty columns (the standard supermove limit).
+  - Tap a card or run to send it home, onto a column, or to a free cell, or drag it. Cards nothing still needs go
+    home automatically. Unlimited undo. Score: +10 per card home, plus up to 400 for winning in few moves. English
+    and Spanish (Carta blanca).
+  - Tests cover the deal, stacking, the supermove limit, moves and undo, safe auto-play, tap destinations, winning
+    and stuck detection.
+
+### Changed
+
+- Spider (and FreeCell) no longer end the moment you run out of moves: a banner offers Undo, or a tap to finish
+  and record the score.
+
 ## [1.27.0] — 2026-12-07
 
 ### Added
