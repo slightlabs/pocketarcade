@@ -56,6 +56,7 @@ import blackout from '../games/blackout/meta';
 import waterworks from '../games/waterworks/meta';
 import memoryMatch from '../games/memory-match/meta';
 import spotDifference from '../games/spot-difference/meta';
+import colourNumber from '../games/colour-number/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -165,6 +166,7 @@ export const games: GameMeta[] = [
   waterworks,
   memoryMatch,
   spotDifference,
+  colourNumber,
   wordSearch,
   lumenWard,
   bloom,

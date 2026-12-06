@@ -63,6 +63,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Waterworks** — turn pipe tiles until water reaches every tap; three board sizes | Tap a tile to turn it | Arrows, Space, 1 hint |
 | **Memory Match** — find the pairs of shape cards; 6 to 10 pairs, no clock (Kids) | Tap a card | Arrows, Space |
 | **Spot the Difference** — two generated pictures with 3 to 7 changes to find (Kids) | Tap a difference | Arrows, Space, 1 hint |
+| **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

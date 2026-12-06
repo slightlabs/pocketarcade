@@ -2,6 +2,19 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.25.0] — 2026-12-07
+
+### Added
+
+- **Colour by Number** in Kids: pick a colour, then paint every cell with its number to reveal a pixel picture.
+  - Eight original pixel pictures: a heart, fish, mushroom and house (10×10), and a rocket, apple tree, cat and
+    sailboat (14×14). A new picture each time, never the same one twice in a row.
+  - Tap or drag to paint. Cells that need the selected colour are highlighted; a finished colour gets a ✓ and the
+    next colour is picked for you. A wrong colour shows a red corner and can be painted over.
+  - Grid lines fade away when the picture is done. Score: the size's base plus the same again, minus 10% per slip.
+    English and Spanish (Colorea por números).
+  - Tests check every design (square, only listed colours, every colour used), numbering, picking and scoring.
+
 ## [1.24.0] — 2026-12-07
 
 ### Added
