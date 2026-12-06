@@ -1033,6 +1033,66 @@ const shots = {};
   }
   await page.waitForTimeout(500);
   shots['waterworks'] = await page.locator('canvas').screenshot();
+
+  // Kids: a half-found memory board, two differences, a part-painted picture, a counting round.
+  await openGame(page, 'memory-match');
+  await press(page, 'Space');
+  {
+    const deck = await page.evaluate(() => window.__memory().deck);
+    const cols = 4;
+    const cw = Math.floor((360 - 24 - 30) / cols);
+    const ch = Math.floor((560 - 52 - 16 - 30) / 4);
+    const w = Math.min(cw, Math.round(ch * 0.82));
+    const x0 = (360 - (cols * w + 30)) / 2;
+    const at = (i) => [x0 + (i % cols) * (w + 10) + w / 2, 52 + Math.floor(i / cols) * (ch + 10) + ch / 2];
+    const seen = new Set();
+    for (let i = 0; i < deck.length && seen.size < 8; i++) {
+      if (seen.has(i)) continue;
+      const j = deck.findIndex((d, k) => k !== i && d === deck[i]);
+      await clickAt(360, ...at(i));
+      await clickAt(360, ...at(j));
+      seen.add(i).add(j);
+      await page.waitForTimeout(200);
+    }
+    const open = deck.findIndex((_, i) => !seen.has(i));
+    await clickAt(360, ...at(open));
+  }
+  await page.waitForTimeout(600);
+  shots['memory-match'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'spot-difference');
+  await press(page, 'Space');
+  {
+    const p = await page.evaluate(() => window.__spot().p);
+    const PH = Math.round(336 * 0.68);
+    for (const d of p.diffs.slice(0, 2)) {
+      const it = p.a[d.index];
+      await clickAt(360, 12 + it.x * 336, 40 + PH + 14 + it.y * PH);
+    }
+  }
+  await page.waitForTimeout(500);
+  shots['spot-difference'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'colour-number');
+  await press(page, 'Space');
+  {
+    const { d, target } = await page.evaluate(() => window.__colour());
+    const n = d.rows.length;
+    const cs = Math.floor(336 / n);
+    const gx = Math.round((360 - cs * n) / 2);
+    for (let num = 1; num <= Math.min(2, d.palette.length); num++) {
+      await press(page, `Digit${num}`);
+      const cells = target.map((t, i) => (t === num ? i : -1)).filter((i) => i >= 0);
+      for (const i of cells.slice(0, num === 1 ? cells.length : Math.ceil(cells.length * 0.6))) await clickAt(360, gx + (i % n) * cs + cs / 2, 46 + Math.floor(i / n) * cs + cs / 2);
+    }
+  }
+  await page.waitForTimeout(300);
+  shots['colour-number'] = await page.locator('canvas').screenshot();
+
+  await openGame(page, 'count-up');
+  await press(page, 'Space');
+  await page.waitForTimeout(1200);
+  shots['count-up'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -1050,6 +1110,7 @@ const gridOrder = [
   'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
   'ultimate-ttt', 'dots-boxes', 'air-hockey',
   'nonogram', 'kakuro', 'bridges', 'blackout', 'waterworks',
+  'memory-match', 'spot-difference', 'colour-number', 'count-up',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -1075,6 +1136,10 @@ const titles = {
   bridges: 'Bridges',
   blackout: 'Blackout',
   waterworks: 'Waterworks',
+  'memory-match': 'Memory Match',
+  'spot-difference': 'Spot the Difference',
+  'colour-number': 'Colour by Number',
+  'count-up': 'Count Up',
   'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',

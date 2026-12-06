@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
 </p>
 
-![All fifty-five games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Four in a Row, Reversi, Checkers, Chess, Backgammon, Dominoes, Ultimate Tic-Tac-Toe, Dots & Boxes, Air Hockey, Nonogram, Kakuro, Bridges, Blackout, Waterworks, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![All fifty-nine games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Four in a Row, Reversi, Checkers, Chess, Backgammon, Dominoes, Ultimate Tic-Tac-Toe, Dots & Boxes, Air Hockey, Nonogram, Kakuro, Bridges, Blackout, Waterworks, Memory Match, Spot the Difference, Colour by Number, Count Up, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
 
 ## Games
 
@@ -64,6 +64,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Memory Match** — find the pairs of shape cards; 6 to 10 pairs, no clock (Kids) | Tap a card | Arrows, Space |
 | **Spot the Difference** — two generated pictures with 3 to 7 changes to find (Kids) | Tap a difference | Arrows, Space, 1 hint |
 | **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
+| **Count Up** — count the shapes and tap the number; ten rounds up to 5, 10 or 15 (Kids) | Tap a number | Type the number, or arrows and Space |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.26.0] — 2026-12-07
+
+### Added
+
+- **Count Up** in Kids: count the shapes in the picture and tap the right number, over ten friendly rounds.
+  - The question shows the shape itself ("How many ◆?"), so children who don't read yet can play.
+  - Easy counts up to 5 with nothing else in the picture; Normal up to 10 with other shapes mixed in; Hard up to 15,
+    where the shape comes in any colour. The three answers are always close together.
+  - After a right answer, or two wrong ones, the shapes are counted out one by one with numbered badges before
+    the next round. A right first answer earns full points, a right second answer half. English and Spanish (A
+    contar).
+  - Tests cover the counts, distractors, colours, answer choices, spacing and scoring.
+
+### Changed
+
+- Regenerated the screenshot grid, link preview and social image with the Kids games: fifty-nine games.
+
 ## [1.25.0] — 2026-12-07
 
 ### Added
