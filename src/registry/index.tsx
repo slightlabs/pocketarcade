@@ -42,6 +42,7 @@ import anagramRush from '../games/anagram-rush/meta';
 import wordFit from '../games/word-fit/meta';
 import fourRow from '../games/four-row/meta';
 import reversi from '../games/reversi/meta';
+import checkers from '../games/checkers/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -135,6 +136,7 @@ export const games: GameMeta[] = [
   wordFit,
   fourRow,
   reversi,
+  checkers,
   wordSearch,
   lumenWard,
   bloom,

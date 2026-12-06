@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] — 2026-12-07
+
+### Added
+
+- **Checkers** (English draughts) in Board games: move diagonally, jump your opponent’s pieces to capture them,
+  and reach the far row to crown a king.
+  - Full rules: compulsory captures, multi-jumps (each hop tapped in turn, with dots showing where the piece can go
+    next), crowning ends a move, kings move both ways, and forty moves each without a capture or a man moving is
+    a draw.
+  - Against the computer (Easy makes mistakes, Normal looks four moves ahead, Hard six) or **2P**. You play Red.
+  - Ringed pieces are the ones that can move; the last move is highlighted; captured pieces fade as they are
+    jumped. Kings wear a crown.
+  - Beating the computer scores 100 / 200 / 400 by level plus 20 for each man and 30 for each king left; a draw
+    scores 50. English and Spanish (Damas).
+  - Tests cover the setup, compulsory and chained captures, capture choices, forward-only men, crowning, wins by
+    capture or blockade, the draw rule, the computer’s captures and a full self-played game.
+
 ## [1.10.0] — 2026-12-07
 
 ### Added
