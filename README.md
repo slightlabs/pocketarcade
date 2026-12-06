@@ -54,6 +54,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Backgammon** — race fifteen checkers home with hits, blocks, gammons and Undo; against the computer or 2P | Roll, tap a checker, then a dot | Arrows + Space, 1 roll/done, 0 undo |
 | **Dominoes** — the draw game to 100 with a snaking line of play; against the computer or 2P | Tap a ringed tile; Draw or Pass when stuck | Arrows + Space, 1/2 pick the end |
 | **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
+| **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

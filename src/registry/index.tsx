@@ -47,6 +47,7 @@ import chess from '../games/chess/meta';
 import backgammon from '../games/backgammon/meta';
 import dominoes from '../games/dominoes/meta';
 import ultimateTtt from '../games/ultimate-ttt/meta';
+import dotsBoxes from '../games/dots-boxes/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -146,6 +147,7 @@ export const games: GameMeta[] = [
   backgammon,
   dominoes,
   ultimateTtt,
+  dotsBoxes,
   wordSearch,
   lumenWard,
   bloom,

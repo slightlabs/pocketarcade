@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.16.0] — 2026-12-07
+
+### Added
+
+- **Dots & Boxes** in Two players: take turns joining dots on a 6 × 6 grid; close a box to claim it and move again.
+  - The line under your finger (or the keyboard cursor) lights up before you draw it; boxes fill in their owner's
+    colour, and the last line drawn is thicker.
+  - Against the computer (Easy sometimes gives boxes away, Normal plays safe and gives away as few as it can, Hard
+    also double-deals at the end to keep control of the long chains) or **2P**.
+  - Beating the computer scores 100 / 200 / 400 by level plus 10 per box; a draw scores 50. English and Spanish
+    (Puntos y cajas).
+  - Tests cover line and box numbering, claiming one or two boxes, extra turns, safe moves, the smallest
+    sacrifice, double-dealing and a self-played game.
+
 ## [1.15.0] — 2026-12-07
 
 ### Added
