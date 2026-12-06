@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.21.0] — 2026-12-07
+
+### Added
+
+- **Blackout** in Puzzles: tapping a light flips it and its four neighbours. Switch the whole board off.
+  - 4×4, 5×5 and 6×6 boards, scrambled by random presses from a dark board, so every one is solvable.
+  - The par (fewest presses possible) is worked out exactly with linear algebra over GF(2) and shown up front;
+    the score is the level's base plus up to the same again for matching par.
+  - **Hint** outlines one press from an optimal solution of the current board; **Start over** restores the
+    scramble. Lights fade with a warm glow. English and Spanish (Apagón).
+  - Tests cover toggling, the minimum-press solver, unsolvable boards, generation at every size and scoring.
+
 ## [1.20.0] — 2026-12-07
 
 ### Added

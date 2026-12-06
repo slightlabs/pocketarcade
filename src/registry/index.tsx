@@ -52,6 +52,7 @@ import airHockey from '../games/air-hockey/meta';
 import nonogram from '../games/nonogram/meta';
 import kakuro from '../games/kakuro/meta';
 import bridges from '../games/bridges/meta';
+import blackout from '../games/blackout/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -156,6 +157,7 @@ export const games: GameMeta[] = [
   nonogram,
   kakuro,
   bridges,
+  blackout,
   wordSearch,
   lumenWard,
   bloom,
