@@ -42,6 +42,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
 | **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
 | **Drift Garden** — daily sliding puzzle: every swipe moves every seed; plant each one in its pot in as few swipes as possible | Swipe or arrow pad | Arrow keys or WASD, 0 to undo |
+| **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |

@@ -61,6 +61,7 @@ export const es: Strings = {
   streakDone: 'Has jugado hoy ✓',
   streakBest: (n: number) => `Mejor: ${n} ${n === 1 ? 'día' : 'días'}`,
   shortcutsHint: 'P pausa · M sonido · F pantalla completa · R reiniciar',
+  shortcutsHintLetters: 'Esc pausa',
   soundOn: 'Sonido activado',
   soundOff: 'Sonido desactivado',
   fullscreen: 'Pantalla completa',
@@ -87,7 +88,7 @@ export const es: Strings = {
   pad: { move: 'Mover', directions: 'Cruceta', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
   homeIntro: 'Juegos clásicos gratis. Sin cuenta ni anuncios, y siguen funcionando sin conexión.',
   difficulty: { label: 'Dificultad', easy: 'Fácil', normal: 'Normal', hard: 'Difícil' },
-  categories: { cards: 'Cartas y fichas', puzzle: 'Puzles', brain: 'Mente y números', strategy: 'Estrategia', arcade: 'Arcade' },
+  categories: { words: 'Palabras', cards: 'Cartas y fichas', puzzle: 'Puzles', brain: 'Mente y números', strategy: 'Estrategia', arcade: 'Arcade' },
   set: {
     language: 'Idioma',
     languageHint: 'Menús y botones. El texto de los juegos está en inglés por ahora.',

@@ -24,7 +24,9 @@ export type InputAction =
    */
   | { type: 'digit'; value: number; erase?: boolean }
   /** Q or E pressed (Fuse Cube's two extra directions). Key presses only. */
-  | { type: 'key'; key: 'q' | 'e' };
+  | { type: 'key'; key: 'q' | 'e' }
+  /** A typed letter A–Z, upper case, only for games with `input.letters`. Key presses only. */
+  | { type: 'letter'; letter: string };
 
 export interface GameSettings {
   sound: boolean;

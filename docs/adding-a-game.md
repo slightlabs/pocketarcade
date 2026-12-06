@@ -109,7 +109,7 @@ const meta: GameMeta = {
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
   input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }, { pad: true }
-  category: 'puzzle',             // home-screen group: 'cards', 'puzzle', 'brain', 'strategy' or 'arcade'
+  category: 'puzzle',             // home-screen group: 'words', 'cards', 'puzzle', 'brain', 'strategy' or 'arcade'
   daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
@@ -138,6 +138,9 @@ With `daily: true`, the game appears under *Today's puzzles* on the home screen 
 `reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 
 Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0, with `erase: true` for Backspace and Delete). Sudoku uses them; Quick Sums uses `erase` to tell 0 from Backspace.
+Word games set `input.letters`: while playing, letter keys arrive as `{ type: 'letter', letter: 'A' }` (upper case),
+Enter sends `primary`, and only Esc pauses (P, M, F and R are letters there). Daily Five has an on-screen keyboard
+in `shared/keyboard.ts` for touch.
 Q and E arrive as `{ type: 'key', key: 'q' | 'e' }` (presses only); Fuse Cube uses them for its two extra directions.
 
 `input.pad` adds touch buttons you hold: `{ move: true }` puts ◀ ▶ on the left and `{ action: 'Jump' }` puts a big

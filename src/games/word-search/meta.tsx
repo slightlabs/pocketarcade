@@ -2,7 +2,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'word-search',
-  category: 'puzzle',
+  category: 'words',
   daily: true,
   title: 'Word Search',
   description: 'Find the hidden words on a theme. Drag across the letters to circle them.',

@@ -228,6 +228,19 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const s = statusRef.current;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      // Word games take typed letters (and Enter) while running; Esc still pauses.
+      if (meta.input.letters && s === 'running' && !isInteractive(e.target)) {
+        if (/^[a-z]$/.test(key)) {
+          e.preventDefault();
+          if (!e.repeat) send({ type: 'letter', letter: key.toUpperCase() });
+          return;
+        }
+        if (key === 'Enter') {
+          e.preventDefault();
+          if (!e.repeat) send({ type: 'primary' });
+          return;
+        }
+      }
       if (key === 'p' || key === 'Escape') {
         if (s === 'running') {
           e.preventDefault();
@@ -279,7 +292,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [pause, resume, restart, start, send, toggleSound, fullscreen]);
+  }, [pause, resume, restart, start, send, toggleSound, fullscreen, meta]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -507,7 +520,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                       <span className="pointer-only">
                         {text.controls.keyboard}
                         <br />
-                        {t.shortcutsHint}
+                        {meta.input.letters ? t.shortcutsHintLetters : t.shortcutsHint}
                       </span>
                     </p>
                   </>
@@ -639,7 +652,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
         <p className="controls-help small muted">
           <span className="touch-only">{text.controls.touch}</span>
           <span className="pointer-only">
-            {text.controls.keyboard} · {t.shortcutsHint}
+            {text.controls.keyboard} · {meta.input.letters ? t.shortcutsHintLetters : t.shortcutsHint}
           </span>
         </p>
       )}

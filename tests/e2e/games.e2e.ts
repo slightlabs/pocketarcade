@@ -54,3 +54,18 @@ for (const id of GAME_IDS) {
     check();
   });
 }
+
+test('word games take typed letters, and P types instead of pausing', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'needs a keyboard');
+  const check = watchErrors(page);
+  await page.goto('./#/play/daily-five');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  const before = await page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await page.keyboard.type('pm');
+  await page.waitForTimeout(300);
+  await expect(page.locator('.overlay').getByRole('button', { name: 'Resume' })).toHaveCount(0);
+  expect(await page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(before);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.overlay').getByRole('button', { name: 'Resume' })).toBeVisible();
+  check();
+});

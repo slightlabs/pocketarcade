@@ -35,10 +35,12 @@ import clockWise from '../games/clock-wise/meta';
 import spareChange from '../games/spare-change/meta';
 import echoGrid from '../games/echo-grid/meta';
 import twoOhFourEight from '../games/2048/meta';
+import dailyFive from '../games/daily-five/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
 export const CATEGORIES: { id: Category; label: string }[] = [
+  { id: 'words', label: 'Words' },
   { id: 'cards', label: 'Cards & tiles' },
   { id: 'puzzle', label: 'Puzzles' },
   { id: 'brain', label: 'Brain & maths' },
@@ -120,6 +122,7 @@ export const games: GameMeta[] = [
   mines,
   bubblePop,
   mahjong,
+  dailyFive,
   wordSearch,
   lumenWard,
   bloom,

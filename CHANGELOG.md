@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-12-06
+
+### Added
+
+- **Daily Five**, a word game: find the hidden five-letter word in six guesses. After each guess every letter
+  is marked: right letter in the right place (teal, ●), in the word somewhere else (gold, ○), or not in the
+  word. Nothing relies on colour alone.
+  - A new word every day for everyone (at `#/daily/daily-five`, with the daily calendar and streak), or endless
+    practice words from the games list.
+  - 636 hand-picked answers and about 3,200 accepted guesses (any guess ending in S counts too). The word list is
+    loaded on its own when the game opens, keeping the game itself small.
+  - Type on a keyboard or tap the on-screen one. Share sends a spoiler-free grid of circles.
+  - 600 points for a first-guess win, 100 less for each extra guess.
+  - English and Spanish (Spanish has its own answers and accepts any five letters).
+- **Words**, a new category on the home screen, for Daily Five and Word Search.
+- Games can now take typed letters (`input.letters`): while playing, letter keys and Enter go to the game and
+  Esc pauses; the shortcut hint says so.
+
 ## [1.3.0] — 2026-12-06
 
 ### Added

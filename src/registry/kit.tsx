@@ -34,6 +34,11 @@ export interface GameMeta {
     pad?: { move?: boolean; action?: string; action2?: string };
     /** Don't treat a tap on the board as the primary action (drag-to-steer games). */
     noTap?: boolean;
+    /**
+     * Word games: while running, letter keys send `letter` actions and Enter
+     * sends `primary` (so WASD, P, M, F and R reach the game; Esc still pauses).
+     */
+    letters?: boolean;
   };
   /**
    * Optional player choice shown on the start screen (difficulty or board
@@ -73,7 +78,7 @@ export interface MetaText {
   padAction2?: string;
 }
 
-export type Category = 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
+export type Category = 'words' | 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
 
 export interface VariantChoice {
   id: string;
