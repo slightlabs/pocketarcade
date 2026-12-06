@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
-import { canMove, createFuseState, playTurn, POINTS_PER_LEVEL, slide, spawn } from './logic';
+import { canMove, canUndo, createFuseState, goalFor, playTurn, POINTS_PER_LEVEL, slide, spawn, undo, UNDOS } from './logic';
 
 // Helpers use a 4-wide board for readable fixtures; the game uses 5.
 const row = (...cells: number[]) => cells;
@@ -86,5 +86,72 @@ describe('tile fuse logic', () => {
     s.board = [1, 2, 0, 0, ...new Array(12).fill(0)];
     expect(playTurn(s, 'left', rng)).toBeNull();
     expect(s.board.filter(Boolean)).toHaveLength(2);
+  });
+});
+
+describe('tile fuse goal, moves and undo', () => {
+  it('sets a goal by board size', () => {
+    expect([4, 5, 6].map(goalFor)).toEqual([11, 12, 13]);
+    expect(createFuseState(4, createRng(1)).goal).toBe(11);
+  });
+
+  it('wins once on reaching the goal and keeps going', () => {
+    const rng = createRng(2);
+    const s = createFuseState(4, rng);
+    s.board = [10, 10, ...new Array(14).fill(0)];
+    s.goal = 11;
+    const r = playTurn(s, 'left', rng)!;
+    expect(r.reachedGoal).toBe(true);
+    expect(s.won).toBe(true);
+    expect(s.over).toBe(false);
+    s.board = [11, 11, ...new Array(14).fill(0)];
+    expect(playTurn(s, 'left', rng)!.reachedGoal).toBe(false);
+    expect(s.highest).toBe(12);
+  });
+
+  it('counts moves and undoes the last one, one step at a time', () => {
+    const rng = createRng(4);
+    const s = createFuseState(4, rng);
+    s.board = [1, 1, ...new Array(14).fill(0)];
+    expect(canUndo(s)).toBe(false);
+    playTurn(s, 'right', rng);
+    expect(s.moves).toBe(1);
+    expect(s.score).toBe(POINTS_PER_LEVEL * 2);
+    expect(undo(s)).toBe(true);
+    expect(s.board).toEqual([1, 1, ...new Array(14).fill(0)]);
+    expect(s.score).toBe(0);
+    expect(s.moves).toBe(0);
+    expect(s.undosLeft).toBe(UNDOS - 1);
+    expect(undo(s)).toBe(false); // only the last move
+  });
+
+  it('undoes a winning move back to not won', () => {
+    const rng = createRng(6);
+    const s = createFuseState(4, rng);
+    s.board = [10, 10, ...new Array(14).fill(0)];
+    playTurn(s, 'left', rng);
+    expect(s.won).toBe(true);
+    undo(s);
+    expect(s.won).toBe(false);
+  });
+
+  it('runs out of undos and cannot undo after game over', () => {
+    const rng = createRng(8);
+    const s = createFuseState(4, rng);
+    for (let i = 0; i < UNDOS; i++) {
+      s.board = [1, 0, ...new Array(14).fill(0)];
+      playTurn(s, 'right', rng);
+      expect(undo(s)).toBe(true);
+    }
+    s.board = [1, 0, ...new Array(14).fill(0)];
+    playTurn(s, 'right', rng);
+    expect(undo(s)).toBe(false);
+
+    // A 2×2 board that locks up after one move: [5,0,3,4] → right, a new tile fills cell 0.
+    const t = createFuseState(2, rng);
+    t.board = [5, 0, 3, 4];
+    playTurn(t, 'right', rng);
+    expect(t.over).toBe(true);
+    expect(canUndo(t)).toBe(false);
   });
 });

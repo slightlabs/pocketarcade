@@ -28,7 +28,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
-| **Tile Fuse** — slide the board, fuse matching tiles, climb the levels | Swipe or on-screen arrow pad | Arrow keys / WASD |
+| **Tile Fuse** — slide the board, fuse matching tiles, reach the goal tile and keep going; three undos per run | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
 | **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |

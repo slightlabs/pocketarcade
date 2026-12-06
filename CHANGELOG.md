@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-06
+
+### Added
+
+- **Tile Fuse** now has a goal, a move counter and undo, in a new bar above the board.
+  - **Goal tile:** 11 on the 4×4 board, 12 on 5×5 and 13 on 6×6. Reaching it shows a banner and ticks the goal;
+    the run carries on, so you can keep sliding for a higher score.
+  - **Undo:** three per run, each taking back the last move (one move at a time, not after game over). Tap the
+    Undo button, or press Backspace or 0.
+  - **Moves:** counts your moves; an undo takes one back.
+  - The board-size hints on the start screen show each goal. English and Spanish.
+  - Tests cover the goals, winning once and continuing, undoing score, moves and a win, running out of undos,
+    and no undo after game over.
+
+### Changed
+
+- Tile Fuse's canvas is a little taller (480×560) to fit the new bar.
+- Media regenerated.
+
 ## [1.1.0] — 2026-12-06
 
 ### Added

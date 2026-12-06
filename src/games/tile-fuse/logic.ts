@@ -8,6 +8,9 @@ import type { Direction } from '../shared/contract';
  *   A tile fuses at most once per move.
  * - After any move that changed the board, a new level-1 tile (sometimes
  *   level 2) appears in a random empty cell.
+ * - Reaching the goal level (it depends on the board size) wins; the player
+ *   can keep sliding for a higher score.
+ * - A few undos per run take back the last move (one move at a time).
  * - The run ends when no move can change the board.
  */
 
@@ -29,6 +32,21 @@ export interface SlideResult {
 }
 
 export const POINTS_PER_LEVEL = 10;
+/** Undos each run. */
+export const UNDOS = 3;
+
+/** The level that wins on each board size: bigger boards aim higher. */
+export function goalFor(size: number): number {
+  return size <= 4 ? 11 : size === 5 ? 12 : 13;
+}
+
+interface Snapshot {
+  board: Board;
+  score: number;
+  highest: number;
+  moves: number;
+  won: boolean;
+}
 
 export interface FuseState {
   size: number;
@@ -36,6 +54,13 @@ export interface FuseState {
   score: number;
   highest: number;
   over: boolean;
+  /** Moves made (an undo takes one back). */
+  moves: number;
+  goal: number;
+  won: boolean;
+  undosLeft: number;
+  /** The state before the last move, while it can still be undone. */
+  prev: Snapshot | null;
 }
 
 export function emptyBoard(size: number): Board {
@@ -133,11 +158,13 @@ export function createFuseState(size: number, rng: () => number): FuseState {
   const board = emptyBoard(size);
   spawn(board, rng);
   spawn(board, rng);
-  return { size, board, score: 0, highest: Math.max(...board), over: false };
+  return { size, board, score: 0, highest: Math.max(...board), over: false, moves: 0, goal: goalFor(size), won: false, undosLeft: UNDOS, prev: null };
 }
 
 export interface TurnResult extends SlideResult {
   spawned: number;
+  /** True on the move that first reaches the goal level. */
+  reachedGoal: boolean;
 }
 
 /** Apply a full turn (slide + spawn + game-over check). Mutates state. */
@@ -145,10 +172,30 @@ export function playTurn(state: FuseState, dir: Direction, rng: () => number): T
   if (state.over) return null;
   const result = slide(state.board, state.size, dir);
   if (!result.moved) return null;
+  state.prev = { board: state.board.slice(), score: state.score, highest: state.highest, moves: state.moves, won: state.won };
   state.board = result.board;
   state.score += result.gained;
+  state.moves++;
   const spawned = spawn(state.board, rng);
   state.highest = Math.max(...state.board);
+  const reachedGoal = !state.won && state.highest >= state.goal;
+  if (reachedGoal) state.won = true;
   state.over = !canMove(state.board, state.size);
-  return { ...result, spawned };
+  return { ...result, spawned, reachedGoal };
+}
+
+export const canUndo = (state: FuseState) => !state.over && state.undosLeft > 0 && state.prev !== null;
+
+/** Take back the last move. Returns false when there's nothing to undo or no undos left. */
+export function undo(state: FuseState): boolean {
+  if (!canUndo(state)) return false;
+  const p = state.prev!;
+  state.board = p.board;
+  state.score = p.score;
+  state.highest = p.highest;
+  state.moves = p.moves;
+  state.won = p.won;
+  state.prev = null;
+  state.undosLeft--;
+  return true;
 }
