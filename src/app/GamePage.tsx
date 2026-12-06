@@ -307,6 +307,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
         tapOnDown: !!meta.input.tapOnDown,
         precise: !!meta.input.precise,
         tap: !meta.input.noTap,
+        multitouch: !!meta.input.multitouch,
       },
       (a) => {
         if (a.type === 'primary' && statusRef.current === 'ready') start();

@@ -13,7 +13,7 @@ export type InputAction =
   /** Arrow keys / WASD / swipe / on-screen d-pad. `pressed` is false on key release. */
   | { type: 'direction'; dir: Direction; pressed: boolean }
   /** Pointer position in logical game coordinates (0..width, 0..height). */
-  | { type: 'pointer'; x: number; y: number; phase: 'down' | 'move' | 'up' }
+  | { type: 'pointer'; x: number; y: number; phase: 'down' | 'move' | 'up'; /** Finger id, only with `input.multitouch`. */ id?: number }
   /** Primary action: Space, Enter-free tap on the canvas (e.g. launch ball). */
   | { type: 'primary' }
   /** Space released, or the on-screen Jump button let go (for variable-height jumps). */

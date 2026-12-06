@@ -91,7 +91,7 @@ export default function createMyGame(ctx: GameContext): Game {
 | Action | Source |
 | --- | --- |
 | `{ type: 'direction', dir, pressed }` | Arrow keys / WASD (press and release), swipes and d-pad (press only) |
-| `{ type: 'pointer', x, y, phase }` | Pointer position in **logical** coordinates (only if `input.track`). Drags beside the board are reported too (values may fall outside the board; clamp them). Set `input.precise` to accept only touches on the board. |
+| `{ type: 'pointer', x, y, phase }` | Pointer position in **logical** coordinates (only if `input.track`). Drags beside the board are reported too (values may fall outside the board; clamp them). Set `input.precise` to accept only touches on the board. With `input.multitouch` every finger is reported separately with an `id` (moves and lifts of all fingers; no tap-to-start), for two players sharing one screen. |
 | `{ type: 'primary' }` | Space, or a tap on the canvas (on release; on touch-down with `input.tapOnDown`) |
 | `{ type: 'primaryUp' }` | Space released. Use it for hold-to-charge or variable-height jumps; most games ignore it. |
 

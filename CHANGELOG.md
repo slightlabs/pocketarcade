@@ -2,6 +2,33 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.17.0] — 2026-12-07
+
+### Added
+
+- **Air Hockey** in Two players: slide your mallet, bank the puck off the rails and score past the keeper. First to
+  seven goals.
+  - Two players share one phone, one at each end: every finger is tracked separately, so both mallets move at once
+    and messages are shown the right way up for each player.
+  - Against the computer: Easy is slow and shoots straight, Normal picks the corner you leave open, Hard is quicker,
+    predicts your shots and banks off the side rails. Mouse and arrow keys work too.
+  - Real physics in small fixed steps (no shot passes through a mallet), a faceoff when the puck is stuck or pinned
+    for three seconds, and a puck trail.
+  - Against the computer: 20 points per goal plus 100 / 200 / 400 by level for winning. English and Spanish
+    (Hockey de aire).
+  - Tests cover keeping mallets in their halves, rail bounces, goals versus the end rail, mallet hits and the speed
+    cap, fast shots, faceoffs, the computer's defence and attack, and a full game between computer levels.
+- Games can ask for **multitouch** input (`input.multitouch`): each finger is reported with its own id, including
+  moves and lifts, so two players can share a screen. Existing games are unchanged; tests cover both modes.
+
+### Changed
+
+- Regenerated the README games grid, link-preview image and demo with the Two players games (now fifty games).
+
+### Fixed
+
+- Missing React keys in the Dominoes preview.
+
 ## [1.16.0] — 2026-12-07
 
 ### Added

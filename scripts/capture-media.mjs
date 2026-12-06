@@ -897,6 +897,66 @@ const shots = {};
   }
   await page.waitForTimeout(1500);
   shots.dominoes = await page.locator('canvas').screenshot();
+
+  // Ultimate Tic-Tac-Toe: a few moves in the first open cells.
+  await openGame(page, 'ultimate-ttt');
+  await press(page, 'Space');
+  for (let turn = 0; turn < 7; turn++) {
+    const m = await page.evaluate(() => {
+      const b = window.__uttt();
+      for (let s = 0; s < 9; s++) {
+        if (b.small[s] || (b.forced >= 0 && b.forced !== s)) continue;
+        for (const c of [4, 0, 8, 2, 6, 1, 3, 5, 7]) if (!b.cells[s * 9 + c]) return s * 9 + c;
+      }
+      return -1;
+    });
+    const sb = Math.floor(m / 9);
+    const c = m % 9;
+    const r = Math.floor(sb / 3) * 3 + Math.floor(c / 3);
+    const cc = (sb % 3) * 3 + (c % 3);
+    await clickAt(360, 9 + cc * 36 + Math.floor(cc / 3) * 6 + 18, 74 + r * 36 + Math.floor(r / 3) * 6 + 18);
+    await page.waitForTimeout(1100);
+  }
+  shots['ultimate-ttt'] = await page.locator('canvas').screenshot();
+
+  // Dots & Boxes: draw safe-looking lines until a few boxes are claimed.
+  await openGame(page, 'dots-boxes');
+  await press(page, 'Space');
+  const lineMid = (l) => {
+    if (l < 30) return [40 + (l % 5) * 56 + 28, 92 + Math.floor(l / 5) * 56];
+    const q = l - 30;
+    return [40 + (q % 6) * 56, 92 + Math.floor(q / 6) * 56 + 28];
+  };
+  for (let i = 0; i < 40; i++) {
+    const s = await page.evaluate(() => {
+      const d = window.__dots();
+      return { turn: d.turn, lines: d.lines, boxes: d.boxes.filter(Boolean).length };
+    });
+    if (s.boxes >= 5) break;
+    if (s.turn !== 1) {
+      await page.waitForTimeout(400);
+      continue;
+    }
+    const open = s.lines.map((v, k) => (v ? -1 : k)).filter((k) => k >= 0);
+    await clickAt(360, ...lineMid(open[(i * 7) % open.length]));
+    await page.waitForTimeout(350);
+  }
+  await page.waitForTimeout(800);
+  shots['dots-boxes'] = await page.locator('canvas').screenshot();
+
+  // Air Hockey: let the computer attack while we hold the mallet near goal.
+  await openGame(page, 'air-hockey');
+  await press(page, 'Space');
+  for (let i = 0; i < 60; i++) {
+    const px = await page.evaluate(() => window.__hockey().puck.x);
+    await page.mouse.move(...(await (async () => {
+      const box = await page.locator('canvas').boundingBox();
+      const k = box.width / 360;
+      return [box.x + px * k, box.y + 520 * k];
+    })()));
+    await page.waitForTimeout(50);
+  }
+  shots['air-hockey'] = await page.locator('canvas').screenshot();
   await page.context().close();
 }
 
@@ -912,6 +972,7 @@ const gridOrder = [
   'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
   'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
   'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
+  'ultimate-ttt', 'dots-boxes', 'air-hockey',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
@@ -929,6 +990,9 @@ const titles = {
   chess: 'Chess',
   backgammon: 'Backgammon',
   dominoes: 'Dominoes',
+  'ultimate-ttt': 'Ultimate Tic-Tac-Toe',
+  'dots-boxes': 'Dots & Boxes',
+  'air-hockey': 'Air Hockey',
   'block-drop': 'Block Drop',
   mahjong: 'Mahjong',
   mines: 'Mines',

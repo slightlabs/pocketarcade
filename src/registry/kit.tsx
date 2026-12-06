@@ -26,6 +26,8 @@ export interface GameMeta {
     tapOnDown?: boolean;
     /** Only accept touches on the board itself (grid puzzles). */
     precise?: boolean;
+    /** Track every finger separately (two players on one screen); pointer actions carry `id`. */
+    multitouch?: boolean;
     /**
      * Touch buttons you hold: `move` adds ◀ ▶ on the left (left/right directions);
      * `action` labels a big button on the right that sends direction 'up';

@@ -49,6 +49,11 @@ export interface PointerBindingOptions {
   tap?: boolean;
   /** Only react to touches that start on the canvas itself (grid puzzles). */
   precise?: boolean;
+  /**
+   * Report every finger: moves and lifts of all touching pointers, each
+   * tagged with its `id` (two players on one screen). Implies `track`.
+   */
+  multitouch?: boolean;
 }
 
 /**
@@ -82,8 +87,18 @@ export function bindPointer(
     return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   };
 
+  /** Fingers down, for `multitouch`. */
+  const fingers = new Set<number>();
+
   const down = (e: PointerEvent) => {
     if (ignored(e) || (opts.precise && !onCanvas(e))) return;
+    if (opts.multitouch) {
+      e.preventDefault();
+      surface.setPointerCapture?.(e.pointerId);
+      fingers.add(e.pointerId);
+      emit({ type: 'pointer', ...toLogical(e), phase: 'down', id: e.pointerId });
+      return;
+    }
     e.preventDefault();
     surface.setPointerCapture?.(e.pointerId);
     start = { x: e.clientX, y: e.clientY, id: e.pointerId, swiped: false };
@@ -91,6 +106,10 @@ export function bindPointer(
     if (opts.tapOnDown) emit({ type: 'primary' });
   };
   const move = (e: PointerEvent) => {
+    if (opts.multitouch) {
+      if (fingers.has(e.pointerId) || e.pointerType === 'mouse') emit({ type: 'pointer', ...toLogical(e), phase: 'move', id: e.pointerId });
+      return;
+    }
     if (!start && (ignored(e) || (opts.precise && !onCanvas(e)))) return;
     if (opts.track && (start || e.pointerType === 'mouse')) {
       emit({ type: 'pointer', ...toLogical(e), phase: 'move' });
@@ -105,14 +124,19 @@ export function bindPointer(
     }
   };
   const up = (e: PointerEvent) => {
+    if (opts.multitouch) {
+      if (fingers.delete(e.pointerId)) emit({ type: 'pointer', ...toLogical(e), phase: 'up', id: e.pointerId });
+      return;
+    }
     if (!start || start.id !== e.pointerId) return;
     if (opts.track) emit({ type: 'pointer', ...toLogical(e), phase: 'up' });
     const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y);
     if (opts.tap !== false && !opts.tapOnDown && !start.swiped && moved < 10) emit({ type: 'primary' });
     start = null;
   };
-  const cancel = () => {
+  const cancel = (e: PointerEvent) => {
     start = null;
+    if (fingers.delete(e.pointerId)) emit({ type: 'pointer', ...toLogical(e), phase: 'up', id: e.pointerId });
   };
 
   surface.addEventListener('pointerdown', down);
