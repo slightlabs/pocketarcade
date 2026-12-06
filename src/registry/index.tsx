@@ -46,12 +46,14 @@ import checkers from '../games/checkers/meta';
 import chess from '../games/chess/meta';
 import backgammon from '../games/backgammon/meta';
 import dominoes from '../games/dominoes/meta';
+import ultimateTtt from '../games/ultimate-ttt/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'words', label: 'Words' },
   { id: 'board', label: 'Board games' },
+  { id: 'versus', label: 'Two players' },
   { id: 'cards', label: 'Cards & tiles' },
   { id: 'puzzle', label: 'Puzzles' },
   { id: 'brain', label: 'Brain & maths' },
@@ -143,6 +145,7 @@ export const games: GameMeta[] = [
   chess,
   backgammon,
   dominoes,
+  ultimateTtt,
   wordSearch,
   lumenWard,
   bloom,

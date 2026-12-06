@@ -109,7 +109,7 @@ const meta: GameMeta = {
   width: 480, height: 640,        // logical size / aspect ratio
   controls: { touch: 'Tap to …', keyboard: 'Arrow keys to …' },
   input: { track: true },         // or { swipe: true, dpad: true }, { tapOnDown: true }, { track: true, precise: true }, { pad: true }
-  category: 'puzzle',             // home-screen group: 'words', 'board', 'cards', 'puzzle', 'brain', 'strategy' or 'arcade'
+  category: 'puzzle',             // home-screen group: 'words', 'board', 'versus', 'cards', 'puzzle', 'brain', 'strategy' or 'arcade'
   daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',

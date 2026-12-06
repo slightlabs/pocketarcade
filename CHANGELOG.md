@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.15.0] — 2026-12-07
+
+### Added
+
+- A **Two players** category on the home screen (Dos jugadores), for games built around playing a friend on one
+  device; each also has a computer opponent.
+- **Ultimate Tic-Tac-Toe**, the first Two players game: nine games of noughts and crosses in one.
+  - Where you play inside a small board sends your opponent to the matching board; a board that's already won or
+    full sets them free to play in any open board. Three small boards in a row wins.
+  - The boards you may play in glow; won boards show one big mark; the last move is outlined and the winning
+    line is drawn across the big board.
+  - Against the computer (Easy makes mistakes, Normal and Hard search deeper, each within a fixed budget so moves
+    stay quick) or **2P**.
+  - Beating the computer scores 100 / 200 / 400 by level plus 10 per small board won; a draw scores 50. English
+    and Spanish (Tres en raya definitivo).
+  - Tests cover being sent to a board, free moves, winning small boards and the game, draws, the computer taking
+    a win and never handing one over, and self-play.
+
 ## [1.14.0] — 2026-12-07
 
 ### Added

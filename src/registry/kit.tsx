@@ -78,7 +78,7 @@ export interface MetaText {
   padAction2?: string;
 }
 
-export type Category = 'words' | 'board' | 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
+export type Category = 'words' | 'board' | 'versus' | 'cards' | 'puzzle' | 'brain' | 'strategy' | 'arcade';
 
 export interface VariantChoice {
   id: string;
