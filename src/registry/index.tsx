@@ -44,6 +44,7 @@ import fourRow from '../games/four-row/meta';
 import reversi from '../games/reversi/meta';
 import checkers from '../games/checkers/meta';
 import chess from '../games/chess/meta';
+import backgammon from '../games/backgammon/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -139,6 +140,7 @@ export const games: GameMeta[] = [
   reversi,
   checkers,
   chess,
+  backgammon,
   wordSearch,
   lumenWard,
   bloom,

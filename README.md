@@ -51,6 +51,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Reversi** — trap and flip your opponent’s discs; most discs wins. Against the computer or a friend (2P) | Tap a square | Arrows + Space |
 | **Checkers** — English draughts with compulsory jumps, multi-jumps and kings; against the computer or 2P | Tap a piece, then each square it moves to | Arrows + Space, 0 cancels |
 | **Chess** — the full rules (castling, en passant, promotion, every draw); against the computer or 2P | Tap a piece, then a highlighted square | Arrows + Space, 0 cancels, 1–4 promote |
+| **Backgammon** — race fifteen checkers home with hits, blocks, gammons and Undo; against the computer or 2P | Roll, tap a checker, then a dot | Arrows + Space, 1 roll/done, 0 undo |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |

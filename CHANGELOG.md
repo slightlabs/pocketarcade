@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] — 2026-12-07
+
+### Added
+
+- **Backgammon** in Board games: roll, race your fifteen checkers home and bear them off first.
+  - Full rules: hitting blots to the bar, entering before anything else, made points block, bearing off only with
+    everyone home (bigger dice bear off from the highest point), doubles play four times, and every turn must use
+    as many dice as possible (the larger one if only one fits). An opening roll decides who starts.
+  - Tap a ringed checker, then a dot: one die or both at once with the same checker. **Undo** takes back moves until
+    you press **Done**; a turn with no legal move passes by itself.
+  - Against the computer (Easy makes mistakes, Normal plays sensibly, Hard weighs the chance of each blot being
+    hit) or **2P**. Pip counts for both sides, bear-off trays, sliding checkers and tumbling dice.
+  - Beating the computer scores 100 / 200 / 400 by level, doubled for a gammon and tripled for a backgammon. No
+    doubling cube. English and Spanish.
+  - Tests cover the start, blocks and hits, the bar, shut-outs, the use-both-dice and larger-die rules, doubles,
+    bearing off, gammon scoring, the computer's classic 3-1 opening and a full self-played game.
+
 ## [1.12.0] — 2026-12-07
 
 ### Added
