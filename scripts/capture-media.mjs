@@ -275,6 +275,25 @@ const shots = {};
   }
   shots['gem-quarry'] = await page.locator('canvas').screenshot();
 
+  // 2048: a mid-game board, climbing towards the 2048 tile.
+  await openGame(page, '2048');
+  await press(page, 'Space');
+  await page.evaluate(() => {
+    const s = window.__merge2048();
+    const rows = [
+      [2, 4, 8, 16],
+      [32, 64, 128, 256],
+      [512, 1024, 2, 4],
+      [8, 16, 32, 64],
+    ];
+    s.board = rows.flat();
+    s.score = 1836;
+    s.moves = 24;
+    s.maxTile = 1024;
+  });
+  await page.waitForTimeout(300);
+  shots['2048'] = await page.locator('canvas').screenshot();
+
   // Glow Chain: a mid-game stack with the next pair falling.
   await openGame(page, 'glow-chain');
   await press(page, 'Space');
@@ -726,7 +745,7 @@ const gridOrder = [
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
   'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
   'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
-  'gem-quarry', 'clock-wise', 'spare-change', 'echo-grid',
+  'gem-quarry', '2048', 'clock-wise', 'spare-change', 'echo-grid',
   'brick-breaker', 'snake', 'pong',
 ];
 const titles = {
@@ -748,6 +767,7 @@ const titles = {
   prism: 'Prism',
   'tile-fuse': 'Tile Fuse',
   'gem-quarry': 'Gem Quarry',
+  '2048': '2048',
   'brick-breaker': 'Brick Breaker',
   snake: 'Snake',
   pong: 'Pong vs. CPU',
