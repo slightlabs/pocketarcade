@@ -61,6 +61,7 @@ import countUp from '../games/count-up/meta';
 import spider from '../games/spider/meta';
 import freecell from '../games/freecell/meta';
 import hearts from '../games/hearts/meta';
+import crazyEights from '../games/crazy-eights/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -175,6 +176,7 @@ export const games: GameMeta[] = [
   spider,
   freecell,
   hearts,
+  crazyEights,
   wordSearch,
   lumenWard,
   bloom,

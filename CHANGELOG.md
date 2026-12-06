@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.30.0] — 2026-12-07
+
+### Added
+
+- **Crazy Eights** in Cards: match the suit or number to shed your cards first; eights are wild. You against two
+  computer players.
+  - Five cards each. With nothing to play, tap the deck to draw until you can (the discards are reshuffled when
+    the deck runs out). Play an 8 and choose the next suit; the suit in force is shown beside the pile.
+  - The round winner scores the cards left in the other hands (8 = 50, K/Q/J = 10, A = 1); first to 100 ends the
+    game. Playable cards lift, a player down to one card is flagged, and cards fly between hands and the pile.
+  - Easy players pick at random; Normal ones save eights, shed high cards and stay in their long suit; Hard ones
+    also remember which suits each player has drawn on and steer them away from what they need.
+    English and Spanish (Ochos locos).
+  - Tests cover the deal, matching and wild eights, reshuffling, scoring, computer choices and whole rounds played
+    legally at every level.
+
 ## [1.29.0] — 2026-12-07
 
 ### Added
