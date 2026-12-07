@@ -30,14 +30,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Forma todas las palabras que puedas con seis letras (en inglés). Encuentra una de seis letras para pasar de ronda.',
-      controls: { touch: 'Toca letras y luego Enviar; Mezclar las reordena', keyboard: 'Escribe una palabra, Intro o Espacio la puntúa, Retroceso borra, 0 mezcla, 1 siguiente ronda' },
-      scoreLabel: 'puntos',
-      choices: { easy: { hint: '2:30 por ronda' }, normal: { hint: '2:00 por ronda' }, hard: { hint: '1:30 por ronda' } },
-    },
-  },
 };
 
 export default meta;

@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'reversi',
@@ -22,14 +22,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Atrapa las fichas del rival entre las tuyas para darles la vuelta. Gana quien tenga más al llenarse el tablero.',
-      controls: { touch: 'Toca una casilla para poner una ficha', keyboard: 'Flechas para moverte, Espacio coloca' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Se lleva las más fichas que puede', 'Piensa dos jugadas por delante', 'Piensa cuatro jugadas por delante'),
-    },
-  },
 };
 
 export default meta;

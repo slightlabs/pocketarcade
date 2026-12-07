@@ -1,6 +1,6 @@
 import { createContext, Fragment, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getPreferences, savePreferences, type Preferences } from '../storage/preferences';
-import { pickLocale, setLocale } from './strings';
+import { isLoaded, loadLocale, locale, pickLocale, setLocale } from './strings';
 
 interface PreferencesValue {
   prefs: Preferences;
@@ -33,8 +33,22 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     window.addEventListener('languagechange', on);
     return () => window.removeEventListener('languagechange', on);
   }, []);
+  // Languages other than English load on demand; keep showing the current one until it arrives.
+  const wanted = pickLocale(prefs.language, deviceLanguages);
+  const [, setArrived] = useState(0);
+  useEffect(() => {
+    if (isLoaded(wanted)) return;
+    let live = true;
+    loadLocale(wanted).then(
+      () => live && setArrived((n) => n + 1),
+      () => {}, // offline and never cached: stay in the current language
+    );
+    return () => {
+      live = false;
+    };
+  }, [wanted]);
+  const lang = isLoaded(wanted) ? wanted : locale;
   // Switch before children render, so they read the new strings.
-  const lang = pickLocale(prefs.language, deviceLanguages);
   useMemo(() => setLocale(lang), [lang]);
 
   useEffect(() => {

@@ -38,21 +38,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'El clásico juego de piezas que caen. Apila tetróminos, limpia líneas y sobrevive a la caída cada vez más rápida.',
-      controls: {
-        touch: 'Desliza para moverte, hacia arriba para girar, toca para soltar · toca RESERVA para guardar una pieza',
-        keyboard: '← → mover, ↑ girar, ↓ caída suave, Espacio suelta, Q reserva, E gira al revés',
-      },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'Caída más lenta, más tiempo para pensar' },
-        normal: { hint: 'El ritmo clásico' },
-        hard: { hint: 'Las piezas caen más rápido' },
-      },
-    },
-  },
 };
 
 export default meta;

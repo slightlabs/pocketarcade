@@ -42,15 +42,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'A contar',
-      description: 'Cuenta las figuras del dibujo y toca el número correcto. Diez rondas tranquilas.',
-      controls: { touch: 'Toca el número que corresponde', keyboard: 'Escribe el número, o flechas y Espacio' },
-      scoreLabel: 'puntos',
-      choices: { easy: { hint: 'Hasta 5, sin nada que despiste' }, normal: { hint: 'Hasta 10, con otras figuras' }, hard: { hint: 'Hasta 15, vale cualquier color' } },
-    },
-  },
 };
 
 export default meta;

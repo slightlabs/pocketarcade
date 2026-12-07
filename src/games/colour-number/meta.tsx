@@ -43,16 +43,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Colorea por números',
-      description: 'Elige un color y pinta cada casilla con su número para descubrir un dibujo de píxeles.',
-      controls: { touch: 'Toca un color y luego toca o arrastra sobre las casillas con su número', keyboard: 'Los números eligen color, flechas para moverte, Espacio pinta' },
-      scoreLabel: 'puntos',
-      variantsLabel: 'Dibujo',
-      choices: { small: { label: 'Pequeño', hint: '10×10, para pintar rápido' }, big: { label: 'Grande', hint: '14×14, con más detalle' } },
-    },
-  },
 };
 
 export default meta;

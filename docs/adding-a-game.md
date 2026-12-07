@@ -168,7 +168,9 @@ import { pickStrings } from '../shared/i18n';
 let S = pickStrings(STRINGS, ctx.locale()); // falls back to English
 ```
 
-Translate the start-screen text in `meta.tsx` with `l10n: { es: { description, controls, scoreLabel, choices } }`.
+Translate the start-screen text in `meta.es.ts` beside `meta.tsx`: a default-exported `MetaText` with `description`,
+`controls`, `scoreLabel` and `choices` (use `opponentEs()` from `registry/kit.es` for the opponent picker). It is
+picked up automatically and loads only when Spanish is in use, so it costs English players nothing.
 See CONTRIBUTING for the checklist.
 
 ## 4. Test and document

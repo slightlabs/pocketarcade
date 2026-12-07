@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const X = (x: number, y: number, s: number, w: number, k: string) => (
   <path key={k} d={`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`} stroke="#fb7185" strokeWidth={w} strokeLinecap="round" />
@@ -31,15 +31,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Tres en raya definitivo',
-      description: 'Nueve partidas de tres en raya en una. Donde juegas decide dónde debe jugar tu rival.',
-      controls: { touch: 'Toca una casilla de un tablero iluminado', keyboard: 'Flechas para moverte, Espacio juega' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Comete errores', 'Mira unas jugadas por delante', 'Mira más lejos'),
-    },
-  },
 };
 
 export default meta;

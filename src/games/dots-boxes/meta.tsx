@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const D = 20;
 const X0 = 34;
@@ -38,15 +38,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Puntos y cajas',
-      description: 'Unid puntos por turnos. Cierra un cuadro para ganarlo y vuelve a jugar; gana quien tenga más cuadros.',
-      controls: { touch: 'Toca entre dos puntos para trazar una línea', keyboard: 'Flechas eligen una línea, Espacio la traza' },
-      scoreLabel: 'puntos',
-      ...opponentEs('A veces regala cuadros', 'Juega seguro y gana lo que puede', 'Domina las cadenas del final'),
-    },
-  },
 };
 
 export default meta;

@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.31.1] — 2026-12-07
+
+### Changed
+
+- **Spanish loads only when it's needed.** The interface strings and every game's Spanish card and start-screen text
+  now come as one separate download, fetched the first time Spanish is picked (or before the first paint on a
+  Spanish-language device). English players no longer download it, and the app shell shrinks from 118.8 kB to
+  108.6 kB gzip, which leaves room for more games. It is still cached for offline play.
+- Each game's Spanish text lives in `meta.es.ts` beside its `meta.tsx`. The size check now reports language packs
+  separately (budget 16 kB).
+
 ## [1.31.0] — 2026-12-07
 
 ### Added

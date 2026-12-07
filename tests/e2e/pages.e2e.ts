@@ -77,6 +77,16 @@ test('Brain & maths games keep a progress history', async ({ page }) => {
   checkErrors();
 });
 
+test('switching to Spanish loads it on demand, game cards included', async ({ page }) => {
+  await page.goto('./#/settings');
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await page.getByLabel('Language').selectOption('es');
+  await expect(page.getByRole('heading', { name: 'Ajustes' })).toBeVisible();
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { name: 'Todos los juegos' })).toBeVisible();
+  await expect(page.getByText('Ajedrez', { exact: true }).first()).toBeVisible();
+});
+
 test.describe('on a Spanish-language device', () => {
   test.use({ locale: 'es-ES' });
 

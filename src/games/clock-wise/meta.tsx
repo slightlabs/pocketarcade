@@ -26,18 +26,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Aprende a leer la hora: mira el reloj, elige la hora y descubre qué te dice cada aguja.',
-      controls: { touch: 'Toca una de las cuatro horas', keyboard: '1–4 responden · también flechas y Espacio' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'En punto, y media, y luego los cuartos' },
-        normal: { hint: 'Cuartos y de cinco en cinco; luego, la hora después' },
-        hard: { hint: 'Cualquier minuto, y la hora después' },
-      },
-    },
-  },
 };
 
 export default meta;

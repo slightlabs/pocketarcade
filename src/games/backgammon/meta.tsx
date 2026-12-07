@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const tri = (x: number, top: boolean, fill: string) => <polygon key={`${x}${top}`} points={top ? `${x},6 ${x + 8},6 ${x + 4},38` : `${x},90 ${x + 8},90 ${x + 4},58`} fill={fill} />;
 
@@ -33,15 +33,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Backgammon',
-      description: 'Tira los dados y lleva tus quince fichas a casa, comiendo fichas sueltas y bloqueando por el camino. El gammon cuenta doble.',
-      controls: { touch: 'Tira, toca una ficha con anillo y luego un punto (o la bandeja para sacar); Deshacer y Hecho', keyboard: 'Flechas eligen punto, Espacio elige/mueve, 1 tira o termina el turno, 0 deshace' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Comete errores', 'Juega con sensatez', 'Calcula cada tiro a sus fichas sueltas'),
-    },
-  },
 };
 
 export default meta;

@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'chess',
@@ -24,15 +24,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Ajedrez',
-      description: 'El juego completo: enroque, al paso, coronación, jaque mate y todas las tablas. Contra el ordenador o con alguien.',
-      controls: { touch: 'Toca una pieza y luego una casilla marcada', keyboard: 'Flechas para moverte, Espacio elige pieza y casilla, 0 cancela, 1–4 eligen la coronación' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Principiante', 'Mira dos jugadas por delante', 'Mira tres jugadas por delante, y las capturas'),
-    },
-  },
 };
 
 export default meta;

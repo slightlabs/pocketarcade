@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { en } from './i18n/en';
-import { LOCALES, pickLocale, setLocale, t } from './strings';
+import { LOCALE_CODES, loadLocale, pickLocale, setLocale, t } from './strings';
 
 /** Every leaf key of a dictionary, e.g. "set.forget". */
 const keys = (o: object, prefix = ''): string[] =>
@@ -17,8 +17,11 @@ describe('strings', () => {
     expect(pickLocale('xx', [])).toBe('en');
   });
 
-  it('every language has the same keys as English, with no empty text', () => {
-    for (const [code, dict] of Object.entries(LOCALES)) {
+  it('every language has the same keys as English, with no empty text', async () => {
+    for (const code of LOCALE_CODES) {
+      await loadLocale(code);
+      setLocale(code);
+      const dict = t;
       expect(keys(dict).sort(), code).toEqual(keys(en).sort());
       for (const k of keys(dict)) {
         const v = k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown>)[p], dict);
@@ -28,7 +31,8 @@ describe('strings', () => {
     }
   });
 
-  it('switches the live strings', () => {
+  it('switches the live strings', async () => {
+    await loadLocale('es');
     setLocale('es');
     expect(t.settings).toBe('Ajustes');
     setLocale('en');

@@ -1,4 +1,4 @@
-import type { Category, GameMeta } from './kit';
+import type { Category, GameMeta, MetaText } from './kit';
 import snake from '../games/snake/meta';
 import brickBreaker from '../games/brick-breaker/meta';
 import pong from '../games/pong/meta';
@@ -100,9 +100,17 @@ export function variantLabel(meta: GameMeta, variant: string): string {
   return meta.variants.choices.find((c) => c.id === variant)?.label ?? '';
 }
 
+/** Translated game text by language, then game id; filled when a language loads. */
+const metaText: Record<string, Record<string, MetaText>> = {};
+
+/** Register a language's game text (from its `meta.<code>.ts` files). */
+export function addMetaText(locale: string, byId: Record<string, MetaText>): void {
+  metaText[locale] = byId;
+}
+
 /** A game's entry with its text in `locale`, where translated; the same object when nothing is. */
 export function localized(meta: GameMeta, locale: string): GameMeta {
-  const l = meta.l10n?.[locale];
+  const l = metaText[locale]?.[meta.id];
   if (!l) return meta;
   return {
     ...meta,

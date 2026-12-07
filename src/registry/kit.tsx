@@ -57,14 +57,13 @@ export interface GameMeta {
   preview: ReactNode;
   /** Lazy-loaded so each game is its own chunk. */
   load: () => Promise<GameModule>;
-  /**
-   * Text for other languages, by language code (e.g. `es`). Anything left out
-   * stays in English. Game titles are names and usually stay as they are.
-   */
-  l10n?: Partial<Record<string, MetaText>>;
 }
 
-/** The translatable parts of a game's entry. */
+/**
+ * The translatable parts of a game's entry. Each game keeps them per language
+ * in `meta.<code>.ts` (e.g. `meta.es.ts`), which loads only with that language.
+ * Anything left out stays in English. Game titles are names and usually stay as they are.
+ */
 export interface MetaText {
   title?: string;
   description?: string;
@@ -116,17 +115,6 @@ export const opponent = (easy: string, normal: string, hard: string): Variants =
     { id: 'hard', label: 'Hard', hint: hard },
     { id: '2p', label: '2P', hint: 'Two players take turns on one device' },
   ],
-});
-
-/** Spanish text for `opponent()`. */
-export const opponentEs = (easy: string, normal: string, hard: string): Pick<MetaText, 'variantsLabel' | 'choices'> => ({
-  variantsLabel: 'Rival',
-  choices: {
-    easy: { label: 'Fácil', hint: easy },
-    normal: { label: 'Normal', hint: normal },
-    hard: { label: 'Difícil', hint: hard },
-    '2p': { label: '2J', hint: 'Dos jugadores por turnos en un mismo dispositivo' },
-  },
 });
 
 export const C = { bg: '#0b1530', cyan: '#2dd4bf', teal: '#14b8a6', amber: '#fbbf24', red: '#f87171', text: '#e6edf7', panel: '#16264d' };

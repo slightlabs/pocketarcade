@@ -20,18 +20,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Come, crece y no te muerdas la cola.',
-      controls: { touch: 'Desliza o usa las flechas', keyboard: 'Flechas o WASD' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'Más lenta, y los bordes dan la vuelta' },
-        normal: { hint: 'Acelera a medida que creces' },
-        hard: { hint: 'Rápida desde el primer movimiento' },
-      },
-    },
-  },
 };
 
 export default meta;

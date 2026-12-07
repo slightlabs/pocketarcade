@@ -28,18 +28,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Apunta, rebota y junta tres burbujas iguales para explotarlas. Suelta racimos enteros para ganar muchos puntos.',
-      controls: { touch: 'Arrastra para apuntar y suelta para disparar. Toca tu burbuja para cambiarla', keyboard: '← → apuntan, Espacio dispara, ↓ cambia' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: '4 colores, el techo baja despacio' },
-        normal: { hint: '5 colores' },
-        hard: { hint: '6 colores, el techo baja rápido' },
-      },
-    },
-  },
 };
 
 export default meta;

@@ -27,18 +27,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Deja caer parejas de orbes. Une cuatro del mismo color para explotarlos y provoca cadenas.',
-      controls: { touch: 'Arrastra para mover, toca para girar, desliza hacia abajo para soltar', keyboard: '← → mueven, ↑ gira, ↓ acelera, Espacio suelta' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: '4 colores, empieza despacio' },
-        normal: { hint: '4 colores' },
-        hard: { hint: '5 colores, empieza rápido' },
-      },
-    },
-  },
 };
 
 export default meta;

@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const pip = (x: number, y: number, k: number) => <circle key={k} cx={x} cy={y} r="1.5" fill="#111827" />;
 const tile = (x: number, y: number, h: boolean, pips: [number, number][], key: string) => (
@@ -33,15 +33,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Dominó',
-      description: 'Coloca fichas que encajen en los extremos, roba del montón si no puedes y quédate sin fichas antes. Gana quien llega a 100.',
-      controls: { touch: 'Toca una ficha con anillo; si encaja en los dos lados, elige Izquierda o Derecha; Robar o Pasar si no puedes', keyboard: 'Flechas eligen ficha, Espacio la juega, 1/2 eligen el extremo, Espacio roba o pasa' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Juega cualquier ficha que encaje', 'Se quita primero las fichas más pesadas', 'Recuerda lo que te falta y te cierra'),
-    },
-  },
 };
 
 export default meta;

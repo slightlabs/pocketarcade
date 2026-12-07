@@ -29,18 +29,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Arrastra piezas al tablero. Completa una fila o columna para despejarla.',
-      controls: { touch: 'Arrastra una pieza al tablero', keyboard: 'Flechas para moverte, Espacio coloca (o cambia de pieza)' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'Más piezas pequeñas' },
-        normal: { hint: 'Una mezcla equilibrada' },
-        hard: { hint: 'Más piezas grandes' },
-      },
-    },
-  },
 };
 
 export default meta;

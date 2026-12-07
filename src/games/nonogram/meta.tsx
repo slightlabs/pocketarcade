@@ -39,16 +39,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Nonograma',
-      description: 'Usa las pistas numéricas para saber qué casillas se rellenan y descubrir el patrón oculto. Todas se resuelven solo con lógica.',
-      controls: { touch: 'Toca o arrastra por una fila o columna para rellenar; cambia a Marcar para las vacías', keyboard: 'Flechas para moverte, Espacio usa la herramienta, 1 rellena, 2 marca, 3 pista' },
-      scoreLabel: 'puntos',
-      variantsLabel: 'Tamaño',
-      choices: { '5': { hint: 'Para calentar' }, '8': { hint: 'Un buen reto' }, '10': { hint: 'Un patrón grande' } },
-    },
-  },
 };
 
 export default meta;

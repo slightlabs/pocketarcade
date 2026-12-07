@@ -35,18 +35,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Planta semillas y deja que el jardín crezca a tu manera. Supera a la máquina para ganar.',
-      controls: { touch: 'Toca la tierra para ver la jugada, toca otra vez para plantar', keyboard: 'Flechas para moverte, Espacio planta, 0 deshace' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'Una jardinera relajada' },
-        normal: { hint: 'Planea cada ronda' },
-        hard: { hint: 'Piensa una ronda por delante' },
-      },
-    },
-  },
 };
 
 export default meta;

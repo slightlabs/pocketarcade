@@ -7,7 +7,7 @@ import { games, localized, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
 import { usePreferences } from './preferences';
 import { href } from './router';
-import { LANGUAGE_NAMES, locale, LOCALES, t, type Locale } from './strings';
+import { isLocale, LANGUAGE_NAMES, locale, LOCALE_CODES, t } from './strings';
 
 /** Games with a best score, and a short summary such as "Normal 300 · Hard 120". */
 function bestScores(): { game: GameMeta; summary: string }[] {
@@ -108,9 +108,9 @@ export function Settings() {
             <strong>{t.set.language}</strong>
             <span className="muted small">{t.set.languageHint}</span>
           </span>
-          <select value={prefs.language in LOCALES ? prefs.language : 'auto'} onChange={(e) => update({ language: e.target.value })}>
+          <select value={isLocale(prefs.language) ? prefs.language : 'auto'} onChange={(e) => update({ language: e.target.value })}>
             <option value="auto">{t.set.languageAuto}</option>
-            {(Object.keys(LOCALES) as Locale[]).map((code) => (
+            {LOCALE_CODES.map((code) => (
               <option key={code} value={code} lang={code}>
                 {LANGUAGE_NAMES[code]}
               </option>

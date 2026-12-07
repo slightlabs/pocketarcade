@@ -9,6 +9,8 @@ const BUDGET = {
   shellKB: 120,
   /** Any single game chunk. */
   chunkKB: 12,
+  /** A language pack (interface strings plus every game's translated text). */
+  packKB: 16,
   /** Everything precached for offline use. */
   totalKB: 450,
 };
@@ -18,7 +20,9 @@ const files = readdirSync(dir).filter((f) => /\.(js|css)$/.test(f));
 const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 const html = readFileSync('dist/index.html', 'utf8');
 const shell = files.filter((f) => html.includes(f));
-const chunks = files.filter((f) => !shell.includes(f) && f.endsWith('.js') && !/^workbox|^registerSW/.test(f));
+const isPack = (f) => /\.pack-/.test(f);
+const chunks = files.filter((f) => !shell.includes(f) && f.endsWith('.js') && !isPack(f) && !/^workbox|^registerSW/.test(f));
+const packs = files.filter(isPack).map((f) => [f, gz(f)]).sort((a, b) => b[1] - a[1]);
 
 const shellKB = shell.reduce((n, f) => n + gz(f), 0);
 const total = files.reduce((n, f) => n + gz(f), 0);
@@ -27,6 +31,7 @@ const biggest = chunks.map((f) => [f, gz(f)]).sort((a, b) => b[1] - a[1]);
 const rows = [
   ['App shell', shellKB, BUDGET.shellKB],
   [`Largest game chunk (${biggest[0]?.[0] ?? '-'})`, biggest[0]?.[1] ?? 0, BUDGET.chunkKB],
+  [`Largest language pack (${packs[0]?.[0] ?? '-'})`, packs[0]?.[1] ?? 0, BUDGET.packKB],
   ['All JS + CSS', total, BUDGET.totalKB],
 ];
 let failed = false;

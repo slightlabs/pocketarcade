@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadLocale } from '../app/strings';
+import { games as esText } from '../app/i18n/es.pack';
 import { CATEGORIES, dailyKey, featuredGame, games, getGame, localized, scoreKey, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
+  beforeAll(() => loadLocale('es'));
   it('has unique, url-safe ids', () => {
     const ids = games.map((g) => g.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -63,21 +66,21 @@ describe('game registry', () => {
     expect(es.variants!.choices.find((c) => c.id === 'tables')!.label).toBe('Tablas');
     expect(es.variants!.default).toBe(sums.variants!.default);
     expect(localized(sums, 'en')).toBe(sums);
-    const plain = { ...sums, l10n: undefined };
+    const plain = { ...sums, id: 'not-translated' };
     expect(localized(plain, 'es')).toBe(plain); // no translation: unchanged
     const leap = localized(getGame('lumo-leap')!, 'es');
     expect(leap.input.pad?.action).toBe('Saltar');
     // Translations only name choices the game really has.
     for (const g of games) {
-      for (const l of Object.values(g.l10n ?? {})) {
-        for (const id of Object.keys(l!.choices ?? {})) expect(g.variants?.choices.some((c) => c.id === id)).toBe(true);
-      }
+      for (const id of Object.keys(esText[g.id]?.choices ?? {})) expect(g.variants?.choices.some((c) => c.id === id)).toBe(true);
     }
+    // Every meta.es.ts sits in the folder of a real game.
+    for (const id of Object.keys(esText)) expect(getGame(id), id).toBeDefined();
   });
 
   it('every game has Spanish start-screen text for each of its options', () => {
     for (const g of games) {
-      const es = g.l10n?.es;
+      const es = esText[g.id];
       expect(es?.description, g.id).toBeTruthy();
       expect(es?.controls?.touch, g.id).toBeTruthy();
       expect(es?.scoreLabel, g.id).toBeTruthy();

@@ -32,18 +32,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Un duelo de cartas de faroles y cálculo: nueve cartas, tres carriles y una jugada oculta por ronda.',
-      controls: { touch: 'Toca una carta y luego un carril', keyboard: '1–9 eligen carta, ← → eligen carril, Espacio la juega' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: 'Juega a lo loco' },
-        normal: { hint: 'Sopesa sus opciones' },
-        hard: { hint: 'Lee toda la mano' },
-      },
-    },
-  },
 };
 
 export default meta;

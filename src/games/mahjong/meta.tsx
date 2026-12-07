@@ -28,18 +28,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      description: 'Empareja fichas libres iguales para despejar la pila. Todas las partidas tienen solución.',
-      controls: { touch: 'Toca dos fichas libres iguales', keyboard: '← → eligen una ficha libre, Espacio la marca, ↑ pista, ↓ deshace, 0 mezcla' },
-      scoreLabel: 'puntos',
-      choices: {
-        easy: { hint: '72 fichas' },
-        normal: { hint: '108 fichas' },
-        hard: { hint: '136 fichas' },
-      },
-    },
-  },
 };
 
 export default meta;

@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'air-hockey',
@@ -25,15 +25,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Hockey de aire',
-      description: 'Desliza tu mazo, rebota el disco en las bandas y marca al portero. Gana quien llega a siete; dos personas pueden compartir pantalla.',
-      controls: { touch: 'Arrastra tu mazo en tu mitad (2J: cada jugador en un extremo)', keyboard: 'Flechas para mover el mazo' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Lento y tira recto', 'Busca la esquina libre', 'Rápido, lee tus tiros y juega a la banda'),
-    },
-  },
 };
 
 export default meta;

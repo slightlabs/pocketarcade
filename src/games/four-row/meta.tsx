@@ -1,4 +1,4 @@
-import { opponent, opponentEs, svg, type GameMeta } from '../../registry/kit';
+import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'four-row',
@@ -24,15 +24,6 @@ const meta: GameMeta = {
     </>,
   ),
   load: () => import('./index'),
-  l10n: {
-    es: {
-      title: 'Cuatro en Raya',
-      description: 'Deja caer fichas y alinea cuatro antes que tu rival. Vence al ordenador partida tras partida, o juega con alguien.',
-      controls: { touch: 'Toca una columna para soltar una ficha', keyboard: '← → eligen columna, Espacio suelta (o 1–7)' },
-      scoreLabel: 'puntos',
-      ...opponentEs('Un ordenador tranquilo', 'Piensa unas jugadas por delante', 'Piensa seis jugadas por delante'),
-    },
-  },
 };
 
 export default meta;
