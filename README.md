@@ -15,6 +15,43 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
+### Arcade
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
+| **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
+| **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
+| **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
+| **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
+| **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
+| **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
+| **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
+| **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
+
+### Puzzles
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
+| **Tile Fuse** — slide the board, fuse matching tiles, reach the goal tile and keep going; three undos per run | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
+| **2048** — the classic number puzzle: slide to merge matching tiles and build the 2048 tile; undo any move | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
+| **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
+| **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
+| **Drift Garden** — daily sliding puzzle: every swipe moves every seed; plant each one in its pot in as few swipes as possible | Swipe or arrow pad | Arrow keys or WASD, 0 to undo |
+| **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
+| **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
+| **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
+| **Blackout** — each tap flips a light and its neighbours; clear the board in par | Tap a light | Arrows, Space, 1 hint, 2 start over |
+| **Waterworks** — turn pipe tiles until water reaches every tap; three board sizes | Tap a tile to turn it | Arrows, Space, 1 hint |
+| **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
+| **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
+| **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
+| **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
+
+### Brain & maths
+
 | Game | Touch | Keyboard |
 | --- | --- | --- |
 | **Number Forge** — combine six numbers with + − × ÷ to hit the target; five rounds, or the daily set | Tap a number, an operation, then another number | 1–6 pick numbers, arrows + Space, 0 undoes |
@@ -24,63 +61,68 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
 | **Spare Change** — give customers the right change with the fewest coins; learn to count up like a shopkeeper | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
 | **Echo Grid** — watch a path light up and tap it back from memory, one step longer each round | Tap the squares in order | Arrows + Space |
-| **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
-| **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
-| **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
-| **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
-| **Tile Fuse** — slide the board, fuse matching tiles, reach the goal tile and keep going; three undos per run | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
-| **2048** — the classic number puzzle: slide to merge matching tiles and build the 2048 tile; undo any move | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
-| **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
-| **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
-| **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
-| **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
-| **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
-| **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
-| **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
-| **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
-| **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
-| **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
-| **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
-| **Drift Garden** — daily sliding puzzle: every swipe moves every seed; plant each one in its pot in as few swipes as possible | Swipe or arrow pad | Arrow keys or WASD, 0 to undo |
+
+### Words
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
 | **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
 | **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
 | **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
 | **Word Fit** — a crossword with no clues: fit every listed word into the grid so the crossings agree | Tap a space, then a word | Arrows + Space pick a space, then a word; 0 clears |
 | **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
-| **Four in a Row** — line up four discs before the computer (three levels) or a friend (2P) | Tap a column | ← → and Space, or 1–7 |
-| **Reversi** — trap and flip your opponent’s discs; most discs wins. Against the computer or a friend (2P) | Tap a square | Arrows + Space |
-| **Checkers** — English draughts with compulsory jumps, multi-jumps and kings; against the computer or 2P | Tap a piece, then each square it moves to | Arrows + Space, 0 cancels |
-| **Chess** — the full rules (castling, en passant, promotion, every draw); against the computer or 2P | Tap a piece, then a highlighted square | Arrows + Space, 0 cancels, 1–4 promote |
-| **Backgammon** — race fifteen checkers home with hits, blocks, gammons and Undo; against the computer or 2P | Roll, tap a checker, then a dot | Arrows + Space, 1 roll/done, 0 undo |
-| **Dominoes** — the draw game to 100 with a snaking line of play; against the computer or 2P | Tap a ringed tile; Draw or Pass when stuck | Arrows + Space, 1/2 pick the end |
-| **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
-| **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
-| **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
-| **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
-| **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
-| **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
-| **Blackout** — each tap flips a light and its neighbours; clear the board in par | Tap a light | Arrows, Space, 1 hint, 2 start over |
-| **Waterworks** — turn pipe tiles until water reaches every tap; three board sizes | Tap a tile to turn it | Arrows, Space, 1 hint |
-| **Memory Match** — find the pairs of shape cards; 6 to 10 pairs, no clock (Kids) | Tap a card | Arrows, Space |
-| **Spot the Difference** — two generated pictures with 3 to 7 changes to find (Kids) | Tap a difference | Arrows, Space, 1 hint |
-| **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
-| **Count Up** — count the shapes and tap the number; ten rounds up to 5, 10 or 15 (Kids) | Tap a number | Type the number, or arrows and Space |
+
+### Cards & tiles
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
 | **Spider** — two-deck patience with 1, 2 or 4 suits; clear eight King-to-Ace runs | Tap or drag cards, tap the stock to deal | Arrows, Space, Down deal, Up undo |
 | **FreeCell** — all cards face up; sort the suits home with 4, 3 or 2 free cells | Tap or drag cards | Arrows, Space, Down to a cell, Up undo |
 | **Hearts** — four-player tricks vs. three computer players; avoid hearts and the Q♠, first to 50 ends | Tap cards to pass, tap to play | Arrows, Space, Up passes |
 | **Crazy Eights** — match suit or number, eights wild; you vs. two computer players, first to 100 | Tap a card, tap the deck to draw | Arrows, Space, Down draws |
 | **Blackjack** — beat the dealer to 21 from 100 chips over 10 or 25 hands; a hint teaches basic strategy | Tap chips and Deal, then Hit/Stand/Double/Split | Arrows, Space, 1–4, Up hint |
 | **Mahjong** — tile-matching solitaire with traditional tiles; every deal can be solved | Tap two matching free tiles | ← → pick a tile, Space selects |
-| **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
-| **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
-| **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Solitaire** — classic Klondike, Draw 1 or Draw 3, with undo | Tap a card to move it, or drag; tap the deck to draw | ← → pick a pile, Space moves, ↓ draws, ↑ undoes |
 | **Omi** — the Sri Lankan trick-taking game: you and your partner against two computer players; call trumps, win five of eight tricks, first to 10 | Tap a suit to call trumps, tap a card to play | ← → pick a card, Space plays, 1–4 call trumps |
 | **304** — the Sri Lankan bidding game: bid for card points, lay a secret trump card, and win the jacks and nines with your partner; 11 stones each | Tap − + and Bid or Pass, tap a card to play | ← → set a bid or pick a card, Space bids or plays, ↓ passes |
-| **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
-| **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
-| **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
-| **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
+
+### Board games
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Four in a Row** — line up four discs before the computer (three levels) or a friend (2P) | Tap a column | ← → and Space, or 1–7 |
+| **Reversi** — trap and flip your opponent’s discs; most discs wins. Against the computer or a friend (2P) | Tap a square | Arrows + Space |
+| **Checkers** — English draughts with compulsory jumps, multi-jumps and kings; against the computer or 2P | Tap a piece, then each square it moves to | Arrows + Space, 0 cancels |
+| **Chess** — the full rules (castling, en passant, promotion, every draw); against the computer or 2P | Tap a piece, then a highlighted square | Arrows + Space, 0 cancels, 1–4 promote |
+| **Backgammon** — race fifteen checkers home with hits, blocks, gammons and Undo; against the computer or 2P | Roll, tap a checker, then a dot | Arrows + Space, 1 roll/done, 0 undo |
+| **Dominoes** — the draw game to 100 with a snaking line of play; against the computer or 2P | Tap a ringed tile; Draw or Pass when stuck | Arrows + Space, 1/2 pick the end |
+
+### Two players
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
+| **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
+| **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
+
+### Strategy
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
+| **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
+| **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
+| **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
+| **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
+
+### Kids
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Memory Match** — find the pairs of shape cards; 6 to 10 pairs, no clock (Kids) | Tap a card | Arrows, Space |
+| **Spot the Difference** — two generated pictures with 3 to 7 changes to find (Kids) | Tap a difference | Arrows, Space, 1 hint |
+| **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
+| **Count Up** — count the shapes and tap the number; ten rounds up to 5, 10 or 15 (Kids) | Tap a number | Type the number, or arrows and Space |
 
 In every game: <kbd>Space</kbd> starts, <kbd>P</kbd>/<kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts, <kbd>M</kbd> toggles sound and
 <kbd>F</kbd> goes full screen. On phones you can swipe or drag anywhere around the board, turn sideways for a bigger

@@ -175,7 +175,7 @@ See CONTRIBUTING for the checklist.
 
 - Add `logic.test.ts` covering scoring, losing and any progression.
 - Try it on a small phone (≈360×640) and a desktop with keyboard only.
-- Update the games table in `README.md` and add a line to `CHANGELOG.md`.
+- Add a row to the games table in `README.md`, under the heading for the game's category, and add a line to `CHANGELOG.md`.
 
 ## Checklist
 
