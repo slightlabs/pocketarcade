@@ -2,6 +2,41 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.52.0] — 2026-12-10
+
+### Added
+
+- **Crownfall** in Strategy: hex-island conquest across eight generated isles, from Gull Rock to Crownfall. You
+  face one rival house at first, then up to three.
+  - Economy: every tile you hold pays a gold piece each turn. Soldiers cost upkeep, more for each rank. If you
+    cannot pay, your strongest soldiers desert.
+  - Units and defence:
+    - Recruit militia and train or merge them into spearmen, knights and champions.
+    - A unit can walk up to three tiles through your land and capture a tile next to it.
+    - It can only take a tile whose defence it beats. A tile's defence is the strongest unit, tower or capital on
+      it or on its same-owner neighbours.
+    - Towers guard your border.
+  - Taking a house's capital breaks that house and frees its land. Take every rival capital to win the isle. If
+    your own capital falls, you can retry the isle.
+  - Rival houses take each move in turn, with a short animation. They attack where they can and train units to
+    break defences, wall themselves in when threatened, and march idle troops to the border.
+  - Graphics:
+    - Raised hex tiles in house colours with strong borders.
+    - Hand-drawn militia, spearmen, knights and crowned champions, which bob when ready and dim once moved.
+    - Castles with waving flags, stone towers, dust clouds when you capture, and a rippling sea.
+  - Easy, Normal and Hard change your starting gold and the rivals' income. Saves every turn. Available in
+    English and Spanish.
+  - Tests cover:
+    - Island generation and the hex neighbours.
+    - Recruiting, defence and capture rules, and merging.
+    - Capitals, income, upkeep and desertion.
+    - The AI and difficulty.
+  - Balance was tuned by playing the AI against itself.
+
+### Changed
+
+- The app-shell bundle budget rises from 120 kB to 128 kB. Each game's card adds a little to the shell.
+
 ## [1.51.0] — 2026-12-10
 
 ### Added

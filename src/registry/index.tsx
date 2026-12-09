@@ -83,6 +83,7 @@ import cannonCrest from '../games/cannon-crest/meta';
 import deepwake from '../games/deepwake/meta';
 import thornveil from '../games/thornveil/meta';
 import ironvale from '../games/ironvale/meta';
+import crownfall from '../games/crownfall/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -185,6 +186,7 @@ export const games: GameMeta[] = [
   deepwake,
   thornveil,
   ironvale,
+  crownfall,
   glowChain,
   blockFit,
   solitaire,
