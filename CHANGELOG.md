@@ -2,6 +2,29 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.36.0] — 2026-12-10
+
+### Added
+
+- **Tidecraft** in Arcade: a relaxed thirty-day fishing season. Cast from your boat, strike when the bobber dips,
+  then hold to keep the reel zone over the fish until the meter fills.
+  - Four fishing grounds (Harbour, Coral Reef, Kelp Forest and the Abyss) with six species each, from sardines to
+    the Golden Leviathan. Some bite only by day or at night, and some only in rain, cloud, clear skies or storms.
+  - A field log records every species, its best size and how often you caught it; unknown fish show as
+    silhouettes with a hint about where and when to find them. Log all 24 to finish the season early with a bonus.
+  - Fill the cooler, sell at the harbour (bigger fish pay more), and upgrade your rod (a wider reel zone), boat
+    (sail further out), cooler and lure (faster bites, rarer fish).
+  - Side-view sea that changes with the hour and the weather: sunrise to starlight, drifting clouds, rain,
+    lightning, light shafts, waving kelp and coral, a lighthouse beam at night, glowing fish in the deep,
+    bubbles and splashes. Saves as you play. English and Spanish.
+  - Tests cover the species table, what bites when, sizes, reeling, rod upgrades, the log and records, the cooler,
+    selling, gear and sailing, weather and the season's end. The reel was tuned with a reaction-delayed bot.
+
+### Changed
+
+- The bundle budget for everything precached rises from 450 kB to 520 kB gzip, to make room for the new
+  long-session games (each about 10 kB). The app shell and per-game budgets are unchanged.
+
 ## [1.35.0] — 2026-12-10
 
 ### Added

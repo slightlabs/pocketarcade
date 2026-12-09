@@ -67,6 +67,7 @@ import deepdelve from '../games/deepdelve/meta';
 import hollowSwarm from '../games/hollow-swarm/meta';
 import skyhaven from '../games/skyhaven/meta';
 import starCourier from '../games/star-courier/meta';
+import tidecraft from '../games/tidecraft/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -156,6 +157,7 @@ export const games: GameMeta[] = [
   dinoChomp,
   neonRally,
   hollowSwarm,
+  tidecraft,
   glowChain,
   blockFit,
   solitaire,
