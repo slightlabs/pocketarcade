@@ -2,6 +2,46 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.40.0] — 2026-12-10
+
+### Added
+
+- **Runeward** in Cards: a deckbuilding roguelike climb through three acts of eight floors.
+  - Each act has a branching map of fights, elites, campfires, merchants, treasure and mystery nodes, ending in a
+    boss: the Hollow King, the Twin Hag and the Ash Titan.
+  - Fights:
+    - Three energy a turn and a hand of five.
+    - 24 original cards: strikes, blocks, multi-hits, area attacks, draw and energy, and the powers Might,
+      Bulwark and Pyre.
+    - Burn ticks each turn, Weak cuts damage, and Exposed raises it.
+    - Foes always show their next move (attack, block, buff, weaken or burn), and the numbers include every
+      modifier.
+  - Rewards:
+    - Pick one of three cards or skip, earn gold, and win relics from elites and chests.
+    - Ten relics, including the Ember Crown that each boss drops.
+  - Between fights:
+    - Campfires heal or upgrade a card, and upgrades raise its numbers.
+    - Merchants sell cards and a relic, and remove a card.
+    - Mystery nodes can help or hurt.
+  - Graphics:
+    - Painted cards with type runes and glowing art.
+    - Creatures with glowing eyes, horns, wings, crowns and armour.
+    - Intent badges, damage numbers, a red flash when you are hit, drifting embers, and a campfire.
+  - Saves after every play, with a separate save for each difficulty. Available in English and Spanish.
+  - Tests cover:
+    - Maps.
+    - Damage and block.
+    - Energy.
+    - Weak, Exposed and Might.
+    - Area and burn.
+    - Intents.
+    - Rewards.
+    - Upgrades.
+    - Rest and shop.
+    - Nodes.
+    - Winning the run.
+  - Balance was set with simulated climbs: a simple bot sometimes wins on Easy, and the Ash Titan is a real wall.
+
 ## [1.39.1] — 2026-12-10
 
 ### Fixed

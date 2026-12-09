@@ -71,6 +71,7 @@ import tidecraft from '../games/tidecraft/meta';
 import cinderKeep from '../games/cinder-keep/meta';
 import bannerTactics from '../games/banner-tactics/meta';
 import dustRally from '../games/dust-rally/meta';
+import runeward from '../games/runeward/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -207,6 +208,7 @@ export const games: GameMeta[] = [
   skyhaven,
   cinderKeep,
   bannerTactics,
+  runeward,
   starCourier,
   threeLanes,
   driftGarden,

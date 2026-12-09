@@ -88,6 +88,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Solitaire** — classic Klondike, Draw 1 or Draw 3, with undo | Tap a card to move it, or drag; tap the deck to draw | ← → pick a pile, Space moves, ↓ draws, ↑ undoes |
 | **Omi** — the Sri Lankan trick-taking game: you and your partner against two computer players; call trumps, win five of eight tricks, first to 10 | Tap a suit to call trumps, tap a card to play | ← → pick a card, Space plays, 1–4 call trumps |
 | **304** — the Sri Lankan bidding game: bid for card points, lay a secret trump card, and win the jacks and nines with your partner; 11 stones each | Tap − + and Bid or Pass, tap a card to play | ← → set a bid or pick a card, Space bids or plays, ↓ passes |
+| **Runeward** — a deckbuilding climb through three acts: choose your path on a branching map, fight with cards against foes that show their next move, gather relics and cards, rest, shop and beat three bosses (saves after every play; Easy, Normal, Hard) | Tap a card (then a foe), End turn; tap map nodes | 1–9 play, Left/Right aim, Space confirms, E ends turn |
 
 ### Board games
 
