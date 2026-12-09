@@ -2,6 +2,40 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.48.0] — 2026-12-10
+
+### Added
+
+- **Cannon Crest** in Strategy: turn-based artillery. Fight twelve tank duels against named rivals across four
+  lands: Green Hills, Red Mesa, Frost Ridge and Ember Night.
+  - Physics:
+    - Shells arc under gravity and drift with a wind that shifts each turn.
+    - Explosions carve craters out of the ground. Tanks drop into them and take fall damage.
+    - Ridges and valleys in the middle of the map grow taller as the campaign goes on.
+  - Weapons:
+    - Endless shells.
+    - Heavy shells with a big blast.
+    - Triple shots that fan out three shells.
+    - Cluster bombs that burst into five bomblets.
+  - Drive with limited fuel to change your angle. The armoury between duels sells ammo, armour plate, bigger
+    fuel tanks and repairs. Your tank keeps most of its damage from one duel to the next.
+  - Rivals aim by searching for the best shot and then adding an aiming error. They get sharper and tougher
+    through the campaign, and Easy, Normal and Hard shift how often they miss.
+  - Drag back from anywhere to set the angle and power, shown in degrees and percent, then tap FIRE. On a
+    keyboard, aim with Left and Right, set power with Up and Down, fire with Space, switch weapon with Q and E,
+    and drive with 1 and 2.
+  - Graphics:
+    - A sky, sun or moon for each land, far hills, and clouds that drift with the wind.
+    - Glowing lava crust at night.
+    - Fireballs, flying dirt, smoke, shell trails, screen shake and floating damage numbers.
+  - Saves each turn. Available in English and Spanish.
+  - Tests cover:
+    - Setup, flight, craters and turns.
+    - Hits, heavy shells, ammo, triple and cluster shots.
+    - Wind and driving.
+    - Rival aim, the armoury, defeat and the campaign win.
+  - Balance was tuned with bots.
+
 ## [1.47.0] — 2026-12-10
 
 ### Added

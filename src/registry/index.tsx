@@ -79,6 +79,7 @@ import hearthfield from '../games/hearthfield/meta';
 import aetherWing from '../games/aether-wing/meta';
 import lilyShove from '../games/lily-shove/meta';
 import shardbound from '../games/shardbound/meta';
+import cannonCrest from '../games/cannon-crest/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -177,6 +178,7 @@ export const games: GameMeta[] = [
   aetherWing,
   lilyShove,
   shardbound,
+  cannonCrest,
   glowChain,
   blockFit,
   solitaire,
