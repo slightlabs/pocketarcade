@@ -2,6 +2,37 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.44.0] — 2026-12-10
+
+### Added
+
+- **Hearthfield** in Strategy: a year on a little farm, over three seasons of twenty days.
+  - Farming:
+    - Till, plant, water and harvest on a daily energy budget, then sleep to ship the day's crops.
+    - Crops only grow on days they are watered. Watering every day earns a starred crop that sells for half
+      again as much.
+  - Nine seasonal crops. Turnips, potatoes, yams, melons and pumpkins are one-offs, and strawberries, tomatoes,
+    corn and grapes regrow. Crops wither when the season turns.
+  - Rain waters the whole field. Sprinklers water the eight tiles around them each morning.
+  - The shop sells seeds plus upgrades: four more rows of field, a copper can that waters 3×3, and hearty meals
+    for more energy.
+  - Each season has a request board with three crop orders and gold rewards. Easy, Normal and Hard change the
+    starting gold, request sizes and crop prices.
+  - Graphics:
+    - A farmhouse, trees and grass that change colour with the seasons.
+    - Furrowed soil that darkens when watered, and crops drawn through each growth stage.
+    - Glowing ripe crops, falling rain, sprinkler spray, dirt and water puffs, floating coin counts, and a
+      starry night screen with tomorrow's weather.
+  - Touch and full keyboard controls. Saves after every action. Available in English and Spanish.
+  - Tests cover:
+    - Tilling, planting and watering.
+    - Growth, harvest and shipping.
+    - Starred crops and regrowth.
+    - Rain, sprinklers and the copper can.
+    - Upgrades and requests.
+    - Seasons and energy.
+  - A farming bot simulation was used to tune the economy.
+
 ## [1.43.0] — 2026-12-10
 
 ### Added

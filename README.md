@@ -126,6 +126,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Cinder Keep** — hold a castle for ten nights: fight beside archer, brazier and ballista towers in the torchlit dark, then spend each day on walls, towers and your hero; the Ash Giant comes on the last night (saves each dawn; Easy, Normal, Hard) | Drag to move, tap Burst; tap buttons by day | Arrows move, Space bursts; arrows and Space by day |
 | **Banner Tactics** — a twelve-battle tactics campaign: move a knight, archer, mage and cleric over forests, hills and rivers, level them up, recruit two more and face the Warlord and the Ember Wyrm; three banners to lose (saves every move; Easy, Normal, Hard) | Tap a unit, a blue tile, then a red foe twice | Arrows move the cursor, Space selects, 0 cancels, Q waits, E ends turn |
 | **Star Courier** — trade across seven star systems, run parcel and bounty contracts, upgrade your ship, dogfight pirates and pay off its loan by day 150 (saves at every dock) | Tap to trade and travel; drag to fly in fights | Arrows + Space press buttons, 1–4 tabs; ← → ↑ fly, Space jumps away |
+| **Hearthfield** — a year on a little farm: till, plant, water and harvest nine crops through spring, summer and autumn, add sprinklers, clear more field and fill each season’s requests (saves as you play) | Pick a tool, tap the field; tap ripe crops; Sleep ends the day | Arrows + Space, 1–4 tools, Q/E seeds, 5–7 shop/requests/sleep |
 
 ### Kids
 
