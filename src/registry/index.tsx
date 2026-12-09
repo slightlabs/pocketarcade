@@ -65,6 +65,7 @@ import crazyEights from '../games/crazy-eights/meta';
 import blackjack from '../games/blackjack/meta';
 import deepdelve from '../games/deepdelve/meta';
 import hollowSwarm from '../games/hollow-swarm/meta';
+import skyhaven from '../games/skyhaven/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -196,6 +197,7 @@ export const games: GameMeta[] = [
   emberFront,
   marketDay,
   deepdelve,
+  skyhaven,
   threeLanes,
   driftGarden,
   numberForge,

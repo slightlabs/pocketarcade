@@ -2,6 +2,26 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.34.0] — 2026-12-10
+
+### Added
+
+- **Skyhaven** in Strategy: grow a colony on a floating island, one day at a time. Meant to be played over many
+  sessions: it saves as you go.
+  - Ten buildings: houses, farms, lumber camps beside trees, quarries beside rocks, windmills that boost nearby
+    farms, storehouses, shrines, storm spires, sky docks and the Sky Beacon. Grow new land out of the clouds, and
+    clear trees and rocks for wood and stone.
+  - Each dawn settlers work (every workplace gets a worker before any gets two), eat, and arrive by airship when
+    there is room, food and good cheer. Hunger or gloom makes them leave.
+  - Seasons change the harvest: summer is rich and winter is lean, so store food in autumn. Storms are announced
+    a day ahead and strike buildings that no spire protects; repair them with wood.
+  - Light the Sky Beacon (30 settlers, and a Storehouse to hold its stone) to win, or simply keep growing.
+  - Isometric island that bobs above the clouds and zooms to fit as it grows, a full day/night sky with sun, moon
+    and stars, glowing windows at night, seasonal grass and trees, rain, snow, lightning, airships, a turning
+    windmill and strolling settlers. Time runs at 1×, 2× or 4×. English and Spanish.
+  - Tests cover the founding, building rules, staffing, harvests and seasons, windmills, storage, arrivals,
+    starvation, storms and spires, repairs, new land, clearing, the beacon and the save format.
+
 ## [1.33.0] — 2026-12-10
 
 ### Added
