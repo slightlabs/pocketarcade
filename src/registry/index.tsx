@@ -69,6 +69,7 @@ import skyhaven from '../games/skyhaven/meta';
 import starCourier from '../games/star-courier/meta';
 import tidecraft from '../games/tidecraft/meta';
 import cinderKeep from '../games/cinder-keep/meta';
+import bannerTactics from '../games/banner-tactics/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -203,6 +204,7 @@ export const games: GameMeta[] = [
   deepdelve,
   skyhaven,
   cinderKeep,
+  bannerTactics,
   starCourier,
   threeLanes,
   driftGarden,

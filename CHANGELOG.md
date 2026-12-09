@@ -2,6 +2,46 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.38.0] — 2026-12-10
+
+### Added
+
+- **Banner Tactics** in Strategy: a turn-based tactics campaign of twelve battles on 9×12 grid maps.
+  - The squad: a Knight, an Archer who shoots two or three tiles (four from a hill), a Mage whose fire splashes
+    onto neighbouring foes, and a Cleric who heals. Units earn experience, and more of it against stronger
+    foes. Levels raise their stats.
+  - Terrain matters:
+    - Forest gives +2 defence and costs double to enter.
+    - Hills give +1 defence and extra range for archers.
+    - Water and rock block movement.
+    - Each battlefield is generated with clear deployment zones, and no part of it is cut off.
+  - Foes: goblins, fast wolves, bowmen, armoured orcs and healing shamans. The Warlord guards battle six and the
+    flying Ember Wyrm battle twelve. Their AI picks targets by expected damage, kills and counterattacks, uses
+    cover, and walks around obstacles.
+  - Combat:
+    - Tapping a foe once shows a forecast (damage, defeat, counterattack); tapping again confirms.
+    - Melee defenders hit back.
+    - A move can be undone before acting.
+  - Between battles, at camp, choose one of three rewards: extra HP, attack, defence or move, a free level, or
+    after battles four and eight a recruit. Losing a battle costs one of three banners and you refight on a
+    new field.
+  - Graphics:
+    - Painted battle maps with trees, hills, boulders and shimmering water.
+    - Animated figures with pennants, plus lunges, arrows, fire and healing orbs.
+    - Damage numbers, sparks, level-up callouts and a campfire camp.
+  - Saves after every action, with a separate save for each difficulty. Available in English and Spanish.
+  - Tests cover:
+    - Map connectivity.
+    - Movement costs and flying.
+    - Archer range from hills.
+    - Damage, cover and counters.
+    - Healing and splash.
+    - Experience and levels.
+    - Enemy turns.
+    - Banners, rewards, recruits and bosses.
+  - The difficulty curve was tuned with simulated campaigns, which turned up and fixed a stalemate where units
+    could not reach each other.
+
 ## [1.37.0] — 2026-12-10
 
 ### Added
