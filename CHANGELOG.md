@@ -2,6 +2,28 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.37.0] — 2026-12-10
+
+### Added
+
+- **Cinder Keep** in Strategy: defend a castle for ten nights. This completes the series of six long games.
+  - By night your hero fights in the dark beside the towers. Drag to move; the sword strikes on its own in a
+    wide arc, and the Ember Burst blasts and sets alight everything nearby.
+  - Warbands come out of the forest from all sides: goblins, wolves that hunt the hero, archers, brutes and
+    battering rams. They break down wall segments before they reach the keep. On night ten the Ash Giant
+    arrives.
+  - By day you spend the gold you earned. Repair the walls and the keep. Build archers, a fire brazier or a
+    piercing ballista on four tower spots, and upgrade each to level 3. Buy sword, armour and burst upgrades for
+    the hero.
+  - Night lighting is cut from a darkness layer around the hero's torch, the keep fire, the braziers and
+    burning foes, with glowing eyes in the dark. There are also ember particles, sword arcs, screen shake on
+    breaches, and crumbled wall rubble.
+  - Saves at each dawn, with a separate save for each of Easy, Normal and Hard. Available in English and
+    Spanish.
+  - Tests cover building, upgrades, perks, repairs, wall segments, wave growth, the giant, wall-then-keep
+    sieges, dawn rewards and the burst. The economy and waves were tuned with bot campaigns: Easy is comfortable,
+    Normal is tense, and Hard usually falls to the giant.
+
 ## [1.36.0] — 2026-12-10
 
 ### Added

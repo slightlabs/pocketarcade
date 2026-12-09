@@ -68,6 +68,7 @@ import hollowSwarm from '../games/hollow-swarm/meta';
 import skyhaven from '../games/skyhaven/meta';
 import starCourier from '../games/star-courier/meta';
 import tidecraft from '../games/tidecraft/meta';
+import cinderKeep from '../games/cinder-keep/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -201,6 +202,7 @@ export const games: GameMeta[] = [
   marketDay,
   deepdelve,
   skyhaven,
+  cinderKeep,
   starCourier,
   threeLanes,
   driftGarden,

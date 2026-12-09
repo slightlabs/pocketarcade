@@ -118,6 +118,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
 | **Deepdelve** — a torchlit dungeon crawl: fight down fifteen floors, take relics from chests and slay three guardians; Warrior, Rogue or Seer, and your run is saved | Swipe, use the d-pad or tap beside your hero; tap the potion to heal | Arrows move and attack, Space waits, Q drinks, 1–3 pick a relic |
 | **Skyhaven** — grow a colony on a floating island through days, seasons and storms; farm, log and quarry, raise new land, and light the Sky Beacon (saves as you play) | Pick a building, tap the island; tap ▶ to speed up time | Arrows move, 1–9 or Q/E pick, Space places, 0 clears, Backspace speed |
+| **Cinder Keep** — hold a castle for ten nights: fight beside archer, brazier and ballista towers in the torchlit dark, then spend each day on walls, towers and your hero; the Ash Giant comes on the last night (saves each dawn; Easy, Normal, Hard) | Drag to move, tap Burst; tap buttons by day | Arrows move, Space bursts; arrows and Space by day |
 | **Star Courier** — trade across seven star systems, run parcel and bounty contracts, upgrade your ship, dogfight pirates and pay off its loan by day 150 (saves at every dock) | Tap to trade and travel; drag to fly in fights | Arrows + Space press buttons, 1–4 tabs; ← → ↑ fly, Space jumps away |
 
 ### Kids
