@@ -2,7 +2,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'pitchside',
-  category: 'versus',
+  category: 'arcade',
   title: 'Pitchside',
   description: 'A five-a-side football season: fourteen live matches against seven rival clubs. Dribble, pass, tackle and shoot, then train your squad between matchdays and climb the league table. Saves between matches.',
   width: 360,

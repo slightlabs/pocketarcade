@@ -2,6 +2,36 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.60.0] — 2026-12-10
+
+### Added
+
+- **Reedwater** in Arcade: a fishing career across five waters, from a millpond to the open deep.
+  - Fishing:
+    - Hold to charge a cast, then watch the float.
+    - Fish that like your bait come to look, nibble and bite; strike in time to hook one.
+    - The fight is a tug of war: reel while the line can take it and ease off before it snaps. Big fish make hard runs
+      as they tire, and a slack line lets them swim off.
+  - Thirty species, six per water. Each has its own baits, depth and hours (day, night, or dawn and dusk), plus rare
+    giants.
+  - Progress:
+    - Sell every catch to upgrade your rod (takes more strain), reel (faster) and line (casts further, sinks deeper).
+    - Buy new baits and open new waters.
+    - A journal records each species with its best length and hints at where and when to find the rest.
+  - Graphics:
+    - A day-and-night sky with a moving sun and moon, stars and drifting clouds.
+    - Each water has its own far shore, weeds or coral, and seabed. Light falls through the water.
+    - Fish shadows reveal their colours only once hooked. The rod bends with the strain, a float bobs, and water
+      splashes.
+  - Easy, Normal and Hard change how hard fish pull, how long bites last and what fish sell for. Saves as you go.
+    Available in English and Spanish.
+  - Tests cover the species data, casting, bites, landing, snapped and lost lines, spawning by water and hour, the
+    tackle shop and fish values.
+
+### Changed
+
+- Pitchside moves from Versus to Arcade: it is played against the computer, not by two players on one screen.
+
 ## [1.59.0] — 2026-12-10
 
 ### Added

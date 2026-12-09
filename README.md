@@ -32,6 +32,8 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Fairway Isles** — an eighteen-hole minigolf tour over three courses (meadow, sandy cove, crystal caves) with slopes, sand, water, bumpers, windmills and sliding blocks, and a scorecard (saves after every stroke) | Drag back anywhere to aim and set power, let go | Left/Right aim, Up/Down power, Space putts |
 | **Starfall Pinball** — a neon space pinball table with pop bumpers, slingshots, drop targets, rollover lanes, a ×5 multiplier, multiball and jackpots; three balls plus extra balls to earn | Hold and release to launch; tap the left or right half for each flipper | Left/Right flippers, Space or Down to launch |
 | **Velvet Cue** — eight-ball pool up a ladder of seven rivals, best of three frames per match, with real ball physics, fouls, ball in hand and an aiming guide (saves after every shot) | Drag on the table to aim, slide the power bar and let go | Left/Right aim, Up/Down power, Space shoots |
+| **Pitchside** — a five-a-side football season: fourteen live matches against seven rival clubs, with training between matchdays and a full league table (saves between matches) | Drag anywhere to run; Pass/Tackle and Shoot buttons | Arrow keys run, Space passes or tackles, E shoots |
+| **Reedwater** — a fishing career across five waters: cast, strike when the float dips and play each fish on a line that can snap; thirty species with their own baits, depths and hours, tackle upgrades and a journal to fill (saves as you go) | Hold to charge and release to cast; tap to strike; hold to reel | Space (hold) charges, strikes and reels |
 | **Aether Wing** — a vertical shooter across five stages, each ending in a bullet-storm boss; power up, chain medals, drop bombs and choose an upgrade after every stage (saves each stage) | Drag anywhere to fly; tap BOMB | Arrows fly, Space bombs |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
@@ -120,7 +122,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
 | **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
 | **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
-| **Pitchside** — a five-a-side football season: fourteen live matches against seven rival clubs, with training between matchdays and a full league table (saves between matches) | Drag anywhere to run; Pass/Tackle and Shoot buttons | Arrow keys run, Space passes or tackles, E shoots |
 
 ### Strategy
 
