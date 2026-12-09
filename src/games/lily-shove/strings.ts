@@ -1,0 +1,41 @@
+const en = {
+  chapters: ['Reed Pond', 'Willow Bend', 'Mossy Steps', 'Firefly Hollow', 'Moonlit Marsh', 'Old Mill Pool'],
+  chapter: (n: number, name: string) => `Chapter ${n} · ${name}`,
+  level: (n: number) => `Level ${n}`,
+  moves: (n: number) => `Moves ${n}`,
+  pushes: (n: number, par: number) => `Pushes ${n} · par ${par}`,
+  undo: '↶ Undo',
+  restart: '⟲ Restart',
+  map: '☰ Map',
+  solved: 'Solved!',
+  next: '▶ Next level',
+  finishChapter: '▶ Finish chapter',
+  replay: 'Replay',
+  stars: (n: number, of: number) => `★ ${n}/${of}`,
+  hint: 'Swipe or tap to hop. Push every crate onto a lily pad',
+  locked: 'Finish the level before to unlock',
+  status: (lv: number, s: number) => `Level ${lv} · ★${s}`,
+  share: (stars: number, levels: number) => `PocketArcade Lily Shove · ${levels}/60 levels · ★${stars}`,
+};
+
+const es: typeof en = {
+  chapters: ['Estanque de Juncos', 'Recodo del Sauce', 'Escalones de Musgo', 'Hondonada de Luciérnagas', 'Marisma de Luna', 'Poza del Molino'],
+  chapter: (n, name) => `Capítulo ${n} · ${name}`,
+  level: (n) => `Nivel ${n}`,
+  moves: (n) => `Saltos ${n}`,
+  pushes: (n, par) => `Empujes ${n} · par ${par}`,
+  undo: '↶ Deshacer',
+  restart: '⟲ Reiniciar',
+  map: '☰ Mapa',
+  solved: '¡Resuelto!',
+  next: '▶ Siguiente nivel',
+  finishChapter: '▶ Terminar capítulo',
+  replay: 'Repetir',
+  stars: (n, of) => `★ ${n}/${of}`,
+  hint: 'Desliza o toca para saltar. Empuja cada caja sobre un nenúfar',
+  locked: 'Termina el nivel anterior para desbloquearlo',
+  status: (lv, s) => `Nivel ${lv} · ★${s}`,
+  share: (stars, levels) => `PocketArcade Lily Shove · ${levels}/60 niveles · ★${stars}`,
+};
+
+export const STRINGS = { en, es };

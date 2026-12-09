@@ -56,6 +56,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
+| **Lily Shove** — help a frog shove crates onto lily pads across sixty garden levels in six chapters; every level is solvable, beat the push par for three stars (progress saves) | Swipe to hop; tap a tile to walk; Undo/Restart | Arrows, Q/Backspace undo, E restart |
 
 ### Brain & maths
 
