@@ -2,6 +2,39 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.45.0] — 2026-12-10
+
+### Added
+
+- **Aether Wing** in Arcade: a vertical shooter across five stages: Coral Coast, Cloud Sea, Dune Wastes, Neon
+  City and Starfall Rim.
+  - Each stage has almost two minutes of waves: diving darts, weaving fighters, swarms, turrets and bombers that
+    fire rings. A boss closes each stage with spinning spirals, aimed fans and bullet rings, and fires harder
+    once it is below half health.
+  - Your ship fires on its own:
+    - Power-ups raise it through five weapon levels, and you lose a level when you lose a ship.
+    - Bombs clear the screen.
+    - Medals build a chain worth up to 1,000 each.
+    - Extra ships come at 60k and every 100k after.
+  - After each boss, pick one of three upgrades: a wingman (up to two), a bigger bomb bay, a shield that blocks
+    one hit each stage, a magnet, more weapon power, or a spare ship.
+  - Drag anywhere to fly. The ship keeps its distance from your finger, so it never hides under it. On a
+    keyboard, the arrows fly and Space bombs.
+  - Easy, Normal and Hard change bullet speed, rate of fire, enemy toughness and spare ships.
+  - Graphics:
+    - A scrolling background for each stage: islands, parallax clouds, dunes, neon rooftops, and a starfield
+      with nebulae.
+    - Glowing bullets, explosions with shockwave rings, screen shake and an engine flame.
+    - A boss health bar and a stage progress line.
+  - Saves at the start of each stage. Available in English and Spanish.
+  - Tests cover:
+    - Firing, steering and weapon levels.
+    - Waves and kills.
+    - Losing a ship, the shield and bombs.
+    - Collecting items and medal chains.
+    - The boss, upgrades, winning and game over.
+  - Balance was tuned with a dodging bot. A perfect bot takes about 12 to 14 minutes to clear a run.
+
 ## [1.44.0] — 2026-12-10
 
 ### Added

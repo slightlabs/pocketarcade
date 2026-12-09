@@ -76,6 +76,7 @@ import fairwayIsles from '../games/fairway-isles/meta';
 import starfallPinball from '../games/starfall-pinball/meta';
 import velvetCue from '../games/velvet-cue/meta';
 import hearthfield from '../games/hearthfield/meta';
+import aetherWing from '../games/aether-wing/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -171,6 +172,7 @@ export const games: GameMeta[] = [
   starfallPinball,
   velvetCue,
   hearthfield,
+  aetherWing,
   glowChain,
   blockFit,
   solitaire,
