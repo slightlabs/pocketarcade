@@ -70,6 +70,7 @@ import starCourier from '../games/star-courier/meta';
 import tidecraft from '../games/tidecraft/meta';
 import cinderKeep from '../games/cinder-keep/meta';
 import bannerTactics from '../games/banner-tactics/meta';
+import dustRally from '../games/dust-rally/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -160,6 +161,7 @@ export const games: GameMeta[] = [
   neonRally,
   hollowSwarm,
   tidecraft,
+  dustRally,
   glowChain,
   blockFit,
   solitaire,

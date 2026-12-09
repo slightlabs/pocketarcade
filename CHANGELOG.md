@@ -2,6 +2,36 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.39.0] — 2026-12-10
+
+### Added
+
+- **Dust Rally** in Arcade: a top-down rally championship of eight races, four laps each, against five rivals.
+  - Eight hand-tuned loop tracks across meadow, desert, snow and autumn themes. Each has curbs on the bends, a
+    chequered start, trees, rocks and snow-capped pines. Surfaces grip differently, and snow slides the most.
+  - Physics:
+    - The car's velocity stays in the world while the nose turns, so hard steering at speed makes it drift.
+    - Leaving the road costs speed.
+    - Nitro boosts and recharges.
+    - Cars bump each other.
+  - Rivals follow the racing line, brake for the bends ahead, and get quicker as the season goes on. Points and
+    prize money for every finishing place go toward engine, tyre, steering and nitro upgrades in the garage. The
+    championship table decides the season.
+  - Graphics:
+    - Tyre marks are laid into the track as you slide.
+    - Dust clouds, nitro flames, a minimap, countdown lights, and a speed and nitro HUD.
+  - Saves between races, with a separate save for each difficulty. Available in English and Spanish.
+  - Tests cover:
+    - Track generation.
+    - Bends.
+    - The countdown.
+    - Off-road and nitro speed.
+    - Drift.
+    - A full race with ranking, points and prizes.
+    - Parts.
+    - The season's end.
+  - Rival pace and upgrade value were tuned with simulated races.
+
 ## [1.38.0] — 2026-12-10
 
 ### Added
