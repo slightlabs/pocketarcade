@@ -231,9 +231,9 @@ export function startBattle(c: Campaign): Battle {
 export const unitAt = (b: Battle, x: number, y: number) => b.units.find((u) => u.hp > 0 && u.x === x && u.y === y);
 const blocked = (u: Unit, t: number) => (KINDS[u.kind].fly ? false : t >= WATER);
 
-/** Tiles a unit can end its move on, with the cost to reach them. */
-export function reach(b: Battle, u: Unit): Map<number, number> {
+function search(b: Battle, u: Unit): [Map<number, number>, Map<number, number>] {
   const best = new Map<number, number>([[at(u.x, u.y), 0]]);
+  const prev = new Map<number, number>();
   const q: [number, number, number][] = [[u.x, u.y, 0]];
   while (q.length) {
     q.sort((a, z) => a[2] - z[2]);
@@ -243,17 +243,21 @@ export function reach(b: Battle, u: Unit): Map<number, number> {
       const ny = y + dy;
       if (!inside(nx, ny)) continue;
       const t = b.map[at(nx, ny)]!;
-      if (blocked(u, t)) continue;
       const o = unitAt(b, nx, ny);
-      if (o && o.side !== u.side) continue;
+      if (blocked(u, t) || (o && o.side !== u.side)) continue;
       const nc = c + (KINDS[u.kind].fly ? 1 : COST[t]!);
-      if (nc > u.mov) continue;
-      if (nc < (best.get(at(nx, ny)) ?? Infinity)) {
-        best.set(at(nx, ny), nc);
-        q.push([nx, ny, nc]);
-      }
+      if (nc > u.mov || nc >= (best.get(at(nx, ny)) ?? Infinity)) continue;
+      best.set(at(nx, ny), nc);
+      prev.set(at(nx, ny), at(x, y));
+      q.push([nx, ny, nc]);
     }
   }
+  return [best, prev];
+}
+
+/** Tiles a unit can end its move on, with the cost to reach them. */
+export function reach(b: Battle, u: Unit): Map<number, number> {
+  const [best] = search(b, u);
   for (const k of [...best.keys()]) {
     const o = unitAt(b, k % COLS, Math.floor(k / COLS));
     if (o && o !== u) best.delete(k);
@@ -263,26 +267,7 @@ export function reach(b: Battle, u: Unit): Map<number, number> {
 
 /** The path for a move, for animation. */
 export function pathTo(b: Battle, u: Unit, x: number, y: number): [number, number][] {
-  const r = new Map<number, number>([[at(u.x, u.y), 0]]);
-  const prev = new Map<number, number>();
-  const q: [number, number, number][] = [[u.x, u.y, 0]];
-  while (q.length) {
-    q.sort((a, z) => a[2] - z[2]);
-    const [cx, cy, c] = q.shift()!;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-      const nx = cx + dx;
-      const ny = cy + dy;
-      if (!inside(nx, ny)) continue;
-      const t = b.map[at(nx, ny)]!;
-      const o = unitAt(b, nx, ny);
-      if (blocked(u, t) || (o && o.side !== u.side)) continue;
-      const nc = c + (KINDS[u.kind].fly ? 1 : COST[t]!);
-      if (nc > u.mov || nc >= (r.get(at(nx, ny)) ?? Infinity)) continue;
-      r.set(at(nx, ny), nc);
-      prev.set(at(nx, ny), at(cx, cy));
-      q.push([nx, ny, nc]);
-    }
-  }
+  const [, prev] = search(b, u);
   const out: [number, number][] = [];
   let k: number | undefined = at(x, y);
   while (k !== undefined && k !== at(u.x, u.y)) {

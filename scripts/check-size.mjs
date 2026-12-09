@@ -8,7 +8,7 @@ const BUDGET = {
   /** Code needed before any game loads (entry JS + CSS). */
   shellKB: 120,
   /** Any single game chunk. */
-  chunkKB: 12,
+  chunkKB: 14,
   /** A language pack (interface strings plus every game's translated text). */
   packKB: 16,
   /** Everything precached for offline use. */

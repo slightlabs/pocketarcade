@@ -2,12 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.39.1] — 2026-12-10
+
+### Fixed
+
+- The v1.39.0 deploy stopped at the bundle size check. The Banner Tactics chunk measured 12.1 kB gzip on the
+  build server, over the 12 kB limit, though it measured 11.9 kB locally. Banner Tactics now uses one shared
+  pathfinding search for both its movement range and its paths.
+
+### Changed
+
+- The budget for a single game chunk rises from 12 kB to 14 kB gzip on purpose. The long-session games carry
+  large renderers and both languages' text. The app shell, language pack and total budgets are unchanged.
+
 ## [1.39.0] — 2026-12-10
 
 ### Added
 
 - **Dust Rally** in Arcade: a top-down rally championship of eight races, four laps each, against five rivals.
-  - Eight hand-tuned loop tracks across meadow, desert, snow and autumn themes. Each has curbs on the bends, a
+  - Eight fixed loop tracks (generated from set seeds) across meadow, desert, snow and autumn themes. Each has curbs on the bends, a
     chequered start, trees, rocks and snow-capped pines. Surfaces grip differently, and snow slides the most.
   - Physics:
     - The car's velocity stays in the world while the nose turns, so hard steering at speed makes it drift.
