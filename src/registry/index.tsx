@@ -89,6 +89,7 @@ import driftwoodIsle from '../games/driftwood-isle/meta';
 import brambleborn from '../games/brambleborn/meta';
 import spanwright from '../games/spanwright/meta';
 import wildmoor from '../games/wildmoor/meta';
+import pitchside from '../games/pitchside/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -197,6 +198,7 @@ export const games: GameMeta[] = [
   brambleborn,
   spanwright,
   wildmoor,
+  pitchside,
   glowChain,
   blockFit,
   solitaire,

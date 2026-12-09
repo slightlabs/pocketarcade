@@ -2,6 +2,30 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.58.0] — 2026-12-10
+
+### Added
+
+- **Pitchside** in Versus: a five-a-side football season against seven rival clubs.
+  - Matches:
+    - Two live halves. Drag anywhere to run with the player nearest the ball, who switches automatically.
+    - Pass to the best open teammate in the direction you steer, shoot for a corner, or slide-tackle without the ball.
+    - Rivals dribble around defenders, pass under pressure and shoot in range. Keepers track the ball and make saves.
+  - Season:
+    - A double round robin of fourteen matchdays, with every other result simulated and a live league table.
+    - You meet the weaker clubs first.
+  - Training: earn points from every match (more for wins) and spend them on pace, shooting, passing, tackling and
+    goalkeeping.
+  - Graphics:
+    - A striped pitch with full markings, netted goals and a swaying crowd.
+    - Running players in club kits, a ring and arrow on the player you control, and a lofted ball with its shadow and
+      trail.
+    - A scoreboard and match clock, plus confetti and a banner for goals.
+  - Easy, Normal and Hard change rival strength and how hard they press. Saves between matches. Available in English
+    and Spanish.
+  - Tests cover the fixtures, full matches, squad strength, scoring, control switching and passing, the table and
+    training, and a whole season.
+
 ## [1.57.0] — 2026-12-10
 
 ### Added
