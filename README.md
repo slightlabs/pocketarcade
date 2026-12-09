@@ -114,6 +114,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
 | **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
 | **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
+| **Deepdelve** — a torchlit dungeon crawl: fight down fifteen floors, take relics from chests and slay three guardians; Warrior, Rogue or Seer, and your run is saved | Swipe, use the d-pad or tap beside your hero; tap the potion to heal | Arrows move and attack, Space waits, Q drinks, 1–3 pick a relic |
 
 ### Kids
 

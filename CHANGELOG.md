@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.32.0] — 2026-12-10
+
+### Added
+
+- **Deepdelve** in Strategy: a turn-based dungeon crawl by torchlight, made for long sessions. Fight down fifteen
+  randomly built floors to slay the Ember Wyrm.
+  - Every move is a turn: walk into a foe to attack it, then everything awake acts. Seven kinds of foe (bats flit,
+    slimes are slow, spiders and wraiths move twice) grow tougher with depth. Guardians on floors 5, 10 and 15 seal
+    the stairs until they fall.
+  - Chests offer a choice of three relics out of ten (Ember Blade, Frost Ring, Echo Charm, Vampire Fang…). They
+    stack and combine, so every run builds differently. Gain levels from kills; carry potions for emergencies.
+  - Pick a hero: Warrior (most health), Rogue (critical hits, extra gold) or Seer (sees further, stronger
+    potions). Each keeps its own best score.
+  - **Your run is saved after every turn**, so you can leave and pick up on the same floor later.
+  - Flickering torchlight with field of view, remembered map and minimap, wall sconces, smooth movement, attack
+    lunges, particles and damage numbers (calmer with Reduce motion). English and Spanish.
+  - Tests cover connected floors, deterministic saves, combat, levelling, potions, relic choice, gold bonuses,
+    sealed stairs and winning.
+
 ## [1.31.1] — 2026-12-07
 
 ### Changed

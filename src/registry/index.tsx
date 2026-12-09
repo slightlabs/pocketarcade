@@ -63,6 +63,7 @@ import freecell from '../games/freecell/meta';
 import hearts from '../games/hearts/meta';
 import crazyEights from '../games/crazy-eights/meta';
 import blackjack from '../games/blackjack/meta';
+import deepdelve from '../games/deepdelve/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -192,6 +193,7 @@ export const games: GameMeta[] = [
   bloom,
   emberFront,
   marketDay,
+  deepdelve,
   threeLanes,
   driftGarden,
   numberForge,
