@@ -2,6 +2,36 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.57.0] — 2026-12-10
+
+### Added
+
+- **Wildmoor** in Strategy: a wildlife-sanctuary tycoon over a three-year campaign.
+  - Building:
+    - Drag paths from the gate, and build 3×3 habitats in four biomes. Arctic opens in year 2 and jungle in year 3.
+    - Add ice-cream kiosks, benches, trees and toilets, or clear anything for a partial refund.
+  - Animals:
+    - Adopt twelve species, up to four of one kind per habitat.
+    - Animals are happier with company and with trees or ponds nearby, and happier animals draw more interest.
+  - Visitors:
+    - Visitors pay at the gate, wander the paths and stop to watch habitats beside them.
+    - They grow hungry, tired and in need of a toilet, then leave happy or grumbling, and that shapes your rating.
+  - Economy:
+    - Set the ticket price: higher prices earn more per head, but bring fewer visitors.
+    - Animal upkeep and kiosk wages are paid monthly. Three months in a row in debt closes the sanctuary.
+  - Goals:
+    - Each year asks for a number of visitors, a star rating and a number of species.
+    - A missed year can be tried again, within five years in all.
+  - Graphics:
+    - A tiled parkland with fenced habitats in biome colours and wandering animals.
+    - Little visitors with moods, striped kiosks, ponds with ripples, and autumn leaves and winter snow.
+    - Floating takings, and the game can run at 1×, 2× or 3× speed.
+  - Easy, Normal and Hard change the starting money, visitor numbers and upkeep. Saves as you play. Available in
+    English and Spanish.
+  - Tests cover building, habitats, adoption, happiness, viewing from paths, the visitor loop, ticket pricing, year
+    ends and debt.
+  - Balance was tuned with a park-building bot: about 24 minutes to win on Easy.
+
 ## [1.56.0] — 2026-12-10
 
 ### Added

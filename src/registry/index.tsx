@@ -88,6 +88,7 @@ import lanternNoodles from '../games/lantern-noodles/meta';
 import driftwoodIsle from '../games/driftwood-isle/meta';
 import brambleborn from '../games/brambleborn/meta';
 import spanwright from '../games/spanwright/meta';
+import wildmoor from '../games/wildmoor/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -195,6 +196,7 @@ export const games: GameMeta[] = [
   driftwoodIsle,
   brambleborn,
   spanwright,
+  wildmoor,
   glowChain,
   blockFit,
   solitaire,
