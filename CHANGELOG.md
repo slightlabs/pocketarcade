@@ -2,6 +2,35 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.47.0] — 2026-12-10
+
+### Added
+
+- **Shardbound** in Puzzles: a match-three adventure over three acts of eight battles: Thornwood, the Sunken
+  Crypt and Emberpeak, ending with the Goblin King, the Crypt Hydra and the Ember Dragon.
+  - Swap gems to make runs of three:
+    - Swords strike, and shields build guard that soaks the next blow.
+    - Hearts heal, mana charges Blaze, and coins pay the merchant.
+    - A run of four or more leaves a bomb that blasts its 3×3 neighbours, and bombs can set each other off.
+    - Each step of a cascade multiplies the effect further.
+  - Monsters attack on a visible countdown. Your HP carries between battles, with a short rest after each win.
+  - Experience levels you up for more HP and attack. A wandering merchant appears every other battle, selling a
+    whetstone, plate mail, hearty stew, a focus charm and healing draughts.
+  - Easy, Normal and Hard change monster toughness.
+  - Graphics:
+    - Faceted gems with icons, sliding swaps and falling refills.
+    - Shards that fly to the monster, the HP bar or the meter, and floating damage numbers.
+    - Monsters drawn for each region, with a lunge when they attack, and a red flash when you are hit.
+    - Skylines that change with each act.
+  - Touch drag-or-tap swapping and full keyboard play. Saves as you play. Available in English and Spanish.
+  - Tests cover:
+    - Board filling and runs.
+    - Legal swaps, bombs and gravity.
+    - Effects, combos and attacks with guard.
+    - Blaze, rewards and the merchant.
+    - Bosses and defeat.
+  - Balance was tuned with a greedy bot. Bosses are the real walls on Normal and Hard.
+
 ## [1.46.0] — 2026-12-10
 
 ### Added

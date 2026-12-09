@@ -78,6 +78,7 @@ import velvetCue from '../games/velvet-cue/meta';
 import hearthfield from '../games/hearthfield/meta';
 import aetherWing from '../games/aether-wing/meta';
 import lilyShove from '../games/lily-shove/meta';
+import shardbound from '../games/shardbound/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -175,6 +176,7 @@ export const games: GameMeta[] = [
   hearthfield,
   aetherWing,
   lilyShove,
+  shardbound,
   glowChain,
   blockFit,
   solitaire,
