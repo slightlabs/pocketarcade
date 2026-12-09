@@ -90,6 +90,7 @@ import brambleborn from '../games/brambleborn/meta';
 import spanwright from '../games/spanwright/meta';
 import wildmoor from '../games/wildmoor/meta';
 import pitchside from '../games/pitchside/meta';
+import nightglass from '../games/nightglass/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -199,6 +200,7 @@ export const games: GameMeta[] = [
   spanwright,
   wildmoor,
   pitchside,
+  nightglass,
   glowChain,
   blockFit,
   solitaire,

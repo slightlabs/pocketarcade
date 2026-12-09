@@ -2,6 +2,27 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.59.0] — 2026-12-10
+
+### Added
+
+- **Nightglass** in Puzzle: a turn-based stealth heist over twenty-four floors.
+  - Turns: each step you take (or wait) moves every guard one tile along a patrol and turns every camera.
+  - Sight: vision cones widen with distance and stop at walls. Next turn's light is outlined, so you can plan ahead.
+  - Heist: take every gem, then reach the exit unseen.
+  - Sites: a museum, a manor and a vault. Cameras join in the manor, and the vault has longer sight lines.
+  - Levels:
+    - Generated from a fixed seed, and each one is proven solvable by a search over position, time and gems taken.
+    - That search also sets par: three stars within two turns of it.
+  - Free undo and restart, so getting spotted means stepping back rather than starting over.
+  - Graphics:
+    - Lit torch cones over a dark floor, tiled floors and wall blocks that differ by site.
+    - Guards and the thief move smoothly between tiles; gems glow, and the exit door lights up once you have them all.
+  - Easy, Normal and Hard change the number of guards and how far they see. Progress saves as you play. Available in
+    English and Spanish.
+  - Tests replay the generated plan for every level on every difficulty, and cover sight lines, getting caught, undo,
+    stars and unlocking.
+
 ## [1.58.0] — 2026-12-10
 
 ### Added
