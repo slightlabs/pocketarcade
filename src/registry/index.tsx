@@ -72,6 +72,7 @@ import cinderKeep from '../games/cinder-keep/meta';
 import bannerTactics from '../games/banner-tactics/meta';
 import dustRally from '../games/dust-rally/meta';
 import runeward from '../games/runeward/meta';
+import fairwayIsles from '../games/fairway-isles/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -163,6 +164,7 @@ export const games: GameMeta[] = [
   hollowSwarm,
   tidecraft,
   dustRally,
+  fairwayIsles,
   glowChain,
   blockFit,
   solitaire,

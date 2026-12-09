@@ -2,6 +2,42 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.41.0] — 2026-12-10
+
+### Added
+
+- **Fairway Isles** in Arcade: an eighteen-hole minigolf tour over three courses of six holes. Meadow Links,
+  Sandy Cove and Crystal Caves each have their own look.
+  - Holes are designed by hand:
+    - Doglegs, a U-turn and an S-bend.
+    - Banks of bumpers and windmills that sweep across the path.
+    - Sliding blocks and sand traps.
+    - Water that costs a stroke and returns you to your last spot.
+    - Hills that push the ball away and bowls that gather it toward the cup.
+  - Physics:
+    - Ball physics with wall bounces and springy bumpers.
+    - Sand slows the ball, and slopes push it.
+    - Balls that arrive too fast lip out, while slow ones near the cup are drawn in.
+  - Drag back anywhere to aim and set power, with a dotted guide and a coloured power arc. On a keyboard, aim
+    with Left and Right, set power with Up and Down, and putt with Space.
+  - A scorecard after every hole circles birdies and better. Results are called out from hole-in-one to bogey,
+    and a hole is picked up at ten strokes.
+  - Graphics:
+    - Painted fairways with mown stripes and rails, and flowers, beach sand or glowing cave crystals around them.
+    - Rippling water, contour-shaded slopes, a waving flag, a ball trail, spark bursts and cave shadows.
+  - Saves after every stroke. Available in English and Spanish.
+  - Tests cover:
+    - Holes.
+    - Rolling and stopping.
+    - Sinking a putt.
+    - Walls.
+    - Water.
+    - Sand.
+    - Windmills.
+    - The stroke limit.
+    - The round's end and scoring.
+  - Every hole was checked as playable with a brute-force shot search.
+
 ## [1.40.0] — 2026-12-10
 
 ### Added
