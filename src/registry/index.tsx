@@ -86,6 +86,7 @@ import ironvale from '../games/ironvale/meta';
 import crownfall from '../games/crownfall/meta';
 import lanternNoodles from '../games/lantern-noodles/meta';
 import driftwoodIsle from '../games/driftwood-isle/meta';
+import brambleborn from '../games/brambleborn/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -191,6 +192,7 @@ export const games: GameMeta[] = [
   crownfall,
   lanternNoodles,
   driftwoodIsle,
+  brambleborn,
   glowChain,
   blockFit,
   solitaire,

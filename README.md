@@ -137,6 +137,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Cannon Crest** — turn-based artillery: twelve tank duels on destructible ground across four lands; read the wind, buy heavy shells, triples and cluster bombs, and outshoot sharper rivals (saves each turn) | Drag back to aim, tap FIRE; ◀ ▶ drive | Left/Right aim, Up/Down power, Space fires, Q/E weapon |
 | **Ironvale** — build a freight railway across three regions: lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills and then on to the towns before the deadline (saves as you play) | Pick a tool; drag to lay track, tap two stations to run a train | Arrows move the cursor, Space builds, 1–4 tools, 5 speed |
 | **Crownfall** — hex-island conquest across eight isles: land pays gold, soldiers cost upkeep; recruit and merge militia into spearmen, knights and champions, raise towers and take the rival capitals (saves every turn) | Tap a soldier, then a highlighted tile; Recruit, Tower, End turn | Arrows move the cursor, Space selects, 1 recruit, 2 tower, 3 end turn |
+| **Brambleborn** — a woodland auto-battler: buy creatures, merge three alike into stronger ranks, build families for bonuses and survive twenty rounds of rival armies (saves as you play) | Tap to buy; drag or tap creatures onto the field; Fight! | Arrow keys pick, Space acts, Q rerolls, E levels up |
 
 ### Kids
 

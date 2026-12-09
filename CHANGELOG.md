@@ -2,6 +2,31 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.55.0] — 2026-12-10
+
+### Added
+
+- **Brambleborn** in Strategy: a woodland auto-battler over twenty rounds.
+  - Shop:
+    - Buy from five offers, reroll, or spend gold on levels. Each level adds a place on the field and better shop odds.
+    - Three alike merge into a two-star, and three two-stars into a three-star.
+    - Earn pay each round, plus a win bonus, interest on saved gold and streak bonuses.
+  - Creatures:
+    - Twenty creatures in four tiers, each with a special move: heal, blast, shield, stun, volley or rage.
+    - Five families (beast, shroom, ember, tide, thorn) give bonuses with two or four different members on the field.
+  - Battles:
+    - Battles play out on their own: creatures close in, attack, fill their mana and cast.
+    - Lost battles cost health for each surviving foe. You can preview the next enemy army and speed battles up to 2×.
+    - Bosses come in rounds 10 and 20.
+  - Graphics:
+    - A moonlit forest field with drifting fireflies.
+    - Hand-drawn creatures with family auras and rank stars: enemies scowl, yours smile.
+    - Arrows, fire bolts and spores in flight, spell rings, damage numbers, and shake on big hits.
+  - Easy, Normal and Hard change rival strength and your health. Saves as you play. Available in English and Spanish.
+  - Tests cover the shop, merges (including with a full bench), the field cap, levels, rerolls and selling, families,
+    enemy armies, battles, income, defeat and victory.
+  - Balance was tuned with bots that shop at different skill levels.
+
 ## [1.54.0] — 2026-12-10
 
 ### Added
