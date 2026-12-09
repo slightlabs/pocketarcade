@@ -2,6 +2,37 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.51.0] — 2026-12-10
+
+### Added
+
+- **Ironvale** in Strategy: a freight railway campaign across three regions: Millbrook Valley, Timber Crossing and
+  Ironvale.
+  - Building:
+    - Lay track by dragging across the map. Hills block it, forests cost more and rivers need bridges.
+    - Stations serve the eight tiles around them.
+  - Trains:
+    - Tap two stations to run a train between them. Trains load only what the far end accepts.
+    - Farms, logging camps and iron mines feed the flour mill, sawmill and smelter. Their flour, planks and steel
+      then travel on to the towns.
+    - Longer routes pay more, and each train costs upkeep every month.
+  - Win a region by delivering its goal of goods before the deadline. Run out of time or go bankrupt and the
+    campaign ends.
+  - Pause or run at 1×, 2× or 4× speed.
+  - Graphics:
+    - Hand-drawn terrain with rippling water, shorelines, forests and snow-capped hills.
+    - Track that joins up with its neighbours, and wooden bridges.
+    - A spinning windmill, sawmill blade and smoking smelter, and red-roofed towns.
+    - Stations stacked with waiting crates, and trains whose wagons show their cargo.
+    - Steam puffs, and payments that float up from stations.
+  - Easy, Normal and Hard change your budget and goals. Saves as you play, with full keyboard play. Available in
+    English and Spanish.
+  - Tests cover:
+    - Map generation, track costs and stations.
+    - Routing, a full farm-to-mill-to-town chain, and train movement.
+    - Removal, upkeep, winning and the deadline.
+  - Balance was tuned with a route-planning bot.
+
 ## [1.50.0] — 2026-12-10
 
 ### Added

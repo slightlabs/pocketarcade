@@ -133,6 +133,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Star Courier** — trade across seven star systems, run parcel and bounty contracts, upgrade your ship, dogfight pirates and pay off its loan by day 150 (saves at every dock) | Tap to trade and travel; drag to fly in fights | Arrows + Space press buttons, 1–4 tabs; ← → ↑ fly, Space jumps away |
 | **Hearthfield** — a year on a little farm: till, plant, water and harvest nine crops through spring, summer and autumn, add sprinklers, clear more field and fill each season’s requests (saves as you play) | Pick a tool, tap the field; tap ripe crops; Sleep ends the day | Arrows + Space, 1–4 tools, Q/E seeds, 5–7 shop/requests/sleep |
 | **Cannon Crest** — turn-based artillery: twelve tank duels on destructible ground across four lands; read the wind, buy heavy shells, triples and cluster bombs, and outshoot sharper rivals (saves each turn) | Drag back to aim, tap FIRE; ◀ ▶ drive | Left/Right aim, Up/Down power, Space fires, Q/E weapon |
+| **Ironvale** — build a freight railway across three regions: lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills and then on to the towns before the deadline (saves as you play) | Pick a tool; drag to lay track, tap two stations to run a train | Arrows move the cursor, Space builds, 1–4 tools, 5 speed |
 
 ### Kids
 
