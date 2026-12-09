@@ -62,6 +62,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Lily Shove** — help a frog shove crates onto lily pads across sixty garden levels in six chapters; every level is solvable, beat the push par for three stars (progress saves) | Swipe to hop; tap a tile to walk; Undo/Restart | Arrows, Q/Backspace undo, E restart |
 | **Shardbound** — a match-three adventure: swap gems to strike, guard, heal and charge Blaze through twenty-four battles and three bosses, level up and shop between fights (saves as you play) | Drag a gem onto a neighbour; tap Blaze | Arrows + Space to pick and swap, E for Blaze |
+| **Spanwright** — a bridge-building campaign: lay road, wood and steel beams across twenty gaps, then test them with a car, truck or bus under real spring physics; stars for coming in under budget (saves as you play) | Drag from a joint to lay a beam; Test | Arrows move the cursor, Space builds, Q material, E test |
 
 ### Brain & maths
 

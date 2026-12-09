@@ -2,6 +2,34 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.56.0] — 2026-12-10
+
+### Added
+
+- **Spanwright** in Puzzle: a bridge-building campaign over twenty gaps in Meadow Creek, Red Canyon and Frost Fjord.
+  - Building:
+    - Drag from an anchor or joint to lay a beam, or tap two points. Beams snap to a grid.
+    - Road carries the vehicle; wood and steel brace it. Each material has its own price, reach and strength.
+    - Erase, undo and clear are on the toolbar.
+  - Testing:
+    - Beams are springs that sag, stretch and snap, coloured from green to red by stress.
+    - A car, truck or bus drives across. Bridges fail when they break apart or drop the vehicle into the water.
+  - Levels:
+    - Later gaps are wider, with uneven banks, missing cliff anchors and rock pillars to build from.
+    - Steel unlocks in Red Canyon.
+  - Stars reward thrift: three at three-quarters of the budget, two at nine-tenths. An over-budget bridge still
+    unlocks the next gap, but earns no stars. Each bridge's design is saved.
+  - Graphics:
+    - Each region has its own sky, mountains, clouds, water and banks.
+    - Animated vehicles, flying debris when beams snap, and a splash when the vehicle falls.
+  - Easy, Normal and Hard change beam strength. Available in English and Spanish.
+  - Tests cover building rules, erasing, costs, a bare road snapping, stars and unlocking. A further test proves every
+    bridge can be crossed within budget, even on Hard.
+
+### Changed
+
+- Raised the language pack budget to 20 kB and the total budget to 780 kB, to make room for more games.
+
 ## [1.55.0] — 2026-12-10
 
 ### Added

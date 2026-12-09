@@ -10,9 +10,9 @@ const BUDGET = {
   /** Any single game chunk. */
   chunkKB: 14,
   /** A language pack (interface strings plus every game's translated text). */
-  packKB: 16,
+  packKB: 20,
   /** Everything precached for offline use. */
-  totalKB: 680,
+  totalKB: 780,
 };
 
 const dir = 'dist/assets';
