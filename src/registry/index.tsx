@@ -84,6 +84,7 @@ import deepwake from '../games/deepwake/meta';
 import thornveil from '../games/thornveil/meta';
 import ironvale from '../games/ironvale/meta';
 import crownfall from '../games/crownfall/meta';
+import lanternNoodles from '../games/lantern-noodles/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -187,6 +188,7 @@ export const games: GameMeta[] = [
   thornveil,
   ironvale,
   crownfall,
+  lanternNoodles,
   glowChain,
   blockFit,
   solitaire,

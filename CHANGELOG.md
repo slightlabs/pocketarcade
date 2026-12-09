@@ -2,6 +2,37 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.53.0] — 2026-12-10
+
+### Added
+
+- **Lantern Noodles** in Arcade: run a night-market noodle stall for 24 nights across three districts.
+  - Cooking:
+    - Boil noodles before they burn.
+    - Ladle miso, clear or spicy broth, and top the bowl with scallions, eggs, pork or tofu.
+    - Steam dumplings and pour tea onto a side tray.
+  - Customers:
+    - Each one shows an order bubble and a patience bar.
+    - Tap a bowl, then the customer, to serve. Faster service earns bigger tips.
+  - Nights:
+    - New dishes join the menu as the season goes on.
+    - Each night has a takings goal. Missing it means repeating the night with a slightly easier goal.
+  - Between nights, buy a third burner, a hotter stove, paper lanterns, a fourth bowl, a second steamer and a
+    tip jar.
+  - Graphics:
+    - A lantern-strung market at night, with silhouetted stalls and twinkling stars.
+    - Cat, fox, panda, frog, bear and rabbit customers whose faces sour as they wait, and who leave with a heart
+      or a huff.
+    - Flickering burner flames, steam, timer rings, and pots that glow when ready and smoke when burnt.
+    - Bowls drawn with their broth, noodles and toppings.
+  - Easy, Normal and Hard change customer patience and the goals. Saves as you play. Available in English and
+    Spanish.
+  - Tests cover:
+    - The menu, cooking and burning, assembling bowls, serving and refusals.
+    - Sides, walk-outs, the end of a night, and retries.
+    - The shop and difficulty.
+  - Balance was tuned with bots tapping at different speeds.
+
 ## [1.52.0] — 2026-12-10
 
 ### Added
