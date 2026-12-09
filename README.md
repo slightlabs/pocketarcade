@@ -36,6 +36,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 | **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
+| **Deepwake** — pilot a lamp-lit submarine into a vast undersea cave; gather treasure, dodge glowing jellies and eels, surface before the air runs out, and upgrade to recover five relics from the abyss (saves as you play) | Drag anywhere to steer | Arrow keys steer |
 
 ### Puzzles
 

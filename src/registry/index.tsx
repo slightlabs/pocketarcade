@@ -80,6 +80,7 @@ import aetherWing from '../games/aether-wing/meta';
 import lilyShove from '../games/lily-shove/meta';
 import shardbound from '../games/shardbound/meta';
 import cannonCrest from '../games/cannon-crest/meta';
+import deepwake from '../games/deepwake/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -179,6 +180,7 @@ export const games: GameMeta[] = [
   lilyShove,
   shardbound,
   cannonCrest,
+  deepwake,
   glowChain,
   blockFit,
   solitaire,

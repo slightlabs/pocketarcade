@@ -2,6 +2,42 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.49.0] — 2026-12-10
+
+### Added
+
+- **Deepwake** in Arcade: pilot a small submarine into a vast generated undersea cave. Each cave descends through
+  four zones, from the Sunlit Shallows and Kelp Caverns to the Twilight Trench and the Abyss.
+  - Dives:
+    - Gather shells, pearls, gold and gems from the cave floors. Your hold has limited space.
+    - Return to the dock to sell your haul and refill. Air drains whenever you are below the surface.
+    - Diving below your hull's safe depth makes it creak and take damage.
+    - Jellyfish drift and eels patrol the deeper tunnels.
+    - If the sub is stranded, it is towed home for a fee. The haul is lost and any relics go back where you found
+      them.
+  - Upgrade the air tank, hull, lamp, engine and cargo hold, four levels each. Bring all five relics home to win.
+  - A gold arrow points to the nearest relic. A white arrow points home when air is low, the hold is full or you
+    carry a relic.
+  - Graphics:
+    - Water that darkens with depth, with light rays near the surface.
+    - A lamp that lights a pool around the sub, and a wider beam with lamp upgrades.
+    - Bioluminescent jellies and glowing gems and relics that show through the dark.
+    - Rock colours for each zone, swaying weeds, bubbles, sparkles, and a pier at sunset.
+  - Drag anywhere for a floating joystick, or steer with the arrow keys. Saves as you play.
+  - Easy, Normal and Hard change your air and the creatures' strength and numbers.
+  - Available in English and Spanish.
+  - Tests cover:
+    - Cave generation, including checks that every item can be reached.
+    - Movement and collisions.
+    - Air, loot and hold limits, docking and depth damage.
+    - Creatures, upgrades and rescue.
+    - Winning.
+
+### Changed
+
+- The bundle-size budget for all JS and CSS rises from 600 kB to 680 kB to make room for more games. The app
+  shell and per-game budgets are unchanged.
+
 ## [1.48.0] — 2026-12-10
 
 ### Added
