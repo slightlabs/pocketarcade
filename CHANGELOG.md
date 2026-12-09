@@ -2,6 +2,28 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.43.0] — 2026-12-10
+
+### Added
+
+- **Velvet Cue** in Arcade: eight-ball pool up a ladder of seven rivals, from Dot to The Duchess, each sharper
+  than the last.
+  - Matches are best of three frames, and the loser of a frame breaks the next.
+  - Rules: open table, solids and stripes, ball in hand after fouls (behind the line after a break scratch),
+    the eight re-spotted if it drops on the break, and the eight to finish.
+  - Fouls: a scratch, a miss, the wrong ball first, or no rail after contact.
+  - Rivals choose shots by simulating real candidates, and their aim gets steadier as you climb. Easy, Normal and
+    Hard shift how often they miss.
+  - Aiming guide with a ghost ball and the object ball's path. Drag the cue ball when it is in hand, and slide
+    the power bar to shoot. On a keyboard, aim with Left and Right, set power with Up and Down, and shoot with
+    Space.
+  - Graphics: a lamp-lit felt table, wooden rails with diamonds, and glossy numbered balls with stripes. There is
+    a cue stick, collision sparks and a tray of potted balls.
+  - Saves after every shot. Available in English and Spanish.
+  - Tests cover the rack, placement, the break, collisions, groups, fouls, scratches, the eight, match progress,
+    the aiming guide and the rival AI. An AI-against-AI simulation checked that frames finish and that stronger
+    rivals win.
+
 ## [1.42.0] — 2026-12-10
 
 ### Added
