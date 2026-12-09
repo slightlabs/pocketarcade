@@ -2,6 +2,36 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.42.0] — 2026-12-10
+
+### Added
+
+- **Starfall Pinball** in Arcade: a single neon space pinball table.
+  - Physics:
+    - Flippers pass on their own swing speed to the ball.
+    - Springy slingshots, three pop bumpers, and kickers on the side walls.
+    - Inlanes and outlanes, and a plunger lane you charge by holding.
+  - Goals:
+    - Light the three top lanes to raise the multiplier, up to ×5.
+    - Knock down the four drop targets to score the bank. Every second bank launches an extra ball for multiball,
+      and the spinning star then pays a jackpot.
+  - Ball save just after each launch. Extra balls at 100k, 300k, 700k and so on.
+  - Multitouch, so both flippers can be held at once. On a keyboard, use Left and Right for the flippers and Space
+    or Down to launch.
+  - Graphics:
+    - Glowing neon rails over a starfield and nebula, and lit lamps.
+    - Bumper flashes, spark bursts, a chrome ball, and screen shake on jackpots.
+  - A game in progress is saved when you leave and resumes with the ball on the plunger. Available in English and
+    Spanish.
+  - Tests cover the plunger, flippers, bumpers, multiball, lanes, the jackpot, ball save and drains, and extra
+    balls. The table was tuned with a flipper bot so balls never come to rest anywhere.
+
+### Changed
+
+- The total bundle budget is raised from 520 to 600 kB gzip, on purpose. The catalogue's long games had brought
+  the total to 510 kB. The app shell and per-game chunk budgets are unchanged, so what a player downloads to open
+  one game does not grow.
+
 ## [1.41.0] — 2026-12-10
 
 ### Added
