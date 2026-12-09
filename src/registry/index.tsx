@@ -81,6 +81,7 @@ import lilyShove from '../games/lily-shove/meta';
 import shardbound from '../games/shardbound/meta';
 import cannonCrest from '../games/cannon-crest/meta';
 import deepwake from '../games/deepwake/meta';
+import thornveil from '../games/thornveil/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -181,6 +182,7 @@ export const games: GameMeta[] = [
   shardbound,
   cannonCrest,
   deepwake,
+  thornveil,
   glowChain,
   blockFit,
   solitaire,

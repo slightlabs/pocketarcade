@@ -37,6 +37,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 | **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
 | **Deepwake** — pilot a lamp-lit submarine into a vast undersea cave; gather treasure, dodge glowing jellies and eels, surface before the air runs out, and upgrade to recover five relics from the abyss (saves as you play) | Drag anywhere to steer | Arrow keys steer |
+| **Thornveil** — survive ten minutes of night hordes with weapons that fire on their own; level up into bolts, thorn rings, novas, lightning and axes, beat elites and the Night Lord, and spend coins on lasting upgrades and new maps | Drag anywhere to move; tap a card to choose | Arrow keys move; 1–3 choose |
 
 ### Puzzles
 

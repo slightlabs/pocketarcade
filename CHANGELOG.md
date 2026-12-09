@@ -2,6 +2,37 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.50.0] — 2026-12-10
+
+### Added
+
+- **Thornveil** in Arcade: survive a ten-minute night against swelling hordes while your weapons fire on their own.
+  - Runs:
+    - Gather experience gems to level up and pick one of three upgrades.
+    - Six weapons, up to four at once and each to level 5: Witch Bolt, Thorn Ring, Moon Nova, Storm Chain,
+      Bramble Trail and Hurl Axe.
+    - Six passives, up to four at once: Might, Haste, Swift Boots, Vigour, Lodestone and Bark Skin.
+  - Foes:
+    - Bats, ghouls, brutes and wisps that fire bolts, with swarm rings of bats every 75 seconds.
+    - Elites every three minutes drop a treasure chest.
+    - The Night Lord rises at ten minutes. Defeat it to see the dawn.
+  - Coins carry over between runs and buy permanent upgrades: Power, Health, Speed, Greed, Reach and Second Wind.
+    Winning a map unlocks the next of three: Moonlit Meadow, Ashen Ruins and Frozen Barrow.
+  - Graphics:
+    - A lantern-lit night over procedurally decorated ground for each map.
+    - Hand-drawn foes with hit flashes and shadows, orbiting thorns, nova rings and crackling chain lightning.
+    - Spinning axes, glowing bolts, burst particles, damage numbers, and a boss health bar.
+  - Easy, Normal and Hard change the hordes. A run in progress is saved when you leave and resumes on a cleared
+    field with your build intact.
+  - Available in English and Spanish.
+  - Tests cover:
+    - Movement, spawning and bolts, experience and levelling.
+    - Upgrade limits and weapon growth.
+    - Contact damage and Second Wind.
+    - Elites and chests, the Night Lord.
+    - Permanent upgrades and map unlocks.
+  - Balance was tuned with a kiting bot.
+
 ## [1.49.0] — 2026-12-10
 
 ### Added
