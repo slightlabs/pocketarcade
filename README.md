@@ -26,6 +26,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
 | **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
+| **Hollow Swarm** — survive fifteen minutes against a glowing horde: weapons fire themselves, pick an upgrade every level, and outlast three Hollow Maws | Drag anywhere to move; tap a card to upgrade | Arrows / WASD move, 1–3 pick an upgrade |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
 | **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 | **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |

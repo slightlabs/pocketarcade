@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.33.0] — 2026-12-10
+
+### Added
+
+- **Hollow Swarm** in Arcade: survive fifteen minutes in an endless glowing field while the swarm closes in. You
+  only move; your weapons fire on their own.
+  - Five weapons (Star Bolt, Moon Blades, Nova, Arc lightning and Comet) and six passives (Might, Haste, Swift,
+    Lodestone, Vigor, Carapace), each up to level 5. Every level offers three upgrades, so each run builds
+    differently.
+  - Six kinds of foe arrive as the clock runs (spitters keep their distance and shoot), a ring closes around you
+    every minute, and a Hollow Maw rises at 5, 10 and 15 minutes. Slay the third to win.
+  - Up to 320 foes at once, drawn from pre-rendered glow sprites so it stays smooth on phones. Gems, hearts and
+    magnets to collect, a boss health bar and pointer, screen shake and particles (calmer with Reduce motion).
+  - Easy, Normal and Hard. English and Spanish.
+  - Tests cover movement, spawning and the foe cap, weapons, contact damage, gems and levelling, queued upgrade
+    choices, Mend when everything is maxed, bosses and winning.
+
 ## [1.32.0] — 2026-12-10
 
 ### Added

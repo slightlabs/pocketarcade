@@ -64,6 +64,7 @@ import hearts from '../games/hearts/meta';
 import crazyEights from '../games/crazy-eights/meta';
 import blackjack from '../games/blackjack/meta';
 import deepdelve from '../games/deepdelve/meta';
+import hollowSwarm from '../games/hollow-swarm/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -152,6 +153,7 @@ export const games: GameMeta[] = [
   lumoLeap,
   dinoChomp,
   neonRally,
+  hollowSwarm,
   glowChain,
   blockFit,
   solitaire,
