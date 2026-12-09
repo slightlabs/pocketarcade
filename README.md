@@ -39,6 +39,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Deepwake** — pilot a lamp-lit submarine into a vast undersea cave; gather treasure, dodge glowing jellies and eels, surface before the air runs out, and upgrade to recover five relics from the abyss (saves as you play) | Drag anywhere to steer | Arrow keys steer |
 | **Thornveil** — survive ten minutes of night hordes with weapons that fire on their own; level up into bolts, thorn rings, novas, lightning and axes, beat elites and the Night Lord, and spend coins on lasting upgrades and new maps | Drag anywhere to move; tap a card to choose | Arrow keys move; 1–3 choose |
 | **Lantern Noodles** — run a night-market noodle stall for 24 nights: boil noodles, ladle broths, add toppings, steam dumplings and pour tea before customers lose patience, then upgrade the stall (saves as you play) | Tap stations to cook; tap a bowl, then a customer | Arrow keys move between stations, Space taps |
+| **Driftwood Isle** — shipwrecked survival across three isles: gather wood, flint, fibre and stone, craft tools, keep a fire burning through cold nights, cook crabs and build a raft to escape (saves as you play) | Tap anything to walk there and gather it; Craft and Eat buttons | Arrow keys walk, Space gathers, Q crafts, E eats |
 
 ### Puzzles
 

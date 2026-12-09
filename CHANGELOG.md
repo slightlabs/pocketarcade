@@ -2,6 +2,29 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.54.0] — 2026-12-10
+
+### Added
+
+- **Driftwood Isle** in Arcade: a shipwreck survival game across three isles.
+  - Gathering:
+    - Tap anything to walk there and gather it: trees, palms, rocks, berry bushes, reeds, driftwood and flint.
+    - Plants regrow, and driftwood and flint wash ashore each dawn.
+  - Crafting: a stone axe (3 wood per tree), a pickaxe (stone from rocks), a spear (catch crabs), rope and campfires.
+  - Survival:
+    - Hunger falls all day; berries, coconuts and cooked crab restore it.
+    - Nights are dark and cold: stay near a fire and keep it fed with wood.
+  - Escape:
+    - Build a raft from wood, rope and stone to sail on. Only tools and food fit aboard.
+    - Driftwood Isle, then Ember Isle (hungrier), then Frost Isle (long, freezing nights), each needing a bigger raft.
+  - Graphics:
+    - A scrolling island with surf foam, swaying trees and palms, scuttling crabs and a straw-hatted castaway.
+    - Nightfall darkens everything except the glow of your fires, with a frosty edge when you are freezing.
+    - The raft grows log by log, then gains a mast and sail.
+  - Easy, Normal and Hard change hunger, cold and raft size. Saves as you play. Available in English and Spanish.
+  - Tests cover the island, gathering, tools, rope, cold nights, fires and cooking, hunger, sailing on, death and crab catching.
+  - Balance was tuned with a survivor bot: a full run takes it 10–18 minutes, and it can die on Hard.
+
 ## [1.53.0] — 2026-12-10
 
 ### Added
