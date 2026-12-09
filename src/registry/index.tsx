@@ -66,6 +66,7 @@ import blackjack from '../games/blackjack/meta';
 import deepdelve from '../games/deepdelve/meta';
 import hollowSwarm from '../games/hollow-swarm/meta';
 import skyhaven from '../games/skyhaven/meta';
+import starCourier from '../games/star-courier/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -198,6 +199,7 @@ export const games: GameMeta[] = [
   marketDay,
   deepdelve,
   skyhaven,
+  starCourier,
   threeLanes,
   driftGarden,
   numberForge,

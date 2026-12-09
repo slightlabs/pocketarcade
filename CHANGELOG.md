@@ -2,6 +2,27 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.35.0] — 2026-12-10
+
+### Added
+
+- **Star Courier** in Strategy: a space trading campaign. You owe the bank ◆ 12,000 for your ship; pay it off by
+  day 150 or lose it.
+  - Seven star systems on a chart, each with its own economy (farm, mining, foundry, research, resort, frontier)
+    and danger level. Six goods whose prices drift between jumps; your average purchase price shows profit at a
+    glance.
+  - Each station offers three contracts: deliver a parcel by a deadline, or hunt a pirate ace who is always
+    waiting in the target system. Up to three jobs at once.
+  - Shipyard: refuel, repair, and upgrade laser, shield, hull, engine and cargo hold (three levels each).
+  - Pirates may jump you on arrival, more often in dangerous systems. Fights are real time: drag to fly (or ← → ↑),
+    your guns aim and fire on their own, shields recharge, and after twelve seconds your drive can jump you clear.
+    Salvage pays.
+  - Planets with rings and atmosphere, a turning station, parallax starfields tinted by each system, warp
+    streaks, engine flames, laser bolts, shield flashes and explosions. Saves at every dock. English and Spanish.
+  - Tests cover the map, prices, trading limits, jumps and fuel, parcels and deadlines, bounties, upgrades, the
+    loan, auto-fire, shields, fleeing and carrying damage, and a profitable round trip. Fights were tuned with a
+    pursuit bot.
+
 ## [1.34.0] — 2026-12-10
 
 ### Added
