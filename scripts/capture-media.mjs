@@ -152,64 +152,6 @@ const press = (page, key) => page.keyboard.press(key);
  * Start Glowtail and steer it towards the nearest orb for `ms`, like a finger
  * dragging ahead of it (via the dev-only state hook). Resolves with orbs eaten.
  */
-function chaseGlow(page, ms) {
-  return page.evaluate(
-    (ms) =>
-      new Promise((resolve) => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
-        const end = performance.now() + ms;
-        const tick = () => {
-          const s = window.__glowtailState?.();
-          if (!s || s.over || performance.now() > end) return resolve(s?.eaten ?? 0);
-          const near = [...s.orbs].sort(
-            (a, b) => Math.hypot(a.x - s.head.x, a.y - s.head.y) - Math.hypot(b.x - s.head.x, b.y - s.head.y),
-          )[0];
-          if (near) s.target = { x: near.x, y: near.y };
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }),
-    ms,
-  );
-}
-
-/**
- * Start Orbit Hop and autopilot it: launch whenever the satellite is aimed
- * squarely at the next planet. Uses a dev-only state hook, so it reacts to the
- * real game instead of pre-planned timings. Resolves with planets reached.
- */
-function autopilotOrbit(page, hops) {
-  return page.evaluate(
-    (hops) =>
-      new Promise((resolve) => {
-        const key = (k) => {
-          window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
-          window.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true }));
-        };
-        key(' '); // start
-        const deadline = performance.now() + 20000;
-        const tick = () => {
-          const s = window.__orbitHopState?.();
-          if (!s || s.over || performance.now() > deadline) return resolve(s?.maxIndex ?? 0);
-          if (s.maxIndex >= hops) return setTimeout(() => resolve(s.maxIndex), 700);
-          if (!s.flying) {
-            const dir = Math.sign(s.omega) || 1;
-            const vx = -Math.sin(s.angle) * dir;
-            const vy = Math.cos(s.angle) * dir;
-            const t = s.planets[s.current + 1];
-            const rx = t.x - s.sat.x;
-            const ry = t.y - s.sat.y;
-            if (rx * vx + ry * vy > 0 && Math.abs(rx * vy - ry * vx) < t.orbit * 0.25) key(' ');
-          }
-          requestAnimationFrame(tick);
-        };
-        // Let the satellite circle once so the orbit is visible before the first hop.
-        setTimeout(() => requestAnimationFrame(tick), 900);
-      }),
-    hops,
-  );
-}
-
 /** Mirror flips that solve Prism slot `slot` from its scrambled start. */
 async function planPrism(page, slot) {
   return page.evaluate(async (slot) => {
@@ -257,14 +199,6 @@ const shots = {};
   await press(page, 'Space');
   await page.waitForTimeout(1700);
   shots.pong = await page.locator('canvas').screenshot();
-
-  await openGame(page, 'tile-fuse');
-  await press(page, 'Space');
-  for (let i = 0; i < 40; i++) {
-    await press(page, ['ArrowLeft', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowDown'][i % 6]);
-    await page.waitForTimeout(i < 34 ? 30 : 260);
-  }
-  shots['tile-fuse'] = await page.locator('canvas').screenshot();
 
   // Gem Quarry: a mid-game board with a few stones dropped in.
   await openGame(page, 'gem-quarry');
@@ -394,31 +328,6 @@ const shots = {};
   await page.waitForTimeout(400);
   shots['word-search'] = await page.locator('canvas').screenshot();
 
-  // Neon Rally: drive a few seconds into the first race, dodging traffic.
-  await openGame(page, 'neon-rally');
-  await page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
-        const end = performance.now() + 9500;
-        const tick = async () => {
-          const s = window.__rallyState?.();
-          if (!s || performance.now() > end) return resolve();
-          const { roadCenter } = await import('/src/games/neon-rally/logic.ts');
-          const c = roadCenter(s.track, s.z);
-          const room = (lx) => {
-            const b = s.cars.filter((o) => Math.abs(o.lx - lx) < 40 && o.z > s.z - 10 && o.z < s.z + 420);
-            return b.length ? Math.min(...b.map((o) => o.z - s.z)) : 9999;
-          };
-          const lane = [-84, 0, 84].sort((a, b) => room(b) - room(a))[0];
-          s.target = c + lane;
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }),
-  );
-  shots['neon-rally'] = await page.locator('canvas').screenshot();
-
   // Lumo Leap: run into the first world and grab the opening sparks.
   await openGame(page, 'lumo-leap');
   await press(page, 'Space');
@@ -443,18 +352,6 @@ const shots = {};
   await press(page, 'ArrowDown');
   await page.waitForTimeout(70);
   shots['dino-chomp'] = await page.locator('canvas').screenshot();
-
-  // Glowtail: chase until it has grown a good tail (retry if it tangles).
-  for (let attempt = 0; attempt < 4; attempt++) {
-    await openGame(page, 'glowtail');
-    const eaten = await chaseGlow(page, 9000);
-    if (eaten >= 6 && !(await page.evaluate(() => window.__glowtailState().over))) break;
-  }
-  shots.glowtail = await page.locator('canvas').screenshot();
-
-  await openGame(page, 'orbit-hop');
-  await autopilotOrbit(page, 2);
-  shots['orbit-hop'] = await page.locator('canvas').screenshot();
 
   // Prism: solve puzzles until one with colour mixing, then show it nearly solved.
   await openGame(page, 'prism');
@@ -655,15 +552,6 @@ const shots = {};
   }
   await page.waitForTimeout(300);
   shots['balance-bench'] = await page.locator('canvas').screenshot();
-
-  // Fuse Cube: a few dozen moves in.
-  await openGame(page, 'fuse-cube');
-  await press(page, 'Space');
-  for (let i = 0; i < 36; i++) {
-    await press(page, ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'q', 'ArrowDown', 'e'][i % 6]);
-    await page.waitForTimeout(i < 32 ? 40 : 260);
-  }
-  shots['fuse-cube'] = await page.locator('canvas').screenshot();
 
   // Clock Wise: a question answered, with the working shown.
   await openGame(page, 'clock-wise');
@@ -1007,12 +895,6 @@ const shots = {};
   await page.waitForTimeout(300);
   shots['bridges'] = await page.locator('canvas').screenshot();
 
-  await openGame(page, 'blackout');
-  await press(page, 'Space');
-  await press(page, 'Digit1');
-  await page.waitForTimeout(600);
-  shots['blackout'] = await page.locator('canvas').screenshot();
-
   await openGame(page, 'waterworks');
   await press(page, 'Space');
   {
@@ -1153,12 +1035,12 @@ const gridOrder = [
   'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
   'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
   'ultimate-ttt', 'dots-boxes', 'air-hockey',
-  'nonogram', 'kakuro', 'bridges', 'blackout', 'waterworks',
+  'nonogram', 'kakuro', 'bridges', 'waterworks',
   'memory-match', 'spot-difference', 'colour-number', 'count-up',
   'spider', 'freecell', 'hearts', 'crazy-eights', 'blackjack',
   'bubble-pop', 'word-search', 'mines', 'lumo-leap',
-  'dino-chomp', 'neon-rally', 'glow-chain', 'glowtail',
-  'orbit-hop', 'prism', 'tile-fuse', 'fuse-cube',
+  'dino-chomp', 'glow-chain',
+  'prism',
   'gem-quarry', '2048', 'clock-wise', 'spare-change', 'echo-grid',
   'brick-breaker', 'snake', 'pong',
 ];
@@ -1179,7 +1061,6 @@ const titles = {
   nonogram: 'Nonogram',
   kakuro: 'Kakuro',
   bridges: 'Bridges',
-  blackout: 'Blackout',
   waterworks: 'Waterworks',
   'memory-match': 'Memory Match',
   'spot-difference': 'Spot the Difference',
@@ -1201,13 +1082,9 @@ const titles = {
   'block-fit': 'Block Fit',
   sudoku: 'Sudoku',
   'glow-chain': 'Glow Chain',
-  'neon-rally': 'Neon Rally',
   'lumo-leap': 'Lumo Leap',
   'dino-chomp': 'Dino Chomp',
-  glowtail: 'Glowtail',
-  'orbit-hop': 'Orbit Hop',
   prism: 'Prism',
-  'tile-fuse': 'Tile Fuse',
   'gem-quarry': 'Gem Quarry',
   '2048': '2048',
   'brick-breaker': 'Brick Breaker',
@@ -1223,7 +1100,6 @@ const titles = {
   'pattern-sense': 'Pattern Sense',
   'quick-sums': 'Quick Sums',
   'balance-bench': 'Balance Bench',
-  'fuse-cube': 'Fuse Cube',
   'clock-wise': 'Clock Wise',
   'spare-change': 'Spare Change',
   'echo-grid': 'Echo Grid',
@@ -1308,23 +1184,6 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
   await page.waitForTimeout(400);
   await grab(1400);
 
-  // Orbit Hop: open from the home screen and hop a few planets. Screenshots can
-  // stall the page, so verify the result and retry the segment if a hop missed.
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const segment = frames.length;
-    if (attempt === 1) await page.getByRole('region', { name: 'All games' }).getByRole('link', { name: 'Orbit Hop', exact: true }).click();
-    else await page.goto(`${URL}#/play/orbit-hop`);
-    await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
-    await grab(700);
-    let reached = null;
-    const run = autopilotOrbit(page, 4).then((n) => (reached = n));
-    while (reached === null) await record(150, 10);
-    await run;
-    console.log(`Orbit Hop attempt ${attempt}: reached ${reached}/4 planets`);
-    if (reached >= 4) break;
-    frames.length = segment;
-  }
-
   // Prism: solve today's first puzzle
   await openGame(page, 'prism');
   await grab(600);
@@ -1336,17 +1195,6 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
     await record(500, 10);
   }
   await record(900, 10);
-
-  // Glowtail: chase a few orbs
-  await openGame(page, 'glowtail');
-  await grab(600);
-  {
-    let eaten = null;
-    const run = chaseGlow(page, 3600).then((n) => (eaten = n));
-    while (eaten === null) await record(150, 10);
-    await run;
-    console.log(`Glowtail demo: ate ${eaten} orbs`);
-  }
 
   // Back to the arcade
   await page.goto(URL);

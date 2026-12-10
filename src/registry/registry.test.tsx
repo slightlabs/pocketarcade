@@ -35,7 +35,7 @@ describe('game registry', () => {
     const snake = getGame('snake')!;
     expect(scoreKey(snake, 'normal')).toBe('snake');
     expect(scoreKey(snake, 'hard')).toBe('snake:hard');
-    expect(scoreKey(getGame('tile-fuse')!, '5')).toBe('tile-fuse');
+    expect(scoreKey(getGame('2048')!, '4')).toBe('2048');
     expect(scoreKey(getGame('prism')!, '')).toBe('prism');
     expect(variantLabel(snake, 'normal')).toBe('');
     expect(variantLabel(snake, 'easy')).toBe('Easy');

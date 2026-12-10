@@ -130,7 +130,7 @@ export const games: GameMeta[] = [snake, /* … */ myGame];
 
 Each variant keeps its own best score. The default choice uses the plain game id, so adding variants to an
 existing game keeps players' old records. For a non-difficulty choice, pass your own `{ label, default, choices }`
-(Tile Fuse uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
+(2048 uses it for board size). Daily games that everyone plays identically, like Prism, should have none.
 
 With `daily: true`, the game appears under *Today's puzzles* on the home screen and opens at `#/daily/<id>`. There
 `ctx.daily` is the puzzle's date (`YYYY-MM-DD`; today, or a past day picked in the calendar at `#/daily`) and `ctx.variant()` is the default level: build the puzzle from
@@ -147,8 +147,8 @@ Q and E arrive as `{ type: 'key', key: 'q' | 'e' }` (presses only); Fuse Cube us
 labelled button on the right. They send `direction` left/right/up with `pressed: true` on touch-down and
 `pressed: false` on release, so players can use both at once. Add `action2: 'Chomp'` for a second button beside it
 that sends `direction` down (translate it with `padAction2`). Lumo Leap uses `{ move: true, action: 'Jump' }`, Dino
-Chomp adds `action2: 'Chomp'`; Neon Rally
-uses `{ action: 'Nitro' }` with drag steering and `noTap: true`, so a tap on the road isn't treated as the action.
+Chomp adds `action2: 'Chomp'`; Cragspire
+combines its pad with `track: true, noTap: true`, so a tap on the screen isn't treated as the action.
 
 The game is now on the home screen, routable at `#/play/my-game`, and precached for offline use automatically.
 

@@ -2,15 +2,10 @@ import type { Category, GameMeta, MetaText } from './kit';
 import snake from '../games/snake/meta';
 import brickBreaker from '../games/brick-breaker/meta';
 import pong from '../games/pong/meta';
-import tileFuse from '../games/tile-fuse/meta';
-import fuseCube from '../games/fuse-cube/meta';
 import gemQuarry from '../games/gem-quarry/meta';
-import orbitHop from '../games/orbit-hop/meta';
 import prism from '../games/prism/meta';
-import glowtail from '../games/glowtail/meta';
 import lumoLeap from '../games/lumo-leap/meta';
 import dinoChomp from '../games/dino-chomp/meta';
-import neonRally from '../games/neon-rally/meta';
 import glowChain from '../games/glow-chain/meta';
 import blockFit from '../games/block-fit/meta';
 import solitaire from '../games/solitaire/meta';
@@ -52,7 +47,6 @@ import airHockey from '../games/air-hockey/meta';
 import nonogram from '../games/nonogram/meta';
 import kakuro from '../games/kakuro/meta';
 import bridges from '../games/bridges/meta';
-import blackout from '../games/blackout/meta';
 import waterworks from '../games/waterworks/meta';
 import memoryMatch from '../games/memory-match/meta';
 import spotDifference from '../games/spot-difference/meta';
@@ -64,9 +58,7 @@ import hearts from '../games/hearts/meta';
 import crazyEights from '../games/crazy-eights/meta';
 import blackjack from '../games/blackjack/meta';
 import deepdelve from '../games/deepdelve/meta';
-import hollowSwarm from '../games/hollow-swarm/meta';
 import skyhaven from '../games/skyhaven/meta';
-import starCourier from '../games/star-courier/meta';
 import tidecraft from '../games/tidecraft/meta';
 import cinderKeep from '../games/cinder-keep/meta';
 import bannerTactics from '../games/banner-tactics/meta';
@@ -91,7 +83,6 @@ import spanwright from '../games/spanwright/meta';
 import wildmoor from '../games/wildmoor/meta';
 import pitchside from '../games/pitchside/meta';
 import nightglass from '../games/nightglass/meta';
-import reedwater from '../games/reedwater/meta';
 import cragspire from '../games/cragspire/meta';
 import starsling from '../games/starsling/meta';
 import farhaul from '../games/farhaul/meta';
@@ -186,16 +177,10 @@ export const games: GameMeta[] = [
   snake,
   brickBreaker,
   pong,
-  tileFuse,
-  fuseCube,
   gemQuarry,
-  orbitHop,
   prism,
-  glowtail,
   lumoLeap,
   dinoChomp,
-  neonRally,
-  hollowSwarm,
   tidecraft,
   dustRally,
   fairwayIsles,
@@ -217,7 +202,6 @@ export const games: GameMeta[] = [
   wildmoor,
   pitchside,
   nightglass,
-  reedwater,
   cragspire,
   starsling,
   farhaul,
@@ -258,7 +242,6 @@ export const games: GameMeta[] = [
   nonogram,
   kakuro,
   bridges,
-  blackout,
   waterworks,
   memoryMatch,
   spotDifference,
@@ -279,7 +262,6 @@ export const games: GameMeta[] = [
   cinderKeep,
   bannerTactics,
   runeward,
-  starCourier,
   threeLanes,
   driftGarden,
   numberForge,

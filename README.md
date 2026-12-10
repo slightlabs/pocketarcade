@@ -22,18 +22,14 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Snake** — eat, grow, don’t bite your tail | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
-| **Orbit Hop** — time your launch and hop from orbit to orbit | Tap anywhere | Space or ↑ |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
-| **Neon Rally** — race three rivals through traffic over a three-race cup | Drag anywhere to steer, Nitro button | ← → steer, Space or ↑ nitro |
-| **Hollow Swarm** — survive fifteen minutes against a glowing horde: weapons fire themselves, pick an upgrade every level, and outlast three Hollow Maws | Drag anywhere to move; tap a card to upgrade | Arrows / WASD move, 1–3 pick an upgrade |
 | **Tidecraft** — a thirty-day fishing season: cast, hook and reel, sell at the harbour, upgrade rod, boat, cooler and lure, and log all 24 species from harbour to abyss (saves as you play) | Tap the water to cast, tap on a bite, hold to reel | Space casts, hooks and reels; 1–4 Sail, Log, Shop, Sell |
 | **Dust Rally** — an eight-race rally championship against five rivals: drift through meadow, desert, snow and autumn tracks, boost with nitro and spend prize money on engine, tyres, steering and nitro (saves between races; Easy, Normal, Hard) | Hold left or right of centre to steer; hold NITRO | Left/Right steer, Down brakes, hold Space for nitro |
 | **Fairway Isles** — an eighteen-hole minigolf tour over three courses (meadow, sandy cove, crystal caves) with slopes, sand, water, bumpers, windmills and sliding blocks, and a scorecard (saves after every stroke) | Drag back anywhere to aim and set power, let go | Left/Right aim, Up/Down power, Space putts |
 | **Starfall Pinball** — a neon space pinball table with pop bumpers, slingshots, drop targets, rollover lanes, a ×5 multiplier, multiball and jackpots; three balls plus extra balls to earn | Hold and release to launch; tap the left or right half for each flipper | Left/Right flippers, Space or Down to launch |
 | **Velvet Cue** — eight-ball pool up a ladder of seven rivals, best of three frames per match, with real ball physics, fouls, ball in hand and an aiming guide (saves after every shot) | Drag on the table to aim, slide the power bar and let go | Left/Right aim, Up/Down power, Space shoots |
 | **Pitchside** — a five-a-side football season: fourteen live matches against seven rival clubs, with training between matchdays and a full league table (saves between matches) | Drag anywhere to run; Pass/Tackle and Shoot buttons | Arrow keys run, Space passes or tackles, E shoots |
-| **Reedwater** — a fishing career across five waters: cast, strike when the float dips and play each fish on a line that can snap; thirty species with their own baits, depths and hours, tackle upgrades and a journal to fill (saves as you go) | Hold to charge and release to cast; tap to strike; hold to reel | Space (hold) charges, strikes and reels |
 | **Cragspire** — climb an 800-metre spire through foothills, frost caves, a storm ridge and an ember crown: dodge spikes, bats and fire vents, ride the wind, light campfires to save, and trade gems for double jump, dash, glide and hearts (saves at each campfire) | ◀ ▶ move, Jump, Dash | Arrows move, Up/Space jump, Down dash, E trader |
 | **Longbow** — an archery tournament career: draw, steady your breath, read the wind and lead moving targets through eight events to the Royal Final, buying better gear with prize money (saves as you go) | Hold to draw, drag to aim, release | Hold Space, arrows aim, Q breath |
 | **Baseline** — a tennis tour career: time your swing as the ring closes, swipe to aim, power up or drop it short, and serve with a toss; eight tournaments on hard, clay, grass and indoor courts, training and world rankings (saves as you go) | Press and release to swing, swipe to aim | Hold and release Space, arrows aim |
@@ -47,7 +43,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Murmur** — lead a starling flock on a twelve-leg migration: the cloud swirls after your finger, dense swirls confuse hawks, lightning splits storms and lone starlings join you; the flock carries over leg to leg (saves after every leg) | Drag to lead the flock | Arrows move the lead point |
 | **Aether Wing** — a vertical shooter across five stages, each ending in a bullet-storm boss; power up, chain medals, drop bombs and choose an upgrade after every stage (saves each stage) | Drag anywhere to fly; tap BOMB | Arrows fly, Space bombs |
 | **Bubble Pop** — aim and bounce bubbles; match three to pop, cut clusters loose for big points | Drag to aim, let go to fire | ← → aim, Space fires |
-| **Glowtail** — a free-swimming snake: eat glowing orbs, don’t tangle your tail | Drag anywhere; it swims towards your finger | ← → steer, or point with the mouse |
 | **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
 | **Deepwake** — pilot a lamp-lit submarine into a vast undersea cave; gather treasure, dodge glowing jellies and eels, surface before the air runs out, and upgrade to recover five relics from the abyss (saves as you play) | Drag anywhere to steer | Arrow keys steer |
 | **Thornveil** — survive ten minutes of night hordes with weapons that fire on their own; level up into bolts, thorn rings, novas, lightning and axes, beat elites and the Night Lord, and spend coins on lasting upgrades and new maps | Drag anywhere to move; tap a card to choose | Arrow keys move; 1–3 choose |
@@ -58,8 +53,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Fuse Cube** — Tile Fuse in 3D: slide a 3×3×3 or 4×4×4 cube six ways and fuse matching tiles across layers | Swipe up, down or along the diagonals, or tap the six arrows | ↑ ↓ change layer, ← → Q E slide along the diagonals |
-| **Tile Fuse** — slide the board, fuse matching tiles, reach the goal tile and keep going; three undos per run | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
 | **2048** — the classic number puzzle: slide to merge matching tiles and build the 2048 tile; undo any move | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
 | **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
@@ -67,7 +60,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
 | **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
 | **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
-| **Blackout** — each tap flips a light and its neighbours; clear the board in par | Tap a light | Arrows, Space, 1 hint, 2 start over |
 | **Waterworks** — turn pipe tiles until water reaches every tap; three board sizes | Tap a tile to turn it | Arrows, Space, 1 hint |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
@@ -148,7 +140,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Skyhaven** — grow a colony on a floating island through days, seasons and storms; farm, log and quarry, raise new land, and light the Sky Beacon (saves as you play) | Pick a building, tap the island; tap ▶ to speed up time | Arrows move, 1–9 or Q/E pick, Space places, 0 clears, Backspace speed |
 | **Cinder Keep** — hold a castle for ten nights: fight beside archer, brazier and ballista towers in the torchlit dark, then spend each day on walls, towers and your hero; the Ash Giant comes on the last night (saves each dawn; Easy, Normal, Hard) | Drag to move, tap Burst; tap buttons by day | Arrows move, Space bursts; arrows and Space by day |
 | **Banner Tactics** — a twelve-battle tactics campaign: move a knight, archer, mage and cleric over forests, hills and rivers, level them up, recruit two more and face the Warlord and the Ember Wyrm; three banners to lose (saves every move; Easy, Normal, Hard) | Tap a unit, a blue tile, then a red foe twice | Arrows move the cursor, Space selects, 0 cancels, Q waits, E ends turn |
-| **Star Courier** — trade across seven star systems, run parcel and bounty contracts, upgrade your ship, dogfight pirates and pay off its loan by day 150 (saves at every dock) | Tap to trade and travel; drag to fly in fights | Arrows + Space press buttons, 1–4 tabs; ← → ↑ fly, Space jumps away |
 | **Hearthfield** — a year on a little farm: till, plant, water and harvest nine crops through spring, summer and autumn, add sprinklers, clear more field and fill each season’s requests (saves as you play) | Pick a tool, tap the field; tap ripe crops; Sleep ends the day | Arrows + Space, 1–4 tools, Q/E seeds, 5–7 shop/requests/sleep |
 | **Cannon Crest** — turn-based artillery: twelve tank duels on destructible ground across four lands; read the wind, buy heavy shells, triples and cluster bombs, and outshoot sharper rivals (saves each turn) | Drag back to aim, tap FIRE; ◀ ▶ drive | Left/Right aim, Up/Down power, Space fires, Q/E weapon |
 | **Ironvale** — build a freight railway across three regions: lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills and then on to the towns before the deadline (saves as you play) | Pick a tool; drag to lay track, tap two stations to run a train | Arrows move the cursor, Space builds, 1–4 tools, 5 speed |
@@ -180,7 +171,7 @@ you choose to.
 - **Offline-first** — after the first visit the app and all games are cached on your device.
 - **Private by default** — best scores, progress and settings are stored only in your browser. No accounts, analytics or
   network calls are needed to play. (Clearing browser data removes them.)
-- **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048, Tile Fuse and Fuse Cube), with separate best scores for each.
+- **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists. More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.

@@ -39,7 +39,7 @@ export function About({ section }: { section?: string }) {
       <h3>On phones and tablets</h3>
       <ul>
         <li>Swipe, drag or tap anywhere around the game — your thumb doesn’t need to cover the board.</li>
-        <li>Turn your phone sideways for a bigger board in Snake, Tile Fuse and Prism.</li>
+        <li>Turn your phone sideways for a bigger board in Snake, 2048 and Prism.</li>
         <li>The screen stays awake while you play. Games pause when you switch apps and resume only when you choose.</li>
         <li>The arrow pad and vibration can be turned off in Settings.</li>
       </ul>

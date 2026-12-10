@@ -57,14 +57,14 @@ describe('Creasewise', () => {
       expect(p.par).toBe(p.solution.length);
       expect(matches(p.start, p)).toBe(false);
     }
-  });
+  }, 30000); // generates all thirty sheets; slow under a parallel full run
 
   it('early sheets have no shortcut shorter than par', () => {
     for (let i = 0; i < 10; i++) {
       const p = makePuzzle(i);
       expect(shortest(p, p.par - 1), `sheet ${i + 1}`).toBeNull();
     }
-  });
+  }, 30000);
 
   it('stars and unlocks', () => {
     const p = makePuzzle(3);

@@ -66,7 +66,7 @@ Then in Chrome DevTools → *Application* you can inspect the manifest and servi
 - `docs/media/games.png` and `docs/media/demo.gif` — README media
 
 It needs Google Chrome (set `CHROME_PATH` if it isn't at `/usr/bin/google-chrome`). Re-run it after visual changes.
-Gameplay is steered with the games' own logic plus a dev-only Orbit Hop state hook that Vite strips from production.
+Gameplay is steered with the games' own logic plus dev-only state hooks that Vite strips from production.
 
 ### Testing on a phone
 

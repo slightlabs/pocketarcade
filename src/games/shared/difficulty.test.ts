@@ -4,8 +4,6 @@ import { toDifficulty } from './difficulty';
 import { createSnakeState, stepSnake, ticksPerSecond } from '../snake/logic';
 import { baseSpeed, createBrickState } from '../brick-breaker/logic';
 import { createPongState, strength } from '../pong/logic';
-import { createOrbitState, spinFor } from '../orbit-hop/logic';
-import { createFuseState } from '../tile-fuse/logic';
 
 describe('difficulty levels', () => {
   it('parses unknown variants as normal', () => {
@@ -49,25 +47,5 @@ describe('difficulty levels', () => {
     expect(strength(createPongState(rng, 'normal'))).toBe(1);
     expect(strength(createPongState(rng, 'hard'))).toBe(3);
     expect(strength(createPongState(rng, 'easy'))).toBeLessThan(1);
-  });
-
-  it('orbit hop: easy has bigger orbits and slower spin, hard the opposite', () => {
-    const avgOrbit = (d: 'easy' | 'normal' | 'hard') => {
-      const s = createOrbitState(createRng(9), d);
-      return s.planets.reduce((a, p) => a + p.orbit, 0) / s.planets.length;
-    };
-    expect(avgOrbit('easy')).toBeGreaterThan(avgOrbit('normal'));
-    expect(avgOrbit('hard')).toBeLessThan(avgOrbit('normal'));
-    expect(spinFor(0, 'easy')).toBeLessThan(spinFor(0));
-    expect(spinFor(0, 'hard')).toBeGreaterThan(spinFor(0));
-    expect(Math.abs(createOrbitState(createRng(9), 'easy').omega)).toBeCloseTo(spinFor(0, 'easy'));
-  });
-
-  it('tile fuse: every board size starts with two tiles', () => {
-    for (const size of [4, 5, 6]) {
-      const s = createFuseState(size, createRng(4));
-      expect(s.board).toHaveLength(size * size);
-      expect(s.board.filter(Boolean)).toHaveLength(2);
-    }
   });
 });
