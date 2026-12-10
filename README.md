@@ -165,7 +165,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | Game | Touch | Keyboard |
 | --- | --- | --- |
 | **Memory Match** — find every pair; follow the Sticker Trail through fifteen boards with twin colours and cards that swap after a miss, or play a quick game | Tap a card | Arrows, Space |
-| **Spot the Difference** — two generated pictures with 3 to 7 changes to find (Kids) | Tap a difference | Arrows, Space, 1 hint |
+| **Spot the Difference** — tap the changes; take the Picture Walk through twelve scenes, from meadow and beach to night sky and snowy hills, where things also move and turn upside down | Tap a difference | Arrows, Space, 1 hint |
 | **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
 | **Count Up** — count the shapes and tap the number; walk the Counting Trail through twelve stages of quick looks, adding up, "how many more" and making ten, or play ten quick rounds | Tap a number | Type the number, or arrows and Space |
 

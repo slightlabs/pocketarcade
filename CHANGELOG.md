@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.82.0] — 2026-12-10
+
+### Changed
+
+- **Spot the Difference: the Picture Walk.**
+  - Twelve scenes in four places: a meadow, a beach with waves, a starry night sky and snowy mountains. Each scene
+    awards up to three stars for finishing near par with few slips, with one star off for each hint. Progress
+    saves.
+  - New, subtler changes: an object can shift a little sideways or turn upside down, and you can tap either spot
+    to find a moved one.
+  - Scenes grow from three differences to eight.
+  - Night scenes leave out colours that would vanish on a dark sky.
+  - Quick game keeps the old one-picture mode, with its levels and best scores.
+
 ## [1.81.0] — 2026-12-10
 
 ### Changed

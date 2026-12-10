@@ -27,9 +27,14 @@ export interface Item {
   /** Size as a fraction of the picture width. */
   size: number;
   colour: string;
+  /** Rotation in radians (a 'turn' change flips it upside down). */
+  turn?: number;
 }
 
-export type Change = 'gone' | 'colour' | 'shape' | 'size';
+/** Shapes that look different upside down. */
+export const TURNABLE: readonly Shape[] = ['triangle', 'heart', 'moon', 'drop', 'star'];
+
+export type Change = 'gone' | 'colour' | 'shape' | 'size' | 'move' | 'turn';
 
 export interface Puzzle {
   a: Item[];
@@ -44,10 +49,28 @@ export const ASPECT = 0.68;
 
 const pickFrom = <T>(list: readonly T[], rng: () => number): T => list[Math.floor(rng() * list.length)]!;
 
+/** Options for a walk scene; a quick game uses the level's defaults. */
+export interface GenOpts {
+  items: number;
+  diffs: number;
+  changes: readonly Change[];
+  /** Leave out colours that vanish on a dark sky. */
+  dark?: boolean;
+}
+const DARK = ['#1e293b', '#92400e', '#8b5cf6', '#3b82f6'];
+const QUICK_CHANGES = ['gone', 'colour', 'shape', 'size'] as const;
+
+const ALL_COLOURS = COLOURS;
+
 export function generate(level: Difficulty, rng: () => number): Puzzle {
+  return generateWith({ items: ITEMS[level], diffs: DIFFS[level], changes: QUICK_CHANGES }, rng);
+}
+
+export function generateWith(o: GenOpts, rng: () => number): Puzzle {
+  const COLOURS = o.dark ? ALL_COLOURS.filter((c) => !DARK.includes(c)) : ALL_COLOURS;
   for (;;) {
     const items: Item[] = [];
-    for (let tries = 0; tries < 400 && items.length < ITEMS[level]; tries++) {
+    for (let tries = 0; tries < 600 && items.length < o.items; tries++) {
       const size = 0.09 + rng() * 0.06;
       const x = 0.08 + rng() * 0.84;
       const y = 0.12 + rng() * 0.78;
@@ -56,7 +79,7 @@ export function generate(level: Difficulty, rng: () => number): Puzzle {
       if (!ok) continue;
       items.push({ shape: pickFrom(SHAPES, rng), x, y, size, colour: pickFrom(COLOURS, rng) });
     }
-    if (items.length < ITEMS[level]) continue;
+    if (items.length < o.items) continue;
     const order = items.map((_, i) => i);
     for (let k = order.length - 1; k > 0; k--) {
       const j = Math.floor(rng() * (k + 1));
@@ -64,12 +87,19 @@ export function generate(level: Difficulty, rng: () => number): Puzzle {
     }
     const b: (Item | null)[] = items.map((it) => ({ ...it }));
     const diffs: Puzzle['diffs'] = [];
-    for (const index of order.slice(0, DIFFS[level])) {
+    for (const index of order.slice(0, o.diffs)) {
       const it = items[index]!;
-      const change = pickFrom(['gone', 'colour', 'shape', 'size'] as const, rng);
+      // Turning a round, symmetric shape would show nothing.
+      const allowed = o.changes.filter((c) => c !== 'turn' || TURNABLE.includes(it.shape));
+      const change = pickFrom(allowed, rng);
       if (change === 'gone') b[index] = null;
       else if (change === 'colour') b[index] = { ...it, colour: pickFrom(COLOURS.filter((c) => c !== it.colour), rng) };
       else if (change === 'shape') b[index] = { ...it, shape: pickFrom(SHAPES.filter((s) => s !== it.shape), rng) };
+      else if (change === 'move') {
+        // A small hop sideways or up, staying in the picture.
+        const dx = (rng() < 0.5 ? -1 : 1) * 0.05;
+        b[index] = { ...it, x: it.x + dx > 0.06 && it.x + dx < 0.94 ? it.x + dx : it.x - dx };
+      } else if (change === 'turn') b[index] = { ...it, turn: Math.PI };
       else b[index] = { ...it, size: it.size > 0.12 ? it.size * 0.55 : it.size * 1.6 };
       diffs.push({ index, change });
     }
@@ -88,7 +118,9 @@ export function diffAt(p: Puzzle, x: number, y: number, found: Set<number>, slac
     if (found.has(k)) return;
     const it = p.a[d.index]!;
     const big = Math.max(it.size, p.b[d.index]?.size ?? 0);
-    const dist = Math.hypot(it.x - x, (it.y - y) * ASPECT);
+    const moved = p.b[d.index];
+    // A moved object counts at either spot.
+    const dist = Math.min(Math.hypot(it.x - x, (it.y - y) * ASPECT), moved ? Math.hypot(moved.x - x, (moved.y - y) * ASPECT) : Infinity);
     if (dist <= big / 2 + slack && dist < bestD) {
       bestD = dist;
       best = k;
@@ -101,4 +133,39 @@ export function points(level: Difficulty, seconds: number, wrong: number, hints:
   const base = BASE[level];
   const speed = Math.round(base * Math.max(0, 1 - seconds / (PAR[level] * 2)));
   return Math.max(0, base + speed - Math.round(base * (0.05 * wrong + 0.1 * hints)));
+}
+
+// ---------------------------------------------------------------- Picture Walk
+
+export type Place = 'meadow' | 'beach' | 'night' | 'snow';
+export const PLACES: Place[] = ['meadow', 'beach', 'night', 'snow'];
+export interface Scene {
+  place: Place;
+  items: number;
+  diffs: number;
+  changes: readonly Change[];
+  dark?: boolean;
+}
+const ALL: readonly Change[] = ['gone', 'colour', 'shape', 'size', 'move', 'turn'];
+export const SCENES: Scene[] = [
+  { place: 'meadow', items: 8, diffs: 3, changes: ['gone', 'colour'] },
+  { place: 'meadow', items: 10, diffs: 4, changes: ['gone', 'colour', 'shape'] },
+  { place: 'meadow', items: 11, diffs: 5, changes: QUICK_CHANGES },
+  { place: 'beach', items: 10, diffs: 4, changes: ['colour', 'size', 'move'] },
+  { place: 'beach', items: 12, diffs: 5, changes: ['gone', 'shape', 'move'] },
+  { place: 'beach', items: 13, diffs: 6, changes: ['gone', 'colour', 'size', 'move'] },
+  { place: 'night', items: 11, diffs: 5, changes: ['colour', 'shape', 'turn'], dark: true },
+  { place: 'night', items: 13, diffs: 6, changes: ['gone', 'move', 'turn'], dark: true },
+  { place: 'night', items: 14, diffs: 6, changes: ALL, dark: true },
+  { place: 'snow', items: 13, diffs: 6, changes: ['size', 'move', 'turn'] },
+  { place: 'snow', items: 15, diffs: 7, changes: ALL },
+  { place: 'snow', items: 16, diffs: 8, changes: ALL },
+];
+export const sceneOf = (i: number): GenOpts => SCENES[i]!;
+/** Par in seconds: about nine seconds a difference. */
+export const scenePar = (i: number) => SCENES[i]!.diffs * 9;
+/** Three stars under par with at most one slip; two within double par; one for finishing. Hints cost a star each. */
+export function sceneStars(i: number, secs: number, wrong: number, hints: number): number {
+  const base = secs <= scenePar(i) && wrong <= 1 ? 3 : secs <= scenePar(i) * 2 && wrong <= 4 ? 2 : 1;
+  return Math.max(1, base - hints);
 }
