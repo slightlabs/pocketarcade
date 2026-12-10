@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.74.0] — 2026-12-10
+
+### Added
+
+- **Shadowplay** in Puzzles: hold paper cut-outs between a lamp and the wall so their shadows make a figure.
+  - Drag a shadow across the wall, turn its piece in eighths, and slide it nearer the lamp for a bigger, softer
+    shadow or nearer the wall for a small, sharp one.
+  - A meter compares your shadow with the target on a sampled grid. Reach 86% to cast the figure. Peeking at a
+    chalk outline caps you at two stars.
+  - Twenty-four figures, from a sun to a snail, each built from exactly the pieces you are handed.
+  - Graphics: a lamplit plaster wall, penumbras that widen with depth, coloured cut-outs on sticks that move across
+    the stage as you work, and a hand-shadow rabbit on the title.
+  - Saves as you go. Available in English and Spanish.
+  - Tests check that every figure is exactly reachable on the snap grid, that the starting tray never matches, that
+    depth grows shadows, and that near and far misses score correctly.
+
 ## [1.73.0] — 2026-12-10
 
 ### Added

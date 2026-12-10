@@ -1,0 +1,41 @@
+const en = {
+  title: 'SHADOWPLAY',
+  subtitle: 'Cast the figure on the wall',
+  names: ['Sun', 'House', 'Tree', 'Ice Cream', 'Snowman', 'Mushroom', 'Sailboat', 'Arrow', 'Cat', 'Fish', 'Kite', 'Rocket', 'Duck', 'Rabbit', 'Car', 'Key', 'Castle', 'Balloon', 'Umbrella', 'Bow Tie', 'Bear', 'Pine Tree', 'Ship', 'Snail'],
+  make: (s: string) => `Cast a ${s.toLowerCase()}`,
+  match: (p: number) => `Match ${p}%`,
+  hint: 'Tap a piece, drag it on the wall · nearer the lamp casts a bigger shadow',
+  rotate: '⟳ Turn',
+  nearer: '🔆 Nearer lamp',
+  farther: '🔅 Nearer wall',
+  peek: '👁 Peek',
+  solved: 'What a shadow!',
+  peeked: 'You peeked: ★★',
+  next: '▶ Next figure',
+  map: '☰ Figures',
+  finish: '🏁 Finish',
+  status: (s: number, n: number) => `★ ${s} · ${n} figures`,
+  share: (s: number, n: number) => `PocketArcade Shadowplay · ★ ${s} · ${n} figures cast`,
+};
+
+const es: typeof en = {
+  title: 'SHADOWPLAY',
+  subtitle: 'Proyecta la figura en la pared',
+  names: ['Sol', 'Casa', 'Árbol', 'Helado', 'Muñeco de nieve', 'Seta', 'Velero', 'Flecha', 'Gato', 'Pez', 'Cometa', 'Cohete', 'Pato', 'Conejo', 'Coche', 'Llave', 'Castillo', 'Globo', 'Paraguas', 'Pajarita', 'Oso', 'Pino', 'Barco', 'Caracol'],
+  make: (s) => `Proyecta: ${s.toLowerCase()}`,
+  match: (p) => `Coincide ${p}%`,
+  hint: 'Toca una pieza y arrástrala por la pared · más cerca de la lámpara, sombra más grande',
+  rotate: '⟳ Girar',
+  nearer: '🔆 Hacia la lámpara',
+  farther: '🔅 Hacia la pared',
+  peek: '👁 Mirar',
+  solved: '¡Qué sombra!',
+  peeked: 'Miraste: ★★',
+  next: '▶ Siguiente figura',
+  map: '☰ Figuras',
+  finish: '🏁 Terminar',
+  status: (s, n) => `★ ${s} · ${n} figuras`,
+  share: (s, n) => `PocketArcade Shadowplay · ★ ${s} · ${n} figuras proyectadas`,
+};
+
+export const STRINGS = { en, es };
