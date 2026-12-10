@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.64.0] — 2026-12-10
+
+### Added
+
+- **Longbow** in Arcade: an archery tournament career.
+  - Shooting:
+    - Hold to draw, drag to aim and let go to loose. An arrow released before full draw drops low.
+    - The bow sways more with distance and as your arm tires. Keep still at full draw to hold your breath and steady
+      it for a moment.
+    - Read the wind from the range flags and aim off for it. On the moving-target courses, lead the target.
+  - Eight events from the Village Fair to the Royal Final, each four ends of three arrows against three rivals. Finish
+    in the top two to unlock the next event.
+  - Prize money buys a steadier bow, better-fletched arrows and longer breath at the fletcher's stall.
+  - Graphics: each venue has its own scenery (fair tents and bunting, deer-run forest, castle lists, lantern night),
+    plus a drawn bow, a flying arrow, waving wind flags and an end scoreboard.
+  - Easy, Normal and Hard change bow sway, wind and rival skill. Saves as you go. Available in English and Spanish.
+  - Tests cover ring scoring, ends, rivals and prizes, underdrawn shots, breath and fatigue, and gear.
+
 ## [1.63.0] — 2026-12-10
 
 ### Added

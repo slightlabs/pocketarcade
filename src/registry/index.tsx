@@ -95,6 +95,7 @@ import reedwater from '../games/reedwater/meta';
 import cragspire from '../games/cragspire/meta';
 import starsling from '../games/starsling/meta';
 import farhaul from '../games/farhaul/meta';
+import longbow from '../games/longbow/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -209,6 +210,7 @@ export const games: GameMeta[] = [
   cragspire,
   starsling,
   farhaul,
+  longbow,
   glowChain,
   blockFit,
   solitaire,
