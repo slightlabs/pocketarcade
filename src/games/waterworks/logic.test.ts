@@ -48,3 +48,28 @@ describe('waterworks', () => {
     expect(points('hard', 50, 50, 2)).toBe(BASE.hard * 2 - 80);
   });
 });
+
+describe('pipe packs', () => {
+  it('every pack level is a fair, fixed board that the answer solves', async () => {
+    const { LEVEL_COUNT, generateBoard, levelAt, solved } = await import('./logic');
+    for (let k = 0; k < LEVEL_COUNT; k++) {
+      const L = levelAt(k);
+      const a = generateBoard(L.n, L.gaps, createRng(L.seed));
+      const b = generateBoard(L.n, L.gaps, createRng(L.seed));
+      expect(a.tiles).toEqual(b.tiles);
+      expect(a.holes[a.source]).toBe(false);
+      expect(solved(a.n, a.solution, a.source, a.holes)).toBe(true);
+      expect(solved(a.n, a.tiles, a.source, a.holes)).toBe(false);
+      a.holes.forEach((h, i) => h && expect(a.solution[i]).toBe(0));
+      if (k >= 10) expect(a.holes.some(Boolean)).toBe(true);
+    }
+  });
+
+  it('stars from turns against par, less hints', async () => {
+    const { levelStars } = await import('./logic');
+    expect(levelStars(10, 10, 0)).toBe(3);
+    expect(levelStars(14, 10, 0)).toBe(2);
+    expect(levelStars(30, 10, 0)).toBe(1);
+    expect(levelStars(10, 10, 1)).toBe(2);
+  });
+});

@@ -14,8 +14,10 @@ const segs: [number, number, number, number, string][] = [
 const meta: GameMeta = {
   id: 'waterworks',
   category: 'puzzle',
+  long: true,
+  daily: true,
   title: 'Waterworks',
-  description: 'Turn the pipe tiles until water from the pump reaches every tap, with no leaks.',
+  description: 'Turn the pipe tiles until water from the pump reaches every tap, with no leaks. Work through thirty Pipe Packs boards, from garden taps to city works with gaps to pipe around, earning stars for solving near par, try the daily board, or play a quick random one.',
   width: 360,
   height: 540,
   controls: { touch: 'Tap a tile to turn it clockwise', keyboard: 'Arrows move, Space turns, 1 hint' },

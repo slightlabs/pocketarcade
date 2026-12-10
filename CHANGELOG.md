@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.86.0] — 2026-12-10
+
+### Changed
+
+- **Waterworks: Pipe Packs and a daily board.**
+  - Thirty fixed boards in three packs: Garden taps, Town mains and City works, growing from 4×4 to 9×9. Each
+    board awards up to three stars for solving within par turns, with one off for each hint. Progress saves.
+  - Gaps: the later packs leave patches of grass in the board, so the pipes have to route around them.
+  - Daily board: a 7×7 with gaps, the same for everyone each day, in the daily calendar.
+  - Quick board keeps the old random boards, with their sizes and best scores.
+
 ## [1.85.0] — 2026-12-10
 
 ### Changed

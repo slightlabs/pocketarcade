@@ -42,6 +42,8 @@ export function turnsBetween(from: number, to: number): number {
 
 export interface Board {
   n: number;
+  /** Gaps in the board: no pipe, nothing to fill. */
+  holes: boolean[];
   /** The generated answer. */
   solution: number[];
   /** Current shapes as scrambled. */
@@ -52,9 +54,10 @@ export interface Board {
 }
 
 /** A random spanning tree from the centre (randomised Prim's). */
-export function spanningTree(n: number, rng: () => number): number[] {
+export function spanningTree(n: number, rng: () => number, holes: boolean[] = []): number[] {
   const masks = new Array<number>(n * n).fill(0);
   const source = Math.floor(n / 2) * n + Math.floor(n / 2);
+  const open = n * n - holes.filter(Boolean).length;
   const inTree = new Set([source]);
   const frontier: [number, number][] = [];
   const addEdges = (i: number) => {
@@ -63,11 +66,11 @@ export function spanningTree(n: number, rng: () => number): number[] {
     DIRS.forEach((d, k) => {
       const rr = r + d.dr;
       const cc = c + d.dc;
-      if (rr >= 0 && rr < n && cc >= 0 && cc < n && !inTree.has(rr * n + cc)) frontier.push([i, k]);
+      if (rr >= 0 && rr < n && cc >= 0 && cc < n && !inTree.has(rr * n + cc) && !holes[rr * n + cc]) frontier.push([i, k]);
     });
   };
   addEdges(source);
-  while (inTree.size < n * n) {
+  while (inTree.size < open && frontier.length) {
     const pick = Math.floor(rng() * frontier.length);
     const [i, k] = frontier[pick]!;
     frontier[pick] = frontier[frontier.length - 1]!;
@@ -86,13 +89,44 @@ export function spanningTree(n: number, rng: () => number): number[] {
 }
 
 export function generate(level: Difficulty, rng: () => number): Board {
-  const n = SIZE[level];
+  return generateBoard(SIZE[level], 0, rng);
+}
+
+/** Every open cell can reach every other (so holes never cut the board in two). */
+function joined(n: number, holes: boolean[]): boolean {
+  const start = holes.findIndex((h) => !h);
+  const seen = new Set([start]);
+  const stack = [start];
+  while (stack.length) {
+    const i = stack.pop()!;
+    for (const d of DIRS) {
+      const rr = Math.floor(i / n) + d.dr;
+      const cc = (i % n) + d.dc;
+      const j = rr * n + cc;
+      if (rr >= 0 && rr < n && cc >= 0 && cc < n && !holes[j] && !seen.has(j)) {
+        seen.add(j);
+        stack.push(j);
+      }
+    }
+  }
+  return seen.size === holes.filter((h) => !h).length;
+}
+
+/** A board of size n with `gaps` holes (never the pump), scrambled so it needs real work. */
+export function generateBoard(n: number, gaps: number, rng: () => number): Board {
+  const source = Math.floor(n / 2) * n + Math.floor(n / 2);
   for (;;) {
-    const solution = spanningTree(n, rng);
+    const holes = new Array<boolean>(n * n).fill(false);
+    for (let k = 0; k < gaps; k++) {
+      const i = Math.floor(rng() * n * n);
+      if (i !== source) holes[i] = true;
+    }
+    if (!joined(n, holes)) continue;
+    const solution = spanningTree(n, rng, holes);
     const tiles = solution.map((m) => rotate(m, Math.floor(rng() * 4)));
-    const par = tiles.reduce((t, m, i) => t + turnsBetween(m, solution[i]!), 0);
-    const source = Math.floor(n / 2) * n + Math.floor(n / 2);
-    if (par >= n * n * 0.6 && !solved(n, tiles, source)) return { n, solution, tiles, source, par };
+    const par = tiles.reduce((t, m, i) => t + Math.max(0, turnsBetween(m, solution[i]!)), 0);
+    const open = holes.filter((h) => !h).length;
+    if (par >= open * 0.6 && !solved(n, tiles, source, holes)) return { n, holes, solution, tiles, source, par };
   }
 }
 
@@ -120,7 +154,7 @@ export function wet(n: number, tiles: number[], source: number): Set<number> {
 }
 
 /** Every opening meets a neighbour's, and water reaches all tiles. */
-export function solved(n: number, tiles: number[], source: number): boolean {
+export function solved(n: number, tiles: number[], source: number, holes: boolean[] = []): boolean {
   for (let i = 0; i < n * n; i++) {
     const r = Math.floor(i / n);
     const c = i % n;
@@ -132,11 +166,37 @@ export function solved(n: number, tiles: number[], source: number): boolean {
       if (!(tiles[rr * n + cc]! & d.opp)) return false;
     }
   }
-  return wet(n, tiles, source).size === n * n;
+  return wet(n, tiles, source).size === n * n - holes.filter(Boolean).length;
 }
 
 export function points(level: Difficulty, turns: number, par: number, hints: number): number {
   const base = BASE[level];
   const bonus = turns > 0 ? Math.round(base * Math.min(1, par / turns)) : base;
   return Math.max(0, base + bonus - Math.round(base * 0.1 * hints));
+}
+
+// ---------------------------------------------------------------- Pipe Packs
+
+export interface PackLevel {
+  n: number;
+  gaps: number;
+  seed: number;
+}
+/** Three packs of ten: small and plain, then bigger boards with gaps to route round. */
+export const PACKS: PackLevel[][] = [0, 1, 2].map((p) =>
+  Array.from({ length: 10 }, (_, i) => ({
+    n: p === 0 ? (i < 5 ? 4 : 5) : p === 1 ? (i < 5 ? 6 : 7) : i < 5 ? 8 : 9,
+    gaps: p === 0 ? 0 : p === 1 ? 2 + Math.floor(i / 3) : 4 + Math.floor(i / 2),
+    seed: 7001 + p * 100 + i,
+  })),
+);
+export const LEVEL_COUNT = 30;
+export const levelAt = (k: number) => PACKS[Math.floor(k / 10)]![k % 10]!;
+/** The daily board: 7×7 with a few gaps. */
+export const DAILY: Omit<PackLevel, 'seed'> = { n: 7, gaps: 4 };
+
+/** Stars from turns against par; each hint costs one. */
+export function levelStars(turns: number, par: number, hints: number): number {
+  const base = turns <= par ? 3 : turns <= Math.ceil(par * 1.5) ? 2 : 1;
+  return Math.max(1, base - hints);
 }

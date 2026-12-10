@@ -52,7 +52,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
 | **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
 | **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
-| **Waterworks** — turn pipe tiles until water reaches every tap; three board sizes | Tap a tile to turn it | Arrows, Space, 1 hint |
+| **Waterworks** — turn pipes until every tap flows; thirty Pipe Packs boards with gaps to route around, a daily board, or a quick random one | Tap a tile to turn it | Arrows, Space, 1 hint |
 | **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
