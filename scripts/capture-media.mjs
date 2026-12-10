@@ -16,7 +16,7 @@ import gifenc from 'gifenc';
 
 const { GIFEncoder, applyPalette, quantize } = gifenc;
 
-const PORT = 5199;
+const PORT = Number(process.env.PORT) || 5199;
 const URL = `http://localhost:${PORT}/`;
 const FIXED_TIME = new Date('2026-12-04T10:00:00');
 
@@ -1027,83 +1027,30 @@ const favicon = `data:image/svg+xml;base64,${readFileSync('public/favicon.svg').
 // Link previews show a selection; the README grid shows every game.
 // The first (landscape) game spans two tiles.
 const order = ['lumo-leap', 'solitaire', 'lumen-ward', 'mahjong', 'ember-front'];
-const gridOrder = [
-  'solitaire', 'omi', '304', 'mahjong',
-  'lumen-ward', 'ember-front', 'block-fit', 'block-drop', 'sudoku',
-  'bloom', 'market-day', 'three-lanes', 'drift-garden',
-  'number-forge', 'pattern-sense', 'quick-sums', 'balance-bench',
-  'daily-five', 'letter-ladder', 'anagram-rush', 'word-fit',
-  'four-row', 'reversi', 'checkers', 'chess', 'backgammon', 'dominoes',
-  'ultimate-ttt', 'dots-boxes', 'air-hockey',
-  'nonogram', 'kakuro', 'bridges', 'waterworks',
-  'memory-match', 'spot-difference', 'colour-number', 'count-up',
-  'spider', 'freecell', 'hearts', 'crazy-eights', 'blackjack',
-  'bubble-pop', 'word-search', 'mines', 'lumo-leap',
-  'dino-chomp', 'glow-chain',
-  'prism',
-  'gem-quarry', '2048', 'clock-wise', 'spare-change', 'echo-grid',
-  'brick-breaker', 'snake', 'pong',
-];
-const titles = {
-  'daily-five': 'Daily Five',
-  'letter-ladder': 'Letter Ladder',
-  'anagram-rush': 'Anagram Rush',
-  'word-fit': 'Word Fit',
-  'four-row': 'Four in a Row',
-  reversi: 'Reversi',
-  checkers: 'Checkers',
-  chess: 'Chess',
-  backgammon: 'Backgammon',
-  dominoes: 'Dominoes',
-  'ultimate-ttt': 'Ultimate Tic-Tac-Toe',
-  'dots-boxes': 'Dots & Boxes',
-  'air-hockey': 'Air Hockey',
-  nonogram: 'Nonogram',
-  kakuro: 'Kakuro',
-  bridges: 'Bridges',
-  waterworks: 'Waterworks',
-  'memory-match': 'Memory Match',
-  'spot-difference': 'Spot the Difference',
-  'colour-number': 'Colour by Number',
-  'count-up': 'Count Up',
-  spider: 'Spider',
-  freecell: 'FreeCell',
-  hearts: 'Hearts',
-  'crazy-eights': 'Crazy Eights',
-  blackjack: 'Blackjack',
-  'block-drop': 'Block Drop',
-  mahjong: 'Mahjong',
-  mines: 'Mines',
-  'bubble-pop': 'Bubble Pop',
-  'word-search': 'Word Search',
-  solitaire: 'Solitaire',
-  omi: 'Omi',
-  '304': '304',
-  'block-fit': 'Block Fit',
-  sudoku: 'Sudoku',
-  'glow-chain': 'Glow Chain',
-  'lumo-leap': 'Lumo Leap',
-  'dino-chomp': 'Dino Chomp',
-  prism: 'Prism',
-  'gem-quarry': 'Gem Quarry',
-  '2048': '2048',
-  'brick-breaker': 'Brick Breaker',
-  snake: 'Snake',
-  pong: 'Pong vs. CPU',
-  'lumen-ward': 'Lumen Ward',
-  bloom: 'Bloom',
-  'ember-front': 'Ember Front',
-  'market-day': 'Market Day',
-  'three-lanes': 'Three Lanes',
-  'drift-garden': 'Drift Garden',
-  'number-forge': 'Number Forge',
-  'pattern-sense': 'Pattern Sense',
-  'quick-sums': 'Quick Sums',
-  'balance-bench': 'Balance Bench',
-  'clock-wise': 'Clock Wise',
-  'spare-change': 'Spare Change',
-  'echo-grid': 'Echo Grid',
-};
+// The README grid shows every game in the catalogue, in its order, named as in the app.
+let gridOrder = [];
+const titles = {};
+
+// ---------------------------------------------------------------- 1b. every other game
+{
+  const { page } = await newPhone(1);
+  await page.goto(URL);
+  const list = await page.evaluate(async () => {
+    const R = await import('/src/registry/index.tsx');
+    return R.games.map((g) => ({ id: g.id, title: g.title }));
+  });
+  gridOrder = list.map((g) => g.id);
+  for (const g of list) titles[g.id] = g.title;
+  for (const { id } of list) {
+    if (shots[id]) continue;
+    // A plain capture: start the game and let it settle (menus and boards both show the game well).
+    await openGame(page, id);
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await page.waitForTimeout(1500);
+    shots[id] = await page.locator('canvas').screenshot();
+  }
+  await page.context().close();
+}
 
 // ---------------------------------------------------------------- 2. preview images
 function previewHtml(w, h) {
@@ -1143,17 +1090,17 @@ await renderHtml(previewHtml(1280, 640), 1280, 640, 'docs/media/social-preview.p
 {
   const cards = gridOrder
     .map(
-      (id) => `<figure style="margin:0;box-sizing:border-box;width:calc((100% - 48px) / 4);background:#16264d;border:1px solid #2a3f73;border-radius:16px;overflow:hidden">
-        <div style="height:270px;background:#070e22;display:flex;align-items:center;justify-content:center">
+      (id) => `<figure style="margin:0;box-sizing:border-box;width:calc((100% - 60px) / 6);background:#16264d;border:1px solid #2a3f73;border-radius:12px;overflow:hidden">
+        <div style="height:220px;background:#070e22;display:flex;align-items:center;justify-content:center">
           <img src="${dataUrl(shots[id])}" style="max-width:100%;max-height:100%"></div>
-        <figcaption style="padding:12px 16px;font:700 20px ui-monospace,Menlo,Consolas,monospace">${titles[id]}</figcaption></figure>`,
+        <figcaption style="padding:8px 10px;font:700 14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${titles[id]}</figcaption></figure>`,
     )
     .join('');
   await renderHtml(
     `<!doctype html><html><body style="margin:0;padding:24px;background:#0b1530;color:#e6edf7;font-family:system-ui">
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">${cards}</div></body></html>`,
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">${cards}</div></body></html>`,
     1200,
-    Math.ceil(gridOrder.length / 4) * 336 + 32,
+    Math.ceil(gridOrder.length / 6) * 268 + 40,
     'docs/media/games.png',
   );
 }

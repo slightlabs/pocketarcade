@@ -8,10 +8,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 ▶ **Play now: https://pocketarcade.link/**
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="PocketArcade on a phone: opening Orbit Hop and hopping between planets, solving a Prism light puzzle, and steering Glowtail towards glowing orbs" width="300">
+  <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![All sixty-four games: Solitaire, Omi, 304, Mahjong, Lumen Ward, Ember Front, Block Fit, Block Drop, Sudoku, Bloom, Market Day, Three Lanes, Drift Garden, Number Forge, Pattern Sense, Quick Sums, Balance Bench, Daily Five, Letter Ladder, Anagram Rush, Word Fit, Four in a Row, Reversi, Checkers, Chess, Backgammon, Dominoes, Ultimate Tic-Tac-Toe, Dots & Boxes, Air Hockey, Nonogram, Kakuro, Bridges, Blackout, Waterworks, Memory Match, Spot the Difference, Colour by Number, Count Up, Spider, FreeCell, Hearts, Crazy Eights, Blackjack, Bubble Pop, Word Search, Mines, Lumo Leap, Dino Chomp, Neon Rally, Glow Chain, Glowtail, Orbit Hop, Prism, Tile Fuse, Fuse Cube, Gem Quarry, 2048, Clock Wise, Spare Change, Echo Grid, Brick Breaker, Snake and Pong vs. CPU](docs/media/games.png)
+![A screenshot of each of the ninety-nine games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
