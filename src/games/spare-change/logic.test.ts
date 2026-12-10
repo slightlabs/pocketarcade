@@ -55,3 +55,55 @@ describe('spare change', () => {
     expect(STRINGS.es.fewest('10 + 2 + 1', 3)).toBe('Con menos monedas: 10 + 2 + 1 (3).');
   });
 });
+
+describe('corner shop', () => {
+  it('every day makes fair sales: baskets add up, extras round the change, low tills still work', async () => {
+    const { DAYS, LEVELS, changeOf, fewestWith, makeDaySale } = await import('./logic');
+    const rng = createRng(21);
+    const seen = new Set<string>();
+    DAYS.forEach((day) => {
+      for (let k = 0; k < day.customers * 4; k++) {
+        const s = makeDaySale(rng, day, k % day.customers);
+        const coins = LEVELS[day.level].coins;
+        expect(changeOf(s)).toBeGreaterThan(0);
+        if (s.items) {
+          seen.add('basket');
+          expect(s.items.reduce((a, b) => a + b, 0)).toBe(s.price);
+          expect(s.items.every((v) => v > 0)).toBe(true);
+        }
+        if (s.extra) {
+          seen.add('extra');
+          expect(changeOf(s) % 5).toBe(0);
+        }
+        if (s.stock) {
+          seen.add('low');
+          const way = fewestWith(changeOf(s), coins, s.stock)!;
+          expect(way.reduce((a, b) => a + b, 0)).toBe(changeOf(s));
+          for (const [c, n] of Object.entries(s.stock)) expect(way.filter((x) => x === Number(c)).length).toBeLessThanOrEqual(n);
+        }
+      }
+    });
+    expect([...seen].sort()).toEqual(['basket', 'extra', 'low']);
+  });
+
+  it('fewestWith finds the best way round a missing coin', async () => {
+    const { fewestWith } = await import('./logic');
+    expect(fewestWith(15, [1, 2, 5, 10], { 10: 0 })).toEqual([5, 5, 5]);
+    expect(fewestWith(15, [1, 2, 5, 10])).toEqual([10, 5]);
+    expect(fewestWith(3, [2, 5], {})).toBeNull();
+  });
+
+  it('judges the fewest coins against the till', async () => {
+    const { judge } = await import('./logic');
+    const sale = { price: 5, paid: 20, stock: { 10: 0 } };
+    expect(judge(sale, [5, 5, 5], [1, 2, 5, 10]).fewestCoins).toBe(true);
+  });
+
+  it('day stars', async () => {
+    const { DAYS, dayStars } = await import('./logic');
+    const d = DAYS[0]!;
+    expect(dayStars(d, d.customers, d.customers)).toBe(3);
+    expect(dayStars(d, d.customers - 1, 0)).toBe(2);
+    expect(dayStars(d, 1, 0)).toBe(0);
+  });
+});

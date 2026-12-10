@@ -2,7 +2,7 @@ import type { MetaText } from '../../registry/kit';
 
 /** Spanish text for this game's card and start screen; loaded only when Spanish is in use. */
 const es: MetaText = {
-  description: 'Lleva la caja: da a cada cliente el cambio justo, con las menos monedas posibles. Aprende a contar hacia arriba como en las tiendas.',
+  description: 'Lleva la caja: da a cada cliente el cambio justo, con las menos monedas posibles. Aprende a contar como un tendero. Atiende La tienda durante doce días en seis tiendas, con cestas que sumar, clientes que ayudan y una caja que se queda sin monedas, ganando estrellas cada día, o juega a la caja clásica.',
   controls: { touch: 'Toca monedas para formar el cambio y luego Dar', keyboard: '1–8 añaden una moneda · 0 quita una · flechas y Espacio · Espacio da el cambio' },
   scoreLabel: 'puntos',
   choices: {

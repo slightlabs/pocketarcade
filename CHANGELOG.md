@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.84.0] — 2026-12-10
+
+### Changed
+
+- **Spare Change: the Corner Shop.**
+  - Twelve days across six shops: sweet shop, bakery, toy shop, market stall, bookshop and cinema. Each day
+    awards up to three stars for right change, with the fewest coins. Progress saves.
+  - New customers on later days:
+    - baskets of two or three items to add up before you work out the change;
+    - helpful customers who add a coin or two so the change comes out round;
+    - a low till, where a coin has run out. The fewest-coins answer then accounts for what's left in the till.
+  - Each shop has its own coloured awning.
+  - The classic till keeps its eight customers, levels, best scores and progress notes.
+
 ## [1.83.0] — 2026-12-10
 
 ### Changed
