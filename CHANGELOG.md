@@ -2,6 +2,24 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.69.0] — 2026-12-10
+
+### Added
+
+- **Echowing** in Arcade: fly a bat up out of pitch-black caves by sonar.
+  - Sight: the caves are dark. A ping sends out an echo ring that lights the rock as it sweeps past, then the walls
+    fade back to black, so you fly from memory between pings.
+  - Flying: hold and drag anywhere to steer like a joystick, and tap to ping. Brushing rock gently is safe; crashing
+    into it costs one of three hearts.
+  - Hazards and help:
+    - Rock pillars and falling drips.
+    - Owls that wake when you ping near them and hunt you for a few seconds.
+    - Moths glow on their own, and every sixth one you eat mends a heart.
+  - Twenty-four caverns in four cave systems, each longer and tighter than the last. Each cavern has three stars:
+    reach the exit, eat half the moths, and eat every moth without losing a heart.
+  - Easy, Normal and Hard change cave width and owl speed. Saves as you go. Available in English and Spanish.
+  - Tests cover cave generation, ping cooldown and owls, brushes and crashes, healing, and winning a cavern.
+
 ## [1.68.0] — 2026-12-10
 
 ### Added
