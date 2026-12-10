@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.70.0] — 2026-12-10
+
+### Added
+
+- **Afterself** in Puzzles: a time-loop puzzle where you team up with yourself.
+  - Each loop gives you a few turns. When they run out, or when you rewind early, time resets and every earlier self
+    replays its moves beside you. Arrows show where each past self steps next.
+  - Plates hold their doors open only while someone stands on them, and a door cannot close on anyone standing in it.
+  - Crates can be pushed onto plates to hold them down for good, and past selves push crates too.
+  - Twelve hand-made rooms, from a first plate-and-door to the finale, where you slip through each door in the one
+    turn a passing self holds it open. Undo any move, rewind any loop, and earn ✦ for solving a room without undo.
+  - Saves as you go. Available in English and Spanish.
+  - Tests replay a known solution for every room, check that rooms with extra selves cannot be solved alone, and cover
+    replay, doors, crates, losing and undo.
+
 ## [1.69.0] — 2026-12-10
 
 ### Added

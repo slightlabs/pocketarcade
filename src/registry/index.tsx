@@ -101,6 +101,7 @@ import stormhold from '../games/stormhold/meta';
 import wildbond from '../games/wildbond/meta';
 import strikelane from '../games/strikelane/meta';
 import echowing from '../games/echowing/meta';
+import afterself from '../games/afterself/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -221,6 +222,7 @@ export const games: GameMeta[] = [
   wildbond,
   strikelane,
   echowing,
+  afterself,
   glowChain,
   blockFit,
   solitaire,
