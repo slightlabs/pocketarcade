@@ -49,7 +49,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
 | **Drift Garden** — daily sliding puzzle: every swipe moves every seed; plant each one in its pot in as few swipes as possible | Swipe or arrow pad | Arrow keys or WASD, 0 to undo |
-| **Nonogram** — number clues reveal a hidden pattern; 5×5 to 10×10, always solvable by logic | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
+| **Nonogram** — work out the hidden picture from number clues; fill in the Picture Book of twenty-four drawings, try the daily grid, or a quick random pattern | Tap or drag to fill, Cross to mark blanks | Arrows, Space, 1/2/3 |
 | **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
 | **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
 | **Waterworks** — turn pipes until every tap flows; thirty Pipe Packs boards with gaps to route around, a daily board, or a quick random one | Tap a tile to turn it | Arrows, Space, 1 hint |

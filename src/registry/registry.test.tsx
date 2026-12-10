@@ -57,7 +57,7 @@ describe('game registry', () => {
     for (const g of games) for (const c of g.also ?? []) expect(ids.has(c) && c !== g.category, `${g.id}: ${c}`).toBe(true);
     for (const id of NEW_GAMES) expect(getGame(id), id).toBeDefined();
     expect(featuredGame().long).toBe(true);
-    expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['anagram-rush', 'daily-five', 'drift-garden', 'letter-ladder', 'mahjong', 'market-day', mines, 'number-forge', 'prism', 'sudoku', waterworks, 'word-fit', 'word-search']);
+    expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['anagram-rush', 'daily-five', 'drift-garden', 'letter-ladder', 'mahjong', 'market-day', mines, nonogram, 'number-forge', 'prism', 'sudoku', waterworks, 'word-fit', 'word-search']);
     expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
   });
 

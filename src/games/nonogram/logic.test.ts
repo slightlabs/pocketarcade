@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
 import { BASE, clueOf, generate, lineDone, lineSolve, points, puzzleFrom, solveLine, solvedBy } from './logic';
+import { STRINGS } from './strings';
 
 describe('nonogram', () => {
   it('reads clues from lines', () => {
@@ -51,5 +52,32 @@ describe('nonogram', () => {
     expect(points(5, 0, 0)).toBe(BASE[5]! * 2);
     expect(points(5, 1000, 0)).toBe(BASE[5]);
     expect(points(10, 1000, 2)).toBe(BASE[10]! - 80);
+  });
+});
+
+describe('picture book', () => {
+  it('every picture is square, has no blank lines and solves by line logic alone', async () => {
+    const { PICTURES, pictureBook } = await import('./pictures');
+    const { lineSolve, solvedBy } = await import('./logic');
+    expect(PICTURES).toHaveLength(24);
+    PICTURES.forEach((pic, k) => {
+      const n = pic.art.length;
+      expect([5, 8, 10]).toContain(n);
+      for (const line of pic.art) expect(line, pic.id).toHaveLength(n);
+      const p = pictureBook(k);
+      expect(p.rows.every((c) => c.length > 0) && p.cols.every((c) => c.length > 0), pic.id).toBe(true);
+      const g = lineSolve(p.rows, p.cols)!;
+      expect(g.every((v) => v !== -1), pic.id).toBe(true);
+      expect(solvedBy(p, p.solution.map((v) => (v ? 1 : 0)))).toBe(true);
+    });
+    expect(new Set(PICTURES.map((p) => p.id)).size).toBe(24);
+  });
+
+  it('every picture has a name in both languages', async () => {
+    const { PICTURES } = await import('./pictures');
+    for (const pic of PICTURES) {
+      expect(STRINGS.en.names[pic.id]).toBeTruthy();
+      expect(STRINGS.es.names[pic.id]).toBeTruthy();
+    }
   });
 });

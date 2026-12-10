@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.88.0] — 2026-12-10
+
+### Changed
+
+- **Nonogram: the Picture Book and a daily grid.**
+  - Twenty-four hand-drawn pictures to uncover, eight each at 5×5, 8×8 and 10×10: a heart, a cat, a rocket, an
+    owl, a castle, a whale and more. Every one is checked to be solvable by logic alone.
+  - Each picture colours in when solved and shows its name. Stars are for solving without hints.
+  - The book page shows your solved pictures as coloured thumbnails.
+  - Daily grid: an 8×8 that's the same for everyone each day, in the daily calendar.
+  - Quick grid keeps the random patterns, with their sizes and best scores.
+
 ## [1.87.0] — 2026-12-10
 
 ### Changed

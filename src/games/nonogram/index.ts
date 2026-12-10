@@ -6,6 +6,9 @@ import { pickStrings } from '../shared/i18n';
 import { createRng } from '../shared/math';
 import { drawButton, hit, type Btn } from '../shared/ui';
 import { col, generate, lineDone, points, row, solvedBy, type Puzzle } from './logic';
+import { PICTURES, pictureBook, pictureStars } from './pictures';
+import { readJSON, writeJSON } from '../../storage/safeStorage';
+import { dailyRng } from '../shared/daily';
 import { STRINGS } from './strings';
 
 export const W = 360;
@@ -15,6 +18,9 @@ const BTN_Y = H - 62;
 const FILL_BTN: Btn = { x: 16, y: BTN_Y, w: 104, h: 46 };
 const CROSS_BTN: Btn = { x: 128, y: BTN_Y, w: 104, h: 46 };
 const HINT_BTN: Btn = { x: W - 120, y: BTN_Y, w: 104, h: 46 };
+
+const KEY = 'nonogram:book';
+type Screen = 'menu' | 'quick' | 'map' | 'picture' | 'cleared' | 'daily';
 
 interface Layout {
   cell: number;
@@ -52,8 +58,24 @@ export default function createNonogram(ctx: GameContext): Game {
   let done = false;
   let doneT = 0;
   let score = 0;
+  let screen: Screen = 'menu';
+  let lastMode: 'quick' | 'picture' | null = null;
+  let pi = 0;
+  const stars: number[] = PICTURES.map(() => 0);
+  let restored = false;
+  let hits: { x: number; y: number; w: number; h: number; on: () => void; off?: boolean }[] = [];
+  let mfocus = 0;
+  let showMFocus = false;
+  let clock = 0;
+  const totalStars = () => stars.reduce((a, b) => a + b, 0);
+  const unlocked = () => {
+    const i = stars.findIndex((v) => v === 0);
+    return i < 0 ? PICTURES.length - 1 : i;
+  };
+  const playing = () => screen === 'quick' || screen === 'picture' || screen === 'daily';
+  const inkDone = () => (screen === 'picture' ? PICTURES[pi]!.colour : '#0f766e');
 
-  const status = () => ctx.onStatus?.(S.status(n));
+  const status = () => ctx.onStatus?.(screen === 'quick' ? S.status(n) : screen === 'daily' ? S.daily : S.bookStatus(totalStars()));
 
   const cellAt = (x: number, y: number) => {
     const c = Math.floor((x - L.gx) / L.cell);
@@ -65,8 +87,14 @@ export default function createNonogram(ctx: GameContext): Game {
     if (done || !solvedBy(p, cells)) return;
     done = true;
     doneT = 0;
-    score = points(n, time, hints);
-    ctx.onScore(score);
+    if (screen === 'picture') {
+      stars[pi] = Math.max(stars[pi]!, pictureStars(hints));
+      writeJSON(KEY, { stars });
+      status();
+    } else {
+      score = points(n, time, hints);
+      ctx.onScore(score);
+    }
     beep(ctx.settings.sound, 988, 300, 'triangle', 0.045);
     haptic(ctx.settings.vibration, [20, 40, 20, 40, 40]);
   };
@@ -106,8 +134,17 @@ export default function createNonogram(ctx: GameContext): Game {
   };
 
   const update = (dt: number) => {
+    clock += dt;
+    if (!playing()) return;
     if (!done) time += dt;
-    else {
+    else if (screen === 'picture') {
+      doneT += dt;
+      if (doneT > 1.6) {
+        screen = 'cleared';
+        mfocus = 0;
+        clock = 0;
+      }
+    } else {
       doneT += dt;
       if (doneT > 1.8) {
         loop.stop();
@@ -118,9 +155,7 @@ export default function createNonogram(ctx: GameContext): Game {
     }
   };
 
-  const render = () => {
-    const g = prepareContext(ctx.canvas, W, H);
-    if (!g) return;
+  const renderBoard = (g: CanvasRenderingContext2D) => {
     g.fillStyle = palette.bg;
     g.fillRect(0, 0, W, H);
 
@@ -139,7 +174,11 @@ export default function createNonogram(ctx: GameContext): Game {
     if (done) {
       g.fillStyle = palette.amber;
       g.font = '800 15px system-ui, sans-serif';
-      g.fillText(S.solved, W / 2, 24);
+      g.fillText(screen === 'picture' ? S.itsA(S.names[PICTURES[pi]!.id] ?? '') : S.solved, W / 2, 24);
+    } else if (screen !== 'quick') {
+      g.fillStyle = '#5eead4';
+      g.font = '700 12px system-ui, sans-serif';
+      g.fillText(screen === 'daily' ? S.daily : S.pictureN(pi + 1), W / 2, 24);
     }
 
     const { cell, gx, gy, clueStep, font } = L;
@@ -170,7 +209,7 @@ export default function createNonogram(ctx: GameContext): Game {
       const y = gy + r * cell;
       const v = done && cells[i] === 2 ? 0 : cells[i];
       if (v === 1) {
-        g.fillStyle = done ? '#0f766e' : '#1e293b';
+        g.fillStyle = done ? inkDone() : '#1e293b';
         g.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       } else if (v === 2) {
         g.strokeStyle = '#94a3b8';
@@ -238,14 +277,116 @@ export default function createNonogram(ctx: GameContext): Game {
     g.textBaseline = 'alphabetic';
   };
 
+  const label = (g: CanvasRenderingContext2D, t: string, x: number, y: number, font: string, colr: string, align: CanvasTextAlign = 'center') => {
+    g.font = font;
+    g.fillStyle = colr;
+    g.textAlign = align;
+    g.textBaseline = 'middle';
+    g.fillText(t, x, y);
+    g.textBaseline = 'alphabetic';
+  };
+  const button = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t: string, colr: string, on: () => void) => {
+    g.fillStyle = colr;
+    roundRectPath(g, x, y, w, h, 14);
+    g.fill();
+    if (showMFocus && hits.length === mfocus) {
+      g.strokeStyle = palette.amber;
+      g.lineWidth = 3;
+      g.stroke();
+    }
+    label(g, t, x + w / 2, y + h / 2 + 1, '800 17px system-ui, sans-serif', '#fff');
+    hits.push({ x, y, w, h, on });
+  };
+  /** A picture's thumbnail: in colour once solved, a question mark before. */
+  const thumb = (g: CanvasRenderingContext2D, k: number, x: number, y: number, size: number, solved: boolean) => {
+    const art = PICTURES[k]!.art;
+    const c = size / art.length;
+    g.fillStyle = '#e8edf6';
+    g.fillRect(x, y, size, size);
+    if (!solved) return label(g, '?', x + size / 2, y + size / 2 + 1, `900 ${Math.round(size * 0.5)}px Georgia, serif`, '#94a3b8');
+    g.fillStyle = PICTURES[k]!.colour;
+    art.forEach((line, r) => [...line].forEach((ch, cc) => ch === '#' && g.fillRect(x + cc * c, y + r * c, c + 0.3, c + 0.3)));
+  };
+  const renderMenu = (g: CanvasRenderingContext2D) => {
+    g.fillStyle = palette.bg;
+    g.fillRect(0, 0, W, H);
+    // The heart filling in, row by row.
+    const rows = ctx.settings.reducedMotion ? 5 : Math.min(5, Math.floor(clock * 2.5) % 8);
+    const art = PICTURES[0]!.art;
+    g.fillStyle = '#e8edf6';
+    g.fillRect(W / 2 - 60, 50, 120, 120);
+    g.fillStyle = PICTURES[0]!.colour;
+    art.forEach((line, r) => r < rows && [...line].forEach((ch, c) => ch === '#' && g.fillRect(W / 2 - 60 + c * 24 + 1, 50 + r * 24 + 1, 22, 22)));
+    label(g, S.title, W / 2, 220, '900 32px Georgia, serif', '#ccfbf1');
+    button(g, 50, 256, W - 100, 56, S.book(totalStars(), PICTURES.length * 3), '#0f766e', openMap);
+    label(g, S.bookHint, W / 2, 326, '600 12px system-ui, sans-serif', '#99f6e4');
+    button(g, 50, 350, W - 100, 52, S.quick, '#334155', startQuick);
+    label(g, S.quickHint, W / 2, 416, '600 12px system-ui, sans-serif', '#cbd5e1');
+  };
+  const renderMap = (g: CanvasRenderingContext2D) => {
+    g.fillStyle = palette.bg;
+    g.fillRect(0, 0, W, H);
+    label(g, S.bookTitle, W / 2, 24, '900 22px Georgia, serif', '#ccfbf1');
+    label(g, `★ ${totalStars()} / ${PICTURES.length * 3}`, W / 2, 46, '800 13px system-ui, sans-serif', '#fde047');
+    const top = unlocked();
+    for (let sec = 0; sec < 3; sec++) {
+      const y0 = 60 + sec * 150;
+      label(g, ['5×5', '8×8', '10×10'][sec]!, 22, y0 + 8, '800 12px system-ui, sans-serif', '#5eead4', 'left');
+      for (let j = 0; j < 8; j++) {
+        const k = sec * 8 + j;
+        const x = 22 + (j % 4) * 82;
+        const y = y0 + 18 + Math.floor(j / 4) * 64;
+        const can = k <= top;
+        g.fillStyle = can ? '#1e293b' : 'rgba(255,255,255,0.05)';
+        roundRectPath(g, x, y, 74, 58, 10);
+        g.fill();
+        if (showMFocus && hits.length === mfocus) {
+          g.strokeStyle = palette.amber;
+          g.lineWidth = 3;
+          g.stroke();
+        }
+        if (can) {
+          thumb(g, k, x + 6, y + 6, 36, stars[k]! > 0);
+          for (let t = 0; t < 3; t++) label(g, '★', x + 56, y + 13 + t * 15, '900 11px system-ui, sans-serif', t < stars[k]! ? '#fde047' : 'rgba(255,255,255,0.18)');
+        } else label(g, '🔒', x + 37, y + 30, '16px system-ui, sans-serif', '#fff');
+        hits.push({ x, y, w: 74, h: 58, off: !can, on: () => startPicture(k) });
+      }
+    }
+    button(g, 120, H - 40, W - 240, 32, S.back, '#334155', () => {
+      screen = 'menu';
+      mfocus = 0;
+    });
+  };
+  const renderCleared = (g: CanvasRenderingContext2D) => {
+    g.fillStyle = palette.bg;
+    g.fillRect(0, 0, W, H);
+    const pop = ctx.settings.reducedMotion ? 1 : Math.min(1, clock * 2);
+    const size = 150 * (0.7 + 0.3 * pop);
+    thumb(g, pi, W / 2 - size / 2, 110 - size / 2 + 40, size, true);
+    label(g, S.itsA(S.names[PICTURES[pi]!.id] ?? ''), W / 2, 250, '900 28px Georgia, serif', '#ccfbf1');
+    const st = pictureStars(hints);
+    for (let k = 0; k < 3; k++) label(g, '★', W / 2 + (k - 1) * 46, 294, '900 36px system-ui, sans-serif', k < st ? '#fde047' : 'rgba(255,255,255,0.2)');
+    label(g, `${Math.floor(time / 60)}:${String(Math.floor(time) % 60).padStart(2, '0')} · ${S.hintsUsed(hints)}`, W / 2, 330, '700 14px system-ui, sans-serif', '#cbd5e1');
+    if (pi + 1 < PICTURES.length) button(g, 70, 356, W - 140, 48, S.next, '#16a34a', () => startPicture(pi + 1));
+    else button(g, 70, 356, W - 140, 48, S.again, '#16a34a', () => startPicture(pi));
+    button(g, 70, 416, W - 140, 42, S.map, '#334155', openMap);
+  };
+
+  const render = () => {
+    const g = prepareContext(ctx.canvas, W, H);
+    if (!g) return;
+    hits = [];
+    if (screen === 'menu') renderMenu(g);
+    else if (screen === 'map') renderMap(g);
+    else if (screen === 'cleared') renderCleared(g);
+    else renderBoard(g);
+  };
+
   const loop = createLoop(update, render);
 
-  const reset = () => {
-    loop.stop();
-    S = pickStrings(STRINGS, ctx.locale());
-    n = Number(ctx.variant()) || 8;
-    if (![5, 8, 10].includes(n)) n = 8;
-    p = generate(n, rng);
+  const begin = (puzzle: Puzzle) => {
+    p = puzzle;
+    n = p.n;
     L = layoutFor(p);
     cells = new Array<number>(n * n).fill(0);
     mode = 1;
@@ -259,12 +400,55 @@ export default function createNonogram(ctx: GameContext): Game {
     score = 0;
     ctx.onScore(0);
     status();
+  };
+  const startQuick = () => {
+    lastMode = 'quick';
+    screen = 'quick';
+    let size = Number(ctx.variant()) || 8;
+    if (![5, 8, 10].includes(size)) size = 8;
+    begin(generate(size, rng));
+  };
+  const startPicture = (k: number) => {
+    lastMode = 'picture';
+    screen = 'picture';
+    pi = k;
+    begin(pictureBook(k));
+  };
+  const openMap = () => {
+    lastMode = 'picture';
+    screen = 'map';
+    mfocus = unlocked();
+    status();
+  };
+
+  const reset = () => {
+    loop.stop();
+    S = pickStrings(STRINGS, ctx.locale());
+    showMFocus = false;
+    keyboard = false;
+    if (!restored) {
+      restored = true;
+      const saved = readJSON<{ stars?: number[] } | null>(KEY, null);
+      if (saved && Array.isArray(saved.stars)) saved.stars.forEach((v, i) => i < PICTURES.length && (stars[i] = Math.max(0, Math.min(3, v | 0))));
+    }
+    if (ctx.daily) {
+      // The daily grid: the same 8×8 for everyone today.
+      screen = 'daily';
+      begin(generate(8, dailyRng(ctx.daily, 'nonogram')));
+    } else if (lastMode === 'quick') startQuick();
+    else if (lastMode === 'picture') openMap();
+    else {
+      screen = 'menu';
+      mfocus = 0;
+      ctx.onScore(0);
+      status();
+    }
     render();
   };
   reset();
 
   if (import.meta.env.DEV) {
-    (window as unknown as { __nonogram?: () => { p: Puzzle; cells: number[] } }).__nonogram = () => ({ p, cells });
+    Object.assign(window, { __nonogram: () => ({ p, cells, stars, startPicture, startQuick }) });
   }
 
   return {
@@ -277,6 +461,29 @@ export default function createNonogram(ctx: GameContext): Game {
     reset,
     resize: render,
     handleInput(a: InputAction) {
+      if (!loop.running) return;
+      if (!playing()) {
+        if (a.type === 'pointer') {
+          if (a.phase !== 'down') return;
+          showMFocus = false;
+          for (let i = hits.length - 1; i >= 0; i--) {
+            const h = hits[i]!;
+            if (a.x >= h.x && a.x <= h.x + h.w && a.y >= h.y && a.y <= h.y + h.h) {
+              if (!h.off) h.on();
+              return;
+            }
+          }
+        } else if (a.type === 'direction' && a.pressed) {
+          showMFocus = true;
+          const k = Math.max(1, hits.length);
+          mfocus = (mfocus + (a.dir === 'up' || a.dir === 'left' ? k - 1 : 1)) % k;
+        } else if (a.type === 'primary') {
+          showMFocus = true;
+          const h = hits[Math.min(Math.max(0, mfocus), hits.length - 1)];
+          if (h && !h.off) h.on();
+        }
+        return;
+      }
       if (done) return;
       if (a.type === 'pointer') {
         if (a.phase === 'down') {

@@ -8,6 +8,21 @@ const en = {
   hint: 'Hint',
   share: (n: number, secs: number, hints: number) =>
     `Nonogram ${n}×${n} solved in ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}${hints ? ` with ${hints} hint${hints === 1 ? '' : 's'}` : ''}`,
+  title: 'Nonogram',
+  book: (s: number, n: number) => `⭐ Picture Book · ${s}/${n}`,
+  bookHint: 'Twenty-four hidden pictures to colour in',
+  quick: '▶ Quick grid',
+  quickHint: 'A random pattern at your chosen size',
+  bookTitle: 'Picture Book',
+  bookStatus: (s: number) => `Picture Book ★ ${s}`,
+  daily: 'Daily grid',
+  pictureN: (n: number) => `Picture ${n}`,
+  names: { heart: 'heart', house: 'house', tree: 'tree', mushroom: 'mushroom', fish: 'fish', arrow: 'arrow', cat: 'cat', boat: 'boat', duck: 'duck', rocket: 'rocket', key: 'key', umbrella: 'umbrella', apple: 'apple', car: 'car', star: 'star', note: 'music note', owl: 'owl', sailboat: 'sailing boat', castle: 'castle', rabbit: 'rabbit', teapot: 'teapot', whale: 'whale', bird: 'bird', flower: 'flower' } as Record<string, string>,
+  itsA: (name: string) => `${/^[aeiou]/.test(name) ? 'An' : 'A'} ${name}!`,
+  next: '▶ Next picture',
+  again: '↻ Play again',
+  map: '☰ Book',
+  back: '‹ Back',
 };
 
 const es: typeof en = {
@@ -20,6 +35,21 @@ const es: typeof en = {
   hint: 'Pista',
   share: (n, secs, hints) =>
     `Nonograma ${n}×${n} resuelto en ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}${hints ? ` con ${hints} pista${hints === 1 ? '' : 's'}` : ''}`,
+  title: 'Nonograma',
+  book: (s, n) => `⭐ Libro de dibujos · ${s}/${n}`,
+  bookHint: 'Veinticuatro dibujos ocultos para colorear',
+  quick: '▶ Cuadrícula rápida',
+  quickHint: 'Un patrón al azar del tamaño que elijas',
+  bookTitle: 'Libro de dibujos',
+  bookStatus: (s) => `Libro ★ ${s}`,
+  daily: 'Cuadrícula del día',
+  pictureN: (n) => `Dibujo ${n}`,
+  names: { heart: 'un corazón', house: 'una casa', tree: 'un árbol', mushroom: 'una seta', fish: 'un pez', arrow: 'una flecha', cat: 'un gato', boat: 'un barco', duck: 'un pato', rocket: 'un cohete', key: 'una llave', umbrella: 'un paraguas', apple: 'una manzana', car: 'un coche', star: 'una estrella', note: 'una nota musical', owl: 'un búho', sailboat: 'un velero', castle: 'un castillo', rabbit: 'un conejo', teapot: 'una tetera', whale: 'una ballena', bird: 'un pájaro', flower: 'una flor' },
+  itsA: (name) => `¡Es ${name}!`,
+  next: '▶ Siguiente dibujo',
+  again: '↻ Otra vez',
+  map: '☰ Libro',
+  back: '‹ Volver',
 };
 
 export const STRINGS = { en, es };
