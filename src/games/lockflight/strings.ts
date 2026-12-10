@@ -1,0 +1,51 @@
+const en = {
+  title: 'LOCKFLIGHT',
+  subtitle: 'Work the boats through, save the water',
+  flight: (n: number) => `Flight ${n}`,
+  water: (n: number, par: number) => `Water drawn ${n} · par ${par}`,
+  spilt: (n: number) => `Spilt ${n}`,
+  intro: [
+    'Tap the boat, then ▲ to take it up into the empty lock. Run the paddle (💧) to fill the lock from the reservoir.',
+    'Going down: a full lock lets the boat in from the top; empty it to drop to the bottom pound.',
+    'A staircase: emptying a lock fills the one below it, at no cost.',
+    'Full locks above a boat going down mean no water drawn at all.',
+    'Two boats: one going up can use the water the other brings down.',
+  ],
+  hint: 'Tap a boat, then an arrow. 💧 runs a paddle: water falls one step.',
+  undo: '↶ Undo',
+  restart: '⟲ Restart',
+  solved: 'All boats through!',
+  used: (n: number, par: number) => `${n} water drawn · par ${par}`,
+  next: '▶ Next flight',
+  flights: '☰ Flights',
+  finish: '🏁 Finish',
+  status: (s: number, n: number) => `★ ${s} · ${n} flights`,
+  share: (s: number, n: number) => `PocketArcade Lockflight · ★ ${s} · ${n} flights worked`,
+};
+
+const es: typeof en = {
+  title: 'LOCKFLIGHT',
+  subtitle: 'Pasa los barcos, ahorra agua',
+  flight: (n) => `Escalera ${n}`,
+  water: (n, par) => `Agua usada ${n} · par ${par}`,
+  spilt: (n) => `Derramada ${n}`,
+  intro: [
+    'Toca el barco y luego ▲ para subirlo a la esclusa vacía. Abre la compuerta (💧) para llenarla desde el embalse.',
+    'Bajando: una esclusa llena deja entrar el barco desde arriba; vacíala para bajar al tramo de abajo.',
+    'Una escalera: vaciar una esclusa llena la de abajo, sin coste.',
+    'Si las esclusas ya están llenas, bajar un barco no gasta agua.',
+    'Dos barcos: el que sube puede usar el agua que baja el otro.',
+  ],
+  hint: 'Toca un barco y luego una flecha. 💧 abre una compuerta: el agua baja un escalón.',
+  undo: '↶ Deshacer',
+  restart: '⟲ Reiniciar',
+  solved: '¡Todos los barcos han pasado!',
+  used: (n, par) => `${n} de agua · par ${par}`,
+  next: '▶ Siguiente escalera',
+  flights: '☰ Escaleras',
+  finish: '🏁 Terminar',
+  status: (s, n) => `★ ${s} · ${n} escaleras`,
+  share: (s, n) => `PocketArcade Lockflight · ★ ${s} · ${n} escaleras`,
+};
+
+export const STRINGS = { en, es };

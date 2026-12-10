@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.92.0] — 2026-12-10
+
+### Added
+
+- **Lockflight** in Puzzles: work narrowboats up and down a flight of canal locks while saving water.
+  - Run a paddle and one step of water falls through a gate:
+    - The top reservoir fills the lock below it, and a full lock empties into the next.
+    - Short pounds between locks hold up to three units.
+    - Water falling into a full lock or a brimming pound spills over the weir and is lost.
+  - Gates open only when the water is level on both sides. A lock holds one boat, and a pound with a boat in it
+    can't be drained dry.
+  - Every unit drawn from the top reservoir counts, so boats going up can use the water that boats going down
+    bring with them.
+  - Twenty flights, from a single lock to five-lock staircases and flights with short pounds. A search over every
+    state gives each flight's exact par. Undo, restart, and progress saves.
+
 ## [1.91.0] — 2026-12-10
 
 ### Added
