@@ -2,6 +2,26 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.68.0] — 2026-12-10
+
+### Added
+
+- **Strikelane** in Arcade: a bowling league career.
+  - Bowling:
+    - Drag the ball to choose your spot, then swipe up to bowl. Swipe faster for pace and flick sideways at the end
+      to hook.
+    - The ball skids through the oil and curves once it reaches the dry boards.
+    - Pins scatter, tumble and knock each other over, and falling pins sweep their neighbours.
+  - The camera follows the ball down the lane to the pin deck. A pin diagram shows what is left for the spare.
+  - Six neon alleys with different oil lengths and hook. Each alley is three rounds of ten-frame games against
+    rivals who get sharper, with full ten-pin scoring (strikes, spares and the tenth frame).
+  - Prize money buys power, hook and accuracy at the pro shop.
+  - Graphics: a perspective wooden lane with boards, arrows and an oil sheen, gutters, ceiling light panels and neon
+    trim, plus shaded pins with red stripes and a rolling ball with finger holes.
+  - Easy, Normal and Hard change rival skill. Saves as you go. Available in English and Spanish.
+  - Tests cover scoring (including a perfect 300), the pin rack, strikes and gutters, hook off the oil, a full game,
+    prizes and training.
+
 ## [1.67.0] — 2026-12-10
 
 ### Added

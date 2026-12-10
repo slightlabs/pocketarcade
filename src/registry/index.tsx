@@ -99,6 +99,7 @@ import longbow from '../games/longbow/meta';
 import baseline from '../games/baseline/meta';
 import stormhold from '../games/stormhold/meta';
 import wildbond from '../games/wildbond/meta';
+import strikelane from '../games/strikelane/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -217,6 +218,7 @@ export const games: GameMeta[] = [
   baseline,
   stormhold,
   wildbond,
+  strikelane,
   glowChain,
   blockFit,
   solitaire,
