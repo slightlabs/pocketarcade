@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.93.0] — 2026-12-11
+
+### Added
+
+- **Waggle** in Brain & maths (and Sim): read the honeybee's waggle dance and send the foragers to the flowers.
+  - On the comb, the angle of the scout's waggle run from straight up is the flowers' bearing from the sun. The
+    length of the run gives the distance, shown on a stopwatch bar.
+  - The sun crosses the sky from east at dawn to west at dusk, so the same dance points somewhere new by afternoon.
+  - Tap the meadow where you think the flowers are. The nearer you land, the more nectar comes home, and richer
+    patches give more.
+  - Ten days of six dances that take the helpers away: first the sun ray, then the distance readout, then the
+    rings. On cloudy days the sun itself is hidden, and you work out where it is from the clock.
+  - Stars come from each day's share of the nectar, and progress saves.
+
 ## [1.92.0] — 2026-12-10
 
 ### Added

@@ -11,11 +11,11 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![A screenshot of each of the 103 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
+![A screenshot of each of the 104 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
-103 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+104 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -156,6 +156,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Waggle** — read the honeybee's waggle dance and send foragers to the flowers: the run's angle from straight up is the flowers' bearing from the sun, its length the distance; the sun moves through the day, and on cloudy days you work it out from the clock; ten days (saves as you go) | Watch the dance, then tap the meadow | Arrows move the marker, Space sends the foragers |
 | **Number Forge** — combine six numbers with + − × ÷ to hit the target; five rounds, or the daily set | Tap a number, an operation, then another number | 1–6 pick numbers, arrows + Space, 0 undoes |
 | **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
 | **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
