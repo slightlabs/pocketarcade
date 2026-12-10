@@ -2,6 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.88.1] — 2026-12-10
+
+### Fixed
+
+- A broken test in the last three releases (v1.86.0 to v1.88.0) stopped them deploying. This release ships
+  Waterworks, Mines and Nonogram together.
+
 ## [1.88.0] — 2026-12-10
 
 ### Changed
