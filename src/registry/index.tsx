@@ -94,6 +94,7 @@ import nightglass from '../games/nightglass/meta';
 import reedwater from '../games/reedwater/meta';
 import cragspire from '../games/cragspire/meta';
 import starsling from '../games/starsling/meta';
+import farhaul from '../games/farhaul/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -207,6 +208,7 @@ export const games: GameMeta[] = [
   reedwater,
   cragspire,
   starsling,
+  farhaul,
   glowChain,
   blockFit,
   solitaire,

@@ -2,6 +2,32 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.63.0] — 2026-12-10
+
+### Added
+
+- **Farhaul** in Strategy: a 120-day space trading career across ten star systems.
+  - Trading:
+    - Each system's economy decides what is cheap and what is wanted: farm, ice, mining, foundry, tech hub or the
+      capital.
+    - Prices drift day to day, news brings shortages and gluts, and big trades move a market's price.
+  - Star map: lanes show what your fuel can reach. Each system shows the prices you saw on your last visit, compared
+    with where you are.
+  - Contracts: deliver goods by a deadline for a bonus, up to three at once.
+  - Encounters on arrival:
+    - Pirates: pay, fight with your cannons or run with your engine.
+    - Drifting wrecks: salvage their cargo.
+    - Capital patrols: they confiscate contraband relics.
+  - Shipyards sell cargo pods, fuel tanks, engines, cannons and shields. If you are stranded with no fuel money, a tug
+    tows you to the nearest system.
+  - At the end you retire with a rank from Drifter to Star Baron.
+  - Graphics: a nebula star map with glowing ringed planets and an animated jump between systems, plus illustrated
+    encounters.
+  - Easy, Normal and Hard change starting money, pirate risk and trade margins. Saves as you go. Available in English
+    and Spanish.
+  - Tests cover the economies, buying and selling with market depth, jumps, fuel and towing, pirates, patrols,
+    contracts, upgrades and the end of the career.
+
 ## [1.62.0] — 2026-12-10
 
 ### Added
