@@ -2,6 +2,27 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.75.0] — 2026-12-10
+
+### Added
+
+- **Kiteline** in Arcade: fly a kite on a real tether through twelve two-minute days, from a calm meadow to a storm
+  front.
+  - Physics: the kite rides on lift across the apparent wind and drag along it, with gravity, and the line holds it
+    taut.
+  - Line control: pull down to reel in and gain airspeed through lulls, hold still to lock the spool, and let go so
+    line runs out when a gust would snap it. Strain builds on a locked spool in strong wind.
+  - Drag sideways to steer across the wind and through ribbons. Birds cross the sky, and a kite flown past
+    overhead loses its lift and falls back.
+  - A warning flag shows before each gust or lull. You have three kites a day, and stars come from the ribbons you
+    catch over the target.
+  - Graphics: twelve places with their own skies and scenery (sea, rooftops, harbour houses, dunes, snow), grass
+    and clouds that move with the wind, wind streaks, a sagging line that reddens under strain, a streaming tail
+    with bows, and a windsock.
+  - Saves as you go. Available in English and Spanish.
+  - Tests cover flight in a breeze, crashing in a calm, snapping a locked line in a gust, steering, safety past
+    overhead, line limits, wind easing between gusts and lulls, and day results.
+
 ## [1.74.0] — 2026-12-10
 
 ### Added

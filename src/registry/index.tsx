@@ -106,6 +106,7 @@ import lightkeeper from '../games/lightkeeper/meta';
 import murmur from '../games/murmur/meta';
 import creasewise from '../games/creasewise/meta';
 import shadowplay from '../games/shadowplay/meta';
+import kiteline from '../games/kiteline/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -231,6 +232,7 @@ export const games: GameMeta[] = [
   murmur,
   creasewise,
   shadowplay,
+  kiteline,
   glowChain,
   blockFit,
   solitaire,
