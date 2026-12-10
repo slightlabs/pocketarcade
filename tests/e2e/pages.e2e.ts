@@ -27,6 +27,25 @@ test('the category filter narrows the list', async ({ page }) => {
   expect(cards).toBeLessThan(total);
 });
 
+test('search finds games by name, description or category, and the length filter narrows', async ({ page }) => {
+  await page.goto('./#/');
+  const all = page.getByRole('region', { name: 'All games' });
+  await all.getByRole('searchbox', { name: 'Search games' }).fill('fishing');
+  await expect(all.locator('.game-card')).toHaveCount(1);
+  await expect(all.getByRole('link', { name: 'Tidecraft' })).toBeVisible();
+  await all.getByRole('searchbox', { name: 'Search games' }).fill('zzzz');
+  await expect(all.getByText('No games match that search.')).toBeVisible();
+  await all.getByRole('searchbox', { name: 'Search games' }).fill('');
+  // Runeward is a card game and an adventure, so it shows under both.
+  await all.getByRole('radio', { name: 'Cards & tiles' }).check();
+  await expect(all.getByRole('link', { name: 'Runeward' })).toBeVisible();
+  await all.getByRole('radio', { name: 'Adventure & RPG' }).check();
+  await expect(all.getByRole('link', { name: 'Runeward' })).toBeVisible();
+  const any = await all.locator('.game-card').count();
+  await all.getByRole('radio', { name: 'Quick rounds' }).check();
+  expect(await all.locator('.game-card').count()).toBeLessThan(any);
+});
+
 test('unknown games show a friendly message', async ({ page }) => {
   await page.goto('./#/play/not-a-game');
   await expect(page.getByText('Game not found.')).toBeVisible();

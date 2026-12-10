@@ -2,7 +2,8 @@ import { svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'fairway-isles',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Fairway Isles',
   description: 'An eighteen-hole minigolf tour over three courses: meadow, sandy cove and crystal caves, with slopes, sand, water, bumpers, windmills and sliding blocks. Saves after every stroke.',
   width: 360,

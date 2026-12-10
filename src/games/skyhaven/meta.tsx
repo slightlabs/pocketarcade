@@ -2,7 +2,8 @@ import { svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'skyhaven',
-  category: 'strategy',
+  category: 'sim',
+  long: true,
   title: 'Skyhaven',
   description: 'Grow a colony on a floating island through seasons and storms, and light the Sky Beacon. Saves as you play.',
   width: 360,

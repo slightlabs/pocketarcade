@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'cannon-crest',
   category: 'strategy',
+  long: true,
   title: 'Cannon Crest',
   description: 'Turn-based artillery: twelve tank duels across hills, mesas, snow and ember nights. Read the wind, blast the ground away, buy heavy shells and cluster bombs, and outshoot sharper rivals. Saves each turn.',
   width: 360,

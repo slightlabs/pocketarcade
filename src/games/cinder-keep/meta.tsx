@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'cinder-keep',
   category: 'strategy',
+  long: true,
   title: 'Cinder Keep',
   description: 'Hold a castle for ten nights. Fight beside your towers in the dark, then spend the day on walls, towers and your hero. Saves each dawn.',
   width: 360,

@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'banner-tactics',
   category: 'strategy',
+  long: true,
   title: 'Banner Tactics',
   description: 'A twelve-battle tactics campaign. Move your knight, archer, mage and cleric across forests, hills and rivers, level them up, recruit more, and face the Warlord and the Ember Wyrm. Saves every move.',
   width: 360,

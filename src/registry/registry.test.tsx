@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadLocale } from '../app/strings';
 import { games as esText } from '../app/i18n/es.pack';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, localized, scoreKey, variantFor, variantLabel } from './index';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, scoreKey, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   beforeAll(() => loadLocale('es'));
@@ -52,7 +52,11 @@ describe('game registry', () => {
   it('puts every game in a category and offers daily puzzles', () => {
     const ids = new Set(CATEGORIES.map((c) => c.id));
     expect(games.every((g) => ids.has(g.category))).toBe(true);
-    for (const c of CATEGORIES) expect(games.some((g) => g.category === c.id)).toBe(true);
+    for (const c of CATEGORIES) expect(games.some((g) => inCategory(g, c.id)), c.id).toBe(true);
+    // Extra groups are real, and never repeat the main one.
+    for (const g of games) for (const c of g.also ?? []) expect(ids.has(c) && c !== g.category, `${g.id}: ${c}`).toBe(true);
+    for (const id of NEW_GAMES) expect(getGame(id), id).toBeDefined();
+    expect(featuredGame().long).toBe(true);
     expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['anagram-rush', 'daily-five', 'drift-garden', 'letter-ladder', 'mahjong', 'market-day', 'number-forge', 'prism', 'sudoku', 'word-fit', 'word-search']);
     expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
   });

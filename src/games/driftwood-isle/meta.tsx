@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'driftwood-isle',
-  category: 'arcade',
+  category: 'adventure',
+  long: true,
   title: 'Driftwood Isle',
   description: 'Shipwrecked! Gather wood, flint, fibre and stone, craft an axe, pickaxe and spear, keep a campfire burning through the cold nights, cook crabs, and build a raft to escape. Three isles, each harsher than the last. Saves as you play.',
   width: 360,

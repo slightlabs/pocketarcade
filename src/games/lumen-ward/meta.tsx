@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'lumen-ward',
   category: 'strategy',
+  long: true,
   title: 'Lumen Ward',
   description: 'Build towers that shape the maze, and keep the shadows from your lantern for twenty waves.',
   width: 360,

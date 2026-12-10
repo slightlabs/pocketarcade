@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'wildmoor',
-  category: 'strategy',
+  category: 'sim',
+  long: true,
   title: 'Wildmoor',
   description: 'Run a wildlife sanctuary for three years. Lay paths, build meadow, savanna, arctic and jungle habitats, adopt twelve kinds of animals, and keep visitors fed, rested and delighted to meet each year’s goals. Saves as you play.',
   width: 360,

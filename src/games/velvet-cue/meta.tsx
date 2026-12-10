@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'velvet-cue',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Velvet Cue',
   description: 'Eight-ball pool up a ladder of seven rivals, each sharper than the last. Best of three frames per match, real ball physics and fouls. Saves after every shot.',
   width: 360,

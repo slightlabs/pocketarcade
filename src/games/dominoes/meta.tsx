@@ -12,6 +12,7 @@ const tile = (x: number, y: number, h: boolean, pips: [number, number][], key: s
 const meta: GameMeta = {
   id: 'dominoes',
   category: 'board',
+  also: ['versus'],
   title: 'Dominoes',
   description: 'Match tiles to the open ends, draw from the boneyard when stuck and go out first. First to 100 points wins.',
   width: 360,

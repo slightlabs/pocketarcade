@@ -3,6 +3,7 @@ import { opponent, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'four-row',
   category: 'board',
+  also: ['versus'],
   title: 'Four in a Row',
   description: 'Drop discs and line up four before your opponent does. Beat the computer game after game, or play a friend.',
   width: 360,

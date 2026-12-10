@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'spare-change',
   category: 'brain',
+  also: ['kids'],
   title: 'Spare Change',
   description: 'Run the till: give each customer the right change, with as few coins as you can. Learn to count up like a shopkeeper.',
   width: 400,

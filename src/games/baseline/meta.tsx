@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'baseline',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Baseline',
   description: 'A tennis tour career. Your player runs to the ball; you time the swing as the ring closes, swipe sideways to aim, up for power and down for a drop shot. Serve with a toss and release. Eight tournaments on hard, clay, grass and indoor courts, three rounds each, against rivals who get faster and steadier. Win prize money, train speed, power, control and serve, and climb the world rankings. Saves as you go.',
   width: 360,

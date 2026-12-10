@@ -15,7 +15,9 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-### Arcade
+99 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+
+### Action & arcade
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
@@ -24,20 +26,9 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |
-| **Tidecraft** — a thirty-day fishing season: cast, hook and reel, sell at the harbour, upgrade rod, boat, cooler and lure, and log all 24 species from harbour to abyss (saves as you play) | Tap the water to cast, tap on a bite, hold to reel | Space casts, hooks and reels; 1–4 Sail, Log, Shop, Sell |
-| **Dust Rally** — an eight-race rally championship against five rivals: drift through meadow, desert, snow and autumn tracks, boost with nitro and spend prize money on engine, tyres, steering and nitro (saves between races; Easy, Normal, Hard) | Hold left or right of centre to steer; hold NITRO | Left/Right steer, Down brakes, hold Space for nitro |
-| **Fairway Isles** — an eighteen-hole minigolf tour over three courses (meadow, sandy cove, crystal caves) with slopes, sand, water, bumpers, windmills and sliding blocks, and a scorecard (saves after every stroke) | Drag back anywhere to aim and set power, let go | Left/Right aim, Up/Down power, Space putts |
 | **Starfall Pinball** — a neon space pinball table with pop bumpers, slingshots, drop targets, rollover lanes, a ×5 multiplier, multiball and jackpots; three balls plus extra balls to earn | Hold and release to launch; tap the left or right half for each flipper | Left/Right flippers, Space or Down to launch |
-| **Velvet Cue** — eight-ball pool up a ladder of seven rivals, best of three frames per match, with real ball physics, fouls, ball in hand and an aiming guide (saves after every shot) | Drag on the table to aim, slide the power bar and let go | Left/Right aim, Up/Down power, Space shoots |
-| **Pitchside** — a five-a-side football season: fourteen live matches against seven rival clubs, with training between matchdays and a full league table (saves between matches) | Drag anywhere to run; Pass/Tackle and Shoot buttons | Arrow keys run, Space passes or tackles, E shoots |
 | **Cragspire** — climb an 800-metre spire through foothills, frost caves, a storm ridge and an ember crown: dodge spikes, bats and fire vents, ride the wind, light campfires to save, and trade gems for double jump, dash, glide and hearts (saves at each campfire) | ◀ ▶ move, Jump, Dash | Arrows move, Up/Space jump, Down dash, E trader |
-| **Longbow** — an archery tournament career: draw, steady your breath, read the wind and lead moving targets through eight events to the Royal Final, buying better gear with prize money (saves as you go) | Hold to draw, drag to aim, release | Hold Space, arrows aim, Q breath |
-| **Baseline** — a tennis tour career: time your swing as the ring closes, swipe to aim, power up or drop it short, and serve with a toss; eight tournaments on hard, clay, grass and indoor courts, training and world rankings (saves as you go) | Press and release to swing, swipe to aim | Hold and release Space, arrows aim |
-| **Strikelane** — a bowling league career: set your spot, swipe to bowl and flick to hook through the oil; real pin action, six neon alleys and a pro shop (saves as you go) | Drag the ball, swipe up to bowl | Left/right spot, up/down hook, Q/E aim, hold Space |
 | **Echowing** — fly a bat out of pitch-black caves by sonar: ping to light the walls for a moment, then fly from memory; glowing moths, owls woken by your echoes and 24 caverns (saves as you go) | Hold and drag to fly, tap to ping | Arrows fly, Space pings |
-| **Afterself** — a time-loop puzzle: when your turns run out, time rewinds and your past self replays every move, holding plates and doors open for you; crates and twelve hand-made rooms with undo (saves as you go) | Swipe to move; Wait, Undo, Rewind buttons | Arrows move, Space waits, Q undoes, E rewinds |
-| **Creasewise** — fold a printed sheet along its creases until the view from above matches the picture; folded squares show their backs and the thin paper lets you peek through; thirty sheets with par, undo and hints (saves as you go) | Drag from a square across a crease to fold | Arrows move, Space then arrow folds, Q undo, E hint |
-| **Shadowplay** — hold paper cut-outs between a lamp and the wall so their shadows make a figure; nearer the lamp casts a bigger, softer shadow; twenty-four figures with a match meter and a chalk-outline peek (saves as you go) | Tap a cut-out, drag its shadow; buttons turn it and move it nearer the lamp or wall | 1–5 pick, arrows move, Space turns, E/Q nearer lamp/wall |
 | **Kiteline** — fly a kite on a real tether through twelve windy days; reel in through lulls, give line in gusts, steer through ribbons past birds (saves as you go) | Hold to lock the line, pull down to reel, drag sideways to steer; let go to give line | Down/Space reel, Up lock, Left/Right steer |
 | **Lightkeeper** — turn a lighthouse beam through foggy nights: lit ships see the rocks and steer for harbour, dark ones drift; wide or focused beam, wind, storms and 15 nights (saves as you go) | Drag to turn the beam, tap the lighthouse to focus | Left/right turn, Space switches beam |
 | **Murmur** — lead a starling flock on a twelve-leg migration: the cloud swirls after your finger, dense swirls confuse hawks, lightning splits storms and lone starlings join you; the flock carries over leg to leg (saves after every leg) | Drag to lead the flock | Arrows move the lead point |
@@ -46,13 +37,14 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Block Drop** — the classic falling-block game: stack tetrominoes, clear lines and survive the faster drop | Swipe to move, swipe up to rotate, tap to hard drop · tap HOLD to stash | ← → move, ↑ rotate, ↓ soft drop, Space hard drop, Q hold, E rotate back |
 | **Deepwake** — pilot a lamp-lit submarine into a vast undersea cave; gather treasure, dodge glowing jellies and eels, surface before the air runs out, and upgrade to recover five relics from the abyss (saves as you play) | Drag anywhere to steer | Arrow keys steer |
 | **Thornveil** — survive ten minutes of night hordes with weapons that fire on their own; level up into bolts, thorn rings, novas, lightning and axes, beat elites and the Night Lord, and spend coins on lasting upgrades and new maps | Drag anywhere to move; tap a card to choose | Arrow keys move; 1–3 choose |
-| **Lantern Noodles** — run a night-market noodle stall for 24 nights: boil noodles, ladle broths, add toppings, steam dumplings and pour tea before customers lose patience, then upgrade the stall (saves as you play) | Tap stations to cook; tap a bowl, then a customer | Arrow keys move between stations, Space taps |
-| **Driftwood Isle** — shipwrecked survival across three isles: gather wood, flint, fibre and stone, craft tools, keep a fire burning through cold nights, cook crabs and build a raft to escape (saves as you play) | Tap anything to walk there and gather it; Craft and Eat buttons | Arrow keys walk, Space gathers, Q crafts, E eats |
 
 ### Puzzles
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Afterself** — a time-loop puzzle: when your turns run out, time rewinds and your past self replays every move, holding plates and doors open for you; crates and twelve hand-made rooms with undo (saves as you go) | Swipe to move; Wait, Undo, Rewind buttons | Arrows move, Space waits, Q undoes, E rewinds |
+| **Creasewise** — fold a printed sheet along its creases until the view from above matches the picture; folded squares show their backs and the thin paper lets you peek through; thirty sheets with par, undo and hints (saves as you go) | Drag from a square across a crease to fold | Arrows move, Space then arrow folds, Q undo, E hint |
+| **Shadowplay** — hold paper cut-outs between a lamp and the wall so their shadows make a figure; nearer the lamp casts a bigger, softer shadow; twenty-four figures with a match meter and a chalk-outline peek (saves as you go) | Tap a cut-out, drag its shadow; buttons turn it and move it nearer the lamp or wall | 1–5 pick, arrows move, Space turns, E/Q nearer lamp/wall |
 | **2048** — the classic number puzzle: slide to merge matching tiles and build the 2048 tile; undo any move | Swipe or on-screen arrow pad, tap Undo | Arrow keys / WASD, Backspace or 0 undoes |
 | **Gem Quarry** — slide and fuse matching gems while stones drop in; fuse beside a stone to smash it | Swipe or on-screen arrow pad | Arrow keys / WASD |
 | **Prism** — daily light puzzle: flip mirrors, mix coloured beams, light every target | Tap a mirror | Arrows + Space |
@@ -66,32 +58,60 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
 | **Lily Shove** — help a frog shove crates onto lily pads across sixty garden levels in six chapters; every level is solvable, beat the push par for three stars (progress saves) | Swipe to hop; tap a tile to walk; Undo/Restart | Arrows, Q/Backspace undo, E restart |
-| **Shardbound** — a match-three adventure: swap gems to strike, guard, heal and charge Blaze through twenty-four battles and three bosses, level up and shop between fights (saves as you play) | Drag a gem onto a neighbour; tap Blaze | Arrows + Space to pick and swap, E for Blaze |
 | **Spanwright** — a bridge-building campaign: lay road, wood and steel beams across twenty gaps, then test them with a car, truck or bus under real spring physics; stars for coming in under budget (saves as you play) | Drag from a joint to lay a beam; Test | Arrows move the cursor, Space builds, Q material, E test |
 | **Nightglass** — a turn-based stealth heist over twenty-four floors: guards patrol and cameras sweep each time you step, so read their torchlight, grab every gem and slip out unseen; free undo and stars for beating par (saves as you play) | Swipe or tap to step; arrow pad, Wait, Undo, Restart | Arrows step, Space waits, Q undo, E restart |
 | **Starsling** — forty gravity-slingshot puzzles: fling a probe past planets, moons, black holes and wormholes to reach the beacon, gathering crystals for three stars (saves as you play) | Drag back and let go; tap to boost in flight | Left/Right aim, Up/Down power, Space launch/boost |
 
-### Brain & maths
+### Strategy & tactics
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Number Forge** — combine six numbers with + − × ÷ to hit the target; five rounds, or the daily set | Tap a number, an operation, then another number | 1–6 pick numbers, arrows + Space, 0 undoes |
-| **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
-| **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
-| **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
-| **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
-| **Spare Change** — give customers the right change with the fewest coins; learn to count up like a shopkeeper | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
-| **Echo Grid** — watch a path light up and tap it back from memory, one step longer each round | Tap the squares in order | Arrows + Space |
+| **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
+| **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
+| **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
+| **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
+| **Cinder Keep** — hold a castle for ten nights: fight beside archer, brazier and ballista towers in the torchlit dark, then spend each day on walls, towers and your hero; the Ash Giant comes on the last night (saves each dawn; Easy, Normal, Hard) | Drag to move, tap Burst; tap buttons by day | Arrows move, Space bursts; arrows and Space by day |
+| **Banner Tactics** — a twelve-battle tactics campaign: move a knight, archer, mage and cleric over forests, hills and rivers, level them up, recruit two more and face the Warlord and the Ember Wyrm; three banners to lose (saves every move; Easy, Normal, Hard) | Tap a unit, a blue tile, then a red foe twice | Arrows move the cursor, Space selects, 0 cancels, Q waits, E ends turn |
+| **Cannon Crest** — turn-based artillery: twelve tank duels on destructible ground across four lands; read the wind, buy heavy shells, triples and cluster bombs, and outshoot sharper rivals (saves each turn) | Drag back to aim, tap FIRE; ◀ ▶ drive | Left/Right aim, Up/Down power, Space fires, Q/E weapon |
+| **Crownfall** — hex-island conquest across eight isles: land pays gold, soldiers cost upkeep; recruit and merge militia into spearmen, knights and champions, raise towers and take the rival capitals (saves every turn) | Tap a soldier, then a highlighted tile; Recruit, Tower, End turn | Arrows move the cursor, Space selects, 1 recruit, 2 tower, 3 end turn |
+| **Brambleborn** — a woodland auto-battler: buy creatures, merge three alike into stronger ranks, build families for bonuses and survive twenty rounds of rival armies (saves as you play) | Tap to buy; drag or tap creatures onto the field; Fight! | Arrow keys pick, Space acts, Q rerolls, E levels up |
+| **Stormhold** — a real-time lane battle campaign: spend gold to send footmen, archers, spearmen, knights, mages, clerics and rams down three lanes, call arrow volleys, and break the enemy castle across twenty-four battles with army upgrades (saves as you go) | Tap a unit, then a lane | Left/right pick, up/down lane, Space sends |
 
-### Words
+### Sim & tycoon
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
-| **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
-| **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
-| **Word Fit** — a crossword with no clues: fit every listed word into the grid so the crossings agree | Tap a space, then a word | Arrows + Space pick a space, then a word; 0 clears |
-| **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
+| **Tidecraft** — a thirty-day fishing season: cast, hook and reel, sell at the harbour, upgrade rod, boat, cooler and lure, and log all 24 species from harbour to abyss (saves as you play) | Tap the water to cast, tap on a bite, hold to reel | Space casts, hooks and reels; 1–4 Sail, Log, Shop, Sell |
+| **Lantern Noodles** — run a night-market noodle stall for 24 nights: boil noodles, ladle broths, add toppings, steam dumplings and pour tea before customers lose patience, then upgrade the stall (saves as you play) | Tap stations to cook; tap a bowl, then a customer | Arrow keys move between stations, Space taps |
+| **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
+| **Skyhaven** — grow a colony on a floating island through days, seasons and storms; farm, log and quarry, raise new land, and light the Sky Beacon (saves as you play) | Pick a building, tap the island; tap ▶ to speed up time | Arrows move, 1–9 or Q/E pick, Space places, 0 clears, Backspace speed |
+| **Hearthfield** — a year on a little farm: till, plant, water and harvest nine crops through spring, summer and autumn, add sprinklers, clear more field and fill each season’s requests (saves as you play) | Pick a tool, tap the field; tap ripe crops; Sleep ends the day | Arrows + Space, 1–4 tools, Q/E seeds, 5–7 shop/requests/sleep |
+| **Ironvale** — build a freight railway across three regions: lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills and then on to the towns before the deadline (saves as you play) | Pick a tool; drag to lay track, tap two stations to run a train | Arrows move the cursor, Space builds, 1–4 tools, 5 speed |
+| **Wildmoor** — run a wildlife sanctuary for three years: lay paths, build meadow, savanna, arctic and jungle habitats, adopt twelve kinds of animals, and keep visitors fed and happy to meet each year's goals (saves as you play) | Pick a tool and tap or drag on the map; tap a habitat to adopt | Arrows move the cursor, Space builds, Q/E switch tools |
+| **Farhaul** — a 120-day space trading career across ten systems: buy low, sell high, chase shortages, run contracts, and face pirates, wrecks and patrols while upgrading your ship (saves as you go) | Tap tabs, goods and stars | Arrows move between buttons, Space presses |
+
+### Adventure & RPG
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Driftwood Isle** — shipwrecked survival across three isles: gather wood, flint, fibre and stone, craft tools, keep a fire burning through cold nights, cook crabs and build a raft to escape (saves as you play) | Tap anything to walk there and gather it; Craft and Eat buttons | Arrow keys walk, Space gathers, Q crafts, E eats |
+| **Shardbound** — a match-three adventure: swap gems to strike, guard, heal and charge Blaze through twenty-four battles and three bosses, level up and shop between fights (saves as you play) | Drag a gem onto a neighbour; tap Blaze | Arrows + Space to pick and swap, E for Blaze |
+| **Runeward** — a deckbuilding climb through three acts: choose your path on a branching map, fight with cards against foes that show their next move, gather relics and cards, rest, shop and beat three bosses (saves after every play; Easy, Normal, Hard) | Tap a card (then a foe), End turn; tap map nodes | 1–9 play, Left/Right aim, Space confirms, E ends turn |
+| **Deepdelve** — a torchlit dungeon crawl: fight down fifteen floors, take relics from chests and slay three guardians; Warrior, Rogue or Seer, and your run is saved | Swipe, use the d-pad or tap beside your hero; tap the potion to heal | Arrows move and attack, Space waits, Q drinks, 1–3 pick a relic |
+| **Wildbond** — a creature-collecting adventure: pick a first companion, catch eighteen species across six elements with lanterns, evolve them, and beat eight regional Wardens in turn-based battles (saves as you go) | Tap Fight, Bag, Team or Run | Arrows move between buttons, Space chooses |
+
+### Sports
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Dust Rally** — an eight-race rally championship against five rivals: drift through meadow, desert, snow and autumn tracks, boost with nitro and spend prize money on engine, tyres, steering and nitro (saves between races; Easy, Normal, Hard) | Hold left or right of centre to steer; hold NITRO | Left/Right steer, Down brakes, hold Space for nitro |
+| **Fairway Isles** — an eighteen-hole minigolf tour over three courses (meadow, sandy cove, crystal caves) with slopes, sand, water, bumpers, windmills and sliding blocks, and a scorecard (saves after every stroke) | Drag back anywhere to aim and set power, let go | Left/Right aim, Up/Down power, Space putts |
+| **Velvet Cue** — eight-ball pool up a ladder of seven rivals, best of three frames per match, with real ball physics, fouls, ball in hand and an aiming guide (saves after every shot) | Drag on the table to aim, slide the power bar and let go | Left/Right aim, Up/Down power, Space shoots |
+| **Pitchside** — a five-a-side football season: fourteen live matches against seven rival clubs, with training between matchdays and a full league table (saves between matches) | Drag anywhere to run; Pass/Tackle and Shoot buttons | Arrow keys run, Space passes or tackles, E shoots |
+| **Longbow** — an archery tournament career: draw, steady your breath, read the wind and lead moving targets through eight events to the Royal Final, buying better gear with prize money (saves as you go) | Hold to draw, drag to aim, release | Hold Space, arrows aim, Q breath |
+| **Baseline** — a tennis tour career: time your swing as the ring closes, swipe to aim, power up or drop it short, and serve with a toss; eight tournaments on hard, clay, grass and indoor courts, training and world rankings (saves as you go) | Press and release to swing, swipe to aim | Hold and release Space, arrows aim |
+| **Strikelane** — a bowling league career: set your spot, swipe to bowl and flick to hook through the oil; real pin action, six neon alleys and a pro shop (saves as you go) | Drag the ball, swipe up to bowl | Left/right spot, up/down hook, Q/E aim, hold Space |
+| **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
 
 ### Cards & tiles
 
@@ -106,7 +126,6 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Solitaire** — classic Klondike, Draw 1 or Draw 3, with undo | Tap a card to move it, or drag; tap the deck to draw | ← → pick a pile, Space moves, ↓ draws, ↑ undoes |
 | **Omi** — the Sri Lankan trick-taking game: you and your partner against two computer players; call trumps, win five of eight tricks, first to 10 | Tap a suit to call trumps, tap a card to play | ← → pick a card, Space plays, 1–4 call trumps |
 | **304** — the Sri Lankan bidding game: bid for card points, lay a secret trump card, and win the jacks and nines with your partner; 11 stones each | Tap − + and Bid or Pass, tap a card to play | ← → set a bid or pick a card, Space bids or plays, ↓ passes |
-| **Runeward** — a deckbuilding climb through three acts: choose your path on a branching map, fight with cards against foes that show their next move, gather relics and cards, rest, shop and beat three bosses (saves after every play; Easy, Normal, Hard) | Tap a card (then a foe), End turn; tap map nodes | 1–9 play, Left/Right aim, Space confirms, E ends turn |
 
 ### Board games
 
@@ -119,36 +138,27 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Backgammon** — race fifteen checkers home with hits, blocks, gammons and Undo; against the computer or 2P | Roll, tap a checker, then a dot | Arrows + Space, 1 roll/done, 0 undo |
 | **Dominoes** — the draw game to 100 with a snaking line of play; against the computer or 2P | Tap a ringed tile; Draw or Pass when stuck | Arrows + Space, 1/2 pick the end |
 
-### Two players
+### Words
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
-| **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
-| **Air Hockey** — first to seven on a portrait rink; two players share the screen with a finger each, or play the computer | Drag your mallet | Arrow keys |
+| **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
+| **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
+| **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
+| **Word Fit** — a crossword with no clues: fit every listed word into the grid so the crossings agree | Tap a space, then a word | Arrows + Space pick a space, then a word; 0 clears |
+| **Word Search** — find themed words hidden in the grid; diagonals and backwards on harder levels | Drag across a word, or tap first and last letters | Arrows move, Space marks start and end |
 
-### Strategy
+### Brain & maths
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
-| **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
-| **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |
-| **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
-| **Three Lanes** — a card duel: play your 1–9 into three lanes, one hidden card a round; bluff and budget to win the lanes | Tap a card, then a lane | 1–9 pick a card, ← → lane, Space plays |
-| **Deepdelve** — a torchlit dungeon crawl: fight down fifteen floors, take relics from chests and slay three guardians; Warrior, Rogue or Seer, and your run is saved | Swipe, use the d-pad or tap beside your hero; tap the potion to heal | Arrows move and attack, Space waits, Q drinks, 1–3 pick a relic |
-| **Skyhaven** — grow a colony on a floating island through days, seasons and storms; farm, log and quarry, raise new land, and light the Sky Beacon (saves as you play) | Pick a building, tap the island; tap ▶ to speed up time | Arrows move, 1–9 or Q/E pick, Space places, 0 clears, Backspace speed |
-| **Cinder Keep** — hold a castle for ten nights: fight beside archer, brazier and ballista towers in the torchlit dark, then spend each day on walls, towers and your hero; the Ash Giant comes on the last night (saves each dawn; Easy, Normal, Hard) | Drag to move, tap Burst; tap buttons by day | Arrows move, Space bursts; arrows and Space by day |
-| **Banner Tactics** — a twelve-battle tactics campaign: move a knight, archer, mage and cleric over forests, hills and rivers, level them up, recruit two more and face the Warlord and the Ember Wyrm; three banners to lose (saves every move; Easy, Normal, Hard) | Tap a unit, a blue tile, then a red foe twice | Arrows move the cursor, Space selects, 0 cancels, Q waits, E ends turn |
-| **Hearthfield** — a year on a little farm: till, plant, water and harvest nine crops through spring, summer and autumn, add sprinklers, clear more field and fill each season’s requests (saves as you play) | Pick a tool, tap the field; tap ripe crops; Sleep ends the day | Arrows + Space, 1–4 tools, Q/E seeds, 5–7 shop/requests/sleep |
-| **Cannon Crest** — turn-based artillery: twelve tank duels on destructible ground across four lands; read the wind, buy heavy shells, triples and cluster bombs, and outshoot sharper rivals (saves each turn) | Drag back to aim, tap FIRE; ◀ ▶ drive | Left/Right aim, Up/Down power, Space fires, Q/E weapon |
-| **Ironvale** — build a freight railway across three regions: lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills and then on to the towns before the deadline (saves as you play) | Pick a tool; drag to lay track, tap two stations to run a train | Arrows move the cursor, Space builds, 1–4 tools, 5 speed |
-| **Crownfall** — hex-island conquest across eight isles: land pays gold, soldiers cost upkeep; recruit and merge militia into spearmen, knights and champions, raise towers and take the rival capitals (saves every turn) | Tap a soldier, then a highlighted tile; Recruit, Tower, End turn | Arrows move the cursor, Space selects, 1 recruit, 2 tower, 3 end turn |
-| **Brambleborn** — a woodland auto-battler: buy creatures, merge three alike into stronger ranks, build families for bonuses and survive twenty rounds of rival armies (saves as you play) | Tap to buy; drag or tap creatures onto the field; Fight! | Arrow keys pick, Space acts, Q rerolls, E levels up |
-| **Wildmoor** — run a wildlife sanctuary for three years: lay paths, build meadow, savanna, arctic and jungle habitats, adopt twelve kinds of animals, and keep visitors fed and happy to meet each year's goals (saves as you play) | Pick a tool and tap or drag on the map; tap a habitat to adopt | Arrows move the cursor, Space builds, Q/E switch tools |
-| **Farhaul** — a 120-day space trading career across ten systems: buy low, sell high, chase shortages, run contracts, and face pirates, wrecks and patrols while upgrading your ship (saves as you go) | Tap tabs, goods and stars | Arrows move between buttons, Space presses |
-| **Stormhold** — a real-time lane battle campaign: spend gold to send footmen, archers, spearmen, knights, mages, clerics and rams down three lanes, call arrow volleys, and break the enemy castle across twenty-four battles with army upgrades (saves as you go) | Tap a unit, then a lane | Left/right pick, up/down lane, Space sends |
-| **Wildbond** — a creature-collecting adventure: pick a first companion, catch eighteen species across six elements with lanterns, evolve them, and beat eight regional Wardens in turn-based battles (saves as you go) | Tap Fight, Bag, Team or Run | Arrows move between buttons, Space chooses |
+| **Number Forge** — combine six numbers with + − × ÷ to hit the target; five rounds, or the daily set | Tap a number, an operation, then another number | 1–6 pick numbers, arrows + Space, 0 undoes |
+| **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
+| **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
+| **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
+| **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
+| **Spare Change** — give customers the right change with the fewest coins; learn to count up like a shopkeeper | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
+| **Echo Grid** — watch a path light up and tap it back from memory, one step longer each round | Tap the squares in order | Arrows + Space |
 
 ### Kids
 
@@ -159,10 +169,12 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
 | **Count Up** — count the shapes and tap the number; ten rounds up to 5, 10 or 15 (Kids) | Tap a number | Type the number, or arrows and Space |
 
-In every game: <kbd>Space</kbd> starts, <kbd>P</kbd>/<kbd>Esc</kbd> pauses, <kbd>R</kbd> restarts, <kbd>M</kbd> toggles sound and
-<kbd>F</kbd> goes full screen. On phones you can swipe or drag anywhere around the board, turn sideways for a bigger
-view, and the screen stays awake while you play. Games pause automatically when you switch away and only resume when
-you choose to.
+### Two players
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
+| **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
 
 ## Features
 

@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'market-day',
-  category: 'strategy',
+  category: 'sim',
+  also: ['strategy'],
   daily: true,
   title: 'Market Day',
   description: 'Fifteen days to trade grain, cloth, glass and spice. Read the news, buy low, sell high.',

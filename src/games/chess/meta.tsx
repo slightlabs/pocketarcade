@@ -3,6 +3,7 @@ import { opponent, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'chess',
   category: 'board',
+  also: ['versus'],
   title: 'Chess',
   description: 'The full game: castling, en passant, promotion, checkmate and every draw rule. Against the computer or a friend.',
   width: 360,

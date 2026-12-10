@@ -1281,3 +1281,52 @@ html.reduce-motion .game-card:hover {
 .canvas-wrap.small .progress-chart {
   display: none;
 }
+
+/* ---------- Finding games ---------- */
+.finder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.search {
+  flex: 1 1 14rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.search:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.chip-new {
+  border-color: var(--amber);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.badge-new {
+  background: var(--amber);
+  color: #1f1300;
+}
+.badge-long {
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--cyan);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+}

@@ -2,7 +2,8 @@ import { svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'tidecraft',
-  category: 'arcade',
+  category: 'sim',
+  long: true,
   title: 'Tidecraft',
   description: 'A thirty-day fishing season: cast, reel, sell and upgrade, sail to deeper water and log all 24 species. Saves as you play.',
   width: 360,

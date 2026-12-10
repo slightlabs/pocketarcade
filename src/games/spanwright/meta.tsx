@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'spanwright',
   category: 'puzzle',
+  long: true,
   title: 'Spanwright',
   description: 'Build bridges from road, wood and steel, then send a car, truck or bus across. Beams flex and snap under real physics. Twenty gaps over three regions, with stars for coming in under budget. Saves as you play.',
   width: 360,

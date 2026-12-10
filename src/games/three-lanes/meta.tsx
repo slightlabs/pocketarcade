@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'three-lanes',
   category: 'strategy',
+  also: ['cards'],
   title: 'Three Lanes',
   description: 'A card duel of bluffing and budgeting: nine cards, three lanes, one hidden play a round.',
   width: 360,

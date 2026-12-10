@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'wildbond',
-  category: 'strategy',
+  category: 'adventure',
+  long: true,
   title: 'Wildbond',
   description: 'A creature-collecting adventure. Choose a first companion, then explore eight regions to battle and catch wild creatures with lanterns. Eighteen species across flame, tide, leaf, spark, stone and gale, each evolving at level 14. Turn-based battles turn on elements, stat boosts, burns and smart switching. Build a team of four, rest at camp, and beat every regional Warden to become champion. Saves as you go.',
   width: 360,

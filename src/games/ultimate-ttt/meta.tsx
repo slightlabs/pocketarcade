@@ -8,6 +8,7 @@ const O = (x: number, y: number, s: number, w: number, k: string) => <circle key
 const meta: GameMeta = {
   id: 'ultimate-ttt',
   category: 'versus',
+  also: ['board'],
   title: 'Ultimate Tic-Tac-Toe',
   description: 'Nine games of noughts and crosses in one. Where you play decides where your opponent must play next.',
   width: 360,

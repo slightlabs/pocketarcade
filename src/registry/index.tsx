@@ -102,16 +102,25 @@ import kiteline from '../games/kiteline/meta';
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
 export const CATEGORIES: { id: Category; label: string }[] = [
-  { id: 'words', label: 'Words' },
-  { id: 'board', label: 'Board games' },
-  { id: 'versus', label: 'Two players' },
-  { id: 'cards', label: 'Cards & tiles' },
+  { id: 'arcade', label: 'Action & arcade' },
   { id: 'puzzle', label: 'Puzzles' },
-  { id: 'kids', label: 'Kids' },
+  { id: 'strategy', label: 'Strategy & tactics' },
+  { id: 'sim', label: 'Sim & tycoon' },
+  { id: 'adventure', label: 'Adventure & RPG' },
+  { id: 'sports', label: 'Sports' },
+  { id: 'cards', label: 'Cards & tiles' },
+  { id: 'board', label: 'Board games' },
+  { id: 'words', label: 'Words' },
   { id: 'brain', label: 'Brain & maths' },
-  { id: 'strategy', label: 'Strategy' },
-  { id: 'arcade', label: 'Arcade' },
+  { id: 'kids', label: 'Kids' },
+  { id: 'versus', label: 'Two players' },
 ];
+
+/** Does a game belong in a group, as its main category or one of its extras? */
+export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
+
+/** The latest releases, newest first; they wear a "New" badge on the home screen. */
+export const NEW_GAMES = ['kiteline', 'shadowplay', 'creasewise', 'murmur', 'lightkeeper', 'afterself'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -280,5 +289,7 @@ export const getGame = (id: string): GameMeta | undefined => games.find((g) => g
 /** A deterministic "game of the day" so the featured card changes daily. */
 export function featuredGame(date = new Date()): GameMeta {
   const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
-  return games[day % games.length]!;
+  // Feature the deep games: careers, campaigns and level sets that reward coming back.
+  const pool = games.filter((g) => g.long);
+  return pool[day % pool.length]!;
 }

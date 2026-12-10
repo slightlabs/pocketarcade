@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'deepwake',
   category: 'arcade',
+  long: true,
   title: 'Deepwake',
   description:
     'Pilot a lamp-lit submarine into a vast undersea cave. Gather shells, pearls, gold and gems, dodge glowing jellies and eels, and surface before your air runs out. Upgrade at the dock to dive deeper and recover five lost relics. Saves as you play.',

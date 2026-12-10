@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'bloom',
   category: 'strategy',
+  also: ['board'],
   title: 'Bloom',
   description: 'Plant seeds and let the garden grow your way. Outgrow the computer to win.',
   width: 360,

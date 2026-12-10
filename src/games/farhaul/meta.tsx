@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'farhaul',
-  category: 'strategy',
+  category: 'sim',
+  long: true,
   title: 'Farhaul',
   description: 'A space trading career: 120 days across ten star systems. Buy grain where it grows and sell it where it is wanted, chase shortages in the news, take delivery contracts, and deal with pirates, wrecks and patrols. Upgrade your hold, engine, cannons and shields, then retire on your net worth. Saves as you go.',
   width: 360,

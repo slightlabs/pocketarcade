@@ -3,6 +3,7 @@ import { svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'lily-shove',
   category: 'puzzle',
+  long: true,
   title: 'Lily Shove',
   description: 'Help a frog shove crates onto lily pads across sixty garden levels in six chapters. Every level is solvable; beat the push par for three stars. Undo freely; progress saves.',
   width: 360,

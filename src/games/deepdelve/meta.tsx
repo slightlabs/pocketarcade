@@ -2,7 +2,8 @@ import { svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'deepdelve',
-  category: 'strategy',
+  category: 'adventure',
+  long: true,
   title: 'Deepdelve',
   description: 'Torchlit dungeon crawl: fight down fifteen floors, pick relics and slay three guardians. Your run is saved.',
   width: 360,

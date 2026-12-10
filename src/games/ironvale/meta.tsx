@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'ironvale',
-  category: 'strategy',
+  category: 'sim',
+  long: true,
   title: 'Ironvale',
   description: 'Build a freight railway across three regions. Lay track over hills and rivers, place stations by farms, forests and mines, and run trains to the mills, then carry flour, planks and steel to the towns before the deadline. Saves as you play.',
   width: 360,

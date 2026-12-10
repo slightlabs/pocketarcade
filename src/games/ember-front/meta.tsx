@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'ember-front',
   category: 'strategy',
+  long: true,
   title: 'Ember Front',
   description: 'Pocket tactics: four units, one move a turn. Break the enemy line across eight battles.',
   width: 360,

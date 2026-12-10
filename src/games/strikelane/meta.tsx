@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'strikelane',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Strikelane',
   description: 'A bowling league career. Drag the ball to choose your spot, then swipe up to bowl: swipe faster for pace and flick sideways at the end to hook. The ball skids through the oil and curves on the dry boards, and the pins tumble into each other. Six neon alleys with different oil patterns, three rounds of ten-frame games against rivals, and a pro shop for power, hook and accuracy. Saves as you go.',
   width: 360,

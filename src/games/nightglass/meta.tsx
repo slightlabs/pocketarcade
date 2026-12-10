@@ -3,6 +3,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'nightglass',
   category: 'puzzle',
+  also: ['strategy'],
+  long: true,
   title: 'Nightglass',
   description: 'A turn-based stealth heist across twenty-four floors of a museum, a manor and a vault. Guards walk their beats and cameras sweep each time you step: read their torchlight, grab every gem and slip out unseen. Undo freely, and beat par for three stars.',
   width: 360,

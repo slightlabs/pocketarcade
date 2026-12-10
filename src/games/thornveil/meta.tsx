@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'thornveil',
   category: 'arcade',
+  long: true,
   title: 'Thornveil',
   description: 'Survive ten minutes of night hordes. Your weapons fire on their own: walk, gather gems, level up and build bolts, blades, novas and lightning, then face the Night Lord. Coins buy lasting upgrades and open new maps.',
   width: 360,

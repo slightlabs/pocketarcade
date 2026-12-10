@@ -3,6 +3,7 @@ import { svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'kiteline',
   category: 'arcade',
+  long: true,
   title: 'Kiteline',
   description: 'Fly a kite on a real tether through twelve windy days. The kite rides on lift and drag from the wind, so you work the line: pull down to reel in and gain airspeed when the wind drops, hold still to lock the spool, and let go so the line runs out when a gust would snap it. Drag sideways to steer the kite through ribbons while birds cross the sky. Each day lasts two minutes, from a calm meadow to a storm front. Saves as you go.',
   width: 360,

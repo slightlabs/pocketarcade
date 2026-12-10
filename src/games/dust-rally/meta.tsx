@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'dust-rally',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Dust Rally',
   description: 'An eight-race rally championship against five rivals. Drift through meadow, desert, snow and autumn tracks, boost with nitro, and spend prize money on your car. Saves between races.',
   width: 360,

@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'dino-chomp',
   category: 'arcade',
+  long: true,
   title: 'Dino Chomp',
   description: 'Run, jump, chomp and spin your dinosaur through forest, cliffs, fire and space to the trophy.',
   width: 480,

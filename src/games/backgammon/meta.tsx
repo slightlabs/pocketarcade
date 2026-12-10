@@ -5,6 +5,7 @@ const tri = (x: number, top: boolean, fill: string) => <polygon key={`${x}${top}
 const meta: GameMeta = {
   id: 'backgammon',
   category: 'board',
+  also: ['versus'],
   title: 'Backgammon',
   description: 'Roll the dice and race your fifteen checkers home, hitting blots and building blocks on the way. Gammons count double.',
   width: 360,

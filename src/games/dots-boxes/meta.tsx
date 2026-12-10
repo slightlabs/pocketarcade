@@ -10,6 +10,7 @@ const seg = (r1: number, c1: number, r2: number, c2: number, color: string, k: s
 const meta: GameMeta = {
   id: 'dots-boxes',
   category: 'versus',
+  also: ['board'],
   title: 'Dots & Boxes',
   description: 'Take turns joining dots. Close a box to claim it and move again; whoever owns more boxes wins.',
   width: 360,

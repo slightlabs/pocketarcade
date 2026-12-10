@@ -3,6 +3,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'brambleborn',
   category: 'strategy',
+  also: ['adventure'],
+  long: true,
   title: 'Brambleborn',
   description: 'A woodland auto-battler. Buy creatures, merge three alike into stronger ranks, build families for bonuses, and watch your band fight twenty rounds of rival armies. Saves as you play.',
   width: 360,

@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, scoreKey, variantFor, type Category, type GameMeta } from '../registry';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, scoreKey, variantFor, type Category, type GameMeta } from '../registry';
 import { getBestScore } from '../storage/scores';
 import { getRecentGames } from '../storage/recent';
 import { dayKey, getStreak, playedToday } from '../storage/streaks';
 import { dailyGames, isDailyDone } from './dailyStatus';
 import { GameCard } from './GameCard';
 import { href } from './router';
-import { t } from './strings';
+import { locale, t } from './strings';
 import { usePreferences } from './preferences';
 
 type Filter = 'all' | Category;
+type Length = 'all' | 'quick' | 'long';
+
+/** Lower-case and strip accents, so "puzle" finds "Puzle" and "cafe" finds "café". */
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 /** Today's puzzles: games with a daily mode, plus Prism, whose puzzle is always the day's. */
 function DailyPuzzles() {
@@ -55,6 +59,8 @@ function DailyPuzzles() {
 export function Home() {
   const { prefs } = usePreferences();
   const [filter, setFilter] = useState<Filter>('all');
+  const [length, setLength] = useState<Length>('all');
+  const [query, setQuery] = useState('');
   // Best score at the difficulty / board size the player last chose.
   const bestOf = (g: GameMeta) => getBestScore(scoreKey(g, variantFor(g, prefs.variants)));
   const featured = featuredGame();
@@ -63,7 +69,19 @@ export function Home() {
   const recent = getRecentGames()
     .map(getGame)
     .filter((g): g is NonNullable<typeof g> => !!g);
-  const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter);
+  const fits = (g: GameMeta) => length === 'all' || (length === 'long') === !!g.long;
+  const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter)
+    .map((c) => ({ ...c, list: games.filter((g) => inCategory(g, c.id) && fits(g)) }))
+    .filter((c) => c.list.length > 0);
+  const q = fold(query.trim());
+  const found = q
+    ? games.filter((g) => {
+        const l = localized(g, locale);
+        const cats = [g.category, ...(g.also ?? [])].map((c) => t.categories[c] ?? c).join(' ');
+        return fits(g) && fold(`${l.title} ${g.title} ${l.description} ${cats}`).includes(q);
+      })
+    : [];
+  const fresh = NEW_GAMES.map(getGame).filter((g): g is NonNullable<typeof g> => !!g);
 
   return (
     <main id="main" className="home">
@@ -97,6 +115,19 @@ export function Home() {
 
       <DailyPuzzles />
 
+      <section aria-labelledby="new-h">
+        <h2 id="new-h">{t.newGames}</h2>
+        <ul className="recent-list">
+          {fresh.map((g) => (
+            <li key={g.id}>
+              <a className="chip chip-new" href={href.play(g.id)}>
+                {localized(g, locale).title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-label={t.gameOfTheDay}>
         <GameCard game={featured} best={bestOf(featured)} featured />
       </section>
@@ -116,18 +147,58 @@ export function Home() {
             </div>
           </fieldset>
         </div>
-        {groups.map((c) => (
-          <div key={c.id} className="category">
-            <h3 className="category-h">{t.categories[c.id] ?? c.label}</h3>
+        <div className="finder">
+          <input
+            type="search"
+            className="search"
+            aria-label={t.search}
+            placeholder={t.searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <fieldset className="filter">
+            <legend className="sr-only">{t.lengthLabel}</legend>
+            <div className="segmented">
+              {(
+                [
+                  ['all', t.lengthAll],
+                  ['quick', t.lengthQuick],
+                  ['long', t.lengthLong],
+                ] as [Length, string][]
+              ).map(([id, label]) => (
+                <label key={id} className={length === id ? 'on' : undefined}>
+                  <input type="radio" name="game-length" value={id} checked={length === id} onChange={() => setLength(id)} />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+        {q ? (
+          <div className="category">
+            <h3 className="category-h" aria-live="polite">
+              {found.length ? t.matches(found.length) : t.noMatches}
+            </h3>
             <div className="game-grid">
-              {games
-                .filter((g) => g.category === c.id)
-                .map((g) => (
-                  <GameCard key={g.id} game={g} best={bestOf(g)} />
-                ))}
+              {found.map((g) => (
+                <GameCard key={g.id} game={g} best={bestOf(g)} />
+              ))}
             </div>
           </div>
-        ))}
+        ) : groups.length === 0 ? (
+          <p className="muted">{t.noMatches}</p>
+        ) : (
+          groups.map((c) => (
+            <div key={c.id} className="category">
+              <h3 className="category-h">{t.categories[c.id] ?? c.label}</h3>
+              <div className="game-grid">
+                {c.list.map((g) => (
+                  <GameCard key={g.id} game={g} best={bestOf(g)} />
+                ))}
+              </div>
+            </div>
+          ))
+        )}
       </section>
     </main>
   );

@@ -1,4 +1,4 @@
-import { localized, type GameMeta } from '../registry';
+import { localized, NEW_GAMES, type GameMeta } from '../registry';
 import { href } from './router';
 import { locale, t } from './strings';
 
@@ -11,6 +11,12 @@ export function GameCard({ game: entry, best, featured = false }: { game: GameMe
         <div className="preview">{game.preview}</div>
         <div className="card-body">
           {featured && <p className="eyebrow">{t.gameOfTheDay}</p>}
+          {(NEW_GAMES.includes(game.id) || game.long) && (
+            <p className="badges">
+              {NEW_GAMES.includes(game.id) && <span className="badge badge-new">{t.badgeNew}</span>}
+              {game.long && <span className="badge badge-long">{t.badgeLong}</span>}
+            </p>
+          )}
           <h3>
             <a className="card-title-link" href={href.play(game.id)}>
               {game.title}

@@ -2,7 +2,8 @@ import { opponent, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'air-hockey',
-  category: 'versus',
+  category: 'sports',
+  also: ['versus'],
   title: 'Air Hockey',
   description: 'Slide your mallet, bank the puck off the rails and score past the keeper. First to seven; two players can share one screen.',
   width: 360,

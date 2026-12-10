@@ -2,7 +2,9 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'runeward',
-  category: 'cards',
+  category: 'adventure',
+  also: ['cards', 'strategy'],
+  long: true,
   title: 'Runeward',
   description: 'A deckbuilding climb through three acts. Pick your path, fight with cards against foes who show their next move, collect relics and new cards, and face three bosses. Saves after every play.',
   width: 360,

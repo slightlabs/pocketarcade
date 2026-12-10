@@ -5,7 +5,8 @@ test('the home page lists every game', async ({ page }) => {
   const check = watchErrors(page);
   await page.goto('./#/');
   const all = page.getByRole('region', { name: 'All games' });
-  for (const id of GAME_IDS) await expect(all.locator(`a[href="#/play/${id}"]`)).toHaveCount(1);
+  // A game can sit in more than one group, so it may be listed more than once.
+  for (const id of GAME_IDS) await expect(all.locator(`a[href="#/play/${id}"]`).first()).toBeAttached();
   check();
 });
 

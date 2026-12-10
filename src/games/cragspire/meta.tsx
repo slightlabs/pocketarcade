@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'cragspire',
   category: 'arcade',
+  long: true,
   title: 'Cragspire',
   description: 'Climb an 800-metre spire, ledge by ledge, through foothills, frost caves, a storm-lashed ridge and an ember crown. Dodge spikes, bats and fire vents, ride out the wind, and light campfires to save your climb; trade gems for double jump, dash, glide and extra hearts.',
   width: 360,

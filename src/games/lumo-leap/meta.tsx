@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'lumo-leap',
   category: 'arcade',
+  long: true,
   title: 'Lumo Leap',
   description: 'Run, jump and stomp through five worlds to light the beacon.',
   width: 480,

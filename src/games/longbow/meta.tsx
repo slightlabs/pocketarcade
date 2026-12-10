@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'longbow',
-  category: 'arcade',
+  category: 'sports',
+  long: true,
   title: 'Longbow',
   description: 'An archery tournament career. Hold to draw, drag to aim, keep still to steady your breath, and let go at full draw. Read the wind from the flags and lead the moving targets. Eight events from the Village Fair to the Royal Final, four ends each against three rivals. Prize money buys a steadier bow, better arrows and longer breath. Saves as you go.',
   width: 360,

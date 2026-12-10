@@ -2,7 +2,8 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'hearthfield',
-  category: 'strategy',
+  category: 'sim',
+  long: true,
   title: 'Hearthfield',
   description: 'A year on a little farm: till, plant, water and harvest through spring, summer and autumn. Grow nine crops, add sprinklers, clear more field and fill each season’s requests. Saves as you play.',
   width: 360,

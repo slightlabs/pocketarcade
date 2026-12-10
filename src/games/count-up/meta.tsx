@@ -16,6 +16,7 @@ const star = (x: number, y: number) =>
 const meta: GameMeta = {
   id: 'count-up',
   category: 'kids',
+  also: ['brain'],
   title: 'Count Up',
   description: 'Count the shapes in the picture and tap the right number. Ten friendly rounds.',
   width: 360,

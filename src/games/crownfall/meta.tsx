@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'crownfall',
   category: 'strategy',
+  long: true,
   title: 'Crownfall',
   description: 'Hex-island conquest across eight isles. Your land pays gold and your soldiers cost upkeep. Recruit militia, merge them into spearmen, knights and champions, raise towers, and break the rival houses by taking their capitals. Saves every turn.',
   width: 360,

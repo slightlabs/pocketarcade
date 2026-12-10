@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'clock-wise',
   category: 'brain',
+  also: ['kids'],
   title: 'Clock Wise',
   description: 'Learn to tell the time: read the clock, pick the time, and see how each hand gives it away.',
   width: 400,

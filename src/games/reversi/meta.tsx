@@ -3,6 +3,7 @@ import { opponent, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'reversi',
   category: 'board',
+  also: ['versus'],
   title: 'Reversi',
   description: 'Trap your opponent’s discs between yours to flip them. Most discs when the board fills wins.',
   width: 360,

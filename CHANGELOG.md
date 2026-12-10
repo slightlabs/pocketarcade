@@ -2,6 +2,34 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.76.0] — 2026-12-10
+
+### Changed
+
+- **New categories that match how people pick games.** Twelve groups instead of nine: Action & arcade, Puzzles,
+  Strategy & tactics, Sim & tycoon, Adventure & RPG, Sports, Cards & tiles, Board games, Words, Brain & maths, Kids
+  and Two players.
+  - The old Arcade group held thirty games, so sports, sims and adventures now have their own homes.
+  - A game can sit in more than one group. Runeward appears under Cards and Adventure, the board games under Two
+    players, and Clock Wise and Spare Change under Kids.
+- **Finding games on the home screen:**
+  - A search box matches a game's name, description or group, ignoring accents.
+  - A length filter shows quick rounds or long play.
+  - A "New games" row links the latest releases.
+  - Cards carry "New" and "Saves progress" badges.
+- **Game of the day** now picks from the long games: careers, campaigns and level sets.
+
+### Removed
+
+- Nine games that repeated another or ended too quickly:
+  - Fuse Cube and Tile Fuse: 2048 covers slide-and-merge.
+  - Reedwater: Tidecraft is the fishing career.
+  - Hollow Swarm: Thornveil is the horde survivor.
+  - Neon Rally: Dust Rally is the racing championship.
+  - Star Courier: Farhaul and Market Day cover trading.
+  - Glowtail: Snake.
+  - Orbit Hop and Blackout.
+
 ## [1.75.0] — 2026-12-10
 
 ### Added

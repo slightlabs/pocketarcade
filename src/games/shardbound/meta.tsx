@@ -2,7 +2,9 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'shardbound',
-  category: 'puzzle',
+  category: 'adventure',
+  also: ['puzzle'],
+  long: true,
   title: 'Shardbound',
   description: 'A match-three adventure: swap gems to strike, guard, heal and charge a fiery Blaze through twenty-four battles and three bosses. Level up, visit the merchant and slay the Ember Dragon. Saves as you play.',
   width: 360,

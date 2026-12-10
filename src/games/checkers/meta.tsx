@@ -3,6 +3,7 @@ import { opponent, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'checkers',
   category: 'board',
+  also: ['versus'],
   title: 'Checkers',
   description: 'Jump your opponent’s pieces diagonally and crown your own as kings. Captures are compulsory.',
   width: 360,

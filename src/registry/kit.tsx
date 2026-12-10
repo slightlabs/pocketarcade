@@ -48,8 +48,12 @@ export interface GameMeta {
    * plain game id so scores from before variants existed carry over.
    */
   variants?: Variants;
-  /** Home-screen group. */
+  /** Main home-screen group. */
   category: Category;
+  /** Other groups the game also shows up in (e.g. a deckbuilder under Cards as well as Adventure). */
+  also?: Category[];
+  /** A long game that saves progress (a career, campaign or level set), as opposed to a quick round. */
+  long?: boolean;
   /** Offers a daily puzzle (same for everyone each day) at #/daily/<id>. */
   daily?: boolean;
   /** Unit used in score text, e.g. "points". */
@@ -79,7 +83,7 @@ export interface MetaText {
   padAction2?: string;
 }
 
-export type Category = 'words' | 'board' | 'versus' | 'cards' | 'puzzle' | 'kids' | 'brain' | 'strategy' | 'arcade';
+export type Category = 'arcade' | 'puzzle' | 'strategy' | 'sim' | 'adventure' | 'sports' | 'cards' | 'board' | 'words' | 'brain' | 'kids' | 'versus';
 
 export interface VariantChoice {
   id: string;

@@ -3,6 +3,7 @@ import { difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'starsling',
   category: 'puzzle',
+  long: true,
   title: 'Starsling',
   description: 'Forty gravity-slingshot puzzles across four sectors of space. Pull back to fling your probe, let planets bend its path, and reach the beacon; gather every crystal on the way for three stars. Orbiting moons, black holes, asteroid fields and wormholes join as you go.',
   width: 360,
