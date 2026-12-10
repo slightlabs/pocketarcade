@@ -2,6 +2,35 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.67.0] — 2026-12-10
+
+### Added
+
+- **Wildbond** in Strategy: a creature-collecting adventure.
+  - Choose Emberkit, Puddlepup or Sproutle as your first companion, then explore eight regions from Meadowmere to
+    Skyreach Citadel.
+  - Creatures: eighteen original species across flame, tide, leaf, spark, stone and gale. Each learns new moves as it
+    levels and evolves at level 14.
+  - Battles:
+    - Turn-based. Elements decide strengths and weaknesses.
+    - Moves can heal, raise your stats, lower the foe's, or leave a lingering burn.
+    - The faster creature acts first, and higher levels hit harder.
+    - Switch creatures, use tonics, or run from wild battles.
+  - Catch wild creatures with lanterns or great lanterns; weakened or burning foes are easier. Keep a team of four
+    and send the rest to the box.
+  - Each region has a Warden with a team of up to five. Beat them all to become champion.
+  - The camp rests your team for free, sells tonics and lanterns, and swaps creatures with the box. If your whole
+    team falls, you lose a little money and wake at camp.
+  - Graphics: every creature is drawn procedurally by body type (blob, beast, bird, sprite, serpent and golem) with
+    element features such as flame tails, fins, leaves, lightning, rock spikes and swirls. Creatures bob, blink and
+    flap, and grow manes, crests, halos or crystals when they evolve.
+  - Battle animation: themed scenes per region, lunges, hit flashes, damage numbers, health bars that drain in step
+    with the messages, an evolution flash, and a lantern throw that shakes before the catch.
+  - Easy, Normal and Hard shift wild and Warden levels. Saves as you go. Available in English and Spanish.
+  - Tests cover elements and damage, learning and evolution, wild battles, catching, forced switches and defeat, and
+    Warden badges with camp healing, shopping and the box.
+- Raised the total bundle budget to 860 kB, to make room for more games.
+
 ## [1.66.0] — 2026-12-10
 
 ### Added
