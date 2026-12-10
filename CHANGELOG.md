@@ -2,6 +2,19 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.89.0] — 2026-12-10
+
+### Added
+
+- **Ridgecall** in Puzzles: carry a radio signal from the station to every village over real hills.
+  - Masts link only when they are in range and the line between their tips clears the ground. A ridge, or a
+    forest on one, cuts the signal; water never does. Villages receive but never pass the signal on.
+  - Hold a finger on the map to see what a mast there would reach: green lines to masts it can see, red dashes
+    where a hill is in the way. Let go to build it.
+  - Thirty maps in five regions (meadows, coast, highlands, old forest, high peaks). Each map is checked by a
+    solver, which also sets its par. Matching par earns three stars, and a tip costs one. Progress saves.
+  - A shaded relief map with contour lines, blinking mast lights and signal pulses running down the links.
+
 ## [1.88.1] — 2026-12-10
 
 ### Fixed
