@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.91.0] — 2026-12-10
+
+### Added
+
+- **Belfry** in Puzzles: ring the changes on a tower of bells.
+  - Each change swaps neighbouring bells, and no bell moves more than one place, as with real bells.
+  - Ring from rounds to a named row (Priory, Queens, Kings, Tittums, Whittingtons, Backrounds) in as few changes
+    as you can. A search over every row gives the exact par.
+  - Twenty-four peals on four to eight bells, in three chapters:
+    - Call changes: swap freely.
+    - Treble at lead: the treble may never move.
+    - Hunting: the treble must move every change.
+  - Each row rings out note by note as the bells swing. A chart traces the treble's and tenor's paths down the
+    rows, as in a method diagram. Tips show a change that gets one step closer and cost a star. Progress saves.
+
 ## [1.90.0] — 2026-12-10
 
 ### Added

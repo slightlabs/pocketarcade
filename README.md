@@ -11,11 +11,11 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![A screenshot of each of the 101 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
+![A screenshot of each of the 102 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
-101 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+102 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -42,6 +42,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Belfry** — ring the changes on a tower of bells: swap neighbours, no bell moving more than one place, from rounds to Queens, Tittums or Backrounds in as few changes as you can; twenty-four peals on four to eight bells with exact pars, the treble fixed or hunting (saves as you go) | Tap between two bells to swap them, then Ring | Digits pick pairs, Space rings, 0 undo, E tip |
 | **Loomwork** — weave a pattern by working out its draft: thread each warp through a shaft and lift shafts row by row until your cloth matches; twenty-five cloths from plain weave and twills to houndstooth and whole drafts (saves as you go) | Tap the lift boxes or the threading grid; drag to mark several | Arrows move, Space marks, E/Q switch grids, 1 tip, 0 clear |
 | **Ridgecall** — carry a radio signal over real hills to every village; masts link only in range and with clear line of sight over the ground; thirty maps across five regions, three stars for matching par (saves as you go) | Hold on the map to see what a mast would reach, let go to build; tap a mast to remove it | Arrows move, Space builds or removes, 0 undo, 1 tip, 2 clear |
 | **Afterself** — a time-loop puzzle: when your turns run out, time rewinds and your past self replays every move, holding plates and doors open for you; crates and twelve hand-made rooms with undo (saves as you go) | Swipe to move; Wait, Undo, Rewind buttons | Arrows move, Space waits, Q undoes, E rewinds |
