@@ -22,7 +22,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | Game | Touch | Keyboard |
 | --- | --- | --- |
 | **Snake** — Classic for an endless high score, or a Journey through twenty walled gardens with apple goals and par times; combos, golden apples and slow-motion berries | Swipe or on-screen arrow pad | Arrow keys / WASD |
-| **Brick Breaker** — clear every brick, level after level | Drag paddle, tap to launch | ← → move, Space launches |
+| **Brick Breaker** — thirty levels across five worlds with tough, steel and bomb bricks; catch power-ups for a wide paddle, multi-ball, slow motion, a fireball or an extra life | Drag paddle, tap to launch | ← → move, Space launches |
 | **Pong vs. CPU** — beat the computer set after set | Drag your paddle | ← → or A / D |
 | **Lumo Leap** — run, jump and stomp through five worlds to light the beacon | Hold ◀ ▶ to run, Jump button (hold for higher) | ← → run, Space or ↑ jump |
 | **Dino Chomp** — run, jump, chomp and spin a dinosaur through forest, cliffs, a fiery forest and space to the trophy | Hold ◀ ▶ to run, Jump, Chomp (spins in the air) | ← → run, Space or ↑ jump, ↓ chomp |

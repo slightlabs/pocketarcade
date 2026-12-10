@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.78.0] — 2026-12-10
+
+### Changed
+
+- **Brick Breaker, rebuilt.**
+  - Levels: thirty designed levels across five worlds (Night Sky, Nebula, Reef, Forge and Fortress), with pyramids,
+    diamonds, checkerboards, columns and a picture level ending each world.
+  - Bricks: tough bricks crack before they break, steel never breaks but doesn't block the level, and bombs blow up
+    their neighbours in chain reactions.
+  - Power-ups fall from broken bricks: wide paddle, multi-ball (the round goes on while any ball is in play), slow
+    motion, a fireball that burns straight through, and the odd extra life. Every fifth level also earns a bonus
+    life.
+  - Graphics: glossy bevelled bricks, metal steel, lit bombs, a ball trail, brick shards, screen shake on
+    explosions, a glowing capsule paddle, a sky for each world, and power timers in the corner.
+  - Tests cover every level, steel, bomb chains, each power-up and the bonus lives.
+
 ## [1.77.0] — 2026-12-10
 
 ### Changed
