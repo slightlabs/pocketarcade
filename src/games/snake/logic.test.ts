@@ -68,3 +68,73 @@ describe('snake logic', () => {
     expect(placeFood(s, rng)).toEqual({ x: 3, y: 0 });
   });
 });
+
+describe('snake journey', () => {
+  it('every garden starts clear, keeps the apples reachable and gets harder', async () => {
+    const { createStageState, stageOf, STAGES } = await import('./logic');
+    for (let i = 0; i < STAGES; i++) {
+      const st = createStageState(i, createRng(i + 1));
+      const { walls } = stageOf(i);
+      for (const c of st.snake) expect(walls.has(c.y * 20 + c.x), `garden ${i + 1} start`).toBe(false);
+      for (let x = 6; x <= 9; x++) expect(walls.has(17 * 20 + x), `garden ${i + 1} runway`).toBe(false);
+      // Every open cell is reachable from the start.
+      const seen = new Set([17 * 20 + 5]);
+      const todo = [17 * 20 + 5];
+      while (todo.length) {
+        const c = todo.pop()!;
+        const x = c % 20;
+        const y = Math.floor(c / 20);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          const n = ny * 20 + nx;
+          if (nx < 0 || ny < 0 || nx >= 20 || ny >= 20 || walls.has(n) || seen.has(n)) continue;
+          seen.add(n);
+          todo.push(n);
+        }
+      }
+      expect(seen.size, `garden ${i + 1} connected`).toBe(400 - walls.size);
+      expect(walls.has(st.food.y * 20 + st.food.x)).toBe(false);
+    }
+    expect(stageOf(STAGES - 1).speed).toBeGreaterThan(stageOf(0).speed);
+    expect(stageOf(STAGES - 1).target).toBeGreaterThan(stageOf(0).target);
+  });
+
+  it('walls kill, quick eats build a combo, and the fifth apple brings a bonus', async () => {
+    const { createStageState, tickClocks } = await import('./logic');
+    const rng = createRng(3);
+    const s = createSnakeState(10, 10, rng);
+    s.walls.add(s.snake[0]!.y * 10 + s.snake[0]!.x + 1);
+    expect(stepSnake(s, rng)).toBe('died');
+
+    const c = createSnakeState(20, 20, rng);
+    for (let k = 0; k < 3; k++) {
+      const h = c.snake[0]!;
+      c.food = { x: h.x + 1, y: h.y };
+      expect(stepSnake(c, rng)).toBe('ate');
+      tickClocks(c, 0.5, rng, true);
+    }
+    expect(c.combo).toBe(3);
+    expect(c.score).toBe(POINTS_PER_FOOD * (1 + 2 + 3));
+    tickClocks(c, 4, rng, true);
+    expect(c.combo).toBe(1);
+
+    const j = createStageState(0, rng);
+    j.eaten = 5;
+    tickClocks(j, 0.1, rng, true);
+    expect(j.bonus).not.toBeNull();
+    j.bonus!.life = 0.05;
+    tickClocks(j, 0.1, rng, true);
+    expect(j.bonus).toBeNull(); // one bonus per fifth apple
+    j.bonus = { x: j.snake[0]!.x + 1, y: j.snake[0]!.y, kind: 'berry', life: 5 };
+    expect(stepSnake(j, rng)).toBe('bonus');
+    expect(j.slow).toBe(5);
+  });
+
+  it('stars follow the par time', async () => {
+    const { starsFor } = await import('./logic');
+    expect(starsFor(30, 40)).toBe(3);
+    expect(starsFor(55, 40)).toBe(2);
+    expect(starsFor(90, 40)).toBe(1);
+  });
+});

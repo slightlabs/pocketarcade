@@ -1,0 +1,43 @@
+const en = {
+  title: 'SNAKE',
+  classic: '▶ Classic',
+  classicHint: 'Endless: grow as long as you can',
+  journey: (s: number, n: number) => `🌿 Journey · ★ ${s}/${n}`,
+  journeyHint: 'Twenty walled gardens, each with an apple goal',
+  journeyTitle: 'The Gardens',
+  back: '‹ Back',
+  score: (n: number) => `Score ${n}`,
+  stage: (n: number) => `Garden ${n}`,
+  par: (n: number) => `par ${n}s`,
+  slow: '🫐 Slow motion',
+  cleared: 'Garden cleared!',
+  failed: 'Ouch!',
+  time: (s: number, p: number) => `${s}s · par ${p}s`,
+  next: '▶ Next garden',
+  again: '↻ Try again',
+  map: '☰ Gardens',
+  status: (s: number) => `Journey ★ ${s}`,
+};
+
+const es: typeof en = {
+  title: 'SNAKE',
+  classic: '▶ Clásico',
+  classicHint: 'Sin fin: crece todo lo que puedas',
+  journey: (s, n) => `🌿 Viaje · ★ ${s}/${n}`,
+  journeyHint: 'Veinte jardines con muros, cada uno con su meta de manzanas',
+  journeyTitle: 'Los jardines',
+  back: '‹ Volver',
+  score: (n) => `Puntos ${n}`,
+  stage: (n) => `Jardín ${n}`,
+  par: (n) => `par ${n}s`,
+  slow: '🫐 Cámara lenta',
+  cleared: '¡Jardín superado!',
+  failed: '¡Ay!',
+  time: (s, p) => `${s}s · par ${p}s`,
+  next: '▶ Siguiente jardín',
+  again: '↻ Reintentar',
+  map: '☰ Jardines',
+  status: (s) => `Viaje ★ ${s}`,
+};
+
+export const STRINGS = { en, es };

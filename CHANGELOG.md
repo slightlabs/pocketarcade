@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.77.0] — 2026-12-10
+
+### Changed
+
+- **Snake, rebuilt.**
+  - Two modes:
+    - **Classic:** the endless high-score game, with its Easy, Normal and Hard levels and best scores kept.
+    - **Journey:** twenty walled gardens. Each has an apple goal and a par time for three stars, and progress saves
+      as you go.
+  - Eating quickly builds a combo up to ×3. Every fifth apple brings a golden apple, worth five apples, or a berry
+    that slows time for five seconds.
+  - Graphics: a grassy garden board with hedge walls, a smooth snake with eyes and a flicking tongue, drawn apples,
+    berries and golden apples, sparks and score pop-ups.
+  - Tests check that every garden's start is clear, that every open cell is reachable, and that walls, combos,
+    bonuses and stars work.
+
 ## [1.76.0] — 2026-12-10
 
 ### Changed
