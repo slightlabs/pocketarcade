@@ -148,6 +148,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Brambleborn** — a woodland auto-battler: buy creatures, merge three alike into stronger ranks, build families for bonuses and survive twenty rounds of rival armies (saves as you play) | Tap to buy; drag or tap creatures onto the field; Fight! | Arrow keys pick, Space acts, Q rerolls, E levels up |
 | **Wildmoor** — run a wildlife sanctuary for three years: lay paths, build meadow, savanna, arctic and jungle habitats, adopt twelve kinds of animals, and keep visitors fed and happy to meet each year's goals (saves as you play) | Pick a tool and tap or drag on the map; tap a habitat to adopt | Arrows move the cursor, Space builds, Q/E switch tools |
 | **Farhaul** — a 120-day space trading career across ten systems: buy low, sell high, chase shortages, run contracts, and face pirates, wrecks and patrols while upgrading your ship (saves as you go) | Tap tabs, goods and stars | Arrows move between buttons, Space presses |
+| **Stormhold** — a real-time lane battle campaign: spend gold to send footmen, archers, spearmen, knights, mages, clerics and rams down three lanes, call arrow volleys, and break the enemy castle across twenty-four battles with army upgrades (saves as you go) | Tap a unit, then a lane | Left/right pick, up/down lane, Space sends |
 
 ### Kids
 

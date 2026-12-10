@@ -97,6 +97,7 @@ import starsling from '../games/starsling/meta';
 import farhaul from '../games/farhaul/meta';
 import longbow from '../games/longbow/meta';
 import baseline from '../games/baseline/meta';
+import stormhold from '../games/stormhold/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -213,6 +214,7 @@ export const games: GameMeta[] = [
   farhaul,
   longbow,
   baseline,
+  stormhold,
   glowChain,
   blockFit,
   solitaire,

@@ -2,6 +2,28 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.66.0] — 2026-12-10
+
+### Added
+
+- **Stormhold** in Strategy: a real-time lane battle campaign.
+  - Two castles face each other across three lanes. Gold flows in; tap a unit card, then a lane, to send it.
+  - Units:
+    - Seven types: footmen, archers, spearmen, knights, mages, clerics and rams.
+    - Spears skewer knights, knights ride down archers, mages blast whole groups and clerics heal the front line.
+    - Rams ignore troops and smash the walls.
+  - Castle archers defend each side, and you can call an arrow volley on any stretch of a lane.
+  - Battles that drag past two and a half minutes escalate as both treasuries speed up.
+  - The enemy commander defends the lane under the most pressure and counters what it sees.
+  - Campaign: 24 battles across Greenvale, the Ashen Marches, Frostpeak and Stormhold Keep, with up to three stars for
+    how much wall you keep. New units join your roster as you advance.
+  - The armory upgrades each unit, your castle walls and your treasury.
+  - Graphics: crenellated castles that crack as they weaken, waving banners and a region-themed battlefield. Units are
+    drawn by type with their weapons and lunge when they attack. Arrows, magic bolts and heals fly between them.
+  - Easy, Normal and Hard change the enemy treasury and castle. Saves as you go. Available in English and Spanish.
+  - Tests cover gold and rosters, marching and sieges, unit counters, volleys, victory rewards and upgrades, and full
+    commander-versus-commander battles.
+
 ## [1.65.0] — 2026-12-10
 
 ### Added
