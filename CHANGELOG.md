@@ -2,6 +2,19 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.79.0] — 2026-12-10
+
+### Changed
+
+- **Pong, rebuilt as a tour.**
+  - Rivals: eight named rivals, one per set, each with their own paddle width, speed, accuracy and spin. They run
+    from Rookie Rae and The Wall to Professor Spin and The Champion, who then returns sharper for every rematch.
+  - Spin: moving your paddle as you hit curves the ball, and spin-loving rivals bend their returns away from you.
+  - Smash: five returns in a row charge a smash, a faster shot the rival struggles to read.
+  - Graphics: a neon arena tinted for each rival, glowing paddles, a ball trail that shows the curve, hit sparks, a
+    smash flash, and an intro card for each rival.
+  - Easy, Normal and Hard and the best scores are unchanged.
+
 ## [1.78.0] — 2026-12-10
 
 ### Changed

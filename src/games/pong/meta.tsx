@@ -4,7 +4,7 @@ const meta: GameMeta = {
   id: 'pong',
   category: 'arcade',
   title: 'Pong vs. CPU',
-  description: 'Outplay the computer, set after set.',
+  description: 'A pong tour against eight rivals, one per set: a wide-paddled rookie, a wall, a speedster, a professor of spin and finally the Champion. Move your paddle as you hit to curve the ball, and string five returns together to charge a smash. Lose a set and the tour is over.',
   width: 480,
   height: 640,
   controls: { touch: 'Drag to move your paddle', keyboard: '← → or A D to move' },

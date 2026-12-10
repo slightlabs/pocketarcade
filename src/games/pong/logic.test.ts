@@ -67,3 +67,44 @@ describe('pong logic', () => {
     expect(s.over).toBe(true);
   });
 });
+
+describe('pong tour', () => {
+  it('each set brings the next rival, then the champion stays', async () => {
+    const { rivalOf, RIVALS } = await import('./logic');
+    expect(rivalOf(1)).toBe(RIVALS[0]);
+    expect(rivalOf(3).width).toBeGreaterThan(rivalOf(4).width);
+    expect(rivalOf(12)).toBe(RIVALS[RIVALS.length - 1]);
+  });
+
+  it('a moving paddle puts spin on the ball, which bends its path', async () => {
+    const { PLAYER_Y, BALL_R } = await import('./logic');
+    const s = createPongState(() => 0.5);
+    s.serveTimer = 0;
+    s.player = 200;
+    s.ball = { x: 240, y: PLAYER_Y - BALL_R - 2, vx: 0, vy: 300 };
+    s.target = 240; // the paddle sweeps right into the ball
+    stepPong(s, 1 / 60, () => 0.5);
+    expect(s.spin).toBeGreaterThan(0);
+    const vx = s.ball.vx;
+    stepPong(s, 1 / 60, () => 0.5);
+    expect(s.ball.vx).toBeGreaterThan(vx);
+  });
+
+  it('five returns in a row charge a smash, and the next hit is faster', async () => {
+    const { PLAYER_Y, BALL_R, SMASH_AFTER } = await import('./logic');
+    const s = createPongState(() => 0.5);
+    s.serveTimer = 0;
+    const hit = () => {
+      s.player = 240;
+      s.target = 240;
+      s.ball = { x: 240, y: PLAYER_Y - BALL_R - 2, vx: 0, vy: 300 };
+      return stepPong(s, 1 / 60, () => 0.5);
+    };
+    for (let k = 0; k < SMASH_AFTER - 1; k++) hit();
+    expect(hit()).toContain('smash-ready');
+    expect(s.smash).toBe(true);
+    const plain = Math.abs(s.ball.vy);
+    expect(hit()).toContain('smash');
+    expect(Math.abs(s.ball.vy)).toBeGreaterThan(plain * 1.3);
+  });
+});
