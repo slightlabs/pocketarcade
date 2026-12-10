@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.90.0] — 2026-12-10
+
+### Added
+
+- **Loomwork** in Puzzles: weave a pattern by working out its draft.
+  - Each warp thread runs through one shaft, and each row of weft lifts some shafts. Where a lifted warp crosses
+    the weft its colour shows; elsewhere the weft shows.
+  - Twenty-five cloths in five chapters:
+    - Plain weave and Twills: the threading is given, so you mark the lifts.
+    - Colour & weave: striped threads turn simple weaves into checks and houndstooth.
+    - Threading: the lifts are given, so you thread the warps.
+    - Whole drafts: nothing is given, and any draft that weaves the same cloth counts.
+  - The cloth is drawn as real crossings, with a match meter and the target pattern beside it. Drag to mark
+    several boxes at once. Tips fix a row or a thread and cost a star. Progress saves.
+
 ## [1.89.0] — 2026-12-10
 
 ### Added

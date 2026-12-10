@@ -1,0 +1,51 @@
+const en = {
+  title: 'LOOMWORK',
+  subtitle: 'Weave the pattern from its draft',
+  chapters: { plain: 'Plain weave', twill: 'Twills', colour: 'Colour & weave', thread: 'Threading', both: 'Whole drafts' } as Record<string, string>,
+  intro: {
+    plain: 'Tap the lift boxes on the right: each row lifts the shafts you mark.',
+    twill: 'Four shafts now. Lift two side by side and step along for a twill.',
+    colour: 'Striped threads: the same weave makes checks, steps and houndstooth.',
+    thread: 'The lifts are set. Tap the threading at the top to put each warp on a shaft.',
+    both: 'Nothing is set. Any draft that weaves the same cloth counts.',
+  } as Record<string, string>,
+  levelName: (ch: string, n: number) => `${ch} ${n}`,
+  match: (p: number) => `Match ${p}%`,
+  target: 'Pattern',
+  tip: '💡 Tip',
+  clear: '⟲ Clear',
+  solved: 'Off the loom!',
+  tips: (n: number) => (n === 1 ? 'You used 1 tip' : `You used ${n} tips`),
+  next: '▶ Next cloth',
+  levels: '☰ Patterns',
+  finish: '🏁 Finish',
+  status: (s: number, n: number) => `★ ${s} · ${n} cloths`,
+  share: (s: number, n: number) => `PocketArcade Loomwork · ★ ${s} · ${n} cloths woven`,
+};
+
+const es: typeof en = {
+  title: 'LOOMWORK',
+  subtitle: 'Teje el dibujo a partir de su esquema',
+  chapters: { plain: 'Tafetán', twill: 'Sargas', colour: 'Color y ligamento', thread: 'Pasado de hilos', both: 'Esquemas completos' },
+  intro: {
+    plain: 'Toca las casillas de la derecha: cada pasada levanta los lizos que marques.',
+    twill: 'Ahora cuatro lizos. Levanta dos juntos y avanza un paso para una sarga.',
+    colour: 'Hilos a rayas: el mismo ligamento da cuadros, escalones y pata de gallo.',
+    thread: 'Las pasadas están puestas. Toca arriba para pasar cada hilo de urdimbre por un lizo.',
+    both: 'No hay nada puesto. Vale cualquier esquema que teja la misma tela.',
+  },
+  levelName: (ch, n) => `${ch} ${n}`,
+  match: (p) => `Coincide ${p}%`,
+  target: 'Dibujo',
+  tip: '💡 Pista',
+  clear: '⟲ Borrar',
+  solved: '¡Fuera del telar!',
+  tips: (n) => (n === 1 ? 'Usaste 1 pista' : `Usaste ${n} pistas`),
+  next: '▶ Siguiente tela',
+  levels: '☰ Dibujos',
+  finish: '🏁 Terminar',
+  status: (s, n) => `★ ${s} · ${n} telas`,
+  share: (s, n) => `PocketArcade Loomwork · ★ ${s} · ${n} telas tejidas`,
+};
+
+export const STRINGS = { en, es };

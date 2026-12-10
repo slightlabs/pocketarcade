@@ -99,6 +99,7 @@ import creasewise from '../games/creasewise/meta';
 import shadowplay from '../games/shadowplay/meta';
 import kiteline from '../games/kiteline/meta';
 import ridgecall from '../games/ridgecall/meta';
+import loomwork from '../games/loomwork/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -121,7 +122,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['ridgecall', 'kiteline', 'shadowplay', 'creasewise', 'murmur', 'lightkeeper'];
+export const NEW_GAMES = ['loomwork', 'ridgecall', 'kiteline', 'shadowplay', 'creasewise', 'murmur'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -228,6 +229,7 @@ export const games: GameMeta[] = [
   shadowplay,
   kiteline,
   ridgecall,
+  loomwork,
   glowChain,
   blockFit,
   solitaire,
