@@ -2,6 +2,30 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.62.0] — 2026-12-10
+
+### Added
+
+- **Starsling** in Puzzles: forty gravity-slingshot levels across four sectors of space.
+  - Launching: pull back anywhere to aim and set power, and watch the dotted preview. Let go to launch, and tap once
+    in flight for a thruster boost.
+  - Sectors: Home Orbit has planets only. Moonrise Belt adds orbiting moons, Hollow Reach adds black holes and asteroid
+    fields, and Fold Space adds wormhole pairs.
+  - Levels:
+    - Each level is generated around a launch the game has flown itself. The beacon sits on that path and the crystals
+      are strung along it, so three stars is always possible.
+    - Nudged launches must also arrive, so the solution is not knife-edge.
+    - After five shots, a hint shows a launch that works.
+  - Graphics:
+    - Shaded planets with bands, rings and glowing atmospheres; swirling black holes and wormholes; a pulsing beacon.
+    - Twinkling starfields over a different nebula for each sector, and a glowing flight trail with sparks.
+  - Easy, Normal and Hard change the preview length, beacon size and number of boosts. Progress saves as you play.
+    Available in English and Spanish.
+  - Tests:
+    - Every third level's own launch is flown on every difficulty.
+    - Also covered: nudged launches, the sector features, gravity, crashes and lost probes, moons, wormholes, boosts,
+      stars and unlocking.
+
 ## [1.61.0] — 2026-12-10
 
 ### Added

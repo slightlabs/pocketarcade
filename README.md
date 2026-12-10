@@ -67,6 +67,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Shardbound** — a match-three adventure: swap gems to strike, guard, heal and charge Blaze through twenty-four battles and three bosses, level up and shop between fights (saves as you play) | Drag a gem onto a neighbour; tap Blaze | Arrows + Space to pick and swap, E for Blaze |
 | **Spanwright** — a bridge-building campaign: lay road, wood and steel beams across twenty gaps, then test them with a car, truck or bus under real spring physics; stars for coming in under budget (saves as you play) | Drag from a joint to lay a beam; Test | Arrows move the cursor, Space builds, Q material, E test |
 | **Nightglass** — a turn-based stealth heist over twenty-four floors: guards patrol and cameras sweep each time you step, so read their torchlight, grab every gem and slip out unseen; free undo and stars for beating par (saves as you play) | Swipe or tap to step; arrow pad, Wait, Undo, Restart | Arrows step, Space waits, Q undo, E restart |
+| **Starsling** — forty gravity-slingshot puzzles: fling a probe past planets, moons, black holes and wormholes to reach the beacon, gathering crystals for three stars (saves as you play) | Drag back and let go; tap to boost in flight | Left/Right aim, Up/Down power, Space launch/boost |
 
 ### Brain & maths
 

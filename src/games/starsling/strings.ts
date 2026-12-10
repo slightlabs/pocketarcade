@@ -1,0 +1,41 @@
+const en = {
+  sectors: ['Home Orbit', 'Moonrise Belt', 'Hollow Reach', 'Fold Space'],
+  level: (n: number) => `Level ${n}`,
+  tries: (n: number) => `Shot ${n}`,
+  aim: 'Pull back and let go to launch',
+  boost: (n: number) => `Tap to boost · ${n} left`,
+  crash: 'Crashed!',
+  lost: 'Lost in space',
+  home: 'Beacon reached!',
+  next: '▶ Next level',
+  again: '⟲ Fly again',
+  menu: '☰ Levels',
+  hint: '💡 Hint',
+  hintOn: 'Hint: the ghost arrow shows a launch that works',
+  stars: (s: number, of: number) => `★ ${s} / ${of}`,
+  finish: '🏆 Finish',
+  status: (l: number, s: number) => `Level ${l} · ★ ${s}`,
+  share: (s: number, n: number) => `PocketArcade Starsling · ${n} levels · ${s} stars`,
+};
+
+const es: typeof en = {
+  sectors: ['Órbita Natal', 'Cinturón Lunar', 'Vacío Hueco', 'Espacio Plegado'],
+  level: (n) => `Nivel ${n}`,
+  tries: (n) => `Tiro ${n}`,
+  aim: 'Tira hacia atrás y suelta para lanzar',
+  boost: (n) => `Toca para impulsar · quedan ${n}`,
+  crash: '¡Te estrellaste!',
+  lost: 'Perdido en el espacio',
+  home: '¡Baliza alcanzada!',
+  next: '▶ Siguiente nivel',
+  again: '⟲ Volar otra vez',
+  menu: '☰ Niveles',
+  hint: '💡 Pista',
+  hintOn: 'Pista: la flecha fantasma muestra un lanzamiento que funciona',
+  stars: (s, of) => `★ ${s} / ${of}`,
+  finish: '🏆 Terminar',
+  status: (l, s) => `Nivel ${l} · ★ ${s}`,
+  share: (s, n) => `PocketArcade Starsling · ${n} niveles · ${s} estrellas`,
+};
+
+export const STRINGS = { en, es };
