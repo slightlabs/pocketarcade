@@ -2,6 +2,28 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.72.0] — 2026-12-10
+
+### Added
+
+- **Murmur** in Arcade: lead a starling flock north on a twelve-leg migration.
+  - The flock: every bird flocks with its neighbours (spacing, alignment and cohesion) and eases toward your finger,
+    so the whole cloud swirls and stretches as one. Birds find the gaps in tree lines, pylon rows and boulder fields
+    by themselves, unless you lead them into trouble.
+  - Hawks pick off isolated birds, but a hawk that dives into a dense swirl gets confused and gives up.
+  - Storm fronts gust sideways, and lightning gives a short warning ring before it strikes.
+  - Sweep past lone starlings to gather them in.
+  - The route runs through marsh, fields, orchards, moors, hills, pine ridges, coast and high fells to the roost.
+    Your flock carries over from leg to leg. A leg is lost if fewer than five birds remain, and you can fly it again
+    with the flock you started it with. A full migration takes about twenty minutes.
+  - Graphics: scrolling patchwork farmland with furrows and a winding river, trees, pylons with wires and boulders
+    that are snow-capped up north, storm bands with rain and lightning bolts, drifting clouds, bird shadows, feather
+    puffs and a swirling murmuration on the title screen.
+  - Easy, Normal and Hard change hawk frequency, gap width and storm strength. Saves after every leg. Available in
+    English and Spanish.
+  - Tests cover leg generation, the flock holding together and avoiding rocks, gathering loners, lightning, hawk
+    confusion, losing a leg and carrying the flock on.
+
 ## [1.71.0] — 2026-12-10
 
 ### Added
