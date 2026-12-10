@@ -2,6 +2,26 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.73.0] — 2026-12-10
+
+### Added
+
+- **Creasewise** in Puzzles: fold a printed sheet until the view from above matches the target picture.
+  - Folding: drag from a square across a crease, and everything from that edge flips over the crease. Layers stack in
+    reverse and show their backs, and folding a wide part over a narrow one overhangs the far side.
+  - Every square has a front and a back. The paper is thin enough to see a faint ghost of what is printed on the
+    other side.
+  - Thirty sheets, from a two-square strip to six-by-six sheets that need five folds. Every puzzle is made by
+    folding a random sheet, so each one is solvable in its par, and early sheets are checked to have no shorter
+    solution.
+  - Stars for matching par. You can undo and reset, and a hint shows the next fold. If you are off track, the hint
+    tells you to undo first.
+  - Graphics: cream paper with stacked edges, six coloured glyphs, an animated fold that swings each square over
+    the crease and turns it to show its back, a cutting-mat background and dog-eared sheet cards.
+  - Saves as you go. Available in English and Spanish.
+  - Tests cover fold geometry (flips, stacking order and overhang), every sheet's own solution, no shortcuts on early
+    sheets, stars and unlocks.
+
 ## [1.72.0] — 2026-12-10
 
 ### Added

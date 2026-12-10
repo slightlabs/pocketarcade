@@ -104,6 +104,7 @@ import echowing from '../games/echowing/meta';
 import afterself from '../games/afterself/meta';
 import lightkeeper from '../games/lightkeeper/meta';
 import murmur from '../games/murmur/meta';
+import creasewise from '../games/creasewise/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -227,6 +228,7 @@ export const games: GameMeta[] = [
   afterself,
   lightkeeper,
   murmur,
+  creasewise,
   glowChain,
   blockFit,
   solitaire,

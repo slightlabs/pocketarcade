@@ -1,0 +1,41 @@
+const en = {
+  title: 'CREASEWISE',
+  subtitle: 'Fold the sheet to match the picture',
+  level: (n: number) => `Sheet ${n}`,
+  folds: (n: number, par: number) => `Folds ${n} · par ${par}`,
+  target: 'Make this',
+  hint: 'Drag from an edge across a crease to fold that part over',
+  hint2: 'Folded squares show their backs — the paper lets you peek through',
+  undo: '⟲ Undo',
+  reset: '↺ Reset',
+  help: '💡 Hint',
+  offTrack: 'Undo back to a good fold first',
+  solved: 'Folded!',
+  next: '▶ Next sheet',
+  map: '☰ Sheets',
+  finish: '🏁 Finish',
+  status: (s: number, n: number) => `★ ${s} · ${n} sheets`,
+  share: (s: number, n: number) => `PocketArcade Creasewise · ★ ${s} · ${n} sheets folded`,
+};
+
+const es: typeof en = {
+  title: 'CREASEWISE',
+  subtitle: 'Dobla la hoja hasta igualar el dibujo',
+  level: (n) => `Hoja ${n}`,
+  folds: (n, par) => `Dobleces ${n} · par ${par}`,
+  target: 'Consigue esto',
+  hint: 'Arrastra desde un borde a través de un pliegue para doblar esa parte',
+  hint2: 'Las casillas dobladas muestran su reverso: el papel deja entrever',
+  undo: '⟲ Deshacer',
+  reset: '↺ Reiniciar',
+  help: '💡 Pista',
+  offTrack: 'Primero deshaz hasta un buen doblez',
+  solved: '¡Doblado!',
+  next: '▶ Siguiente hoja',
+  map: '☰ Hojas',
+  finish: '🏁 Terminar',
+  status: (s, n) => `★ ${s} · ${n} hojas`,
+  share: (s, n) => `PocketArcade Creasewise · ★ ${s} · ${n} hojas dobladas`,
+};
+
+export const STRINGS = { en, es };
