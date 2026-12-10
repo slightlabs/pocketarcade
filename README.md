@@ -158,7 +158,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
 | **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
 | **Spare Change** — give customers the right change with the fewest coins; learn to count up like a shopkeeper | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
-| **Echo Grid** — watch a path light up and tap it back from memory, one step longer each round | Tap the squares in order | Arrows + Space |
+| **Echo Grid** — watch a path light up and tap it back; chart fifteen Star Charts with backwards, mirror and decoy rounds, or play Classic to see how far you go | Tap the squares in order | Arrows + Space |
 
 ### Kids
 

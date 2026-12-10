@@ -60,3 +60,51 @@ describe('echo grid', () => {
     expect(run.backPassed).toBe(1);
   });
 });
+
+describe('star charts', () => {
+  it('twists come on alternate rounds; mirror and back change the expected cell', async () => {
+    const { CHARTS, createChartRun, expected, mirrorCell, nextRound, twistOf } = await import('./logic');
+    const rng = createRng(3);
+    CHARTS.forEach((c, i) => {
+      const r = createChartRun(rng, i);
+      expect(r.length).toBe(c.start);
+      expect(r.path).toHaveLength(c.start);
+      expect(twistOf(r)).toBe('none');
+      for (let round = 1; round < 7; round++) {
+        nextRound(r, rng, true);
+        const tw = twistOf(r);
+        if (c.twist === 'none' || round % 2 === 0) expect(tw).toBe('none');
+        else if (c.twist !== 'mix') expect(tw).toBe(c.twist);
+        expect(r.show.filter((s) => !s.decoy).map((s) => s.cell)).toEqual(r.path);
+        expect(r.show.some((s) => s.decoy)).toBe(tw === 'decoy');
+        const first = tw === 'back' ? r.path[r.path.length - 1]! : r.path[0]!;
+        expect(expected(r)).toBe(tw === 'mirror' ? mirrorCell(first, c.size) : first);
+      }
+    });
+  });
+
+  it('mirrors left and right', async () => {
+    const { mirrorCell } = await import('./logic');
+    expect(mirrorCell(0, 4)).toBe(3);
+    expect(mirrorCell(6, 4)).toBe(5);
+    expect(mirrorCell(12, 5)).toBe(12);
+  });
+
+  it('a chart is won by reaching its target; stars count slips', async () => {
+    const { CHARTS, chartStars, chartWon, createChartRun, expected, nextRound, tap } = await import('./logic');
+    const rng = createRng(8);
+    const r = createChartRun(rng, 0);
+    let guard = 0;
+    while (!chartWon(r) && guard++ < 50) {
+      let res = tap(r, expected(r));
+      while (res === 'ok') res = tap(r, expected(r));
+      expect(res).toBe('round');
+      if (!chartWon(r)) nextRound(r, rng, true);
+    }
+    expect(r.longest).toBe(CHARTS[0]!.target);
+    expect(r.slips).toBe(0);
+    expect(chartStars(0)).toBe(3);
+    expect(chartStars(1)).toBe(2);
+    expect(chartStars(2)).toBe(1);
+  });
+});

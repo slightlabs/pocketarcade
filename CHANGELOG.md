@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.83.0] — 2026-12-10
+
+### Changed
+
+- **Echo Grid: Star Charts.**
+  - Fifteen charts in five skies, each with a target path length and three lives, on grids from 3×3 to 5×5.
+    Each chart awards up to three stars for few slips, and progress saves.
+  - New rounds come every other round:
+    - mirror rounds, where you tap the path flipped left to right along a dashed centre line;
+    - decoy rounds, with red flashes to ignore;
+    - backwards rounds;
+    - the last charts mix all three.
+  - Graphics: a starry night sky, cells that glow as stars when lit, and the path you tap drawn as a gold
+    constellation.
+  - Classic keeps the endless mode, with its levels, best scores and progress notes.
+
 ## [1.82.0] — 2026-12-10
 
 ### Changed
