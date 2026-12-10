@@ -2,6 +2,25 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.81.0] — 2026-12-10
+
+### Changed
+
+- **Count Up: the Counting Trail.**
+  - Twelve stages of six rounds each, with up to three stars a stage for answers right first time. Progress saves.
+  - Stages bring in new kinds of question:
+    - quick looks, where the picture hides after a moment;
+    - adding up two groups;
+    - "how many more", comparing two groups;
+    - make ten, where you count the empty boxes in a ten-frame.
+
+    The last stage mixes them all.
+  - When you answer, the reveal counts in reading order and explains the answer:
+    - in a sum, it counts across both groups;
+    - in a comparison, it counts the extras;
+    - in a ten-frame, it numbers the empty boxes.
+  - Quick game keeps the old ten counting rounds, with their levels and best scores.
+
 ## [1.80.0] — 2026-12-10
 
 ### Changed

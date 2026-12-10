@@ -16,9 +16,10 @@ const star = (x: number, y: number) =>
 const meta: GameMeta = {
   id: 'count-up',
   category: 'kids',
+  long: true,
   also: ['brain'],
   title: 'Count Up',
-  description: 'Count the shapes in the picture and tap the right number. Ten friendly rounds.',
+  description: 'Count the shapes in the picture and tap the right number. Walk the Counting Trail through twelve stages that add quick looks, adding up, "how many more" and making ten, with stars to collect, or play ten quick rounds.',
   width: 360,
   height: 580,
   controls: { touch: 'Tap the number that matches', keyboard: 'Type the number, or arrows and Space' },

@@ -56,3 +56,36 @@ describe('count up', () => {
     expect(roundPoints('normal', 3)).toBe(0);
   });
 });
+
+describe('counting trail', () => {
+  it('every stage makes answerable rounds whose answer matches the picture', async () => {
+    const { STAGES, TRAIL_ROUNDS, makeTrailRound } = await import('./logic');
+    const rng = createRng(11);
+    STAGES.forEach((st, i) => {
+      for (let k = 0; k < TRAIL_ROUNDS * 3; k++) {
+        const r = makeTrailRound(i, rng, k);
+        expect(st.kinds, `stage ${i + 1}`).toContain(r.kind);
+        expect(r.choices).toContain(r.answer);
+        expect(new Set(r.choices).size).toBe(3);
+        expect(r.choices.every((c) => c >= 1)).toBe(true);
+        const left = r.things.filter((t) => t.shape === r.shape).length;
+        if (r.kind === 'count' || r.kind === 'flash') expect(left).toBe(r.answer);
+        if (r.kind === 'ten') expect(left + r.answer).toBe(10);
+        if (r.kind === 'add' || r.kind === 'more') {
+          const right = r.things.filter((t) => t.shape === r.shape2).length;
+          expect(r.kind === 'add' ? left + right : left - right).toBe(r.answer);
+          expect(r.answer).toBeGreaterThan(0);
+          // The groups stay on their own side.
+          expect(r.things.filter((t) => t.shape === r.shape).every((t) => t.x < 0.5)).toBe(true);
+        }
+      }
+    });
+  });
+
+  it('stars for first-try answers', async () => {
+    const { stageStars } = await import('./logic');
+    expect(stageStars(6)).toBe(3);
+    expect(stageStars(4)).toBe(2);
+    expect(stageStars(1)).toBe(1);
+  });
+});
