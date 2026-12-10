@@ -46,7 +46,7 @@ describe('Hollow Swarm', () => {
     s.weapons = {};
     run(s, 30);
     expect(s.foes.length).toBeLessThanOrEqual(MAX_FOES + 10);
-  });
+  }, 20000); // a long simulation; slow under a parallel full run
 
   it('the bolt kills a nearby mite and drops a gem worth its xp', () => {
     const s = createSwarm(createRng(4));

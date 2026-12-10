@@ -102,6 +102,7 @@ import wildbond from '../games/wildbond/meta';
 import strikelane from '../games/strikelane/meta';
 import echowing from '../games/echowing/meta';
 import afterself from '../games/afterself/meta';
+import lightkeeper from '../games/lightkeeper/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -223,6 +224,7 @@ export const games: GameMeta[] = [
   strikelane,
   echowing,
   afterself,
+  lightkeeper,
   glowChain,
   blockFit,
   solitaire,

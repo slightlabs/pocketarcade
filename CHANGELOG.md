@@ -2,6 +2,31 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.71.0] — 2026-12-10
+
+### Added
+
+- **Lightkeeper** in Arcade: keep a lighthouse through foggy nights and bring the ships home.
+  - Drag to turn the beam. A ship in the light can see the rocks and steers for harbour, picking a clear lane, and
+    its captain keeps to that course for a few seconds after the beam moves on.
+  - Ships left in the dark drift and slow to a crawl. Rocks stay hidden until the beam sweeps them, then fade from
+    view.
+  - Tap the lighthouse to switch between a wide beam and a long focused one for far-off ships.
+  - Fifteen nights. Fog thickens, captains remember the light for less time, crosswinds push lost ships, and
+    lightning storms light up the whole sea for a moment. Each night has three stars, and four wrecks end it.
+  - Graphics: moonlit waves, drifting fog banks, a glowing beam cone, ships with lanterns and wakes, docks with town
+    lights, a striped lighthouse and rain on storm nights.
+  - Easy, Normal and Hard change how fast lost ships drift and how often ships arrive. Saves as you go. Available
+    in English and Spanish.
+  - Tests cover rock placement within beam reach, beam aim and turn speed, guided ships reaching harbour, a steady
+    sweep winning the first nights, losing, stars and unlocks.
+
+### Changed
+
+- Raised the app shell budget to 132 kB and the language pack budget to 23 kB, leaving room for more games.
+- Gave one long Hollow Swarm simulation test a 20-second timeout, because it ran past 5 seconds when the whole
+  suite runs at once.
+
 ## [1.70.0] — 2026-12-10
 
 ### Added
