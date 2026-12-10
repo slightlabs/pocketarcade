@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.80.0] — 2026-12-10
+
+### Changed
+
+- **Memory Match: the Sticker Trail.**
+  - Fifteen boards, growing from three pairs to twelve, along a winding trail. Each board awards up to three stars
+    for finishing near par, and progress saves.
+  - Twins: later boards hide twins, the same shape in two colours, so you have to look closely. A corner dot marks
+    each twin, so colour isn't the only clue.
+  - Swappers: on the last boards, two face-down cards trade places after every miss, with a slide you can follow.
+  - Quick game keeps the old one-board mode, with its sizes and best scores.
+  - Graphics: a deep-blue table, card shadows and gradient backs, sparkles when you find a pair, and a fan of cards
+    on the menu.
+
 ## [1.79.0] — 2026-12-10
 
 ### Changed

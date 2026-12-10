@@ -38,3 +38,47 @@ describe('memory match', () => {
     expect(points('easy', 6, 4)).toBe(BASE.easy * 2);
   });
 });
+
+describe('sticker trail', () => {
+  it('every level deals its pairs into its grid, with twins where promised', async () => {
+    const { TRAIL, dealTrail, isTwin, shapeOf } = await import('./logic');
+    TRAIL.forEach((t, i) => {
+      const deck = dealTrail(t, createRng(i + 1));
+      expect(deck.length, `level ${i + 1}`).toBe(t.pairs * 2);
+      expect(t.cols * t.rows).toBeGreaterThanOrEqual(deck.length);
+      const counts = new Map<number, number>();
+      deck.forEach((d) => counts.set(d, (counts.get(d) ?? 0) + 1));
+      expect([...counts.values()].every((n) => n === 2)).toBe(true);
+      const twinShapes = deck.filter(isTwin).map(shapeOf);
+      if (t.twins) expect(twinShapes.length).toBeGreaterThan(0);
+      else expect(twinShapes).toHaveLength(0);
+      // A twin's shape also appears in its first colour, so the two look alike.
+      for (const sh of twinShapes) expect(deck).toContain(sh);
+    });
+  });
+
+  it('a twin does not match the same shape in the other colour', async () => {
+    const s = newState([3, 13, 3, 13]);
+    expect(pick(s, 0)).toBe('flip');
+    expect(pick(s, 1)).toBe('miss');
+  });
+
+  it('swaps two face-down cards after a miss, never matched or open ones', async () => {
+    const { swapTwo } = await import('./logic');
+    const s = newState([0, 1, 2, 0, 1, 2]);
+    s.matched[0] = s.matched[3] = true;
+    s.open = [1];
+    const before = [...s.deck];
+    const sw = swapTwo(s, createRng(5))!;
+    expect(sw).not.toBeNull();
+    for (const i of sw) expect([0, 3, 1]).not.toContain(i);
+    expect([...s.deck].sort()).toEqual([...before].sort());
+  });
+
+  it('stars follow turns against par', async () => {
+    const { trailStars, trailPar } = await import('./logic');
+    expect(trailStars(6, trailPar(6))).toBe(3);
+    expect(trailStars(6, trailPar(6) + 3)).toBe(2);
+    expect(trailStars(6, 30)).toBe(1);
+  });
+});
