@@ -78,3 +78,36 @@ describe('clock wise', () => {
     expect(es.elapsed({ h: 1, m: 10 }, 20)).toBe('Es la 1:10. ¿Qué hora será dentro de 20 minutos?');
   });
 });
+
+describe('a day out', () => {
+  it('every moment asks fair questions in its own hours', async () => {
+    const { MOMENTS, MOMENT_QUESTIONS, makeMomentQuestion, addMinutes, same } = await import('./logic');
+    const rng = createRng(5);
+    MOMENTS.forEach((m, i) => {
+      for (let k = 0; k < MOMENT_QUESTIONS * 3; k++) {
+        const d = makeMomentQuestion(rng, i, k);
+        expect(m.kinds).toContain(d.kind);
+        expect(m.topics).toContain(d.q.topic);
+        expect(same(d.q.options[d.q.answer]!, addMinutes(d.q.shown, d.q.add))).toBe(true);
+        expect(new Set(d.q.options.map((o) => `${o.h}:${o.m}`)).size).toBe(4);
+        expect(same(d.target, addMinutes(d.q.shown, d.q.add))).toBe(true);
+        expect(d.target.m % d.snap).toBe(0);
+        const [a, b] = m.hours;
+        const ok = a <= b ? d.q.shown.h >= a && d.q.shown.h <= b : d.q.shown.h >= a || d.q.shown.h <= b;
+        expect(ok, `${m.scene} ${d.q.shown.h}`).toBe(true);
+      }
+    });
+  });
+
+  it('dragging the minute hand carries the hour on past 12', async () => {
+    const { dragTo, toTotal, fromTotal } = await import('./logic');
+    const t = toTotal({ h: 3, m: 50 });
+    // Sweep to the 1 (five past): forward 15 minutes into 4 o'clock.
+    expect(fromTotal(dragTo(t, (5 / 60) * Math.PI * 2, 5))).toEqual({ h: 4, m: 5 });
+    // And back again.
+    expect(fromTotal(dragTo(toTotal({ h: 4, m: 5 }), (50 / 60) * Math.PI * 2, 5))).toEqual({ h: 3, m: 50 });
+    // Snapping to single minutes.
+    expect(fromTotal(dragTo(toTotal({ h: 7, m: 0 }), (13.2 / 60) * Math.PI * 2, 1))).toEqual({ h: 7, m: 13 });
+    expect(fromTotal(dragTo(toTotal({ h: 12, m: 0 }), -0.5, 5))).toEqual({ h: 11, m: 55 });
+  });
+});

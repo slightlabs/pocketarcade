@@ -156,7 +156,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Pattern Sense** — IQ-style number sequences and 3×3 shape grids; every answer explains the rule | Tap one of four answers | 1–4 answer |
 | **Quick Sums** — sixty seconds of mental maths: times tables, mixed sums or fractions | Tap the number pad, or one of four answers | Type the answer, Backspace fixes, 1–4 for fractions |
 | **Balance Bench** — algebra with pictures: work out each shape's weight from balanced scales | Tap a shape, its weight, then Check | ← → pick a shape, 1–9 weight, Space checks |
-| **Clock Wise** — learn to tell the time: read the clock, then work out the time later on | Tap one of four times | 1–4 answer |
+| **Clock Wise** — learn to tell the time; spend A Day Out through twelve moments, reading clocks and setting them by dragging the hands, or take the classic quiz | Tap one of four times | 1–4 answer |
 | **Spare Change** — give the right change with the fewest coins; keep the Corner Shop for twelve days with baskets, helpful customers and a low till, or run the classic till | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
 | **Echo Grid** — watch a path light up and tap it back; chart fifteen Star Charts with backwards, mirror and decoy rounds, or play Classic to see how far you go | Tap the squares in order | Arrows + Space |
 

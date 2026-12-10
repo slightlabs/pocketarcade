@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.85.0] — 2026-12-10
+
+### Changed
+
+- **Clock Wise: A Day Out.**
+  - Twelve moments through a day, from waking up and catching the bus to the park, a film and bedtime. Each has
+    six questions, and times fall in that moment's hours, so breakfast is in the morning. Each moment awards up
+    to three stars, and progress saves.
+  - Set the clock: a new kind of question where you drag the long hand round and the short hand follows, as on a
+    real clock. Sweeping past 12 carries the hour on. There are ±1 hour buttons, and arrow keys work too.
+    - Early moments show a digital readout as you turn.
+    - Later moments ask you to set "25 minutes later".
+    - A wrong answer shows ghost hands where the right ones go.
+  - A sky for each time of day, from dawn pink to night.
+  - The classic quiz keeps its ten clocks, levels, best scores and progress notes.
+
 ## [1.84.0] — 2026-12-10
 
 ### Changed

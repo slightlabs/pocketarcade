@@ -131,3 +131,83 @@ export const pointsFor = (streak: number) => 10 + Math.min(streak, 5) * 2;
 export function handAngles(t: Time): { hour: number; minute: number } {
   return { hour: (((t.h % 12) + t.m / 60) / 12) * Math.PI * 2, minute: (t.m / 60) * Math.PI * 2 };
 }
+
+// ---------------------------------------------------------------- A Day Out
+
+export type Scene = 'wake' | 'breakfast' | 'bus' | 'school' | 'break' | 'lunch' | 'park' | 'swim' | 'tea' | 'film' | 'dinner' | 'bed';
+export type Kind = 'read' | 'set';
+export interface Moment {
+  scene: Scene;
+  kinds: Kind[];
+  topics: ClockTopic[];
+  /** Hours this moment's times fall in, so breakfast is in the morning. */
+  hours: [number, number];
+}
+export const MOMENTS: Moment[] = [
+  { scene: 'wake', kinds: ['read'], topics: ['oclock', 'half'], hours: [6, 8] },
+  { scene: 'breakfast', kinds: ['set'], topics: ['oclock', 'half'], hours: [7, 9] },
+  { scene: 'bus', kinds: ['read'], topics: ['quarter', 'half'], hours: [8, 9] },
+  { scene: 'school', kinds: ['set'], topics: ['quarter'], hours: [8, 10] },
+  { scene: 'break', kinds: ['read'], topics: ['five'], hours: [10, 11] },
+  { scene: 'lunch', kinds: ['set'], topics: ['five'], hours: [11, 1] },
+  { scene: 'park', kinds: ['read'], topics: ['elapsed'], hours: [1, 3] },
+  { scene: 'swim', kinds: ['read'], topics: ['minute'], hours: [2, 4] },
+  { scene: 'tea', kinds: ['set'], topics: ['minute', 'five'], hours: [4, 5] },
+  { scene: 'film', kinds: ['set'], topics: ['elapsed'], hours: [5, 7] },
+  { scene: 'dinner', kinds: ['read', 'set'], topics: ['five', 'minute', 'elapsed'], hours: [6, 7] },
+  { scene: 'bed', kinds: ['read', 'set'], topics: ['quarter', 'five', 'minute', 'elapsed'], hours: [7, 9] },
+];
+export const MOMENT_QUESTIONS = 6;
+
+export interface DayQuestion {
+  kind: Kind;
+  /** Read questions: the usual multiple choice. Set questions: shown is the start (elapsed) or unused. */
+  q: ClockQuestion;
+  /** Set questions: the time to put on the clock. */
+  target: Time;
+  /** Set questions snap the minute hand to this many minutes. */
+  snap: number;
+}
+
+const inHours = (rng: () => number, [a, b]: [number, number]) => {
+  const span = ((b - a + 12) % 12) + 1;
+  const h = (a - 1 + Math.floor(rng() * span)) % 12;
+  return h + 1;
+};
+
+export function makeMomentQuestion(rng: () => number, i: number, k: number): DayQuestion {
+  const m = MOMENTS[i]!;
+  const kind = m.kinds[k % m.kinds.length]!;
+  const topic = m.topics[Math.floor(rng() * m.topics.length)]!;
+  const diff: Difficulty = topic === 'minute' ? 'hard' : topic === 'oclock' || topic === 'half' ? 'easy' : 'normal';
+  // Build a reading question for the topic, then move it into this moment's hours.
+  let q: ClockQuestion;
+  do q = makeQuestion(rng, diff, 9);
+  while (topic !== 'elapsed' ? q.topic === 'elapsed' || (topic !== q.topic && !m.topics.includes(q.topic)) : q.topic !== 'elapsed');
+  const h = inHours(rng, m.hours);
+  const shift = (((h - q.shown.h) % 12) + 12) % 12;
+  const move = (t: Time) => addMinutes(t, shift * 60);
+  q = { ...q, shown: move(q.shown), options: q.options.map(move) };
+  const target = addMinutes(q.shown, q.add);
+  return { kind, q, target, snap: q.topic === 'minute' || (q.add && q.shown.m % 5) ? 1 : 5 };
+}
+
+/** Minutes past 12:00 on the face, 0–719. */
+export const toTotal = (t: Time) => (t.h % 12) * 60 + t.m;
+export const fromTotal = (n: number): Time => addMinutes({ h: 12, m: 0 }, ((n % 720) + 720) % 720);
+
+/**
+ * Dragging the minute hand to `angle` (radians clockwise from 12) moves the
+ * time the short way round, so sweeping past 12 carries the hour on.
+ */
+export function dragTo(total: number, angle: number, snap: number): number {
+  const turn = ((angle / (Math.PI * 2)) % 1 + 1) % 1;
+  const minute = (Math.round((turn * 60) / snap) * snap) % 60;
+  let delta = minute - (((total % 60) + 60) % 60);
+  if (delta > 30) delta -= 60;
+  if (delta < -30) delta += 60;
+  return (((total + delta) % 720) + 720) % 720;
+}
+
+/** Stars for answers right first time out of six. */
+export const momentStars = (firstTry: number) => (firstTry >= MOMENT_QUESTIONS ? 3 : firstTry >= 4 ? 2 : 1);
