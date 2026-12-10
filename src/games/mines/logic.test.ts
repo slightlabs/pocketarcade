@@ -71,3 +71,53 @@ describe('mines', () => {
     expect(timeBonus(s)).toBe(500);
   });
 });
+
+describe('minefield tour', () => {
+  it('every field shape is one joined piece with room to open', async () => {
+    const { FIELDS, fieldSetup, neighbours } = await import('./logic');
+    FIELDS.forEach((_, i) => {
+      const st = fieldSetup(i);
+      const open = st.hole.map((h, k) => (h ? -1 : k)).filter((k) => k >= 0);
+      expect(open.length, `field ${i + 1}`).toBeGreaterThan(40);
+      expect(st.mines).toBeGreaterThan(4);
+      const seen = new Set([open[0]!]);
+      const stack = [open[0]!];
+      while (stack.length)
+        for (const j of neighbours({ cols: st.cols, rows: st.rows, hole: st.hole }, stack.pop()!))
+          if (!seen.has(j)) {
+            seen.add(j);
+            stack.push(j);
+          }
+      expect(seen.size).toBe(open.length);
+    });
+  });
+
+  it('mines never sit in holes; hearts absorb mines until the last', async () => {
+    const { createMinesState, fieldSetup, reveal } = await import('./logic');
+    const st = fieldSetup(4);
+    const s = createMinesState(createRng(2), 'normal', st);
+    const first = st.hole.findIndex((h) => !h) + st.cols * 3;
+    const start = st.hole[first] ? st.hole.findIndex((h) => !h) : first;
+    reveal(s, start);
+    expect(s.mine.some((m, k) => m && st.hole[k])).toBe(false);
+    expect(s.mine.filter(Boolean)).toHaveLength(st.mines);
+    const mines = s.mine.map((m, k) => (m ? k : -1)).filter((k) => k >= 0);
+    expect(reveal(s, mines[0]!).hit).toBe(true);
+    expect(s.lives).toBe(2);
+    expect(s.flag[mines[0]!]).toBe(true);
+    reveal(s, mines[1]!);
+    expect(s.lost).toBe(false);
+    expect(reveal(s, mines[2]!).boom).toBe(true);
+    expect(s.lost).toBe(true);
+  });
+
+  it('clearing a shaped field wins', async () => {
+    const { createMinesState, fieldSetup, reveal } = await import('./logic');
+    const st = fieldSetup(1);
+    const s = createMinesState(createRng(4), 'normal', st);
+    const start = Math.floor(st.rows / 2) * st.cols + Math.floor(st.cols / 2);
+    reveal(s, start);
+    for (let k = 0; k < s.mine.length; k++) if (!s.mine[k] && !st.hole[k] && !s.open[k]) reveal(s, k);
+    expect(s.won).toBe(true);
+  });
+});

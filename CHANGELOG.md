@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.87.0] — 2026-12-10
+
+### Changed
+
+- **Mines: the Minefield Tour and a daily field.**
+  - Fifteen shaped fields: rectangles, diamonds, crosses, rings and hearts. They grow in size and mine density
+    as you go.
+  - Hearts: each tour field gives you three. Stepping on a mine costs one heart and marks the mine, and play goes
+    on. Every heart you keep is a star, and progress saves.
+  - Daily field: a 10×14 field with three hearts. It opens from the same starting area for everyone each day.
+  - Classic keeps one-mine-ends-it play, with its sizes and best scores.
+
 ## [1.86.0] — 2026-12-10
 
 ### Changed

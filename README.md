@@ -53,7 +53,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Kakuro** — number crossword with sums; a helper lists the possible digit combinations | Tap a cell, then the number pad | Arrows, 1–9, Space hint |
 | **Bridges** — link numbered islands with non-crossing bridges; three sea sizes, one answer each | Drag from an island or tap between two | Arrows, Space + arrow, 0 hint |
 | **Waterworks** — turn pipes until every tap flows; thirty Pipe Packs boards with gaps to route around, a daily board, or a quick random one | Tap a tile to turn it | Arrows, Space, 1 hint |
-| **Mines** — clear the field using the number clues; the first tap is always safe | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
+| **Mines** — clear the field without a mine; take the Minefield Tour through fifteen shaped fields with three hearts each, sweep the daily field, or play classic | Tap to dig, hold to flag | Arrows move, Space digs, 0 flags |
 | **Sudoku** — a fresh, single-solution puzzle every game, with notes, hints and undo | Tap a cell, then a number | Arrows move, 1–9 fill, Space toggles notes |
 | **Block Fit** — drag shapes onto an 8×8 board; fill rows or columns to clear them and build combos | Drag a shape onto the board | Arrows move, Space places |
 | **Glow Chain** — drop pairs of orbs; link four of a colour to pop them and set off chains | Drag to move, tap to turn, flick down to drop | ← → move, ↑ turn, ↓ faster, Space drops |
