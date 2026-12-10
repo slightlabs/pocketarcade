@@ -2,6 +2,30 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.65.0] — 2026-12-10
+
+### Added
+
+- **Baseline** in Arcade: a tennis tour career.
+  - Playing:
+    - Your player runs to the ball on their own. You release to swing as a timing ring closes on the contact point.
+    - Swipe sideways to aim, up for power, or down for a drop shot. Early or late swings pull the ball wide.
+    - Serve with a press to toss and a release at the top. The target box is highlighted, and two faults lose the
+      point.
+    - The ball has real flight and bounce. Each surface plays differently: grass skids low and fast, clay sits up and
+      slows down.
+  - Opponents: they read your position, aim away from you and make more errors when stretched. Later rounds are
+    faster and steadier.
+  - Matches are one set to four games, with a tiebreak at 4–4 and full tennis scoring (deuce, advantage).
+  - Eight tournaments of three rounds each. Reach a final to unlock the next tournament. Prize money and ranking
+    points move you up the world rankings.
+  - Training improves speed, power, control and serve.
+  - Graphics: a perspective court with crowds in the stands, an indoor arena with floodlights, a net with mesh,
+    animated players with swinging rackets, and a ball with its shadow.
+  - Easy, Normal and Hard change rival skill. Saves as you go. Available in English and Spanish.
+  - Tests cover tennis scoring and tiebreaks, serves into the right box, outs and missed returns, timed returns over
+    the net, and career prizes, unlocks and training.
+
 ## [1.64.0] — 2026-12-10
 
 ### Added
