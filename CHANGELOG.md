@@ -2,6 +2,32 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.61.0] — 2026-12-10
+
+### Added
+
+- **Cragspire** in Arcade: climb an 800-metre spire, one ledge at a time.
+  - Four bands, each with its own hazards:
+    - Foothills: spikes.
+    - Frost Caves: slippery ice and bats.
+    - Storm Ridge: wind gusts that push you mid-jump.
+    - Ember Crown: crumbling ledges and fire vents that flare in turn.
+  - Campfires roughly every 50 m save your climb and refill your hearts. Losing every heart sends you back to the last
+    one, with your gems kept.
+  - The campfire trader sells double jump, dash, glide and extra hearts for gems.
+  - The spire is generated so every ledge can be reached with the basic jump. Overhanging ledges are raised, or made
+    one-way so you can jump up through them.
+  - Controls: tight jumping with coyote time, an input buffer and higher jumps when you hold.
+  - Graphics:
+    - Parallax ranges and a sky that changes with height, from blue day to aurora, storm and ember dusk.
+    - Snow, rain and rising embers; glowing campfires with height markers.
+    - Flapping bats, spinning gems, and a climber whose scarf streams behind.
+  - Easy, Normal and Hard change ledge width and how many hazards you meet. Available in English and Spanish.
+  - Tests:
+    - Every step of the route is climbed with the real physics on four towers.
+    - Also covered: generation, jump height, double jump, damage and respawn, campfires and the summit, gems and the
+      trader.
+
 ## [1.60.0] — 2026-12-10
 
 ### Added
