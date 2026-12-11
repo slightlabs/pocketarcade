@@ -46,6 +46,8 @@ export interface IqSpec {
   backdrop?(g: CanvasRenderingContext2D, time: number): void;
   /** Use a fresh puzzle on every attempt (when failing gives the answer away). */
   fresh?: boolean;
+  /** For children: bigger teaching cards. */
+  kids?: boolean;
   make(env: TrialEnv): Trial;
 }
 
@@ -253,7 +255,7 @@ export const iqGame =
       g.fillRect(0, 0, W, H);
       ui.box(22, 180, W - 44, 280, 18, th.panel, th.accent, 2);
       ui.text(words.title, W / 2, 216, 22, th.accent, 'center', W - 70, 900);
-      ui.para(words.tips[level]!, W / 2, 254, W - 84, 15, th.ink);
+      ui.para(words.tips[level]!, W / 2, 254, W - 84, spec.kids ? 17 : 15, th.ink);
       ui.btn(70, 400, W - 140, 46, S.gotIt, () => {
         if (!seen.includes(level)) seen.push(level);
         save();

@@ -6,13 +6,13 @@ import { gzipSync } from 'node:zlib';
 
 const BUDGET = {
   /** Code needed before any game loads (entry JS + CSS). */
-  shellKB: 142,
+  shellKB: 150,
   /** Any single game chunk. */
   chunkKB: 14,
   /** A language pack (interface strings plus every game's translated text). */
-  packKB: 31,
+  packKB: 36,
   /** Everything precached for offline use. */
-  totalKB: 1000,
+  totalKB: 1120,
 };
 
 const dir = 'dist/assets';

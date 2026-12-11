@@ -39,12 +39,12 @@ export interface Ui {
   box(x: number, y: number, w: number, h: number, r: number, fill?: string, edge?: string, lw?: number): void;
   btn(x: number, y: number, w: number, h: number, label: string, on: () => void, o?: BtnOpts): void;
   hot(x: number, y: number, w: number, h: number, on: () => void, o?: HotOpts): void;
+  /** Forget this frame's areas, e.g. when a card covers them. */
+  cover(): void;
 }
 
 export interface UiHost extends Ui {
   begin(g: CanvasRenderingContext2D, time: number): void;
-  /** Forget this frame's areas, e.g. when a card covers them. */
-  cover(): void;
   /** Call after drawing: shows the focus ring. */
   end(): void;
   input(a: InputAction): boolean;

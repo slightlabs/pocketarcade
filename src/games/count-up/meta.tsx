@@ -17,7 +17,7 @@ const meta: GameMeta = {
   id: 'count-up',
   category: 'kids',
   long: true,
-  also: ['brain'],
+  also: ['brain', 'maths'],
   title: 'Count Up',
   description: 'Count the shapes in the picture and tap the right number. Walk the Counting Trail through twelve stages that add quick looks, adding up, "how many more" and making ten, with stars to collect, or play ten quick rounds.',
   width: 360,

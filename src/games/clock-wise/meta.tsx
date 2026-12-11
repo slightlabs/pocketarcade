@@ -4,7 +4,7 @@ const meta: GameMeta = {
   id: 'clock-wise',
   category: 'brain',
   long: true,
-  also: ['kids'],
+  also: ['kids', 'maths'],
   title: 'Clock Wise',
   description: 'Learn to tell the time: read the clock, pick the time, and see how each hand gives it away. Spend A Day Out through twelve moments from wake-up to bedtime, reading clocks and setting them by dragging the hands, with stars for each moment, or take the classic quiz.',
   width: 400,

@@ -3,6 +3,7 @@ import { C, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'quick-sums',
   category: 'brain',
+  also: ['maths'],
   title: 'Quick Sums',
   description: 'Sixty seconds of mental maths: times tables, mixed sums or fractions. Keep the streak going.',
   width: 400,

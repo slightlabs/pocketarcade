@@ -83,7 +83,7 @@ export interface MetaText {
   padAction2?: string;
 }
 
-export type Category = 'arcade' | 'puzzle' | 'strategy' | 'sim' | 'adventure' | 'sports' | 'cards' | 'board' | 'words' | 'brain' | 'iq' | 'kids' | 'versus';
+export type Category = 'arcade' | 'puzzle' | 'strategy' | 'sim' | 'adventure' | 'sports' | 'cards' | 'board' | 'words' | 'brain' | 'iq' | 'maths' | 'kids' | 'versus';
 
 export interface VariantChoice {
   id: string;

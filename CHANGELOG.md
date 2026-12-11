@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.120.0] — 2026-12-12
+
+### Added
+
+- A new group on the home screen, **Maths for kids**, with games for ages 7 to 8. Nobody loses: there are no lives and
+  no clock, and every finished level earns a star. Quick Sums, Clock Wise, Spare Change and Count Up are there too.
+- **Frog Hop**, its first new game: catch the fly by hopping along a number line.
+  - Hop in ones, tens and hundreds, and use as few hops as you can. Watch out for crocodiles!
+  - Thirty levels, to 20, to 100 and then to 1000, then an endless mode.
+
 ## [1.119.0] — 2026-12-12
 
 ### Added

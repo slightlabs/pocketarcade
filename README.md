@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-129 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+130 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -194,6 +194,14 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Blockwright** — stack blocks so the model throws the shadows on the walls, with as few blocks as you can; later the top view goes and some ground is too soft to build on; thirty levels and endless (saves as you go) | Tap a square on the plan to raise its tower | Arrows + Space |
 | **Two Faces** — some islanders always tell the truth and the rest always lie: read what they say and give each the right mask; later a Trickster joins in; thirty levels and endless (saves as you go) | Tap a mask, then Check | 1–7 change a mask, arrows + Space |
 | **Rulesmith** — a secret rule lights the lamp: build figures to test it, then sort six new ones to prove you know it; thirty levels and endless (saves as you go) | Tap to change the figure, then Test | Arrows + Space |
+
+### Maths for kids
+
+For ages 7 to 8.
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Frog Hop** — hop a frog along a number line in ones, tens and hundreds to catch the fly in few hops, past the crocodiles; thirty levels and endless (saves as you go) | Tap a hop | Arrows + Space |
 
 ### Kids
 
