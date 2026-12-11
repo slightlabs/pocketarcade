@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.98.0] — 2026-12-12
+
+### Added
+
+- **Gridlock** in IQ games (and Puzzles): slide cars and lorries along their lanes to let the red van out.
+  - Sixty packed yards found by computer search, from 4 moves to 29. Match the fewest moves for three stars.
+  - Undo and restart freely; a hint makes the best next move from wherever you are.
+
 ## [1.97.0] — 2026-12-12
 
 ### Added
