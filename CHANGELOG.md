@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.94.0] — 2026-12-12
+
+### Added
+
+- **IQ games**, a new group on the home screen. Twenty-four thinking games and a mixed test will arrive here one at
+  a time; Pattern Sense, Balance Bench and Number Forge are listed here too.
+- **Rulesmith**, the first of them: a secret rule lights the lamp, and you find it by experiment.
+  - Change a figure's shape, fill and dots, test it, and see whether it obeys.
+  - Prove you know the rule by sorting six new figures. Fewer tests earn more stars.
+  - Thirty levels, from one feature to two-part rules to rows of pieces that are compared, plus an endless mode.
+    Each answer explains the rule.
+
+### Changed
+
+- Raised the bundle budgets on purpose to make room for the series: shell 132 to 142 kB, language pack 23 to 31 kB,
+  total 860 to 1000 kB.
+
 ## [1.93.1] — 2026-12-11
 
 ### Changed

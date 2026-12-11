@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'number-forge',
   category: 'brain',
+  also: ['iq'],
   daily: true,
   title: 'Number Forge',
   description: 'Combine six numbers with + − × ÷ to hit the target. Five rounds, or a daily set.',

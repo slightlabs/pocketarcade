@@ -116,6 +116,7 @@ export const en = {
     board: 'Board games',
     words: 'Words',
     brain: 'Brain & maths',
+    iq: 'IQ games',
     kids: 'Kids',
     versus: 'Two players',
   } as Record<string, string>,

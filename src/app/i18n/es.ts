@@ -110,6 +110,7 @@ export const es: Strings = {
     board: 'Juegos de mesa',
     words: 'Palabras',
     brain: 'Mente y números',
+    iq: 'Juegos de CI',
     kids: 'Niños',
     versus: 'Dos jugadores',
   },

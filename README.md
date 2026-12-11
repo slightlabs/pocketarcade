@@ -11,11 +11,11 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![A screenshot of each of the 104 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
+![A screenshot of each of the 105 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
-104 games in twelve groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+105 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -164,6 +164,12 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 | **Clock Wise** — learn to tell the time; spend A Day Out through twelve moments, reading clocks and setting them by dragging the hands, or take the classic quiz | Tap one of four times | 1–4 answer |
 | **Spare Change** — give the right change with the fewest coins; keep the Corner Shop for twelve days with baskets, helpful customers and a low till, or run the classic till | Tap coins, then Give | 1–8 add coins, 0 takes one back, Space gives |
 | **Echo Grid** — watch a path light up and tap it back; chart fifteen Star Charts with backwards, mirror and decoy rounds, or play Classic to see how far you go | Tap the squares in order | Arrows + Space |
+
+### IQ games
+
+| Game | Touch | Keyboard |
+| --- | --- | --- |
+| **Rulesmith** — a secret rule lights the lamp: build figures to test it, then sort six new ones to prove you know it; thirty levels and endless (saves as you go) | Tap to change the figure, then Test | Arrows + Space |
 
 ### Kids
 

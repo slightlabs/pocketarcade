@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'pattern-sense',
   category: 'brain',
+  also: ['iq'],
   title: 'Pattern Sense',
   description: 'IQ-style puzzles: find the next number or the missing piece. Learn the rule after each answer.',
   width: 400,

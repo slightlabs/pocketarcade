@@ -3,6 +3,7 @@ import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
 const meta: GameMeta = {
   id: 'balance-bench',
   category: 'brain',
+  also: ['iq'],
   title: 'Balance Bench',
   description: 'Algebra with pictures: read the balanced scales and work out what each shape weighs.',
   width: 400,
