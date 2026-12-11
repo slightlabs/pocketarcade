@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.113.0] — 2026-12-12
+
+### Added
+
+- **Triad** in IQ games (and Puzzles): all the same, or all different.
+  - Find every triad on the table; on some levels you see two cards and make the third yourself.
+  - Thirty levels, from two features to four and up to twelve cards, then an endless mode.
+
 ## [1.112.0] — 2026-12-12
 
 ### Added
