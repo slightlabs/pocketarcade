@@ -1,0 +1,26 @@
+import type { IqSpec } from '../shared/iq/engine';
+import type { Skill } from './logic';
+import { spec as rulesmith } from '../rulesmith/trial';
+import { spec as twoFaces } from '../two-faces/trial';
+import { spec as blockwright } from '../blockwright/trial';
+import { spec as orderUp } from '../order-up/trial';
+import { spec as gridlock } from '../gridlock/trial';
+import { spec as lastStone } from '../last-stone/trial';
+
+/** The games that test each skill. A new IQ game joins by being added here. */
+export const GAMES: Record<Skill, IqSpec[]> = {
+  reason: [rulesmith],
+  deduce: [twoFaces],
+  space: [blockwright],
+  memory: [orderUp],
+  plan: [gridlock],
+  number: [lastStone],
+};
+export const COLORS: Record<Skill, string> = {
+  reason: '#fbbf24',
+  deduce: '#38bdf8',
+  space: '#c4b5fd',
+  memory: '#fb7185',
+  plan: '#f97316',
+  number: '#a3e635',
+};

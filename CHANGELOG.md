@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.100.0] — 2026-12-12
+
+### Added
+
+- **Sixfold** in IQ games (and Brain & maths): a mixed thinking test.
+  - Twelve puzzles, two each for reasoning, deduction, space, memory, planning and numbers. The second of each pair
+    is harder or easier depending on how the first went.
+  - Ends with a six-sided profile, your trend since last time, and games to try for your weakest skill. It is a game
+    score, not an IQ.
+  - A test in progress is saved after every puzzle.
+  - The daily six gives everyone the same six puzzles.
+
 ## [1.99.0] — 2026-12-12
 
 ### Added
