@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.128.0] — 2026-12-12
+
+### Added
+
+- **Treasure Steps** in Maths for kids: help the pirate to the treasure.
+  - Dig at (3, 2), count squares from the palm tree, then write a list of steps and watch the pirate walk it.
+  - Later the pirate turns on the spot, and the treasure is buried too. Thirty levels, then an endless mode.
+
 ## [1.127.0] — 2026-12-12
 
 ### Added

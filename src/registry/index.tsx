@@ -136,6 +136,7 @@ import fairShares from '../games/fair-shares/meta';
 import mirrorGarden from '../games/mirror-garden/meta';
 import measureUp from '../games/measure-up/meta';
 import bubbleBonds from '../games/bubble-bonds/meta';
+import treasureSteps from '../games/treasure-steps/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -160,7 +161,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['bubble-bonds', 'measure-up', 'mirror-garden', 'fair-shares', 'bun-bakery', 'pizza-parts'];
+export const NEW_GAMES = ['treasure-steps', 'bubble-bonds', 'measure-up', 'mirror-garden', 'fair-shares', 'bun-bakery'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -304,6 +305,7 @@ export const games: GameMeta[] = [
   mirrorGarden,
   measureUp,
   bubbleBonds,
+  treasureSteps,
   glowChain,
   blockFit,
   solitaire,
