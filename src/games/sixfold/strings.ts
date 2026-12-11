@@ -1,6 +1,7 @@
 import type { Skill } from './logic';
 
 const en = {
+  calm: 'No timed puzzles',
   title: 'SIXFOLD',
   tagline: 'Twelve puzzles, two for each thinking skill, in about fifteen minutes.',
   skills: { reason: 'Reasoning', deduce: 'Deduction', space: 'Spatial', memory: 'Memory', plan: 'Planning', number: 'Numbers' } as Record<Skill, string>,
@@ -24,6 +25,7 @@ const en = {
   share: (n: number) => `PocketArcade Sixfold · ${n} of 100`,
 };
 const es: typeof en = {
+  calm: 'Sin límite de tiempo',
   title: 'SIXFOLD',
   tagline: 'Doce retos, dos por cada habilidad mental, en unos quince minutos.',
   skills: { reason: 'Razonar', deduce: 'Deducir', space: 'Espacio', memory: 'Memoria', plan: 'Planificar', number: 'Números' },

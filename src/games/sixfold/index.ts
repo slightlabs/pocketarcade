@@ -9,7 +9,7 @@ import type { IqSpec, Trial, Verdict } from '../shared/iq/engine';
 import { createUi, H, W } from '../shared/iq/ui';
 import { readJSON, writeJSON } from '../../storage/safeStorage';
 import { levelOf, overall, planRun, profile, SKILLS, weakest, type Step } from './logic';
-import { COLORS, GAMES } from './skills';
+import { COLORS, GAMES, TIMED } from './skills';
 import { STRINGS } from './strings';
 
 const KEY = 'sixfold:runs';
@@ -24,6 +24,8 @@ interface Saved {
   /** The test in progress. */
   seed?: number;
   stars?: number[];
+  /** Leave out the puzzles with a time limit. */
+  calm?: boolean;
 }
 
 export default function createSixfold(ctx: GameContext): GameApi {
@@ -45,7 +47,7 @@ export default function createSixfold(ctx: GameContext): GameApi {
   };
   const specAt = (i: number): IqSpec => {
     const s = steps[i]!;
-    const list = GAMES[SKILLS[s.skill]!];
+    const list = GAMES[SKILLS[s.skill]!].filter((q) => !saved.calm || ctx.daily || !TIMED.has(q.id));
     return list[s.game % list.length]!;
   };
   const i = () => stars.length;
@@ -172,6 +174,11 @@ export default function createSixfold(ctx: GameContext): GameApi {
       begin((Math.random() * 2 ** 31) | 0);
       brief();
     });
+    // Only between tests, since it changes which puzzles are drawn.
+    else ui.btn(70, 538, W - 140, 38, `${saved.calm ? '☑' : '☐'} ${S.calm}`, () => {
+      saved.calm = !saved.calm;
+      save();
+    }, { size: 13 });
     ui.para(S.note, W / 2, 600, W - 60, 11, '#c4b5fd');
   };
   const head = (accent: string) => {

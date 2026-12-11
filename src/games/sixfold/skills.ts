@@ -42,3 +42,6 @@ export const COLORS: Record<Skill, string> = {
   plan: '#f97316',
   number: '#a3e635',
 };
+
+/** Games that give you only so long to look. */
+export const TIMED = new Set(['order-up', 'firefly-watch', 'guest-list', 'ballpark']);

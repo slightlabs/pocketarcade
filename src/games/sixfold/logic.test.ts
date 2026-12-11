@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
+import { GAMES, TIMED } from './skills';
 import { levelOf, overall, planRun, profile, SKILLS, weakest } from './logic';
 
 describe('sixfold', () => {
@@ -16,6 +17,13 @@ describe('sixfold', () => {
     const low = Array(6).fill(0);
     expect(levelOf(steps, high, 8)).toBe(20);
     expect(levelOf(steps, low, 8)).toBe(1);
+  });
+
+  it('every skill still has a game without the timed ones', () => {
+    for (const k of SKILLS) expect(GAMES[k].some((q) => !TIMED.has(q.id)), k).toBe(true);
+    const ids = SKILLS.flatMap((k) => GAMES[k].map((q) => q.id));
+    for (const id of TIMED) expect(ids).toContain(id);
+    expect(ids).toHaveLength(24);
   });
 
   it('scores from 0 to 100', () => {

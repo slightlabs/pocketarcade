@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.119.0] — 2026-12-12
+
+### Added
+
+- **Sixfold** now draws on all 24 IQ games, and has a **No timed puzzles** choice for those who'd rather not be rushed.
+
+### Changed
+
+- Fresh screenshots of all 129 games.
+
 ## [1.118.0] — 2026-12-12
 
 ### Added
