@@ -2,6 +2,12 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.131.1] — 2026-12-12
+
+### Changed
+
+- Fresh screenshots, with all twelve new Maths for kids games.
+
 ## [1.131.0] — 2026-12-12
 
 ### Added

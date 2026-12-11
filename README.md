@@ -11,7 +11,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![A screenshot of each of the 129 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
+![A screenshot of each of the 141 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
