@@ -1,0 +1,43 @@
+const en = {
+  title: 'ORDER UP',
+  tagline: 'Serve from memory while the next order comes in.',
+  tips: {
+    0: 'The customer on the right says an order. By the time they reach the window on the left, you must remember it. Serve them, and listen to the next one too.',
+    5: 'The queue is longer: the window is now two customers back.',
+    8: 'Customers now get impatient. Watch the bar under the window.',
+    12: 'Now everyone wants a drink too. Pick the dish and the drink.',
+    16: 'Three customers back, with no drinks. Try saying the orders in a rhythm.',
+    22: 'Three back, with drinks.',
+    26: 'Four back. Few people manage this for long.',
+  } as Record<number, string>,
+  next: 'Next customer ▶',
+  learn: 'Remember this order',
+  serve: 'What did this one order?',
+  left: (n: number) => `${n} to serve`,
+  right: 'Right!',
+  wrong: (o: string) => `They wanted ${o}`,
+  late: (o: string) => `Too slow: ${o}`,
+  why: (n: number, back: number) => `You served ${n} right, remembering ${back} back.`,
+};
+const es: typeof en = {
+  title: 'ORDER UP',
+  tagline: 'Sirve de memoria mientras llega el siguiente pedido.',
+  tips: {
+    0: 'El cliente de la derecha dice su pedido. Cuando llegue a la ventanilla, a la izquierda, debes recordarlo. Sírvele y escucha también al siguiente.',
+    5: 'La cola es más larga: la ventanilla está ahora dos clientes atrás.',
+    8: 'Ahora los clientes se impacientan. Mira la barra bajo la ventanilla.',
+    12: 'Ahora todos quieren también una bebida. Elige el plato y la bebida.',
+    16: 'Tres clientes atrás, sin bebidas. Prueba a decir los pedidos con ritmo.',
+    22: 'Tres atrás, con bebidas.',
+    26: 'Cuatro atrás. Poca gente aguanta mucho.',
+  },
+  next: 'Siguiente cliente ▶',
+  learn: 'Recuerda este pedido',
+  serve: '¿Qué pidió este cliente?',
+  left: (n) => `Faltan ${n}`,
+  right: '¡Bien!',
+  wrong: (o) => `Quería ${o}`,
+  late: (o) => `Muy lento: ${o}`,
+  why: (n, back) => `Serviste bien a ${n}, recordando ${back} atrás.`,
+};
+export const STRINGS = { en, es };

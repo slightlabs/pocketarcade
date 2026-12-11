@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.97.0] — 2026-12-12
+
+### Added
+
+- **Order Up** in IQ games (and Brain & maths): a working-memory game at a noodle counter.
+  - The newest customer says an order while the one at the window waits for theirs. Serve from memory and keep up.
+  - Thirty levels, from one customer back to four, with drinks to remember and customers who won't wait. Then an
+    endless mode.
+
 ## [1.96.0] — 2026-12-12
 
 ### Added
