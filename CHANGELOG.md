@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.108.0] — 2026-12-12
+
+### Added
+
+- **Alibi** in IQ games (and Puzzles): the diamond is gone. Work out who was where, when and with what, then accuse.
+  - Every case has exactly one true story and no clue to spare. Notes mode, and clues you can cross off.
+  - Thirty levels, from three suspects to five, then an endless mode.
+
 ## [1.107.0] — 2026-12-12
 
 ### Added
