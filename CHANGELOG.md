@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.103.0] — 2026-12-12
+
+### Added
+
+- **Cagework** in IQ games (and Puzzles): fill the grid so that every cage makes its number.
+  - No number repeats in a row or column, and each cage adds, subtracts, multiplies or divides to its target.
+  - Thirty levels from three by three to six by six, some with the signs hidden, each with exactly one answer. Then
+    an endless mode.
+
 ## [1.102.0] — 2026-12-12
 
 ### Added

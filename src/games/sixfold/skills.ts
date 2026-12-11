@@ -8,6 +8,7 @@ import { spec as blockwright } from '../blockwright/trial';
 import { spec as orderUp } from '../order-up/trial';
 import { spec as gridlock } from '../gridlock/trial';
 import { spec as lastStone } from '../last-stone/trial';
+import { spec as cagework } from '../cagework/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
@@ -16,7 +17,7 @@ export const GAMES: Record<Skill, IqSpec[]> = {
   space: [blockwright],
   memory: [orderUp],
   plan: [gridlock],
-  number: [lastStone],
+  number: [lastStone, cagework],
 };
 export const COLORS: Record<Skill, string> = {
   reason: '#fbbf24',
