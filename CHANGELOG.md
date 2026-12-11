@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.110.0] — 2026-12-12
+
+### Added
+
+- **Guest List** in IQ games (and Brain & maths): never forget a face.
+  - Guests arrive one by one and give their names. Then greet each at the party, and later bring the treat they asked
+    for, even after they change clothes.
+  - Thirty levels, from three guests to nine, then an endless mode.
+
 ## [1.109.0] — 2026-12-12
 
 ### Added

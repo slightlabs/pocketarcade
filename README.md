@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-120 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+121 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Guest List** — meet guests at the door, then greet each by name at the party and bring the treat they asked for; thirty levels and endless (saves as you go) | Tap the name, then the treat | Arrows + Space |
 | **Slicewise** — tilt, turn and raise a blade until the face it would cut from the solid matches the outline: cubes, prisms, cones and more; thirty levels and endless (saves as you go) | Set the blade, then Cut | Arrows + Space |
 | **Alibi** — who was in which room, at what hour and with what? Work it out from the clues and name the thief; thirty levels and endless (saves as you go) | Fill the table, tap a face, then Accuse | Arrows + Space |
 | **Inkworks** — line up stamping machines (turn, mirror, negative, drop, grow…) so that every picture going in comes out as shown; thirty levels and endless (saves as you go) | Tap machines to line them up, then Run | Arrows + Space |
