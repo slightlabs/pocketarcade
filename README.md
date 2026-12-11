@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-111 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+112 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Vaultbreaker** — crack a code of symbols from how close each guess was; a dial counts the codes that still fit, so you see what each guess taught you; thirty levels and endless (saves as you go) | Tap symbols to fill the code, then Try | 1–7 symbols, arrows + Space |
 | **Sixfold** — a thinking test: twelve puzzles from the other IQ games, two for each of six skills, ending in a six-sided profile; or the daily six (saves as you go) | Tap; each puzzle explains itself first | Arrows + Space |
 | **Last Stone** — take turns taking stones; whoever takes the last wins. The computer never slips, but you always start in a position you can win; new piles and rules, and finally last loses; thirty levels and endless (saves as you go) | Tap stones to choose how many, then Take | Arrows + Space |
 | **Gridlock** — slide cars and lorries along their lanes to let the red van out of a packed yard, in as few moves as you can; thirty levels needing up to 29 moves, and endless (saves as you go) | Drag a car along its lane | Arrows choose a car, Space picks it up, arrows slide it |

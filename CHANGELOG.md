@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.101.0] — 2026-12-12
+
+### Added
+
+- **Vaultbreaker** in IQ games (and Puzzles): crack the vault's secret code.
+  - Each guess shows how many symbols are in the right place and how many are in the wrong one.
+  - A dial counts the codes that still fit, so you can see how much each guess taught you.
+  - Thirty levels, from three symbols to five with repeats, then an endless mode. Sixfold draws on it too.
+
 ## [1.100.0] — 2026-12-12
 
 ### Added
