@@ -118,6 +118,7 @@ import fireflyWatch from '../games/firefly-watch/meta';
 import ferryman from '../games/ferryman/meta';
 import inkworks from '../games/inkworks/meta';
 import alibi from '../games/alibi/meta';
+import slicewise from '../games/slicewise/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -141,7 +142,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['alibi', 'inkworks', 'ferryman', 'firefly-watch', 'cubefold', 'cagework'];
+export const NEW_GAMES = ['slicewise', 'alibi', 'inkworks', 'ferryman', 'firefly-watch', 'cubefold'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -267,6 +268,7 @@ export const games: GameMeta[] = [
   ferryman,
   inkworks,
   alibi,
+  slicewise,
   glowChain,
   blockFit,
   solitaire,

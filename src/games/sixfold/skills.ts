@@ -14,12 +14,13 @@ import { spec as fireflyWatch } from '../firefly-watch/trial';
 import { spec as ferryman } from '../ferryman/trial';
 import { spec as inkworks } from '../inkworks/trial';
 import { spec as alibi } from '../alibi/trial';
+import { spec as slicewise } from '../slicewise/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
   reason: [rulesmith, vaultbreaker, inkworks],
   deduce: [twoFaces, skyline, alibi],
-  space: [blockwright, cubefold],
+  space: [blockwright, cubefold, slicewise],
   memory: [orderUp, fireflyWatch],
   plan: [gridlock, ferryman],
   number: [lastStone, cagework],

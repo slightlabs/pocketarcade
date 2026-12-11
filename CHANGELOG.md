@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.109.0] — 2026-12-12
+
+### Added
+
+- **Slicewise** in IQ games (and Puzzles): see the cut before you make it.
+  - Set a blade so that the flat face it leaves in a solid matches the outline. Three cuts to get it right.
+  - Nine solids. Thirty levels, first only tilting the blade, then raising and turning it too. Then an endless mode.
+
 ## [1.108.0] — 2026-12-12
 
 ### Added
