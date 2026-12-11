@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-125 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+126 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Tumbledie** — roll a die across the board so that the right number lands face up on each goal, past locked squares that only let one number in; thirty levels and endless (saves as you go) | Tap a square next to the die | Arrows roll |
 | **Cloudchamber** — send rays into a box of fog, see where they come out, and work out where the crystals are hidden; thirty levels and endless (saves as you go) | Tap the edge to fire, tap cells to mark | Arrows + Space |
 | **Triad** — find every three cards whose colour, shape, number and filling are each all the same or all different, or make the missing card; thirty levels and endless (saves as you go) | Tap three cards | Arrows + Space |
 | **Lucky Wells** — some wells pay more often than others, and buckets are few: try them all, or stick with the best so far? Judged on your choices, not your luck; thirty levels and endless (saves as you go) | Tap a well to lower a bucket | Arrows + Space |

@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.115.0] — 2026-12-12
+
+### Added
+
+- **Tumbledie** in IQ games (and Puzzles): roll a die so that the right number is on top at each goal.
+  - The edges of the die show every side. Later, locked squares only let the die in with one number up.
+  - Thirty levels with the fewest rolls worked out, then an endless mode.
+
 ## [1.114.0] — 2026-12-12
 
 ### Added

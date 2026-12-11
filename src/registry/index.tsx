@@ -124,6 +124,7 @@ import unbroken from '../games/unbroken/meta';
 import luckyWells from '../games/lucky-wells/meta';
 import triad from '../games/triad/meta';
 import cloudchamber from '../games/cloudchamber/meta';
+import tumbledie from '../games/tumbledie/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -147,7 +148,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['cloudchamber', 'triad', 'lucky-wells', 'unbroken', 'guest-list', 'slicewise'];
+export const NEW_GAMES = ['tumbledie', 'cloudchamber', 'triad', 'lucky-wells', 'unbroken', 'guest-list'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -279,6 +280,7 @@ export const games: GameMeta[] = [
   luckyWells,
   triad,
   cloudchamber,
+  tumbledie,
   glowChain,
   blockFit,
   solitaire,
