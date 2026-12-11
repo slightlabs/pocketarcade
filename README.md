@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-138 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+139 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -201,6 +201,7 @@ For ages 7 to 8.
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Number Sorters** — sort numbers into hoops by odd, even, size and times tables, then two hoops that cross, and work out secret rules; thirty levels and endless (saves as you go) | Tap a hoop | Arrows + Space |
 | **Treasure Steps** — find buried treasure by its map numbers, then write the steps and turns for a pirate to walk there past the rocks; thirty levels and endless (saves as you go) | Tap squares or steps, then Go | Arrows + Space |
 | **Bubble Bonds** — pop the bubbles that go together: number bonds to 10, 20 and 100, then threes, differences and times tables; thirty levels and endless (saves as you go) | Tap bubbles | Arrows + Space |
 | **Measure Up** — cut ribbon, pour juice, weigh apples and heat water to exactly the amount asked, on scales that get harder to read; thirty levels and endless (saves as you go) | Drag or tap + and −, then Done | Arrows + Space |

@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.129.0] — 2026-12-12
+
+### Added
+
+- **Number Sorters** in Maths for kids: which hoop does the number go in?
+  - Odd, even, more, less, and times tables. Two hoops can cross, and then a number may fit both.
+  - Some hoops have a secret rule to work out. Thirty levels, then an endless mode.
+
 ## [1.128.0] — 2026-12-12
 
 ### Added
