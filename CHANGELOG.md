@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.114.0] — 2026-12-12
+
+### Added
+
+- **Cloudchamber** in IQ games (and Puzzles): find hidden crystals by firing rays into the fog.
+  - A crystal swallows a ray that hits it and turns away one that passes beside it. Any layout that explains every
+    ray counts as right.
+  - Thirty levels, from two crystals to five in bigger boxes, then an endless mode.
+
 ## [1.113.0] — 2026-12-12
 
 ### Added
