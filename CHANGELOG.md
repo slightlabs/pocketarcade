@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.122.0] — 2026-12-12
+
+### Added
+
+- **Pizza Parts** in Maths for kids: make the fraction on the order.
+  - Tap slices to cover them. Later you choose how to cut the pizza too, find equal fractions, use two toppings, and
+    add or take away parts.
+  - Thirty levels, then an endless mode.
+
 ## [1.121.0] — 2026-12-12
 
 ### Added
