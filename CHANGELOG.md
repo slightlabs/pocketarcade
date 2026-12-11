@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.99.0] — 2026-12-12
+
+### Added
+
+- **Last Stone** in IQ games (and Strategy): take turns taking stones against a computer that never slips.
+  - Every level starts in a position you can win, so any loss can be thought through.
+  - Thirty levels: one pile, several piles, at most three at a time, odd sets of allowed numbers, and finally games
+    where taking the last stone loses. Then an endless mode.
+  - A hint shows a winning move, or takes back the one that lost it. Afterwards it explains the winning idea.
+
 ## [1.98.0] — 2026-12-12
 
 ### Added

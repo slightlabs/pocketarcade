@@ -108,6 +108,7 @@ import twoFaces from '../games/two-faces/meta';
 import blockwright from '../games/blockwright/meta';
 import orderUp from '../games/order-up/meta';
 import gridlock from '../games/gridlock/meta';
+import lastStone from '../games/last-stone/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -131,7 +132,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['gridlock', 'order-up', 'blockwright', 'two-faces', 'rulesmith', 'waggle'];
+export const NEW_GAMES = ['last-stone', 'gridlock', 'order-up', 'blockwright', 'two-faces', 'rulesmith'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -247,6 +248,7 @@ export const games: GameMeta[] = [
   blockwright,
   orderUp,
   gridlock,
+  lastStone,
   glowChain,
   blockFit,
   solitaire,

@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-109 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+110 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Last Stone** — take turns taking stones; whoever takes the last wins. The computer never slips, but you always start in a position you can win; new piles and rules, and finally last loses; thirty levels and endless (saves as you go) | Tap stones to choose how many, then Take | Arrows + Space |
 | **Gridlock** — slide cars and lorries along their lanes to let the red van out of a packed yard, in as few moves as you can; thirty levels needing up to 29 moves, and endless (saves as you go) | Drag a car along its lane | Arrows choose a car, Space picks it up, arrows slide it |
 | **Order Up** — a memory workout at a noodle counter: serve each customer what they asked for one to four customers ago while the next one orders; later with drinks and impatient customers; thirty levels and endless (saves as you go) | Tap the dish they ordered | 1–6 dishes, 7–9 drinks |
 | **Blockwright** — stack blocks so the model throws the shadows on the walls, with as few blocks as you can; later the top view goes and some ground is too soft to build on; thirty levels and endless (saves as you go) | Tap a square on the plan to raise its tower | Arrows + Space |
