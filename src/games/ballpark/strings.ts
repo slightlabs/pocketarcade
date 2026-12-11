@@ -1,0 +1,41 @@
+const en = {
+  title: 'BALLPARK',
+  tagline: 'About how many? And how sure are you?',
+  tips: {
+    0: 'Judge each amount by eye, then drag the two ends to make a range you think holds the answer. A narrow range scores more, but if the answer is outside it you get nothing. Five rounds.',
+    2: 'New: what part of the board is coloured in?',
+    4: 'New: add up the prices, roughly. They don’t stay long.',
+    6: 'New: how wide is the angle, in degrees?',
+    8: 'New: a multiplication to work out roughly.',
+  } as Record<number, string>,
+  ask: { dots: 'How many dots?', length: 'How long is the lower bar?', part: 'What percentage is orange?', angle: 'How many degrees?', sum: 'What do they add up to?', times: 'What is the answer, roughly?' },
+  round: (n: number, of: number) => `${n} of ${of}`,
+  show: 'Show me',
+  lock: 'Lock in',
+  next: 'Next ➜',
+  points: (n: number) => (n ? `+${n} points` : 'Outside your range'),
+  was: (n: number) => `It was ${n}`,
+  score: (n: number) => `Score: ${n}`,
+  why: (mean: number) => `${mean} points a round. 55 earns three stars.`,
+};
+const es: typeof en = {
+  title: 'BALLPARK',
+  tagline: '¿Cuánto, más o menos? ¿Con qué seguridad?',
+  tips: {
+    0: 'Calcula a ojo y arrastra los dos extremos para hacer un margen que contenga la respuesta. Uno estrecho da más puntos, pero si la respuesta queda fuera no hay nada. Cinco rondas.',
+    2: 'Nuevo: ¿qué parte del tablero está pintada?',
+    4: 'Nuevo: suma los precios a ojo. Se ven poco tiempo.',
+    6: 'Nuevo: ¿cuántos grados tiene el ángulo?',
+    8: 'Nuevo: una multiplicación para calcular por encima.',
+  },
+  ask: { dots: '¿Cuántos puntos hay?', length: '¿Cuánto mide la barra de abajo?', part: '¿Qué porcentaje es naranja?', angle: '¿Cuántos grados?', sum: '¿Cuánto suman?', times: '¿Cuánto da, más o menos?' },
+  round: (n, of) => `${n} de ${of}`,
+  show: 'Mostrar',
+  lock: 'Confirmar',
+  next: 'Siguiente ➜',
+  points: (n) => (n ? `+${n} puntos` : 'Fuera de tu margen'),
+  was: (n) => `Era ${n}`,
+  score: (n) => `Puntos: ${n}`,
+  why: (mean) => `${mean} puntos por ronda. Con 55 hay tres estrellas.`,
+};
+export const STRINGS = { en, es };

@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-128 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+129 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Ballpark** — how many dots, how long, what percentage, what total? Judge by eye and set a range: narrow scores more, wrong scores nothing; thirty levels and endless (saves as you go) | Drag the ends of the range, then Lock in | Arrows + Space |
 | **Stackyard** — the ship takes containers in number order, but they are stacked in a muddle: dig them out in as few lifts as you can; thirty levels and endless (saves as you go) | Tap a stack to lift, another to set down | Arrows + Space |
 | **Switchback** — sort wagons onto tracks by a rule nobody tells you, which changes without warning: colour, cargo, number or flag; thirty levels and endless (saves as you go) | Tap a track | Arrows + Space |
 | **Tumbledie** — roll a die across the board so that the right number lands face up on each goal, past locked squares that only let one number in; thirty levels and endless (saves as you go) | Tap a square next to the die | Arrows roll |

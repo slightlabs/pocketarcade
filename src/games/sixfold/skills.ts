@@ -23,6 +23,7 @@ import { spec as cloudchamber } from '../cloudchamber/trial';
 import { spec as tumbledie } from '../tumbledie/trial';
 import { spec as switchback } from '../switchback/trial';
 import { spec as stackyard } from '../stackyard/trial';
+import { spec as ballpark } from '../ballpark/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
@@ -31,7 +32,7 @@ export const GAMES: Record<Skill, IqSpec[]> = {
   space: [blockwright, cubefold, slicewise, tumbledie],
   memory: [orderUp, fireflyWatch, guestList, switchback],
   plan: [gridlock, ferryman, unbroken, stackyard],
-  number: [lastStone, cagework, luckyWells],
+  number: [lastStone, cagework, luckyWells, ballpark],
 };
 export const COLORS: Record<Skill, string> = {
   reason: '#fbbf24',

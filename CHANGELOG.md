@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.118.0] — 2026-12-12
+
+### Added
+
+- **Ballpark** in IQ games (and Brain & maths): judge amounts by eye, and know how sure you are.
+  - Crowds of dots, lengths, parts, angles, totals and products. Set a range: a narrow one scores more, but if the
+    answer is outside it you get nothing.
+  - Thirty levels, then an endless mode. This completes the set of 25 IQ games.
+
 ## [1.117.0] — 2026-12-12
 
 ### Added
