@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.105.0] — 2026-12-12
+
+### Added
+
+- **Firefly Watch** in IQ games (and Brain & maths): a test of attention.
+  - A few fireflies flash, then they all look the same and fly about. When they settle, net the ones that flashed.
+  - Thirty levels, from two among six to six among thirteen, faster each time and later passing behind bushes. Then
+    an endless mode.
+
 ## [1.104.0] — 2026-12-12
 
 ### Added

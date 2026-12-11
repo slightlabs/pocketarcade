@@ -10,13 +10,14 @@ import { spec as gridlock } from '../gridlock/trial';
 import { spec as lastStone } from '../last-stone/trial';
 import { spec as cagework } from '../cagework/trial';
 import { spec as cubefold } from '../cubefold/trial';
+import { spec as fireflyWatch } from '../firefly-watch/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
   reason: [rulesmith, vaultbreaker],
   deduce: [twoFaces, skyline],
   space: [blockwright, cubefold],
-  memory: [orderUp],
+  memory: [orderUp, fireflyWatch],
   plan: [gridlock],
   number: [lastStone, cagework],
 };
