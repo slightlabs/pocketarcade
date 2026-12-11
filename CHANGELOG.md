@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.117.0] — 2026-12-12
+
+### Added
+
+- **Stackyard** in IQ games (and Puzzles): load a ship in order from stacks in a muddle.
+  - The ship takes the next container as soon as it is on top. Move the rest out of the way in as few lifts as you can.
+  - Thirty levels with the fewest lifts worked out, from three stacks to six, then an endless mode.
+
 ## [1.116.0] — 2026-12-12
 
 ### Added
