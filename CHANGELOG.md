@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.124.0] — 2026-12-12
+
+### Added
+
+- **Fair Shares** in Maths for kids: share the treats so that everyone gets the same.
+  - Deal them out at first, then work out how many each friend gets. The dog eats what's left over.
+  - Later, fill bags with so many in each. Thirty levels, then an endless mode.
+
 ## [1.123.0] — 2026-12-12
 
 ### Added
