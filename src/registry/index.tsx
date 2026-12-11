@@ -129,6 +129,7 @@ import switchback from '../games/switchback/meta';
 import stackyard from '../games/stackyard/meta';
 import ballpark from '../games/ballpark/meta';
 import frogHop from '../games/frog-hop/meta';
+import fieldDay from '../games/field-day/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -153,7 +154,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['frog-hop', 'ballpark', 'stackyard', 'switchback', 'tumbledie', 'cloudchamber'];
+export const NEW_GAMES = ['field-day', 'frog-hop', 'ballpark', 'stackyard', 'switchback', 'tumbledie'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -290,6 +291,7 @@ export const games: GameMeta[] = [
   stackyard,
   ballpark,
   frogHop,
+  fieldDay,
   glowChain,
   blockFit,
   solitaire,

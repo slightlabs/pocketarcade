@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.121.0] — 2026-12-12
+
+### Added
+
+- **Field Day** in Maths for kids: fence a farm into fields, each as big as the number on its sign.
+  - As you draw a field it shows its times table: 3 × 4 = 12.
+  - Thirty farms, from 4 by 4 up to 7 by 8, then an endless mode.
+
 ## [1.120.0] — 2026-12-12
 
 ### Added
