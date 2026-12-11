@@ -2,6 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.93.1] — 2026-12-11
+
+### Changed
+
+- The live site check now waits for the deployed bundle instead of sleeping for a fixed time.
+- Updated the typescript-eslint development dependency to 8.75.0.
+
 ## [1.93.0] — 2026-12-11
 
 ### Added
