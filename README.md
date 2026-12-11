@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-135 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+136 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -201,6 +201,7 @@ For ages 7 to 8.
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Measure Up** — cut ribbon, pour juice, weigh apples and heat water to exactly the amount asked, on scales that get harder to read; thirty levels and endless (saves as you go) | Drag or tap + and −, then Done | Arrows + Space |
 | **Mirror Garden** — plant the other half of a garden so that it matches across upright, flat, double and slanted mirrors; thirty levels and endless (saves as you go) | Tap to plant, then Done | Arrows + Space |
 | **Fair Shares** — share treats equally between friends, with any left over for the dog, then fill bags; thirty levels and endless (saves as you go) | Tap to give, then Done | Arrows + Space |
 | **Bun Bakery** — pack orders in crates of 100, trays of 10 and single buns; add orders together, and open a tray when you run short; thirty levels and endless (saves as you go) | Tap to add or put back, then Serve | Arrows + Space |

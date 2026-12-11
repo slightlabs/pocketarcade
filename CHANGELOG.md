@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.126.0] — 2026-12-12
+
+### Added
+
+- **Measure Up** in Maths for kids: read the scale and make just the right amount.
+  - Rulers, jugs, kitchen scales and thermometers. Some ribbons don't start at 0, and not every mark has a number.
+  - Thirty levels, then an endless mode.
+
 ## [1.125.0] — 2026-12-12
 
 ### Added
