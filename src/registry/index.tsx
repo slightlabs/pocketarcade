@@ -121,6 +121,7 @@ import alibi from '../games/alibi/meta';
 import slicewise from '../games/slicewise/meta';
 import guestList from '../games/guest-list/meta';
 import unbroken from '../games/unbroken/meta';
+import luckyWells from '../games/lucky-wells/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -144,7 +145,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['unbroken', 'guest-list', 'slicewise', 'alibi', 'inkworks', 'ferryman'];
+export const NEW_GAMES = ['lucky-wells', 'unbroken', 'guest-list', 'slicewise', 'alibi', 'inkworks'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -273,6 +274,7 @@ export const games: GameMeta[] = [
   slicewise,
   guestList,
   unbroken,
+  luckyWells,
   glowChain,
   blockFit,
   solitaire,

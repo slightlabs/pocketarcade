@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.112.0] — 2026-12-12
+
+### Added
+
+- **Lucky Wells** in IQ games (and Brain & maths): find the best well before your buckets run out.
+  - Stars come from which wells you choose, not from how lucky the buckets were.
+  - Thirty levels, up to six wells, some that pay more but less often, and rain that moves half way. Then an endless
+    mode.
+
 ## [1.111.0] — 2026-12-12
 
 ### Added
