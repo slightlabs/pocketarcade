@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.96.0] — 2026-12-12
+
+### Added
+
+- **Blockwright** in IQ games (and Puzzles): stack blocks so your model throws the shadows on the walls.
+  - Tap the plan to raise towers and watch the model grow. The shadows fill in as they match and turn red if you
+    overshoot.
+  - Use as few blocks as you can: one tower can serve a column and a row at once.
+  - Thirty levels on grids from three to five squares wide. Later levels hide the top view or add soft ground. Then
+    an endless mode.
+
 ## [1.95.0] — 2026-12-12
 
 ### Added
