@@ -113,6 +113,7 @@ import sixfold from '../games/sixfold/meta';
 import vaultbreaker from '../games/vaultbreaker/meta';
 import skyline from '../games/skyline/meta';
 import cagework from '../games/cagework/meta';
+import cubefold from '../games/cubefold/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -136,7 +137,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['cagework', 'skyline', 'vaultbreaker', 'sixfold', 'last-stone', 'gridlock'];
+export const NEW_GAMES = ['cubefold', 'cagework', 'skyline', 'vaultbreaker', 'sixfold', 'last-stone'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -257,6 +258,7 @@ export const games: GameMeta[] = [
   vaultbreaker,
   skyline,
   cagework,
+  cubefold,
   glowChain,
   blockFit,
   solitaire,

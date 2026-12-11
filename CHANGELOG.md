@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.104.0] — 2026-12-12
+
+### Added
+
+- **Cubefold** in IQ games (and Puzzles): finish a paper net so that it folds into the cube shown.
+  - Choose which symbol goes on each blank square and which way up it sits. When you are right, watch it fold.
+  - All eleven nets of a cube appear. Thirty levels go from one missing symbol to five, some with only one picture
+    of the cube to work from. Then an endless mode.
+
 ## [1.103.0] — 2026-12-12
 
 ### Added

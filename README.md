@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-114 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+115 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Cubefold** — put the missing symbols on a flat net, the right way up, so that it folds into the cube shown; watch it fold when you're right; thirty levels and endless (saves as you go) | Tap a blank square, tap a symbol, then Turn it | Arrows + Space |
 | **Cagework** — fill the grid so no row or column repeats and each cage makes its number with + − × ÷; later the signs are hidden; thirty levels up to six by six, and endless (saves as you go) | Tap a square, then a number | Arrows + Space pick, 1–6 fill in |
 | **Skyline** — place towers of every height in each row and column so each edge number matches how many you can see from there, since tall towers hide short ones; thirty levels up to six by six, and endless (saves as you go) | Tap a square, then a number | Arrows + Space pick, 1–6 set the height |
 | **Vaultbreaker** — crack a code of symbols from how close each guess was; a dial counts the codes that still fit, so you see what each guess taught you; thirty levels and endless (saves as you go) | Tap symbols to fill the code, then Try | 1–7 symbols, arrows + Space |

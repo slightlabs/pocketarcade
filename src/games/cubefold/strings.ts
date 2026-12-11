@@ -1,0 +1,41 @@
+const en = {
+  title: 'CUBEFOLD',
+  tagline: 'Finish the net so it folds into the cube.',
+  tips: {
+    0: 'The net folds away from you into a cube. Tap a blank square, then a symbol below; Turn spins it. When the folded cube would match the pictures, press Check.',
+    4: 'Two symbols are missing. Squares in a row, one apart, end up on opposite sides.',
+    9: 'Just one picture of the cube now.',
+    14: 'Three missing. Trace how each square meets its neighbours when the edges close up.',
+    19: 'Four symbols missing. Start from the two you know.',
+  } as Record<number, string>,
+  front: 'One side',
+  back: 'The other side',
+  turn: '⟳ Turn',
+  check: 'Check ✓',
+  fill: 'Fill every blank square first',
+  no: 'That folds into a different cube',
+  left: (n: number) => (n === 1 ? '1 check left' : `${n} checks left`),
+  why: 'It folds into the cube.',
+  lost: 'The right net is shown above.',
+};
+const es: typeof en = {
+  title: 'CUBEFOLD',
+  tagline: 'Completa la plantilla para que forme el cubo.',
+  tips: {
+    0: 'La plantilla se dobla hacia atrás y forma un cubo. Toca una casilla vacía y luego un símbolo; Girar lo rota. Cuando el cubo coincida con las imágenes, pulsa Comprobar.',
+    4: 'Faltan dos símbolos. En una fila, las casillas separadas por una acaban en lados opuestos.',
+    9: 'Ahora solo hay una imagen del cubo.',
+    14: 'Faltan tres. Sigue cómo se juntan los bordes de cada casilla al cerrarse.',
+    19: 'Faltan cuatro símbolos. Empieza por los dos que conoces.',
+  },
+  front: 'Un lado',
+  back: 'El otro lado',
+  turn: '⟳ Girar',
+  check: 'Comprobar ✓',
+  fill: 'Primero llena las casillas vacías',
+  no: 'Así se forma otro cubo',
+  left: (n) => (n === 1 ? 'Queda 1 intento' : `Quedan ${n} intentos`),
+  why: 'Se dobla y forma el cubo.',
+  lost: 'La plantilla correcta está arriba.',
+};
+export const STRINGS = { en, es };
