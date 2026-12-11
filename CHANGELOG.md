@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.116.0] — 2026-12-12
+
+### Added
+
+- **Switchback** in IQ games (and Brain & maths): how fast can you change your mind?
+  - Send each wagon down the right track. The rule is a secret, and after a few right answers it changes.
+  - Thirty levels, from two possible rules to four, then an endless mode.
+
 ## [1.115.0] — 2026-12-12
 
 ### Added

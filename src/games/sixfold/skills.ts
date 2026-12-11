@@ -21,13 +21,14 @@ import { spec as luckyWells } from '../lucky-wells/trial';
 import { spec as triad } from '../triad/trial';
 import { spec as cloudchamber } from '../cloudchamber/trial';
 import { spec as tumbledie } from '../tumbledie/trial';
+import { spec as switchback } from '../switchback/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
   reason: [rulesmith, vaultbreaker, inkworks, triad],
   deduce: [twoFaces, skyline, alibi, cloudchamber],
   space: [blockwright, cubefold, slicewise, tumbledie],
-  memory: [orderUp, fireflyWatch, guestList],
+  memory: [orderUp, fireflyWatch, guestList, switchback],
   plan: [gridlock, ferryman, unbroken],
   number: [lastStone, cagework, luckyWells],
 };
