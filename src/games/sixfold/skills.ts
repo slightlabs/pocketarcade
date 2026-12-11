@@ -16,6 +16,7 @@ import { spec as inkworks } from '../inkworks/trial';
 import { spec as alibi } from '../alibi/trial';
 import { spec as slicewise } from '../slicewise/trial';
 import { spec as guestList } from '../guest-list/trial';
+import { spec as unbroken } from '../unbroken/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
@@ -23,7 +24,7 @@ export const GAMES: Record<Skill, IqSpec[]> = {
   deduce: [twoFaces, skyline, alibi],
   space: [blockwright, cubefold, slicewise],
   memory: [orderUp, fireflyWatch, guestList],
-  plan: [gridlock, ferryman],
+  plan: [gridlock, ferryman, unbroken],
   number: [lastStone, cagework],
 };
 export const COLORS: Record<Skill, string> = {

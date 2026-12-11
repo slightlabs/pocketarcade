@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.111.0] — 2026-12-12
+
+### Added
+
+- **Unbroken** in IQ games (and Puzzles): go over every line of a figure without lifting your finger.
+  - Later figures have one-way lines, and double lines to draw twice. Stepping back costs stars.
+  - Thirty levels, every one drawable in a single stroke, then an endless mode.
+
 ## [1.110.0] — 2026-12-12
 
 ### Added
