@@ -1,0 +1,41 @@
+const en = {
+  title: 'BUN BAKERY',
+  tagline: 'Ones, tens and hundreds of fresh buns.',
+  tips: {
+    0: 'A tray holds 10 buns. Put the number of buns on the order into the box, using trays and single buns. Tap a picture to add it. Tap it in the box to put it back.',
+    4: 'A crate holds 100 buns: that’s ten trays! Watch for places with none.',
+    9: 'Two orders to add together. If there are ten loose buns, pack them into a tray.',
+    15: 'Now take the order from the shelf. Not enough loose buns? Open a tray to get ten more.',
+    21: 'Bigger orders, with crates as well.',
+    26: 'Take big orders from the shelf. Open a crate to get ten trays.',
+  } as Record<number, string>,
+  ask: { make: 'Please pack', add: 'Please pack both', take: 'Please take' },
+  shelf: 'Shelf',
+  open: 'Open',
+  pack: 'Pack 10',
+  serve: 'Serve!',
+  more: 'That’s not enough buns',
+  less: 'That’s too many buns',
+  neat: 'Pack the tens to make it neat',
+};
+const es: typeof en = {
+  title: 'BUN BAKERY',
+  tagline: 'Unidades, decenas y centenas de panes.',
+  tips: {
+    0: 'Una bandeja lleva 10 panes. Pon en la caja los panes del pedido con bandejas y panes sueltos. Toca un dibujo para añadirlo. Tócalo en la caja para quitarlo.',
+    4: 'Un cajón lleva 100 panes: ¡diez bandejas! Ojo con los ceros.',
+    9: 'Suma dos pedidos. Si hay diez panes sueltos, júntalos en una bandeja.',
+    15: 'Ahora saca el pedido del estante. ¿Faltan panes sueltos? Abre una bandeja y tendrás diez más.',
+    21: 'Pedidos más grandes, también con cajones.',
+    26: 'Saca pedidos grandes del estante. Abre un cajón y tendrás diez bandejas.',
+  },
+  ask: { make: 'Prepara', add: 'Prepara los dos', take: 'Saca' },
+  shelf: 'Estante',
+  open: 'Abrir',
+  pack: 'Juntar 10',
+  serve: '¡Servir!',
+  more: 'Faltan panes',
+  less: 'Sobran panes',
+  neat: 'Junta de diez en diez',
+};
+export const STRINGS = { en, es };

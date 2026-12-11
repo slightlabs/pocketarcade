@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-132 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+133 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -201,6 +201,7 @@ For ages 7 to 8.
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Bun Bakery** — pack orders in crates of 100, trays of 10 and single buns; add orders together, and open a tray when you run short; thirty levels and endless (saves as you go) | Tap to add or put back, then Serve | Arrows + Space |
 | **Pizza Parts** — cut a pizza and cover the fraction on the order, from one half to equal fractions, two toppings and adding; thirty levels and endless (saves as you go) | Tap slices, then Serve | Arrows + Space |
 | **Field Day** — fence a farm into rectangles, each as many squares as its sign says: times tables you can draw; thirty levels and endless (saves as you go) | Drag a field round each sign | Arrows move, Space marks corners |
 | **Frog Hop** — hop a frog along a number line in ones, tens and hundreds to catch the fly in few hops, past the crocodiles; thirty levels and endless (saves as you go) | Tap a hop | Arrows + Space |

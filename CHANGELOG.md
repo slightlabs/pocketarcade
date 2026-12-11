@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.123.0] — 2026-12-12
+
+### Added
+
+- **Bun Bakery** in Maths for kids: ones, tens and hundreds you can pick up.
+  - Make the number on the order, add two orders and pack ten loose buns into a tray, or take an order from the shelf
+    and open a tray when there aren't enough buns.
+  - Thirty levels, up to 999 buns, then an endless mode.
+
 ## [1.122.0] — 2026-12-12
 
 ### Added
