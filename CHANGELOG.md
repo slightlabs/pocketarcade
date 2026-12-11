@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.95.0] — 2026-12-12
+
+### Added
+
+- **Two Faces** in IQ games (and Puzzles): some islanders always tell the truth, the rest always lie.
+  - Read what they say about each other and give everyone the right mask. Every puzzle has exactly one answer.
+  - Thirty levels from two people to seven: who lies, who is alike, how many liars there are, what one person would
+    say about another, and finally a Trickster whose words prove nothing. Then an endless mode.
+
 ## [1.94.0] — 2026-12-12
 
 ### Added

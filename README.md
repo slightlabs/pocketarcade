@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-105 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+106 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Two Faces** — some islanders always tell the truth and the rest always lie: read what they say and give each the right mask; later a Trickster joins in; thirty levels and endless (saves as you go) | Tap a mask, then Check | 1–7 change a mask, arrows + Space |
 | **Rulesmith** — a secret rule lights the lamp: build figures to test it, then sort six new ones to prove you know it; thirty levels and endless (saves as you go) | Tap to change the figure, then Test | Arrows + Space |
 
 ### Kids
