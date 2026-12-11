@@ -138,6 +138,7 @@ import measureUp from '../games/measure-up/meta';
 import bubbleBonds from '../games/bubble-bonds/meta';
 import treasureSteps from '../games/treasure-steps/meta';
 import numberSorters from '../games/number-sorters/meta';
+import zooCharts from '../games/zoo-charts/meta';
 
 export type { Category, GameMeta, VariantChoice, Variants } from './kit';
 
@@ -162,7 +163,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['number-sorters', 'treasure-steps', 'bubble-bonds', 'measure-up', 'mirror-garden', 'fair-shares'];
+export const NEW_GAMES = ['zoo-charts', 'number-sorters', 'treasure-steps', 'bubble-bonds', 'measure-up', 'mirror-garden'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -308,6 +309,7 @@ export const games: GameMeta[] = [
   bubbleBonds,
   treasureSteps,
   numberSorters,
+  zooCharts,
   glowChain,
   blockFit,
   solitaire,

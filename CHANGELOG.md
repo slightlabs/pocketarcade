@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.130.0] — 2026-12-12
+
+### Added
+
+- **Zoo Charts** in Maths for kids: count the animals, make the chart, then use it.
+  - Bars from animals and from tally marks, pictograms where a picture is worth 2, 5 or 10, and scales that count in
+    twos, fives and tens. How many more elephants than lions?
+  - Thirty levels, then an endless mode.
+
 ## [1.129.0] — 2026-12-12
 
 ### Added
