@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.125.0] — 2026-12-12
+
+### Added
+
+- **Mirror Garden** in Maths for kids: plant flowers so that both sides of the mirror match.
+  - Upright and flat mirrors, two at once, and slanted ones, with up to three kinds of flower.
+  - Thirty levels, then an endless mode.
+
 ## [1.124.0] — 2026-12-12
 
 ### Added
