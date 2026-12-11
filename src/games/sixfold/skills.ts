@@ -12,10 +12,11 @@ import { spec as cagework } from '../cagework/trial';
 import { spec as cubefold } from '../cubefold/trial';
 import { spec as fireflyWatch } from '../firefly-watch/trial';
 import { spec as ferryman } from '../ferryman/trial';
+import { spec as inkworks } from '../inkworks/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
-  reason: [rulesmith, vaultbreaker],
+  reason: [rulesmith, vaultbreaker, inkworks],
   deduce: [twoFaces, skyline],
   space: [blockwright, cubefold],
   memory: [orderUp, fireflyWatch],

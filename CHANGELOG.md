@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.107.0] — 2026-12-12
+
+### Added
+
+- **Inkworks** in IQ games (and Puzzles): work out which machines, in which order, turn each picture into the one below.
+  - Eight machines: turn, mirror, flip, negative, drop, slide, grow and hollow. Run the line to see what comes out.
+  - Thirty levels, from two machines to four with decoys, then an endless mode.
+
 ## [1.106.0] — 2026-12-12
 
 ### Added
