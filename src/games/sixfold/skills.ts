@@ -3,6 +3,7 @@ import type { Skill } from './logic';
 import { spec as rulesmith } from '../rulesmith/trial';
 import { spec as vaultbreaker } from '../vaultbreaker/trial';
 import { spec as twoFaces } from '../two-faces/trial';
+import { spec as skyline } from '../skyline/trial';
 import { spec as blockwright } from '../blockwright/trial';
 import { spec as orderUp } from '../order-up/trial';
 import { spec as gridlock } from '../gridlock/trial';
@@ -11,7 +12,7 @@ import { spec as lastStone } from '../last-stone/trial';
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
   reason: [rulesmith, vaultbreaker],
-  deduce: [twoFaces],
+  deduce: [twoFaces, skyline],
   space: [blockwright],
   memory: [orderUp],
   plan: [gridlock],

@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.102.0] — 2026-12-12
+
+### Added
+
+- **Skyline** in IQ games (and Puzzles): place towers so that every view from the edge is right.
+  - Each row and column holds one tower of every height. An edge number says how many you can see from there, since
+    tall towers hide shorter ones.
+  - Thirty levels from four by four to six by six, each with exactly one answer, with pencil notes and hints. Then
+    an endless mode.
+
 ## [1.101.0] — 2026-12-12
 
 ### Added
