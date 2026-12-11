@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.127.0] — 2026-12-12
+
+### Added
+
+- **Bubble Bonds** in Maths for kids: which numbers go together?
+  - Pop pairs that make 10, 20 and 100, then three bubbles at a time, numbers so far apart, and times tables.
+  - Thirty levels, then an endless mode.
+
+### Fixed
+
+- Endless mode in the Maths for kids games really has no lives now.
+
 ## [1.126.0] — 2026-12-12
 
 ### Added

@@ -184,7 +184,7 @@ export const iqGame =
       haptic(ctx.settings.vibration, n > 0 ? [20, 40, 20] : 40);
       if (ctx.daily) return;
       if (endless) {
-        endless = endlessStep(endless, n);
+        endless = endlessStep(endless, spec.kids ? Math.max(2, n) : n);
         best = Math.max(best, endless.peak + 1);
       } else stars[level] = Math.max(stars[level]!, n);
       save();
@@ -233,7 +233,7 @@ export const iqGame =
       g.fillStyle = 'rgba(0,0,0,0.28)';
       g.fillRect(0, 0, W, 44);
       ui.text(ctx.daily ? ctx.daily : endless ? S.endlessLevel(level + 1) : S.level(level + 1), 12, 23, 16, th.accent, 'left', 180, 800);
-      if (endless) ui.text('♥'.repeat(Math.max(0, endless.lives)), 232, 23, 15, '#f87171');
+      if (endless && !spec.kids) ui.text('♥'.repeat(Math.max(0, endless.lives)), 232, 23, 15, '#f87171');
       else if (!ctx.daily) starRow(stars[level]!, 232, 23, 14, 16);
       trial!.render(ui);
       if (!ctx.daily) ui.btn(W - 52, 6, 44, 32, '☰', toMenu, { size: 16 });
