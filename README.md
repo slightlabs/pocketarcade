@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-140 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+141 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -201,6 +201,7 @@ For ages 7 to 8.
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Sum Bridge** — lay number planks in the gaps so that every sum is true, then across and down at once, with all four signs; thirty levels and endless (saves as you go) | Tap a plank, then a gap | Arrows + Space |
 | **Zoo Charts** — count animals and tally marks to build bar charts, and answer questions from pictograms and scales in twos, fives and tens; thirty levels and endless (saves as you go) | Tap + and −, or an answer | Arrows + Space |
 | **Number Sorters** — sort numbers into hoops by odd, even, size and times tables, then two hoops that cross, and work out secret rules; thirty levels and endless (saves as you go) | Tap a hoop | Arrows + Space |
 | **Treasure Steps** — find buried treasure by its map numbers, then write the steps and turns for a pirate to walk there past the rocks; thirty levels and endless (saves as you go) | Tap squares or steps, then Go | Arrows + Space |

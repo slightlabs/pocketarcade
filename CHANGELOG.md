@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.131.0] — 2026-12-12
+
+### Added
+
+- **Sum Bridge** in Maths for kids: fill the gaps so that every sum is true.
+  - Adding and taking away, then bridges whose columns are sums too, then times and dividing. Spare planks to fool you.
+  - Thirty levels, then an endless mode.
+
 ## [1.130.0] — 2026-12-12
 
 ### Added
