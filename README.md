@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-116 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+117 games in thirteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -169,6 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Ferryman** — get everyone over the river when some can't be left together, some can't row and the boat only holds so much; wolves and sheep, wizards and goblins, races against the clock; thirty levels and endless (saves as you go) | Tap passengers to board, then Row | Arrows choose, Space presses |
 | **Firefly Watch** — a few fireflies flash, then all look alike and drift, later behind bushes: keep track of the ones that flashed and net them; thirty levels and endless (saves as you go) | Watch, then tap the ones that flashed | Arrows choose, Space nets |
 | **Cubefold** — put the missing symbols on a flat net, the right way up, so that it folds into the cube shown; watch it fold when you're right; thirty levels and endless (saves as you go) | Tap a blank square, tap a symbol, then Turn it | Arrows + Space |
 | **Cagework** — fill the grid so no row or column repeats and each cage makes its number with + − × ÷; later the signs are hidden; thirty levels up to six by six, and endless (saves as you go) | Tap a square, then a number | Arrows + Space pick, 1–6 fill in |

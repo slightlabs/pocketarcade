@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.106.0] — 2026-12-12
+
+### Added
+
+- **Ferryman** in IQ games (and Puzzles): get everyone across the river.
+  - Four kinds of river: animals that eat each other, boats with a weight limit, goblins who must not outnumber
+    wizards, and races where the boat goes at the slowest rower's pace.
+  - Thirty levels, each with the fewest possible crossings worked out, and a hint that sends the best next boat.
+    Then an endless mode.
+
 ## [1.105.0] — 2026-12-12
 
 ### Added

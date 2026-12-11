@@ -11,6 +11,7 @@ import { spec as lastStone } from '../last-stone/trial';
 import { spec as cagework } from '../cagework/trial';
 import { spec as cubefold } from '../cubefold/trial';
 import { spec as fireflyWatch } from '../firefly-watch/trial';
+import { spec as ferryman } from '../ferryman/trial';
 
 /** The games that test each skill. A new IQ game joins by being added here. */
 export const GAMES: Record<Skill, IqSpec[]> = {
@@ -18,7 +19,7 @@ export const GAMES: Record<Skill, IqSpec[]> = {
   deduce: [twoFaces, skyline],
   space: [blockwright, cubefold],
   memory: [orderUp, fireflyWatch],
-  plan: [gridlock],
+  plan: [gridlock, ferryman],
   number: [lastStone, cagework],
 };
 export const COLORS: Record<Skill, string> = {
