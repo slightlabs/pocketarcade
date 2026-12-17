@@ -11,7 +11,7 @@ export type Direction = 'up' | 'down' | 'left' | 'right';
 /** Normalised input delivered to games, independent of device. */
 export type InputAction =
   /** Arrow keys / WASD / swipe / on-screen d-pad. `pressed` is false on key release. */
-  | { type: 'direction'; dir: Direction; pressed: boolean }
+  | { type: 'direction'; dir: Direction; pressed: boolean; /** Came from WASD, so two players can share a keyboard. */ wasd?: boolean }
   /** Pointer position in logical game coordinates (0..width, 0..height). */
   | { type: 'pointer'; x: number; y: number; phase: 'down' | 'move' | 'up'; /** Finger id, only with `input.multitouch`. */ id?: number }
   /** Primary action: Space, Enter-free tap on the canvas (e.g. launch ball). */

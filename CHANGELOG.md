@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.137.0] — 2026-12-18
+
+### Added
+
+- **Tandem** in Two players: two birds carry a parcel on one stretchy rope.
+  - Thirty levels to fly with a friend, or alone with two thumbs: carry, swing and throw past spikes, moving walls, storms and wind.
+    Stars for never dropping the parcel and for picking up every gem.
+  - Five contests where each player pulls for their own side, against a friend or the computer.
+  - On a keyboard, one player uses WASD and the other the arrow keys.
+
 ## [1.136.0] — 2026-12-18
 
 ### Added

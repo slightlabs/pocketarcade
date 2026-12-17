@@ -1087,6 +1087,15 @@ const titles = {};
       // Show a program, not an empty page.
       for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
     }
+    if (id === 'tandem') {
+      // Level 1, part way across.
+      await press(page, 'Space');
+      await page.waitForTimeout(300);
+      for (const key of ['d', 'ArrowRight']) await page.keyboard.down(key);
+      await page.waitForTimeout(330);
+      for (const key of ['d', 'ArrowRight']) await page.keyboard.up(key);
+      await page.waitForTimeout(7500);
+    }
     if (id === 'chimewright') {
       // The studio's starting tune, with a marble on its way down.
       const box = await page.locator('canvas').boundingBox();

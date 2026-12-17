@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-144 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+145 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -230,6 +230,7 @@ For ages 7 to 8.
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Tandem** — two birds carry a parcel on a stretchy rope: tilt, swing and throw it through thirty levels, together or alone, then pull against each other in five contests or take on the computer (saves as you go) | Left side moves the red bird, right side the blue | WASD red bird, arrows blue bird, E restart, 0 map |
 | **Ultimate Tic-Tac-Toe** — nine boards in one; your square sends your opponent to that board; against the computer or 2P | Tap a square in a glowing board | Arrows + Space |
 | **Dots & Boxes** — join dots, close boxes, move again; a computer that knows the endgame chains, or 2P | Tap between two dots | Arrows + Space |
 

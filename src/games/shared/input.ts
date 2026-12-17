@@ -17,7 +17,7 @@ const KEY_DIRECTIONS: Record<string, Direction> = {
 
 export function keyToAction(key: string, pressed: boolean): InputAction | null {
   const dir = KEY_DIRECTIONS[key];
-  if (dir) return { type: 'direction', dir, pressed };
+  if (dir) return key.length === 1 ? { type: 'direction', dir, pressed, wasd: true } : { type: 'direction', dir, pressed };
   if (key === ' ') return pressed ? { type: 'primary' } : { type: 'primaryUp' };
   if (/^[0-9]$/.test(key)) return pressed ? { type: 'digit', value: Number(key) } : null;
   if (key === 'q' || key === 'Q' || key === 'e' || key === 'E') {

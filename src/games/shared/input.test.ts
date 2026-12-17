@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { InputAction } from './contract';
-import { bindPointer } from './input';
+import { bindPointer, keyToAction } from './input';
 
 // The node test environment has no DOM: a minimal stand-in for what bindPointer touches.
 (globalThis as { Element?: unknown }).Element ??= class {};
@@ -19,6 +19,11 @@ function fakeSurface() {
 }
 
 describe('bindPointer', () => {
+  it('tells WASD from the arrow keys, for two players on one keyboard', () => {
+    expect(keyToAction('a', true)).toEqual({ type: 'direction', dir: 'left', pressed: true, wasd: true });
+    expect(keyToAction('ArrowLeft', true)).toEqual({ type: 'direction', dir: 'left', pressed: true });
+  });
+
   it('tracks each finger separately in multitouch mode', () => {
     const { el, fire } = fakeSurface();
     const got: InputAction[] = [];
