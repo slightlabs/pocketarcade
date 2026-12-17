@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.134.0] — 2026-12-18
+
+### Added
+
+- **Beetle Code** in Kids: learn to code by snapping blocks into a program that walks a hungry beetle to every leaf.
+  - Forty levels in four worlds: steps, repeats, questions about the garden, and a block of your own that can even use itself.
+    Stars for short programs, and hints when you are stuck.
+  - Build your own levels. Once you have solved one, share it as a link for a friend to play.
+- Games can now share things players make, as links.
+
 ## [1.133.0] — 2026-12-17
 
 ### Added

@@ -11,11 +11,11 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
   <img src="docs/media/demo.gif" alt="PocketArcade on a phone: the home screen, then solving a Prism light puzzle by turning mirrors" width="300">
 </p>
 
-![A screenshot of each of the 141 games, in the same order as the home screen; every game is listed by category below](docs/media/games.png)
+![Screenshots of the games; every game is listed by category below](docs/media/games.png)
 
 ## Games
 
-141 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+142 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -220,6 +220,7 @@ For ages 7 to 8.
 | --- | --- | --- |
 | **Memory Match** — find every pair; follow the Sticker Trail through fifteen boards with twin colours and cards that swap after a miss, or play a quick game | Tap a card | Arrows, Space |
 | **Spot the Difference** — tap the changes; take the Picture Walk through twelve scenes, from meadow and beach to night sky and snowy hills, where things also move and turn upside down | Tap a difference | Arrows, Space, 1 hint |
+| **Beetle Code** — learn to code: snap blocks into a program that walks a beetle to every leaf; forty levels of steps, loops, questions and your own blocks, then build levels and share them as links (saves as you go) | Tap blocks to add them, tap your program to move the cursor, Run | 1–7 add blocks, Q/E move the cursor, Backspace deletes, arrows and Space press buttons |
 | **Colour by Number** — paint numbered cells to reveal one of eight pixel pictures (Kids) | Tap a colour, tap or drag cells | 1–9 colour, arrows, Space |
 | **Count Up** — count the shapes and tap the number; walk the Counting Trail through twelve stages of quick looks, adding up, "how many more" and making ten, or play ten quick rounds | Tap a number | Type the number, or arrows and Space |
 

@@ -7,6 +7,7 @@ export interface PageText {
   allGames: string;
   play: string;
   playDaily: string;
+  playShared: string;
   playHint: string;
   gameTitle: (game: string) => string;
   screenshot: (game: string) => string;
@@ -52,6 +53,7 @@ export const en: PageText = {
   allGames: 'All games',
   play: 'Play now',
   playDaily: 'Play the daily puzzle',
+  playShared: 'Open what was shared with you',
   playHint: 'Opens in your browser. Nothing to download, no account.',
   gameTitle: (game) => `${game} — play free, no ads | PocketArcade`,
   screenshot: (game) => `Screenshot of ${game}`,
@@ -95,6 +97,7 @@ export const es: PageText = {
   allGames: 'Todos los juegos',
   play: 'Jugar ahora',
   playDaily: 'Jugar el reto diario',
+  playShared: 'Abrir lo que te han compartido',
   playHint: 'Se abre en tu navegador. Sin descargas ni cuentas.',
   gameTitle: (game) => `${game}: juega gratis y sin anuncios | PocketArcade`,
   screenshot: (game) => `Captura de ${game}`,

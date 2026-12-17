@@ -16,6 +16,9 @@ export function dailyUrl(gameId: string, day?: string): string {
   return `${gameUrl(gameId)}#daily${day ? `/${day}` : ''}`;
 }
 
+/** The same page, with its Play button set to something a player made. */
+export const creationUrl = (gameId: string, code: string): string => `${gameUrl(gameId)}#share/${code}`;
+
 /**
  * Share via the system share sheet where available (phones), otherwise copy
  * to the clipboard. Never opens browser dialogs.

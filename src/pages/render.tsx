@@ -143,9 +143,11 @@ function breadcrumb(site: string, lang: Lang, trail: [string, string][]): object
   };
 }
 
-/** A shared daily puzzle arrives as #daily or #daily/<date>: point the button at that puzzle. */
-const dailyScript = (id: string, label: string) =>
-  `var m=/^#daily(?:\\/(\\d{4}-\\d\\d-\\d\\d))?$/.exec(location.hash);if(m){var a=document.getElementById('play');a.href=a.href.split('#')[0]+'#/daily/${id}'+(m[1]?'/'+m[1]:'');a.textContent=${JSON.stringify(label)}}`;
+/** Links may arrive as #daily, #daily/<date> or #share/<code>: point the Play button at that puzzle or creation. */
+const linkScript = (g: GameMeta, text: PageText) =>
+  `var h=location.hash,a=document.getElementById('play'),m;function go(p,t){a.href=a.href.split('#')[0]+'#/'+p;a.textContent=t}` +
+  (g.daily ? `if(m=/^#daily(?:\\/(\\d{4}-\\d\\d-\\d\\d))?$/.exec(h))go('daily/${g.id}'+(m[1]?'/'+m[1]:''),${JSON.stringify(text.playDaily)});` : '') +
+  (g.shares ? `if(m=/^#share\\/([\\w-]+)$/.exec(h))go('play/${g.id}/'+m[1],${JSON.stringify(text.playShared)});` : '');
 
 function gamePage(config: SiteConfig, entry: GameMeta, lang: Lang): string {
   const { site, base } = config;
@@ -239,7 +241,7 @@ function gamePage(config: SiteConfig, entry: GameMeta, lang: Lang): string {
             <Cards list={related} lang={lang} base={base} />
           </>
         )}
-        {g.daily && <script dangerouslySetInnerHTML={{ __html: dailyScript(g.id, text.playDaily) }} />}
+        {(g.daily || g.shares) && <script dangerouslySetInnerHTML={{ __html: linkScript(g, text) }} />}
       </>
     ),
   });

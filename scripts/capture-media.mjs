@@ -1051,7 +1051,7 @@ const titles = {};
   // Games that open on a menu of levels or modes: presses of Space that lead into play.
   const PAST_MENU = Object.fromEntries([
     ...`
-      afterself alibi ballpark belfry blockwright bubble-bonds bun-bakery cagework cloudchamber creasewise cubefold
+      afterself alibi ballpark beetle-code belfry blockwright bubble-bonds bun-bakery cagework cloudchamber creasewise cubefold
       fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
       lily-shove lockflight longbow loomwork lucky-wells measure-up mirror-garden murmur nightglass number-sorters
       pong ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
@@ -1082,6 +1082,10 @@ const titles = {};
         await page.waitForTimeout(250);
         await press(page, key);
       }
+    }
+    if (id === 'beetle-code') {
+      // Show a program, not an empty page.
+      for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
     }
     await page.waitForTimeout(300);
     shots[id] = await page.locator('canvas').screenshot();

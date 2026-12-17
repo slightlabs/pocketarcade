@@ -84,6 +84,17 @@ export interface GameContext {
    * from dailyRng(daily, gameId) so everyone gets the same one that day.
    */
   daily?: string;
+  /**
+   * Set when the player followed a link to something another player made: the
+   * code passed to shareCreation(). It comes from a URL, so check it strictly.
+   */
+  shared?: string;
+  /**
+   * Optional: share something the player made, as a link that carries `code`
+   * (URL-safe characters only). Call it straight from a tap or key press.
+   * Needs `shares: true` in the game's meta.
+   */
+  shareCreation?(text: string, code: string): Promise<'shared' | 'copied' | 'cancelled' | 'failed'>;
 }
 
 export interface Game {

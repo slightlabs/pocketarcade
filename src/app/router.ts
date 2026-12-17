@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
  */
 export type Route =
   | { name: 'home' }
-  | { name: 'play'; gameId: string; daily?: boolean; day?: string }
+  | { name: 'play'; gameId: string; daily?: boolean; day?: string; shared?: string }
   | { name: 'calendar' }
   | { name: 'settings' }
   | { name: 'feedback'; gameId?: string }
@@ -16,7 +16,8 @@ export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   switch (parts[0]) {
     case 'play':
-      return parts[1] ? { name: 'play', gameId: parts[1] } : { name: 'home' };
+      if (!parts[1]) return { name: 'home' };
+      return parts[2] ? { name: 'play', gameId: parts[1], shared: parts[2] } : { name: 'play', gameId: parts[1] };
     case 'daily':
       if (!parts[1]) return { name: 'calendar' };
       return parts[2] ? { name: 'play', gameId: parts[1], daily: true, day: parts[2] } : { name: 'play', gameId: parts[1], daily: true };

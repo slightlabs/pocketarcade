@@ -81,6 +81,9 @@ export default function createMyGame(ctx: GameContext): Game {
   the usual sentences in each language.
 - Optional `ctx.onShareText(text)` (before `onGameOver`) customises the Share button text; the host adds the
   streak and a link. Without it, players share their score.
+- If players make things worth sharing (a level, a tune), set `shares: true` in the meta and call
+  `ctx.shareCreation(text, code)` from a tap or key press. The link opens `#/play/<id>/<code>`, and the game finds the code in
+  `ctx.shared`. Anyone can edit a link, so decode it strictly and fall back politely (see Beetle Code's `decode`).
 - If your game offers difficulty levels or board sizes (see `variants` below), read `ctx.variant()` when you
   build state, in both the factory and `reset()`. The host calls `reset()` when the player changes it on the start
   screen. For Easy / Normal / Hard use `toDifficulty(ctx.variant())` from `src/games/shared/difficulty.ts`, and

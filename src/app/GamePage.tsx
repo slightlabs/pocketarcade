@@ -10,7 +10,7 @@ import { ProgressPanel } from './ProgressPanel';
 import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
-import { dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
+import { creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { useFullscreen, useWakeLock } from './device';
 import { usePreferences } from './preferences';
 import { href } from './router';
@@ -18,7 +18,7 @@ import { locale, t } from './strings';
 
 type Status = 'loading' | 'error' | 'ready' | 'running' | 'paused' | 'over';
 
-export function GamePage({ gameId, daily = false, day }: { gameId: string; daily?: boolean; day?: string }) {
+export function GamePage({ gameId, daily = false, day, shared }: { gameId: string; daily?: boolean; day?: string; shared?: string }) {
   const meta = getGame(gameId);
   if (!meta || (daily && !meta.daily)) {
     return (
@@ -34,13 +34,13 @@ export function GamePage({ gameId, daily = false, day }: { gameId: string; daily
   // Past days come from the calendar; anything invalid or in the future means today.
   const today = dayKey(new Date());
   const chosen = day && parseDay(day) && day >= FIRST_DAY && day <= today ? day : today;
-  return <GameHost meta={meta} day={daily ? chosen : null} />;
+  return <GameHost meta={meta} day={daily ? chosen : null} shared={meta.shares ? shared : undefined} />;
 }
 
 const isInteractive = (el: EventTarget | null) =>
   el instanceof HTMLElement && !!el.closest('button, a, input, select, textarea');
 
-function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
+function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; shared?: string }) {
   const { prefs, reducedMotion, update } = usePreferences();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -178,6 +178,10 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
           onStatus: setHudStatus,
           onShareText: setShareText,
           daily: day ?? undefined,
+          shared,
+          shareCreation: meta.shares
+            ? (text, code) => shareResult({ title: `${meta.title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
+            : undefined,
           history: () => getHistory(progressKey(variantRef.current)),
           onProgress(stats, lines) {
             pendingProgress.current = { stats, lines: lines.slice(0, 2) };
@@ -216,7 +220,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
       gameRef.current?.dispose();
       gameRef.current = null;
     };
-  }, [meta, day, bestKey, progressKey, setStatus, sizeCanvas]);
+  }, [meta, day, shared, bestKey, progressKey, setStatus, sizeCanvas]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {

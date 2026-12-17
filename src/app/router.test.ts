@@ -7,6 +7,7 @@ describe('router', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' });
     expect(parseHash('#/play/snake')).toEqual({ name: 'play', gameId: 'snake' });
     expect(parseHash('#/play')).toEqual({ name: 'home' });
+    expect(parseHash('#/play/beetle-code/1Ab-_')).toEqual({ name: 'play', gameId: 'beetle-code', shared: '1Ab-_' });
     expect(parseHash('#/settings')).toEqual({ name: 'settings' });
     expect(parseHash('#/about/install')).toEqual({ name: 'about', section: 'install' });
     expect(parseHash('#/unknown')).toEqual({ name: 'home' });
