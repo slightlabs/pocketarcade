@@ -1,0 +1,53 @@
+const en = {
+  packs: ['Dishcloths', 'Scarves', 'Mittens', 'Jumpers', 'Blankets'],
+  status: (lv: number, s: number) => `Level ${lv} · ★${s}`,
+  daily: (n: number, all: number) => `Words ${n}/${all}`,
+  map: '☰ Map',
+  undo: '↶ Undo',
+  hint: '💡 Hint',
+  restart: '⟲ Restart',
+  next: '▶ Next level',
+  finish: '▶ Finish set',
+  again: 'Play again',
+  solved: 'Unravelled!',
+  helps: (n: number) => (n ? `Hints and undos: ${n}` : 'No hints, no undos'),
+  notHere: 'Not one of the hidden words',
+  noPath: 'Those letters don’t join up here',
+  tangled: 'Tangled! Undo to free the other words',
+  locked: 'Finish the level before to unlock',
+  tips: {
+    0: 'Drag through touching letters to spell a word on the theme. Every letter gets used.',
+    1: 'When a word goes, the letters above drop.',
+    2: 'Order matters! Undo if the rest gets tangled.',
+  } as Record<number, string>,
+  share: (stars: number, done: number) => `PocketArcade Unravel · ${done}/60 levels · ★${stars}`,
+  shareDaily: (day: string, words: number, helps: number, time: string) => `PocketArcade Unravel · ${day}\n${'🧶'.repeat(words)}\n💡 ${helps} · ⏱ ${time}`,
+};
+
+const es: typeof en = {
+  packs: ['Trapos', 'Bufandas', 'Guantes', 'Jerséis', 'Mantas'],
+  status: (lv, s) => `Nivel ${lv} · ★${s}`,
+  daily: (n, all) => `Palabras ${n}/${all}`,
+  map: '☰ Mapa',
+  undo: '↶ Deshacer',
+  hint: '💡 Pista',
+  restart: '⟲ Reiniciar',
+  next: '▶ Siguiente nivel',
+  finish: '▶ Terminar serie',
+  again: 'Jugar otra vez',
+  solved: '¡Destejido!',
+  helps: (n) => (n ? `Pistas y deshacer: ${n}` : 'Sin pistas ni deshacer'),
+  notHere: 'No es una de las palabras ocultas',
+  noPath: 'Esas letras no se unen aquí',
+  tangled: '¡Enredado! Deshaz para liberar las demás',
+  locked: 'Termina el nivel anterior para desbloquearlo',
+  tips: {
+    0: 'Arrastra por letras que se tocan y forma una palabra del tema. Se usan todas las letras.',
+    1: 'Cuando una palabra se va, las letras de arriba caen.',
+    2: '¡El orden importa! Deshaz si el resto se enreda.',
+  },
+  share: (stars, done) => `PocketArcade Unravel · ${done}/60 niveles · ★${stars}`,
+  shareDaily: (day, words, helps, time) => `PocketArcade Unravel · ${day}\n${'🧶'.repeat(words)}\n💡 ${helps} · ⏱ ${time}`,
+};
+
+export const STRINGS = { en, es };

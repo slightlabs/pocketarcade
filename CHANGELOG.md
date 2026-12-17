@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.138.0] — 2026-12-18
+
+### Added
+
+- **Unravel** in Words: trace hidden words on a theme through a knitted grid. Each one comes undone and the letters above drop;
+  use every letter to win.
+  - Sixty levels and a daily puzzle, with their own words in English and Spanish. The daily result can be shared without spoilers.
+  - Hints spell out the next word bit by bit, and the game says when the remaining words are tangled, so you can undo.
+
 ## [1.137.0] — 2026-12-18
 
 ### Added

@@ -1055,7 +1055,7 @@ const titles = {};
       fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
       lily-shove lockflight longbow loomwork lucky-wells measure-up mirror-garden murmur nightglass number-sorters
       pong ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
-      treasure-steps triad two-faces waggle zoo-charts
+      treasure-steps triad two-faces unravel waggle zoo-charts
     `.trim().split(/\s+/).map((id) => [id, 1]),
     ...`
       banner-tactics baseline clock-wise count-up ferryman order-up pizza-parts sixfold spare-change spot-difference

@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-145 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+146 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -148,6 +148,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Unravel** — trace hidden words on a theme through a knitted grid; each comes undone, the letters above drop, and every letter gets used; sixty levels and a daily puzzle, in English or Spanish (saves as you go) | Drag through touching letters | Type a word, Enter; 1 hint, 2 undo, 3 restart, 0 map |
 | **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
 | **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
 | **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
