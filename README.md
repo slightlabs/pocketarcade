@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-163 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+167 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -72,6 +72,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Five Scrolls** — a quick duel on a small board where the moves change hands. Every scroll you use goes to your rival next, so think about what you are giving away (twelve levels, saves as you go) | Tap a scroll, a piece, then a lit square | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Convoy** — merchants sail straight through raider waters, and every raider shows where it will strike. You have three escorts and one turn to push, block and shoot the danger away (twelve levels, saves as you go) | Tap an escort, a lit square to sail, then a ringed ship to act; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Shadow Network** — build a chain of agents across a city full of informers. Read the numbers, work out who can be trusted, and stay a step ahead of the inspector on your trail (twelve levels, saves as you go) | Tap a person, then Recruit, Check or Decoy; Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Archipelago** — a whole sea empire in ten minutes. Explore the fog, settle islands, build ports and yards, study sails and guns, and hold enough of the map before rival captains do (twelve levels, saves as you go) | Tap your island, then another to sail; tap your island to build; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Silk Roads** — join far-off market towns with roads of your own before rival houses cut you off. Choose when to save, when to grab the mountain pass, and which contracts you can still finish (twelve levels, saves as you go) | Tap a road’s number, then Claim; or Trade for coins; tap a contract to see its route | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Moonbase Nine** — settle a patch of the Moon with one building a day. Balance power, ice, food and crew, use the ground you are given, and reach your goals between dust storms and meteors (twelve levels, saves as you go) | Pick a building and tap the ground; tap a building to switch it off; Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Majority** — run an election campaign on a tight budget. Rally in the close districts, court the voters who decide them, and take more than half of the seats, not just the most votes (twelve levels, saves as you go) | Tap a district, then Rally or Canvass; tap a group to advertise; End the week | Arrows move, Space presses, Q/E jump between buttons, 0 levels |

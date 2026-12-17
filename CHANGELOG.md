@@ -2,6 +2,20 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.144.0] — 2026-12-18
+
+### Added
+
+- The last four of twenty new **strategy games**, each with twelve levels, stars and saved progress:
+  - **Archipelago**: a sea empire in ten minutes, with exploring, building, science and rival captains.
+  - **Shadow Network**: recruit a chain of agents, reason out the informers and dodge the inspector.
+  - **Convoy**: raiders show where they will strike; push, block and shoot to bring the merchants through.
+  - **Five Scrolls**: a duel where every move you use goes to your rival next.
+
+### Changed
+
+- The total download budget is now 1200 kB, to make room for the new games. Each game still loads only when opened.
+
 ## [1.143.0] — 2026-12-18
 
 ### Added

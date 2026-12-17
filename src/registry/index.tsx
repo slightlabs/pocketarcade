@@ -19,6 +19,10 @@ import silkRoads from '../games/silk-roads/meta';
 import moonbaseNine from '../games/moonbase-nine/meta';
 import majority from '../games/majority/meta';
 import gavel from '../games/gavel/meta';
+import fiveScrolls from '../games/five-scrolls/meta';
+import convoy from '../games/convoy/meta';
+import shadowNetwork from '../games/shadow-network/meta';
+import archipelago from '../games/archipelago/meta';
 import reefkeeper from '../games/reefkeeper/meta';
 import sandfall from '../games/sandfall/meta';
 import snake from '../games/snake/meta';
@@ -186,7 +190,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['gavel', 'majority', 'moonbase-nine', 'silk-roads', 'firebreak', 'floodgate'];
+export const NEW_GAMES = ['archipelago', 'shadow-network', 'convoy', 'five-scrolls', 'gavel', 'majority'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -249,6 +253,10 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
 
 /** Every game, in home-screen order. Each entry lives in `src/games/<id>/meta.tsx`. */
 export const games: GameMeta[] = [
+  archipelago,
+  shadowNetwork,
+  convoy,
+  fiveScrolls,
   gavel,
   majority,
   moonbaseNine,

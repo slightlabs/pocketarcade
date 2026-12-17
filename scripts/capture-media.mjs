@@ -1051,8 +1051,9 @@ const titles = {};
   // Games that open on a menu of levels or modes: presses of Space that lead into play.
   // Games on the shared campaign kit: open the first level, then close the rules.
   const CAMPAIGNS = `
-    deep-signal dice-legion fever-map firebreak floodgate frostline gavel gridkeeper
-    kings-flight majority moonbase-nine nine-stones siegecraft silk-roads stonewall sunhollow
+    archipelago convoy deep-signal dice-legion fever-map firebreak five-scrolls floodgate
+    frostline gavel gridkeeper kings-flight majority moonbase-nine nine-stones shadow-network
+    siegecraft silk-roads stonewall sunhollow
   `.trim().split(/\s+/);
   // Where to tap in those games (on their 360×640 board) so the picture shows one under way.
   const TAPS = {
@@ -1065,6 +1066,10 @@ const titles = {};
     'dice-legion': [[265, 581]],
     frostline: [[180, 437]],
     'deep-signal': [[94, 527], [94, 527], [94, 527]],
+    archipelago: [[43, 491], [180, 597], [180, 597]],
+    'shadow-network': [[180, 411], [180, 660]],
+    convoy: [[290, 594]],
+    'five-scrolls': [[38, 364], [90, 260]],
     gavel: [[93, 526], [180, 660], [180, 660], [180, 660]],
     majority: [[93, 442], [51, 514], [180, 597], [240, 125], [93, 442]],
     'moonbase-nine': [[68, 146], [180, 597], [78, 452], [180, 258], [180, 597], [222, 452]],
