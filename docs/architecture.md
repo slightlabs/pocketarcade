@@ -58,6 +58,17 @@ capped so a stalled tab doesn't fast-forward.
 Hash URLs (`#/play/snake`) work on any static host, including GitHub Pages sub-paths and installed PWAs, without
 server rewrites.
 
+### Static pages
+
+Search engines and chat apps ignore the hash, so to them the app is a single page. `scripts/build-pages.mjs` therefore
+renders `src/pages/` after the Vite build, from the same registry and translations as the app: `games/` lists everything,
+`games/<id>/` and `collections/<slug>/` cover each game and group, and `es/…` is the Spanish version. Each page has its own
+title, description and preview image, and game pages have a Play button into the app. It also writes `sitemap.xml` and
+`robots.txt`. Share links point at these pages; `#daily/<date>` on one makes its Play button open that daily puzzle.
+
+They are not part of the app bundle or the offline cache, and `navigateFallbackDenylist` in `vite.config.ts` keeps the
+service worker from answering them with the app.
+
 ## Offline & updates
 
 - Workbox precaches the built HTML, CSS, JS (including every game chunk), icons and manifest. Nothing third-party is

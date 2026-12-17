@@ -1,13 +1,19 @@
+import { locale } from './strings';
+
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
 
-/** Link that opens a specific game, based on wherever the app is hosted. */
+/**
+ * Link to a game's own page, which has a preview image for chat apps and a Play
+ * button. (scripts/build-pages.mjs writes these pages, so they only exist in builds.)
+ */
 export function gameUrl(gameId: string): string {
-  return `${location.origin}${location.pathname}#/play/${encodeURIComponent(gameId)}`;
+  const lang = locale === 'en' ? '' : `${locale}/`;
+  return `${location.origin}${import.meta.env.BASE_URL}${lang}games/${encodeURIComponent(gameId)}/`;
 }
 
-/** Link to today's daily puzzle for a game. */
+/** The same page, with its Play button set to a daily puzzle (today's if no day is given). */
 export function dailyUrl(gameId: string, day?: string): string {
-  return `${location.origin}${location.pathname}#/daily/${encodeURIComponent(gameId)}${day ? `/${day}` : ''}`;
+  return `${gameUrl(gameId)}#daily${day ? `/${day}` : ''}`;
 }
 
 /**

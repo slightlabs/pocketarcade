@@ -11,6 +11,10 @@ test('after one visit, the app and every game work offline', async ({ page, cont
     if (!navigator.serviceWorker.controller)
       await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
   });
+  // The worker answers app addresses with the app, but must leave the static pages alone.
+  await page.goto('./games/snake/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Snake' })).toBeVisible();
+  await page.goto('./#/');
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

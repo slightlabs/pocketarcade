@@ -7,6 +7,9 @@ const PAGES = [
   ['settings', './#/settings'],
   ['about', './#/about'],
   ['feedback', './#/feedback/snake'],
+  ['static game page', './games/snake/'],
+  ['static collection page', './es/collections/maths-games-for-kids/'],
+  ['static index page', './games/'],
   ['game start screen', './#/play/sudoku'],
   ['daily puzzle', './#/daily/mahjong'],
 ] as const;

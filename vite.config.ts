@@ -29,6 +29,8 @@ export default defineConfig({
         // The link-preview image is for crawlers, not needed offline.
         globIgnores: ['og-image.png'],
         navigateFallback: 'index.html',
+        // The static pages (scripts/build-pages.mjs) are real files, not app routes.
+        navigateFallbackDenylist: [/\/(games|collections)\//, /\/(sitemap\.xml|robots\.txt)$/],
         cleanupOutdatedCaches: true,
         // Control the page that installed the worker, so lazy game chunks are
         // served from the cache even during the very first visit.

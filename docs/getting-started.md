@@ -42,7 +42,7 @@ Then in Chrome DevTools → *Application* you can inspect the manifest and servi
 | `npm test` | Vitest unit tests |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript project check |
-| `npm run build` | Type-check and build to `dist/` (includes `sw.js`) |
+| `npm run build` | Type-check and build to `dist/` (includes `sw.js`, the static pages and the sitemap) |
 | `npm run preview` | Serve `dist/` locally |
 | `npm run size` | Check the built bundle against its size budget (after `npm run build`) |
 | `npm run e2e` | Browser tests on phone and desktop: every game, daily puzzles, offline, accessibility (after `npm run build`; first run `npx playwright install chromium`) |
@@ -61,11 +61,14 @@ Then in Chrome DevTools → *Application* you can inspect the manifest and servi
 
 `npm run media` starts a Vite dev server, drives the real app in headless Chrome and writes:
 
+- `public/shots/<id>.jpg` and `public/og/<id>.jpg` — each game's screenshot and 1200×630 link preview, for its static page.
+  `npm run media -- --pages` writes only these (add game ids for just those games); the build needs them for every game
 - `public/og-image.png` — the 1200×630 link-preview image referenced by `index.html`
 - `docs/media/social-preview.png` — 1280×640 image for **GitHub → Settings → Social preview** (upload manually)
 - `docs/media/games.png` and `docs/media/demo.gif` — README media
 
 It needs Google Chrome (set `CHROME_PATH` if it isn't at `/usr/bin/google-chrome`). Re-run it after visual changes.
+Don't edit the source while it runs: hot reload interrupts the games being captured.
 Gameplay is steered with the games' own logic plus dev-only state hooks that Vite strips from production.
 
 ### Testing on a phone

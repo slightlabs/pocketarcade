@@ -157,3 +157,23 @@ test('a paused game links to feedback about that game', async ({ page, context }
   await expect(feedback.getByText(/You are offline/)).toBeVisible();
   check();
 });
+
+test('static game pages lead into the game', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.goto('./games/');
+  await page.getByRole('link', { name: 'Snake', exact: true }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Snake' })).toBeVisible();
+  expect(await page.getByRole('img', { name: 'Screenshot of Snake' }).evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Español' }).click();
+  await expect(page.getByRole('heading', { name: 'Cómo se juega a Snake' })).toBeVisible();
+  await page.getByRole('link', { name: 'Jugar ahora' }).click();
+  await expect(page.locator('.overlay').getByRole('heading', { name: 'Snake' })).toBeVisible();
+  check();
+});
+
+test('a shared daily puzzle opens that day', async ({ page }) => {
+  await page.goto('./games/sudoku/#daily/2026-12-04');
+  await page.getByRole('link', { name: 'Play the daily puzzle' }).click();
+  await expect(page).toHaveURL(/#\/daily\/sudoku\/2026-12-04$/);
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+});

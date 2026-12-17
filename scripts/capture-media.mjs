@@ -1,10 +1,15 @@
 // Captures marketing media from the real app:
+//   public/shots/<id>.jpg         screenshot of each game, for its page (scripts/build-pages.mjs)
+//   public/og/<id>.jpg            1200x630 link preview for each game
 //   public/og-image.png          1200x630 link-preview image
 //   docs/media/social-preview.png 1280x640 GitHub social preview (upload in repo Settings)
 //   docs/media/games.png          screenshot grid of every game
 //   docs/media/demo.gif           short phone gameplay loop
 //
-// Usage: npm run media   (set CHROME_PATH if Chrome isn't at /usr/bin/google-chrome)
+// Usage: npm run media              everything
+//        npm run media -- --pages              only the per-game images
+//        npm run media -- --pages sum-bridge   only these games' images (after adding a game)
+// (set CHROME_PATH if Chrome isn't at /usr/bin/google-chrome)
 //
 // Gameplay is planned with the games' own logic modules (loaded from the Vite
 // dev server) and a fixed browser clock, so the demo never shows a failed run.
@@ -177,7 +182,9 @@ async function tapCell(page, size, idx) {
 
 // ---------------------------------------------------------------- 1. game shots
 const shots = {};
-{
+const pagesOnly = process.argv.includes('--pages');
+const only = pagesOnly ? process.argv.slice(process.argv.indexOf('--pages') + 1) : [];
+if (!only.length) {
   const { page } = await newPhone(2);
 
   await openGame(page, 'snake');
@@ -1041,15 +1048,79 @@ const titles = {};
   });
   gridOrder = list.map((g) => g.id);
   for (const g of list) titles[g.id] = g.title;
+  // Games that open on a menu of levels or modes: presses of Space that lead into play.
+  const PAST_MENU = Object.fromEntries([
+    ...`
+      afterself alibi ballpark belfry blockwright bubble-bonds bun-bakery cagework cloudchamber creasewise cubefold
+      fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
+      lily-shove lockflight longbow loomwork lucky-wells measure-up mirror-garden murmur nightglass number-sorters
+      pong ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
+      treasure-steps triad two-faces waggle zoo-charts
+    `.trim().split(/\s+/).map((id) => [id, 1]),
+    ...`
+      banner-tactics baseline clock-wise count-up ferryman order-up pizza-parts sixfold spare-change spot-difference
+      stackyard strikelane thornveil unbroken vaultbreaker waterworks
+    `.trim().split(/\s+/).map((id) => [id, 2]),
+    ...'memory-match nonogram tumbledie wildbond'.split(' ').map((id) => [id, 3]),
+    ['mines', 4],
+  ]);
+  const unknown = [...only, ...Object.keys(PAST_MENU)].filter((id) => !gridOrder.includes(id));
+  if (unknown.length) throw new Error(`No such game: ${unknown.join(', ')}`);
   for (const { id } of list) {
-    if (shots[id]) continue;
-    // A plain capture: start the game and let it settle (menus and boards both show the game well).
+    if (only.length ? !only.includes(id) : shots[id] && !PAST_MENU[id] && id !== 'snake') continue;
     await openGame(page, id);
     await page.getByRole('button', { name: 'Start', exact: true }).click();
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1000);
+    for (let k = 0; k < (PAST_MENU[id] ?? 0); k++) {
+      await press(page, 'Space');
+      await page.waitForTimeout(1000);
+    }
+    if (id === 'snake') {
+      // Pick Classic, then turn before the wall.
+      await press(page, 'Space');
+      for (const key of ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowRight']) {
+        await page.waitForTimeout(250);
+        await press(page, key);
+      }
+    }
+    await page.waitForTimeout(300);
     shots[id] = await page.locator('canvas').screenshot();
   }
   await page.context().close();
+}
+
+// ---------------------------------------------------------------- 1c. images for each game's page
+{
+  mkdirSync('public/shots', { recursive: true });
+  mkdirSync('public/og', { recursive: true });
+  const jpeg = { type: 'jpeg', quality: 80 };
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const written = gridOrder.filter((id) => !only.length || only.includes(id));
+  for (const id of written) {
+    const src = dataUrl(shots[id]);
+    await page.setContent(`<body style="margin:0;background:#0b1530"><img id="shot" src="${src}" style="display:block;max-width:480px;max-height:560px"></body>`);
+    await page.locator('#shot').screenshot({ ...jpeg, path: `public/shots/${id}.jpg` });
+    // Only names, no sentences, so one image serves every language.
+    const size = titles[id].length > 14 ? 60 : 76;
+    await page.setContent(`<body style="margin:0;width:1200px;height:630px;overflow:hidden;display:flex;align-items:center;
+      background:radial-gradient(900px 500px at 15% 0%,rgba(45,212,191,.18),transparent),#0b1530;color:#e6edf7;font-family:ui-monospace,Menlo,Consolas,monospace">
+      <div style="flex:1;padding-left:70px">
+        <div style="font-weight:700;font-size:${size}px;line-height:1.12;letter-spacing:-2px">${esc(titles[id])}</div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:44px;font-size:34px;font-weight:700"><img src="${favicon}" width="60" height="60">PocketArcade</div>
+        <div style="margin-top:16px;font-size:26px;color:#2dd4bf">pocketarcade.link</div>
+      </div>
+      <div style="flex:0 0 600px;height:630px;display:flex;align-items:center;justify-content:center">
+        <img src="${src}" style="max-width:540px;max-height:560px;border-radius:16px;border:2px solid #2a3f73;box-shadow:0 10px 40px rgba(0,0,0,.5)"></div></body>`);
+    await page.screenshot({ ...jpeg, path: `public/og/${id}.jpg` });
+  }
+  await page.close();
+  console.log(`Page images written for ${written.length} games`);
+}
+if (pagesOnly) {
+  await browser.close();
+  await server.close();
+  process.exit(0);
 }
 
 // ---------------------------------------------------------------- 2. preview images

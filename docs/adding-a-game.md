@@ -177,6 +177,9 @@ See CONTRIBUTING for the checklist.
 
 - Add `logic.test.ts` covering scoring, losing and any progression.
 - Try it on a small phone (≈360×640) and a desktop with keyboard only.
+- Run `npm run media -- --pages <id>` to create the game's screenshot and link preview; the build fails without them. If the game opens on a menu, list it in
+  `PAST_MENU` in `scripts/capture-media.mjs` so the picture shows it being played. Its static
+  page, in every language, is generated for you.
 - Add a row to the games table in `README.md`, under the heading for the game's category, and add a line to `CHANGELOG.md`.
 
 ## Checklist

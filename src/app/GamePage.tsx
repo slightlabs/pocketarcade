@@ -406,12 +406,13 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
     </fieldset>
   );
   const fullShareText = streakDays >= 2 ? `${baseShare}\n${t.streak(streakDays)}` : baseShare;
+  const shareUrl = day ? dailyUrl(meta.id, day) : gameUrl(meta.id);
   const share = async () => {
     setShareOutcome(
       await shareResult({
         title: `${meta.title} · PocketArcade`,
         text: fullShareText,
-        url: day ? dailyUrl(meta.id, day) : gameUrl(meta.id),
+        url: shareUrl,
       }),
     );
   };
@@ -589,7 +590,7 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                           className="share-fallback"
                           readOnly
                           rows={3}
-                          value={`${fullShareText}\n${gameUrl(meta.id)}`}
+                          value={`${fullShareText}\n${shareUrl}`}
                           onFocus={(e) => e.currentTarget.select()}
                         />
                       </>

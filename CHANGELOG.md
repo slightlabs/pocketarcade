@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.133.0] — 2026-12-17
+
+### Added
+
+- A page for every game, with how to play, a screenshot and a Play button, in English and Spanish, plus an index and a page
+  for each group such as *Maths games for kids*. Search engines can now find each game; before, they saw a single page.
+- A preview image for every game when its link is shared in a chat or post.
+- A sitemap.
+
+### Changed
+
+- Share links open the game's own page, so the preview shows that game. Shared daily puzzles still open on the right day.
+
+### Fixed
+
+- When sharing a daily puzzle fails, the text to copy links to that puzzle rather than the ordinary game.
+
 ## [1.132.0] — 2026-12-17
 
 ### Added
