@@ -8,9 +8,14 @@ export const links = REPO_URL
       source: REPO_URL,
       docs: `${REPO_URL}/tree/main/docs`,
       releases: `${REPO_URL}/releases`,
-      issues: `${REPO_URL}/issues`,
     }
   : null;
+
+/** Where feedback goes. Falls back to the official repository so local builds have working links too. */
+export const FEEDBACK_REPO = REPO_URL || 'https://github.com/slightlabs/pocketarcade';
+
+/** Public feedback address (VITE_FEEDBACK_EMAIL). The email option is hidden while it is empty. */
+export const FEEDBACK_EMAIL: string = (import.meta.env.VITE_FEEDBACK_EMAIL ?? '').trim();
 
 /** Ways to support the project. Static so they show even in local builds without VITE_REPO_URL. */
 export const sponsorLinks = {

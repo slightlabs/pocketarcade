@@ -131,3 +131,29 @@ test.describe('on a Spanish-language device', () => {
     await expect(page.getByText('0 aciertos')).toBeVisible(); // the game's own status line
   });
 });
+
+test('a paused game links to feedback about that game', async ({ page, context }) => {
+  const check = watchErrors(page);
+  await page.goto('./#/play/snake');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.keyboard.press('p');
+  const opened = context.waitForEvent('page');
+  await page.getByRole('link', { name: 'Report a problem or idea' }).click();
+  const feedback = await opened;
+  // The game is still there, paused.
+  await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+
+  const bug = feedback.getByRole('region', { name: 'Report a bug' }).getByRole('link', { name: /GitHub/ });
+  const query = async () => new URL((await bug.getAttribute('href'))!).searchParams;
+  expect((await query()).get('template')).toBe('bug_report.yml');
+  expect((await query()).get('game')).toBe('Snake');
+  expect((await query()).get('version')).toMatch(/^\d+\.\d+\.\d+$/);
+  expect((await query()).get('device')).toMatch(/Chrome \d+/);
+
+  await feedback.getByRole('combobox').selectOption({ label: 'Not about one game' });
+  expect((await query()).has('game')).toBe(false);
+
+  await context.setOffline(true);
+  await expect(feedback.getByText(/You are offline/)).toBeVisible();
+  check();
+});

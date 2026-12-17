@@ -9,6 +9,7 @@ export type Route =
   | { name: 'play'; gameId: string; daily?: boolean; day?: string }
   | { name: 'calendar' }
   | { name: 'settings' }
+  | { name: 'feedback'; gameId?: string }
   | { name: 'about'; section?: string };
 
 export function parseHash(hash: string): Route {
@@ -21,6 +22,8 @@ export function parseHash(hash: string): Route {
       return parts[2] ? { name: 'play', gameId: parts[1], daily: true, day: parts[2] } : { name: 'play', gameId: parts[1], daily: true };
     case 'settings':
       return { name: 'settings' };
+    case 'feedback':
+      return { name: 'feedback', gameId: parts[1] };
     case 'about':
       return { name: 'about', section: parts[1] };
     default:
@@ -34,6 +37,7 @@ export const href = {
   daily: (id: string, day?: string) => `#/daily/${encodeURIComponent(id)}${day ? `/${day}` : ''}`,
   calendar: () => '#/daily',
   settings: () => '#/settings',
+  feedback: (gameId?: string) => (gameId ? `#/feedback/${encodeURIComponent(gameId)}` : '#/feedback'),
   about: (section?: string) => (section ? `#/about/${section}` : '#/about'),
 };
 

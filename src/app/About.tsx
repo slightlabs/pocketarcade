@@ -75,6 +75,10 @@ export function About({ section }: { section?: string }) {
         your browser’s local storage; clearing site data removes them. You can also clear them from{' '}
         <a href={href.settings()}>Settings</a>.
       </p>
+      <p>
+        If you choose to <a href={href.feedback()}>send feedback</a>, the link opens a form with the game, app version
+        and browser filled in. You see it all first, and nothing is submitted until you send it.
+      </p>
 
       <h2 id="accessibility">Accessibility</h2>
       <ul>
@@ -84,7 +88,9 @@ export function About({ section }: { section?: string }) {
         <li>Interface animation follows your system’s reduced-motion setting, or set it in Settings.</li>
         <li>Text scales with your browser’s font size.</li>
       </ul>
-      <p>Found a barrier? Please open an issue so we can fix it.</p>
+      <p>
+        Found a barrier? Please <a href={href.feedback()}>tell us</a> so we can fix it.
+      </p>
 
       <h2 id="open-source">Open source</h2>
       <p>
@@ -101,9 +107,6 @@ export function About({ section }: { section?: string }) {
           </li>
           <li>
             <a href={links.releases}>Release notes</a>
-          </li>
-          <li>
-            <a href={links.issues}>Report a bug or request a game</a>
           </li>
         </ul>
       )}

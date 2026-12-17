@@ -489,6 +489,16 @@ kbd {
   border: 1px solid var(--border);
 }
 
+.feedback-kind {
+  margin-top: 1.5rem;
+}
+.feedback-kind .row {
+  justify-content: flex-start;
+}
+.feedback-kind h2,
+.feedback-kind p {
+  margin: 0 0 0.5rem;
+}
 .settings {
   display: grid;
   gap: 0.5rem;

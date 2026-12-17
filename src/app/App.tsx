@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { About } from './About';
 import { Banners } from './Banners';
+import { Feedback } from './Feedback';
 import { Footer } from './Footer';
 import { GamePage } from './GamePage';
 import { Header } from './Header';
@@ -23,6 +24,8 @@ export function App() {
           ? t.calendarTitle
           : route.name === 'settings'
           ? t.settings
+          : route.name === 'feedback'
+            ? t.feedback.title
           : route.name === 'about'
             ? t.about
             : null;
@@ -59,6 +62,7 @@ export function App() {
       )}
       {route.name === 'calendar' && <DailyCalendar />}
       {route.name === 'settings' && <Settings />}
+      {route.name === 'feedback' && <Feedback key={route.gameId ?? ''} gameId={route.gameId} />}
       {route.name === 'about' && <About section={route.section} />}
       {!playing && <Footer />}
     </div>

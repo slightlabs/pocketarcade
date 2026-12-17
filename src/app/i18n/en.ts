@@ -99,6 +99,23 @@ export const en = {
     sponsor: 'Support the project',
     tagline: 'Free & open source (MIT) · No accounts, no ads, no tracking.',
   },
+  feedback: {
+    title: 'Feedback',
+    intro: 'Found a problem, or have an idea? Tell us. Every report helps make the games better.',
+    fromGame: 'Report a problem or idea',
+    which: 'Which game is it about?',
+    noGame: 'Not about one game',
+    bug: { heading: 'Report a bug', text: 'What happened, what did you expect, and how can we make it happen again?' },
+    improve: { heading: 'Improve a game', text: 'What would make this game better, and why?' },
+    request: { heading: 'Suggest a new game', text: 'How would it play, with touch and with a keyboard?' },
+    github: 'Open the form on GitHub',
+    email: 'Send an email',
+    offline: 'You are offline. Connect to the internet to send feedback.',
+    privacyHeading: 'Before you send',
+    privacy:
+      'GitHub needs a free account, and everything posted there is public, so leave out names, addresses and other personal details. Children should ask a grown-up first. Nothing is submitted until you send it yourself.',
+    filledIn: (version: string, device: string) => `Filled in for you on bug reports: version ${version}; ${device}.`,
+  },
   // Navigation landmarks and on-screen pads.
   nav: { app: 'App', footer: 'Footer' },
   pad: { move: 'Move', directions: 'Direction pad', up: 'Up', down: 'Down', left: 'Left', right: 'Right' },

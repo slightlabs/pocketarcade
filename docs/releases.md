@@ -20,6 +20,12 @@ One-time setup (already done for this repository): *Settings → Pages → Sourc
 
 Using a custom domain? Add `public/CNAME`, and change `BASE_PATH` in the deploy workflow to `/`.
 
+## Feedback by email
+
+The Feedback page always links to the GitHub issue forms. To also offer email, add a repository variable named
+`FEEDBACK_EMAIL` (*Settings → Secrets and variables → Actions → Variables*) and redeploy. The address is public, so use
+an alias such as `feedback@pocketarcade.link` rather than a personal one.
+
 ## Cutting a release
 
 1. Update `version` in `package.json` (semver) and add a section to `CHANGELOG.md`.

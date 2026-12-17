@@ -1,0 +1,24 @@
+name: Improve a game
+description: Suggest a change or addition to a game we already have
+labels: [enhancement]
+body:
+  # The app's Feedback page fills fields in by id (src/app/feedbackLinks.ts).
+  - type: input
+    id: game
+    attributes:
+      label: Which game?
+      placeholder: e.g. Snake
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would make it better?
+      description: Issues are public, so please leave out personal details.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: For example, what is too hard, too easy, confusing or missing today?

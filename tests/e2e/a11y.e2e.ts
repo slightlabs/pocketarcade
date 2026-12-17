@@ -6,6 +6,7 @@ const PAGES = [
   ['calendar', './#/daily'],
   ['settings', './#/settings'],
   ['about', './#/about'],
+  ['feedback', './#/feedback/snake'],
   ['game start screen', './#/play/sudoku'],
   ['daily puzzle', './#/daily/mahjong'],
 ] as const;

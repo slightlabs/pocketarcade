@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.132.0] — 2026-12-17
+
+### Added
+
+- **Feedback** page, linked from the footer, About and every game's pause screen: report a bug, improve a game or suggest
+  a new one. It opens a GitHub form with the game, version and device filled in; nothing is submitted until you send it.
+- An *Improve a game* issue template, and a "Which game?" field on bug reports.
+
 ## [1.131.1] — 2026-12-12
 
 ### Changed

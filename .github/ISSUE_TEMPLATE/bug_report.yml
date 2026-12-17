@@ -2,11 +2,18 @@ name: Bug report
 description: Something isn't working
 labels: [bug]
 body:
+  # The app's Feedback page fills fields in by id (src/app/feedbackLinks.ts).
+  - type: input
+    id: game
+    attributes:
+      label: Which game?
+      description: Leave empty if it isn't about one game.
+      placeholder: e.g. Snake
   - type: textarea
     id: what
     attributes:
       label: What happened?
-      description: What did you expect, and what happened instead?
+      description: What did you expect, and what happened instead? Issues are public, so please leave out personal details.
     validations:
       required: true
   - type: textarea

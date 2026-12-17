@@ -8,6 +8,7 @@ export function Footer() {
       <nav aria-label={t.nav.footer}>
         <a href={href.about()}>{t.about}</a>
         <a href={href.about('help')}>{t.footer.help}</a>
+        <a href={href.feedback()}>{t.feedback.title}</a>
         <a href={href.about('accessibility')}>{t.footer.accessibility}</a>
         <a href={href.about('privacy')}>{t.footer.privacy}</a>
         {links && (

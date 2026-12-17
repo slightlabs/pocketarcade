@@ -5,8 +5,11 @@ starting larger work.
 
 ## Ways to help
 
+- **From the app** — the *Feedback* page (footer, or the link on any game's pause screen) opens the right template
+  with the game, version and device filled in.
 - **Report a bug** — use the *Bug report* issue template. Include device, browser and steps to reproduce.
 - **Request a game** — use the *Game request* template. Explain how it plays with both touch and keyboard.
+- **Improve a game** — use the *Improve a game* template to suggest a change to an existing game.
 - **Improve accessibility, performance or docs** — always welcome.
 - **Add a game** — open a game request first so we can agree on scope, then follow
   [docs/adding-a-game.md](docs/adding-a-game.md).

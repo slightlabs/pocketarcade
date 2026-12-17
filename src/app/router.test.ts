@@ -17,6 +17,8 @@ describe('router', () => {
   });
 
   it('round-trips links', () => {
+    expect(parseHash(href.feedback())).toEqual({ name: 'feedback' });
+    expect(parseHash(href.feedback('snake'))).toEqual({ name: 'feedback', gameId: 'snake' });
     expect(parseHash(href.play('brick-breaker'))).toEqual({ name: 'play', gameId: 'brick-breaker' });
   });
 });

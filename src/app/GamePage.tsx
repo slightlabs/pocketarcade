@@ -506,6 +506,9 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                     <a className="btn btn-accent" href={href.home()}>
                       {t.backToHome}
                     </a>
+                    <a className="small" href={href.feedback(meta.id)} target="_blank" rel="noopener">
+                      {t.feedback.fromGame}
+                    </a>
                   </>
                 )}
                 {status === 'ready' && (
@@ -540,6 +543,10 @@ function GameHost({ meta, day }: { meta: GameMeta; day: string | null }) {
                         {t.backToHome}
                       </a>
                     </div>
+                    {/* A new tab, so the paused game isn't lost. */}
+                    <a className="small" href={href.feedback(meta.id)} target="_blank" rel="noopener">
+                      {t.feedback.fromGame}
+                    </a>
                   </>
                 )}
                 {status === 'over' && (
