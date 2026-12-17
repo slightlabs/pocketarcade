@@ -1049,7 +1049,19 @@ const titles = {};
   gridOrder = list.map((g) => g.id);
   for (const g of list) titles[g.id] = g.title;
   // Games that open on a menu of levels or modes: presses of Space that lead into play.
+  // Games on the shared campaign kit: open the first level, then close the rules.
+  const CAMPAIGNS = `
+    kings-flight nine-stones stonewall sunhollow
+  `.trim().split(/\s+/);
+  // Where to tap in those games (on their 360×640 board) so the picture shows one under way.
+  const TAPS = {
+    stonewall: [[180, 315], [180, 525], [212, 216], [212, 216]],
+    'kings-flight': [[180, 210], [130, 210]],
+    'nine-stones': [[180, 262], [112, 194], [248, 330], [180, 194], [112, 330]],
+    sunhollow: [[110, 147], [100, 525], [110, 390], [100, 525], [290, 525], [110, 147], [100, 525], [290, 525], [157, 147], [100, 525], [290, 525]],
+  };
   const PAST_MENU = Object.fromEntries([
+    ...CAMPAIGNS.map((id) => [id, 2]),
     ...`
       afterself alibi ballpark beetle-code belfry blockwright bubble-bonds bun-bakery cagework cloudchamber creasewise cubefold
       fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
@@ -1086,6 +1098,14 @@ const titles = {};
     if (id === 'beetle-code') {
       // Show a program, not an empty page.
       for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
+    }
+    if (TAPS[id]) {
+      const box = await page.locator('canvas').boundingBox();
+      for (const [x, y] of TAPS[id]) {
+        await page.mouse.click(box.x + (x / 360) * box.width, box.y + (y / 640) * box.height);
+        await page.waitForTimeout(1100);
+      }
+      await page.waitForTimeout(2500);
     }
     if (id === 'reefkeeper') {
       // The first reef, a week in, with grazers and new coral.

@@ -1,0 +1,11 @@
+const en = {
+  names: ['The Open Door', 'Close the Net', 'Out by Night', 'Four Corners', 'The Great Hall', 'Long Siege', 'Hard Pressed', 'Iron Ring', 'Wide Country', 'Hold the Roads', 'Last Guard', 'The Norse Crown'],
+  rules: ['Every piece slides any distance in a straight line, like a rook.', 'The king (gold) wins by reaching a corner. The attackers (red) win by catching him.', 'Catch a piece by trapping it between two of yours in a line. Corners and the empty throne count as yours.', 'On or beside his throne, the king must be closed in on all four sides.', 'Only the king may stop on a corner or on the throne.', 'Levels take turns: lead the king, then the siege. Finish before your moves run out; faster wins earn more stars.'],
+  king: 'Escape', siege: 'Catch the king', foe: 'Rival is thinking…', left: (n: number) => `${n} moves left`, goalK: 'Take your gold king to a corner', goalS: 'Trap the gold king', cant: 'That piece can’t go there', won: (n: number) => `Done in ${n} moves.`, time: 'Out of moves.', caught: 'Your king was caught.', fled: 'The king got away.',
+};
+const es: typeof en = {
+  names: ['La puerta abierta', 'Cierra la red', 'Huida nocturna', 'Cuatro esquinas', 'El gran salón', 'Largo asedio', 'Bajo presión', 'Anillo de hierro', 'Campo abierto', 'Guarda los caminos', 'Última guardia', 'La corona nórdica'],
+  rules: ['Todas las piezas se deslizan en línea recta, como una torre.', 'El rey (dorado) gana si llega a una esquina. Los atacantes (rojos) ganan si lo atrapan.', 'Captura una pieza dejándola entre dos tuyas en línea. Las esquinas y el trono vacío cuentan como tuyos.', 'En su trono o junto a él, hay que cerrar al rey por los cuatro lados.', 'Solo el rey puede parar en una esquina o en el trono.', 'Los niveles alternan: guía al rey y luego el asedio. Acaba antes de quedarte sin jugadas; cuanto más rápido, más estrellas.'],
+  king: 'Escapa', siege: 'Atrapa al rey', foe: 'El rival piensa…', left: (n) => `Quedan ${n} jugadas`, goalK: 'Lleva tu rey dorado a una esquina', goalS: 'Encierra al rey dorado', cant: 'Esa pieza no llega ahí', won: (n) => `Logrado en ${n} jugadas.`, time: 'Sin jugadas.', caught: 'Atraparon a tu rey.', fled: 'El rey escapó.',
+};
+export const STRINGS = { en, es };

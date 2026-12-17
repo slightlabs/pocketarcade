@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-147 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+151 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -72,6 +72,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Sunhollow** — grow a wood while the sun walks round it. Every tree in the light earns more, every tall tree shades its neighbours, and you and a rival are planting in the same clearing (twelve levels, saves as you go) | Tap a space, then Plant, Grow or Fell; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Nine Stones** — learn the game of Go a step at a time. Start by capturing a single stone, work up to surrounding territory, and finish on a nine by nine board against a computer that reads ahead (twelve levels, saves as you go) | Tap a crossing to place a stone; Pass and Undo | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **King’s Flight** — an old Norse siege game with unequal sides. Lead a king breaking out to the corners, then switch and command the army that must trap him, over twelve battles on three boards (twelve levels, saves as you go) | Tap a piece, then where it slides | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Stonewall** — a race with walls. Step towards the far side or spend a turn building a wall to send your rival the long way round, across twelve boards of mazes, gates and scarce stone (twelve levels, saves as you go) | Tap a square to step; pick a wall, tap a crossing, tap again to build | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Lumen Ward** — tower defence where your towers are the maze: hold back twenty waves of shadows | Pick a tower, tap the board to build; tap a tower to upgrade or sell | Arrows move, 1–4 build, 5 upgrade, 0 sell, Space starts the wave |
 | **Bloom** — plant seeds, let the garden grow, and outgrow the computer for territory | Tap soil to preview, tap again to plant | Arrows move, Space plants, 0 undoes |
 | **Ember Front** — pocket tactics: guards, archers, runners and sparks; break the enemy line across eight battles | Tap a unit, tap where it goes, tap an enemy to attack | Arrows + Space, 5 ends the turn, 0 goes back |

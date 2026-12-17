@@ -2,6 +2,17 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.140.0] — 2026-12-18
+
+### Added
+
+- Four **board duels** in Strategy & tactics, each with twelve levels, stars and saved progress:
+  - **Stonewall**: race across the board, or spend your turn building walls in the other side's way.
+  - **King's Flight**: a Norse siege game; lead the escaping king, then the army hunting him.
+  - **Nine Stones**: Go, taught from your first capture up to the nine by nine board.
+  - **Sunhollow**: grow a wood in a shared clearing while the sun moves round and tall trees cast shade.
+- A shared kit for campaign games (level map, stars, rules page, saving and keyboard control).
+
 ## [1.139.0] — 2026-12-18
 
 ### Added
