@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-151 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+155 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -72,6 +72,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Siegecraft** — plan a siege day by day. Feed the camp, build rams and slings, dig under the walls, guard against raids, and decide when to storm, all before the relief army comes over the hill (twelve levels, saves as you go) | Press − and + to set men to work, build, aim, then Next day or Storm | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Deep Signal** — hunt submarines you never see. Each sonar answer, near, far or nothing, rules out part of the sea; cross the answers of two ships to corner the target before it slips away or shoots (twelve levels, saves as you go) | Tap a ship, a square to sail, then Listen or Charge; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Frostline** — a winter campaign where supply wins battles. Move infantry, tanks and guns to take the towns, keep every unit joined to its depot, and drive round the enemy to cut off theirs (twelve levels, saves as you go) | Tap a unit, a marked hex, then an enemy twice; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Dice Legion** — conquer a hex country with handfuls of dice. Read the odds, pick your few attacks, join your lands together to earn more dice, and call them to where the next blow will fall (twelve levels, saves as you go) | Tap your land, then a neighbour to attack; Rally; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Sunhollow** — grow a wood while the sun walks round it. Every tree in the light earns more, every tall tree shades its neighbours, and you and a rival are planting in the same clearing (twelve levels, saves as you go) | Tap a space, then Plant, Grow or Fell; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Nine Stones** — learn the game of Go a step at a time. Start by capturing a single stone, work up to surrounding territory, and finish on a nine by nine board against a computer that reads ahead (twelve levels, saves as you go) | Tap a crossing to place a stone; Pass and Undo | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **King’s Flight** — an old Norse siege game with unequal sides. Lead a king breaking out to the corners, then switch and command the army that must trap him, over twelve battles on three boards (twelve levels, saves as you go) | Tap a piece, then where it slides | Arrows move, Space presses, Q/E jump between buttons, 0 levels |

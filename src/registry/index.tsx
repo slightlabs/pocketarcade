@@ -7,6 +7,10 @@ import sunhollow from '../games/sunhollow/meta';
 import nineStones from '../games/nine-stones/meta';
 import kingsFlight from '../games/kings-flight/meta';
 import stonewall from '../games/stonewall/meta';
+import siegecraft from '../games/siegecraft/meta';
+import deepSignal from '../games/deep-signal/meta';
+import frostline from '../games/frostline/meta';
+import diceLegion from '../games/dice-legion/meta';
 import reefkeeper from '../games/reefkeeper/meta';
 import sandfall from '../games/sandfall/meta';
 import snake from '../games/snake/meta';
@@ -174,7 +178,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['stonewall', 'kings-flight', 'nine-stones', 'sunhollow', 'reefkeeper', 'unravel'];
+export const NEW_GAMES = ['dice-legion', 'frostline', 'deep-signal', 'siegecraft', 'stonewall', 'kings-flight'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -237,6 +241,10 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
 
 /** Every game, in home-screen order. Each entry lives in `src/games/<id>/meta.tsx`. */
 export const games: GameMeta[] = [
+  diceLegion,
+  frostline,
+  deepSignal,
+  siegecraft,
   stonewall,
   kingsFlight,
   nineStones,

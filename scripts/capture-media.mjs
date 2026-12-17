@@ -1051,7 +1051,7 @@ const titles = {};
   // Games that open on a menu of levels or modes: presses of Space that lead into play.
   // Games on the shared campaign kit: open the first level, then close the rules.
   const CAMPAIGNS = `
-    kings-flight nine-stones stonewall sunhollow
+    deep-signal dice-legion frostline kings-flight nine-stones siegecraft stonewall sunhollow
   `.trim().split(/\s+/);
   // Where to tap in those games (on their 360×640 board) so the picture shows one under way.
   const TAPS = {
@@ -1060,6 +1060,12 @@ const titles = {};
     'nine-stones': [[180, 262], [112, 194], [248, 330], [180, 194], [112, 330]],
     sunhollow: [[110, 147], [100, 525], [110, 390], [100, 525], [290, 525], [110, 147], [100, 525], [290, 525], [157, 147], [100, 525], [290, 525]],
   };
+  Object.assign(TAPS, {
+    'dice-legion': [[265, 581]],
+    frostline: [[180, 437]],
+    'deep-signal': [[94, 527], [94, 527], [94, 527]],
+    siegecraft: [[320, 345], [139, 530], [280, 596], [52, 530], [280, 596], [280, 596]],
+  });
   const PAST_MENU = Object.fromEntries([
     ...CAMPAIGNS.map((id) => [id, 2]),
     ...`

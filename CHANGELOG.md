@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.141.0] — 2026-12-18
+
+### Added
+
+- Four **war games** in Strategy & tactics, each with twelve levels, stars and saved progress:
+  - **Dice Legion**: conquer a hex country with dice, reading the odds and joining up your lands.
+  - **Frostline**: a winter front where every unit needs an unbroken supply line, and so does the enemy.
+  - **Deep Signal**: find hidden submarines by crossing sonar answers.
+  - **Siegecraft**: run a siege day by day, from foraging and tunnels to the final storm.
+
 ## [1.140.0] — 2026-12-18
 
 ### Added
