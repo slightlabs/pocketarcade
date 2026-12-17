@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-143 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+144 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -42,6 +42,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Chimewright** — build a marble run that plays a tune: chimes ring, ramps steer, splitters and flippers share marbles out; thirty original tunes, then a studio to make your own and share it as a link (saves as you go) | Pick a piece, tap a square | Arrows and Space place, 1–6 piece, E play, Q listen, 0 map |
 | **Sandfall** — dig through dirt so falling sand, water and lava reach their jars, plants grow and wooden doors burn; forty puzzles in five worlds, hints, stars for neat digging, and a sandbox (saves as you go) | Drag to dig or draw planks | Arrows move, hold Space to dig, Q tool, E restart |
 | **Lockflight** — work narrowboats up and down a flight of canal locks while saving water: a full lock empties into the next, water into a full lock spills, gates open only on level water; twenty flights with exact pars (saves as you go) | Tap a boat, then an arrow; tap 💧 under a gate to let water fall | Up/Down pick a boat, Left/Right move it, digits run paddles, 0 undo |
 | **Belfry** — ring the changes on a tower of bells: swap neighbours, no bell moving more than one place, from rounds to Queens, Tittums or Backrounds in as few changes as you can; twenty-four peals on four to eight bells with exact pars, the treble fixed or hunting (saves as you go) | Tap between two bells to swap them, then Ring | Digits pick pairs, Space rings, 0 undo, E tip |

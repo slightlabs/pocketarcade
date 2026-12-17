@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.136.0] — 2026-12-18
+
+### Added
+
+- **Chimewright** in Puzzles: build a marble run that plays a tune.
+  - Thirty original tunes in five worlds. Chimes ring their column's note, ramps steer marbles, splitters make two of one,
+    and flippers send them left and right in turn. Stars for using few pieces, and hints that show where pieces go.
+  - A studio for tunes of your own, with four scales, which you can share as a link.
+
 ## [1.135.0] — 2026-12-18
 
 ### Added

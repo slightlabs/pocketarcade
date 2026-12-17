@@ -45,6 +45,32 @@ test('Beetle Code: build a level, solve it, share it and open the link', async (
   check();
 });
 
+test('Chimewright: solve a tune, then share one from the studio and open it', async ({ page }) => {
+  const check = watchErrors(page);
+  await catchShares(page);
+  await page.goto('./#/play/chimewright');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  const keys = async (list: string) => {
+    for (const k of list.split(' ')) await page.keyboard.press(k === '.' ? 'Space' : k.length > 1 ? `Arrow${k}` : k);
+  };
+  await keys('. Right . Down Down Down Down . Left . Down Down Down Down . e');
+  await expect(page.getByText('Tune 1 · ★3').first()).toBeVisible({ timeout: 10_000 });
+
+  await page.reload();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(page.getByText('Tune 1 · ★3').first()).toBeVisible();
+  await tapAt(page, 180, 592); // Studio
+  await expect(page.getByText('Studio', { exact: true }).first()).toBeVisible();
+  await tapAt(page, 180, 618); // Share
+  const link = await copiedLink(page);
+  expect(link).toMatch(/\/games\/chimewright\/#share\/1[\w-]+$/);
+  await page.goto(`./games/chimewright/#share/${link.split('#share/')[1]!}`);
+  await page.getByRole('link', { name: 'Open what was shared with you' }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(page.getByText('A tune made for you').first()).toBeVisible();
+  check();
+});
+
 test('a broken creation link still opens the game', async ({ page }) => {
   const check = watchErrors(page);
   await page.goto('./#/play/beetle-code/nonsense');

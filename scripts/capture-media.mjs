@@ -1087,6 +1087,15 @@ const titles = {};
       // Show a program, not an empty page.
       for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
     }
+    if (id === 'chimewright') {
+      // The studio's starting tune, with a marble on its way down.
+      const box = await page.locator('canvas').boundingBox();
+      const tap = (x, y) => page.mouse.click(box.x + (x / 360) * box.width, box.y + (y / 640) * box.height);
+      await tap(180, 592);
+      await page.waitForTimeout(300);
+      await tap(300, 618);
+      await page.waitForTimeout(1300);
+    }
     if (id === 'sandfall') {
       // The first level of the last world: lava burning through a wooden door.
       const box = await page.locator('canvas').boundingBox();

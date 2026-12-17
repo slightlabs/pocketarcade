@@ -1,0 +1,36 @@
+/**
+ * Thirty original tunes, each written as the board that plays it:
+ * "scale|marbles|pieces" (see `parse` in logic.ts). The tests check every one.
+ */
+export const TUNES: string[] = [
+  '0|a0 b2|1b0 1a4 1b4 1a8',
+  '0|e0 f2 c4|1f1 1c2 1e2 1e4 1f6',
+  '0|f0 e2 h4|1e2 1f2 1h2 1h6 1f8 1f10',
+  '1|c0 d2 e4 f6|1d0 1c4 1d4 1e4 1f4 1d8 1c9',
+  '3|h0 f2 d4 e6 f8|1f0 1d3 1f3 1f8 1d9 1e9 1h10',
+  '0|d0 f2 b4 h6 c8 f10|1d0 1f0 1f1 1c3 1d4 1f4 1h7 1b10',
+  '0|d0|1d2 3d3 1e4 1e6 3e7 1f8',
+  '0|d0|1d1 2d4 1c5 2c6 1b7 2b8 1a9 1a11',
+  '1|d0 d3|1d1 2d2 1c3 2c4 1b7 2b9 1a11',
+  '3|c0 g2|3c0 1d1 1g1 3d2 1e4 1g4 3e6 1g6 2g7 1f10',
+  '0|h0 f2 h4|1f0 1h0 1f2 1h3 2f4 2h4 1e5 1g5 2g7 3e10 1f11',
+  '0|d0 e3 d6|3d0 2e0 1e1 1d2 3e2 1d3 1f3 2d9 1f9 1c10 1f11',
+  '0|d0 e2 d4 e6|2d0 1e0 1c1 1c2 3e2 3c4 1d7 1f7 1d9',
+  '0|b0 d4 b8 d12|1b0 1d0 3b1 1c2 1d2 2d3 1c5 2c8 2b10 1a11',
+  '3|g0 f4 g8 f12 g16|2f0 2g1 1e2 1f2 2e3 3f4 1d5 1g5 1d6 2g7 1d8 1f8',
+  '0|d0 c2 d4 c6 d8|1c0 1d0 2c2 2d2 1c3 3c5 1b8 1d8 3d9 1b10 3e10 1f11',
+  '0|d0 a4 d8 a12 d16|3a0 1d0 1b2 3d2 1e3 1b4 3e4 1f5 3f7 3b8 3c9 1g9 1d10 1g10',
+  '0|g0 a4 g8 a12 g16 a20|1a0 2g0 1f1 1a3 3f3 1g4 2g5 1a6 1f6 2f7 1a8 2e8 2d9 1c10 1a11',
+  '1|c0|1c1 1c2 4c3 1b4 2b5 1d5 1a7',
+  '0|e0 e4|1e1 3e3 3f4 1g7 4g8 1h9 1f10',
+  '0|g0 g2|1g0 2g1 4f3 1e4 4e5 3g5 1f7 1h9 1f10',
+  '0|f0 d6 f12|1d1 1f1 3d2 2f2 1e3 4e4 1d5 4f5 1d6 3e9 1g9 1f11',
+  '0|c0 b4 c8|1c0 1c1 1b2 1c2 3b3 4c3 2b5 3c6 1a7 4d8 1c10 1a11 1e11',
+  '0|c0 b4 c8 b12|1b0 1c0 3b1 4c1 1b2 1c2 1c3 4c5 4d5 2b6 3d8 3c10 1e10 1a11 1d11',
+  '3|c0 c4|1c1 5c2 1d3 1b4 2b7 1a11',
+  '0|f0 g4 f8|1f1 2f2 1g3 1e5 1e8 3g8 5e9 1f10 1h11',
+  '0|f0 e4 f8 e12|5f0 1e1 2e2 1g2 1d3 1g3 3d6 5e8 2g8 1f10',
+  '0|c0 c2 c4 c6|1c0 5c3 3b4 1d5 3d6 3c7 1d8 1e8 4e9 1d11 1f11',
+  '0|b0 b4 b8 b12 b16|3b0 1c2 5c3 1b4 2d4 1b5 5c7 1b8 4b9 1d9 1a10 3c10 2d10 1c11',
+  '1|f0 e4 f8 e12 f16 e20|1e1 2f1 1e2 3e3 5f4 3e5 3f6 4g6 1f7 1g7 5f8 1g8 1e9 1h9 1e10 5g10 2h10 1h11',
+];
