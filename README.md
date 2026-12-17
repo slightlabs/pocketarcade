@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-159 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+163 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -72,6 +72,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Silk Roads** — join far-off market towns with roads of your own before rival houses cut you off. Choose when to save, when to grab the mountain pass, and which contracts you can still finish (twelve levels, saves as you go) | Tap a road’s number, then Claim; or Trade for coins; tap a contract to see its route | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Moonbase Nine** — settle a patch of the Moon with one building a day. Balance power, ice, food and crew, use the ground you are given, and reach your goals between dust storms and meteors (twelve levels, saves as you go) | Pick a building and tap the ground; tap a building to switch it off; Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Majority** — run an election campaign on a tight budget. Rally in the close districts, court the voters who decide them, and take more than half of the seats, not just the most votes (twelve levels, saves as you go) | Tap a district, then Rally or Canvass; tap a group to advertise; End the week | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Gavel** — an auction room full of rivals with habits you can learn. Build sets that grow in value, read who is bluffing, seal your bids, and stop one step before a lot costs too much (twelve levels, saves as you go) | Press Bid to raise or Pass to drop out; set an amount and Seal it | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Gridkeeper** — keep a city lit, three hours at a time. Start slow coal before the rush, spend the lake on the evening peak, ride the wind and sun, and turn a profit without a blackout (twelve levels, saves as you go) | Press − and + to set each plant, then Run | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Fever Map** — an outbreak is loose on a map of towns. Place clinics, close the right roads, run vaccine drives and fund the labs, with never quite enough money to do it all at once (twelve levels, saves as you go) | Tap a town, then Clinic or Vaccinate; tap a road’s dot to close it; Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Floodgate** — run the dams on a river through a wet season. Watch the forecast, let water out in time to make room for storms, never more than the towns can take, and still save enough for summer (twelve levels, saves as you go) | Press − and + to set each gate, then Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |

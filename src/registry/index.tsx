@@ -15,6 +15,10 @@ import gridkeeper from '../games/gridkeeper/meta';
 import feverMap from '../games/fever-map/meta';
 import floodgate from '../games/floodgate/meta';
 import firebreak from '../games/firebreak/meta';
+import silkRoads from '../games/silk-roads/meta';
+import moonbaseNine from '../games/moonbase-nine/meta';
+import majority from '../games/majority/meta';
+import gavel from '../games/gavel/meta';
 import reefkeeper from '../games/reefkeeper/meta';
 import sandfall from '../games/sandfall/meta';
 import snake from '../games/snake/meta';
@@ -182,7 +186,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['firebreak', 'floodgate', 'fever-map', 'gridkeeper', 'dice-legion', 'frostline'];
+export const NEW_GAMES = ['gavel', 'majority', 'moonbase-nine', 'silk-roads', 'firebreak', 'floodgate'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -245,6 +249,10 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
 
 /** Every game, in home-screen order. Each entry lives in `src/games/<id>/meta.tsx`. */
 export const games: GameMeta[] = [
+  gavel,
+  majority,
+  moonbaseNine,
+  silkRoads,
   firebreak,
   floodgate,
   feverMap,

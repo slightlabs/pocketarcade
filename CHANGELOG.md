@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.143.0] — 2026-12-18
+
+### Added
+
+- Four games of **money and politics** in Strategy & tactics, each with twelve levels, stars and saved progress:
+  - **Gavel**: outbid rivals with habits of their own, in open and sealed auctions.
+  - **Majority**: win seats, not just votes, with rallies, canvassing and adverts.
+  - **Moonbase Nine**: grow a base on the Moon, one building a day, through dust and meteors.
+  - **Silk Roads**: claim roads between market towns to fill your contracts before rivals cut you off.
+
 ## [1.142.0] — 2026-12-18
 
 ### Added
