@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-142 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+143 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -42,6 +42,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Sandfall** — dig through dirt so falling sand, water and lava reach their jars, plants grow and wooden doors burn; forty puzzles in five worlds, hints, stars for neat digging, and a sandbox (saves as you go) | Drag to dig or draw planks | Arrows move, hold Space to dig, Q tool, E restart |
 | **Lockflight** — work narrowboats up and down a flight of canal locks while saving water: a full lock empties into the next, water into a full lock spills, gates open only on level water; twenty flights with exact pars (saves as you go) | Tap a boat, then an arrow; tap 💧 under a gate to let water fall | Up/Down pick a boat, Left/Right move it, digits run paddles, 0 undo |
 | **Belfry** — ring the changes on a tower of bells: swap neighbours, no bell moving more than one place, from rounds to Queens, Tittums or Backrounds in as few changes as you can; twenty-four peals on four to eight bells with exact pars, the treble fixed or hunting (saves as you go) | Tap between two bells to swap them, then Ring | Digits pick pairs, Space rings, 0 undo, E tip |
 | **Loomwork** — weave a pattern by working out its draft: thread each warp through a shaft and lift shafts row by row until your cloth matches; twenty-five cloths from plain weave and twills to houndstooth and whole drafts (saves as you go) | Tap the lift boxes or the threading grid; drag to mark several | Arrows move, Space marks, E/Q switch grids, 1 tip, 0 clear |

@@ -1087,6 +1087,24 @@ const titles = {};
       // Show a program, not an empty page.
       for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
     }
+    if (id === 'sandfall') {
+      // The first level of the last world: lava burning through a wooden door.
+      const box = await page.locator('canvas').boundingBox();
+      const at = (x, y) => [box.x + (x / 360) * box.width, box.y + (y / 640) * box.height];
+      const dig = async (x0, y0, x1, y1) => {
+        await page.mouse.move(...at(x0 * 4 + 2, y0 * 4 + 46));
+        await page.mouse.down();
+        await page.mouse.move(...at(x1 * 4 + 2, y1 * 4 + 46), { steps: 12 });
+        await page.mouse.up();
+      };
+      await page.mouse.click(...at(30, 482));
+      await page.waitForTimeout(300);
+      await dig(45, 65, 45, 100);
+      await dig(14, 21, 24, 84);
+      await dig(68, 19, 46, 58);
+      await page.waitForTimeout(6500);
+      await dig(45, 21, 45, 50);
+    }
     await page.waitForTimeout(300);
     shots[id] = await page.locator('canvas').screenshot();
   }

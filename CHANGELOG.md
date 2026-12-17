@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.135.0] — 2026-12-18
+
+### Added
+
+- **Sandfall** in Puzzle: a falling-sand game. Dig and draw planks so sand, water and lava pour where you want them.
+  - Forty levels in five worlds: fill jars, water plants until they flower, and let lava burn through wooden doors.
+    Stars for neat digging, and hints that show where to dig.
+  - A sandbox with ten materials to play with, which keeps what you made.
+
 ## [1.134.0] — 2026-12-18
 
 ### Added

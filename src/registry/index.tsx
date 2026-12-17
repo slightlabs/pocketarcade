@@ -1,5 +1,6 @@
 import type { Category, GameMeta, MetaText } from './kit';
 import beetleCode from '../games/beetle-code/meta';
+import sandfall from '../games/sandfall/meta';
 import snake from '../games/snake/meta';
 import brickBreaker from '../games/brick-breaker/meta';
 import pong from '../games/pong/meta';
@@ -165,7 +166,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.also?.includes(c);
 
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
-export const NEW_GAMES = ['beetle-code', 'sum-bridge', 'zoo-charts', 'number-sorters', 'treasure-steps', 'bubble-bonds'];
+export const NEW_GAMES = ['sandfall', 'beetle-code', 'sum-bridge', 'zoo-charts', 'number-sorters', 'treasure-steps'];
 
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
@@ -228,6 +229,7 @@ export function localized(meta: GameMeta, locale: string): GameMeta {
 
 /** Every game, in home-screen order. Each entry lives in `src/games/<id>/meta.tsx`. */
 export const games: GameMeta[] = [
+  sandfall,
   beetleCode,
   snake,
   brickBreaker,
