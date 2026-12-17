@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.139.0] — 2026-12-18
+
+### Added
+
+- **Reefkeeper** in Sim & tycoon: look after a coral reef, one day at a time.
+  - A working food chain: corals compete with weed, grazers eat the weed, hunters eat the grazers, and live graphs show how they are doing.
+  - Twelve reefs with their own goals, through storms, heatwaves, weed blooms, starfish plagues and fishing nets.
+  - Thirty species to keep alive long enough to write in your log, each showing what it eats and what eats it.
+
 ## [1.138.0] — 2026-12-18
 
 ### Added

@@ -1055,7 +1055,7 @@ const titles = {};
       fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
       lily-shove lockflight longbow loomwork lucky-wells measure-up mirror-garden murmur nightglass number-sorters
       pong ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
-      treasure-steps triad two-faces unravel waggle zoo-charts
+      reefkeeper treasure-steps triad two-faces unravel waggle zoo-charts
     `.trim().split(/\s+/).map((id) => [id, 1]),
     ...`
       banner-tactics baseline clock-wise count-up ferryman order-up pizza-parts sixfold spare-change spot-difference
@@ -1086,6 +1086,18 @@ const titles = {};
     if (id === 'beetle-code') {
       // Show a program, not an empty page.
       for (const key of ['1', '1', '1', '2', '1']) await press(page, key);
+    }
+    if (id === 'reefkeeper') {
+      // The first reef, a week in, with grazers and new coral.
+      const box = await page.locator('canvas').boundingBox();
+      const tap = async (x, y) => {
+        await page.mouse.click(box.x + (x / 360) * box.width, box.y + (y / 640) * box.height);
+        await page.waitForTimeout(120);
+      };
+      for (const [x, y] of [[300, 540], [50, 400], [300, 540], [300, 540], [320, 606], [190, 606]]) await tap(x, y);
+      await page.waitForTimeout(4000);
+      await tap(300, 540);
+      await tap(300, 540);
     }
     if (id === 'tandem') {
       // Level 1, part way across.

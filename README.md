@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-146 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+147 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -87,6 +87,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Reefkeeper** — bring coral reefs back to life by balancing a food chain of corals, weed, grazers and hunters; twelve reefs with storms, heatwaves and starfish plagues, live graphs, and thirty species to log (saves as you go) | Tap a species, then Add; Play runs the days | Arrows and Space, 1–4 lists, E play or pause, Q speed, 0 map |
 | **Tidecraft** — a thirty-day fishing season: cast, hook and reel, sell at the harbour, upgrade rod, boat, cooler and lure, and log all 24 species from harbour to abyss (saves as you play) | Tap the water to cast, tap on a bite, hold to reel | Space casts, hooks and reels; 1–4 Sail, Log, Shop, Sell |
 | **Lantern Noodles** — run a night-market noodle stall for 24 nights: boil noodles, ladle broths, add toppings, steam dumplings and pour tea before customers lose patience, then upgrade the stall (saves as you play) | Tap stations to cook; tap a bowl, then a customer | Arrow keys move between stations, Space taps |
 | **Market Day** — fifteen days of trading: read the news, buy low, sell high, upgrade your cart (also a daily challenge) | Tap Buy and Sell, then Next day | ↑ ↓ pick a good, → buy, ← sell, Space next day |
