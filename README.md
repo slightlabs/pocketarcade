@@ -15,7 +15,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ## Games
 
-155 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
+159 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
 
 ### Action & arcade
 
@@ -72,6 +72,10 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
+| **Gridkeeper** — keep a city lit, three hours at a time. Start slow coal before the rush, spend the lake on the evening peak, ride the wind and sun, and turn a profit without a blackout (twelve levels, saves as you go) | Press − and + to set each plant, then Run | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Fever Map** — an outbreak is loose on a map of towns. Place clinics, close the right roads, run vaccine drives and fund the labs, with never quite enough money to do it all at once (twelve levels, saves as you go) | Tap a town, then Clinic or Vaccinate; tap a road’s dot to close it; Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Floodgate** — run the dams on a river through a wet season. Watch the forecast, let water out in time to make room for storms, never more than the towns can take, and still save enough for summer (twelve levels, saves as you go) | Press − and + to set each gate, then Next day | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
+| **Firebreak** — hold back a wildfire that follows strict rules. See exactly what will catch next, read the wind, and spend a few points of work on breaks, water and planes before the houses burn (twelve levels, saves as you go) | Pick Dig, Douse or Plane, then tap a square; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Siegecraft** — plan a siege day by day. Feed the camp, build rams and slings, dig under the walls, guard against raids, and decide when to storm, all before the relief army comes over the hill (twelve levels, saves as you go) | Press − and + to set men to work, build, aim, then Next day or Storm | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Deep Signal** — hunt submarines you never see. Each sonar answer, near, far or nothing, rules out part of the sea; cross the answers of two ships to corner the target before it slips away or shoots (twelve levels, saves as you go) | Tap a ship, a square to sail, then Listen or Charge; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |
 | **Frostline** — a winter campaign where supply wins battles. Move infantry, tanks and guns to take the towns, keep every unit joined to its depot, and drive round the enemy to cut off theirs (twelve levels, saves as you go) | Tap a unit, a marked hex, then an enemy twice; End turn | Arrows move, Space presses, Q/E jump between buttons, 0 levels |

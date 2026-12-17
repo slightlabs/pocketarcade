@@ -1,0 +1,13 @@
+const en = {
+  names: ['One Dam', 'Wet Week', 'Two Steps', 'Meeting Waters', 'Cloudburst', 'Both Valleys', 'Three Dams', 'Mill Town', 'Long Rains', 'Twin Villages', 'Short Sight', 'The Great Flood'],
+  rules: ['Open and close the dams so the towns stay dry. Press Next day to let a day pass.', 'Rain runs into every dam. Each notch on a gate lets 4 water through a day, and it reaches the next place tomorrow.', 'A town floods when more water comes than its banks can hold. Every unit too many is damage.', 'A full dam spills over: that water can’t be stopped, and it harms the dam too.', 'The bars at the top are the rain forecast. Make room before a storm arrives.', 'But don’t empty everything: when the season ends, the dams must hold enough water for summer.'],
+  day: (a: number, b: number) => `Day ${a} of ${b}`, harm: (n: number, m: number) => `Damage ${n} / ${m}`, keep: (n: number, m: number) => `Stored ${n} · need ${m}`, rain: 'Rain forecast', next: 'Next day', gate: (n: number) => `Gate ${n}`, soon: (n: number, m: number) => `${n} of ${m} tomorrow`, flood: (n: number) => `Flooded by ${n}!`, spill: (n: number) => `Spilled ${n}!`, sea: 'Sea',
+  dry: 'The dams are too empty for summer.', harmed: 'The towns took too much damage.', won: (n: number) => (n ? `Safe, with ${n} damage.` : 'Not a drop out of place.'),
+};
+const es: typeof en = {
+  names: ['Una presa', 'Semana lluviosa', 'Dos escalones', 'Aguas que se juntan', 'Chaparrón', 'Los dos valles', 'Tres presas', 'Pueblo del molino', 'Lluvias largas', 'Pueblos gemelos', 'Poca vista', 'La gran crecida'],
+  rules: ['Abre y cierra las presas para que los pueblos sigan secos. Pulsa Siguiente día para avanzar.', 'La lluvia entra en todas las presas. Cada punto de compuerta deja pasar 4 de agua al día, que llega mañana al lugar siguiente.', 'Un pueblo se inunda cuando llega más agua de la que aguantan sus orillas. Cada unidad de más es daño.', 'Una presa llena rebosa: esa agua no se puede parar y también daña la presa.', 'Las barras de arriba son el pronóstico de lluvia. Haz sitio antes de que llegue la tormenta.', 'Pero no lo vacíes todo: al acabar la temporada, las presas deben guardar agua para el verano.'],
+  day: (a, b) => `Día ${a} de ${b}`, harm: (n, m) => `Daños ${n} / ${m}`, keep: (n, m) => `Guardado ${n} · hacen falta ${m}`, rain: 'Pronóstico de lluvia', next: 'Siguiente día', gate: (n) => `Nivel ${n}`, soon: (n, m) => `${n} de ${m} mañana`, flood: (n) => `¡Inundado por ${n}!`, spill: (n) => `¡Rebosan ${n}!`, sea: 'Mar',
+  dry: 'Las presas están demasiado vacías para el verano.', harmed: 'Los pueblos sufrieron demasiados daños.', won: (n) => (n ? `A salvo, con ${n} de daños.` : 'Ni una gota fuera de su sitio.'),
+};
+export const STRINGS = { en, es };

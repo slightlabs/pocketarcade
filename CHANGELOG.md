@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.142.0] — 2026-12-18
+
+### Added
+
+- Four **crisis games** in Strategy & tactics, each with twelve levels, stars and saved progress:
+  - **Firebreak**: hold back a wildfire that shows exactly where it will burn next.
+  - **Floodgate**: run a river's dams through a wet season without flooding the towns or wasting the water.
+  - **Fever Map**: stop an outbreak with clinics, closed roads, vaccines and a race for the cure.
+  - **Gridkeeper**: match a city's power demand with coal, gas, water, wind, sun and batteries.
+
 ## [1.141.0] — 2026-12-18
 
 ### Added
