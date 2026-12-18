@@ -71,7 +71,7 @@ export const strength = (s: Pick<PongState, 'set' | 'difficulty'>): number => s.
 export const cpuSpeed = (set: number): number => Math.min(520, 250 + (set - 1) * 45);
 export const ballSpeed = (set: number): number => Math.min(560, 320 + (set - 1) * 30);
 
-export function createPongState(rng: () => number = Math.random, difficulty: Difficulty = 'normal'): PongState {
+export function createPongState(rng: () => number = Math.random, difficulty: Difficulty = 'normal', startSet = 1): PongState {
   const s: PongState = {
     player: W / 2,
     cpu: W / 2,
@@ -83,7 +83,7 @@ export function createPongState(rng: () => number = Math.random, difficulty: Dif
     playerPoints: 0,
     cpuPoints: 0,
     totalPoints: 0,
-    set: 1,
+    set: startSet,
     cpuError: 0,
     over: false,
     difficulty,

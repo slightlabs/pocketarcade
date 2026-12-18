@@ -10,6 +10,7 @@ const meta: GameMeta = {
   height: 320,
   controls: { touch: 'Hold ◀ ▶ to run, tap Jump (hold for higher)', keyboard: '← → run, Space or ↑ jumps (hold for higher)' },
   input: { pad: { move: true, action: 'Jump' } },
+  stages: 5,
   variants: difficulty('5 lives, slower enemies', '3 lives', '2 lives, faster enemies'),
   scoreLabel: 'points',
   preview: svg(

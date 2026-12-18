@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrow keys walk, Space gathers what is next to you, Q crafts, E eats',
   },
   input: { track: true, noTap: true },
+  stages: 3,
   variants: difficulty('Milder nights, smaller raft', 'The full voyage', 'Hungrier, colder, bigger raft'),
   scoreLabel: 'points',
   preview: svg(

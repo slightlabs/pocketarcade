@@ -54,6 +54,8 @@ export interface GameMeta {
   also?: Category[];
   /** A long game that saves progress (a career, campaign or level set), as opposed to a quick round. */
   long?: boolean;
+  /** How many stages it has, if players can start from any they have reached (see GameContext.stage). */
+  stages?: number;
   /** Offers a daily puzzle (same for everyone each day) at #/daily/<id>. */
   daily?: boolean;
   /** Players can share things they make: `#/play/<id>/<code>` opens one (see GameContext.shareCreation). */

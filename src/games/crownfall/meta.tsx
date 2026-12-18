@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move the cursor, Space selects, 1 recruit, 2 tower, 3 end turn',
   },
   input: { track: true, noTap: true },
+  stages: 8,
   variants: difficulty('Weaker rivals, more gold', 'The full campaign', 'Richer, fiercer rivals'),
   scoreLabel: 'points',
   preview: svg(

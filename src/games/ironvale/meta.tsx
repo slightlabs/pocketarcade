@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move the cursor, Space builds (Space again ends a track run), 1–4 or Q/E pick tools, 5 changes speed',
   },
   input: { track: true, noTap: true },
+  stages: 3,
   variants: difficulty('More money, smaller goals', 'The full campaign', 'Tight budgets, bigger goals'),
   scoreLabel: 'points',
   preview: svg(

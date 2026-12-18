@@ -50,6 +50,7 @@ export default function createPong(ctx: GameContext): Game {
         haptic(ctx.settings.vibration, 50);
       } else if (e === 'set') {
         intro = 2.4;
+        ctx.onStage?.(Math.min(s.set, RIVALS.length));
         for (let k = 0; k < 3; k++) beep(ctx.settings.sound, 660 * 2 ** (k / 3), 120, 'sine', 0.05);
       }
     }
@@ -201,7 +202,7 @@ export default function createPong(ctx: GameContext): Game {
   const reset = () => {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
-    s = createPongState(Math.random, toDifficulty(ctx.variant()));
+    s = createPongState(Math.random, toDifficulty(ctx.variant()), ctx.stage?.().n);
     trail = [];
     sparks = [];
     intro = 2.2;

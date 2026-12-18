@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move the cursor, Space selects, 5 ends the turn, 0 goes back',
   },
   input: { track: true, noTap: true },
+  stages: 8,
   variants: difficulty('A careless commander', 'Thinks a move ahead', 'Thinks two moves ahead'),
   scoreLabel: 'points',
   preview: svg(

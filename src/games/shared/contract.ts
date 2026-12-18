@@ -57,6 +57,21 @@ export interface GameContext {
    * with pickStrings() from shared/i18n.ts when building state.
    */
   locale(): string;
+  /**
+   * For games with `stages` in their meta: the stage to start from (from 1),
+   * chosen by the player among those reached, with the snapshot passed to
+   * onStage() for it (null if none). It comes from storage, so check it. Read
+   * it in reset() as well as when first building state.
+   */
+  stage?(): { n: number; data: unknown };
+  /**
+   * The player reached stage `n` (from 1): the host saves it so a later game
+   * can start there. Games that carry things between stages pass their state
+   * as plain JSON; it is copied. Call with 1 when the whole game is won.
+   */
+  onStage?(n: number, data?: unknown): void;
+  /** reset() restored the game's own unfinished save, on stage `n`, instead of starting at stage(). */
+  onContinue?(n: number): void;
   /** Report the current score whenever it changes. */
   onScore(score: number): void;
   /**

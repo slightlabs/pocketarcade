@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Left/Right aim, Up/Down power, Space fires, Q/E switch weapon, 1/2 drive',
   },
   input: { track: true, noTap: true },
+  stages: 12,
   variants: difficulty('Rivals aim worse', 'The full campaign', 'Sharper, tougher rivals'),
   scoreLabel: 'points',
   preview: svg(

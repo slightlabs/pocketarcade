@@ -245,6 +245,7 @@ export default function createBannerTactics(ctx: GameContext): Game {
           ctx.onShareText?.(S.share(c.phase === 'won', c.stage + 1, score(c)));
           beep(snd(), c.phase === 'won' ? 1318 : 90, 900, 'triangle');
         } else say(won ? S.won : S.lost, 2.5);
+        if (won) ctx.onStage?.(c.phase === 'won' ? 1 : c.stage + 1, c.phase === 'won' ? null : c);
         save();
         status();
       },
@@ -917,9 +918,14 @@ export default function createBannerTactics(ctx: GameContext): Game {
     const k = key();
     const saved = restored.has(k) ? null : readJSON<Campaign | null>(k, null);
     restored.add(k);
-    if (saved && (saved.phase === 'camp' || saved.phase === 'battle') && Array.isArray(saved.squad)) c = saved;
-    else {
-      c = createCampaign(Date.now(), toDifficulty(ctx.variant()));
+    if (saved && (saved.phase === 'camp' || saved.phase === 'battle') && Array.isArray(saved.squad)) {
+      c = saved;
+      ctx.onContinue?.(Math.min(STAGES, c.stage + 1));
+    } else {
+      const snap = ctx.stage?.().data as Campaign | null | undefined;
+      // Back before a battle: the same squad, with every banner restored.
+      if (snap && snap.phase === 'camp' && Array.isArray(snap.squad)) c = { ...snap, banners: BANNERS };
+      else c = createCampaign(Date.now(), toDifficulty(ctx.variant()));
       writeJSON(k, null);
     }
     sel = null;

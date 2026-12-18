@@ -121,6 +121,7 @@ export default function createEmberFront(ctx: GameContext): Game {
       beep(ctx.settings.sound, 880, 300, 'triangle');
       haptic(ctx.settings.vibration, [30, 40, 30, 40, 60]);
       phase = s.battle >= BATTLES ? 'campaign' : 'won';
+      ctx.onStage?.(phase === 'won' ? s.battle + 1 : 1);
     } else {
       beep(ctx.settings.sound, 140, 400, 'triangle');
       haptic(ctx.settings.vibration, 120);
@@ -436,7 +437,7 @@ export default function createEmberFront(ctx: GameContext): Game {
 
   const reset = () => {
     loop.stop();
-    s = createBattle(rng, 1, difficulty());
+    s = createBattle(rng, ctx.stage?.().n ?? 1, difficulty());
     sel = null;
     pending = null;
     inspect = null;

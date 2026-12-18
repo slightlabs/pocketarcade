@@ -118,6 +118,8 @@ export default function createDinoChomp(ctx: GameContext): Game {
           beep(sound, 988, 220, 'triangle');
           haptic(ctx.settings.vibration, 25);
           ctx.onScore(s.score);
+          // Saved as soon as the stage is passed; after the last one, back to the first.
+          ctx.onStage?.(s.levelIndex + 1 < LEVELS.length ? s.levelIndex + 2 : 1);
           break;
         case 'level':
           bannerT = 0;
@@ -878,7 +880,7 @@ export default function createDinoChomp(ctx: GameContext): Game {
   const reset = () => {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
-    s = createDinoState(toDifficulty(ctx.variant()));
+    s = createDinoState(toDifficulty(ctx.variant()), (ctx.stage?.().n ?? 1) - 1);
     bannerT = 0;
     ctx.onScore(0);
     status();

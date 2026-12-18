@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move the cursor, Space selects, 0 cancels, Q waits, E ends the turn',
   },
   input: { track: true, noTap: true },
+  stages: 12,
   variants: difficulty('Weaker, fewer foes', 'A fair fight', 'Stronger, larger warbands'),
   scoreLabel: 'points',
   preview: svg(

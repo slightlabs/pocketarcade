@@ -534,7 +534,8 @@ kbd {
   height: 24px;
   accent-color: var(--cyan);
 }
-.setting select {
+.setting select,
+.stage-picker select {
   min-height: 40px;
   padding: 0 0.5rem;
   border-radius: 8px;
@@ -1011,6 +1012,16 @@ html.reduce-motion .game-card:hover {
 .variant-hint {
   margin: 0;
   min-height: 1.2em;
+}
+.stage-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.stage-picker select {
+  min-height: 44px;
+  max-width: 14rem;
 }
 .canvas-wrap.small .segmented label {
   min-width: 3.6rem;

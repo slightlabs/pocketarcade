@@ -400,7 +400,9 @@ export default function createShardbound(ctx: GameContext): Game {
   };
 
   const cont = () => {
+    const act = r.act;
     advance(r);
+    if (r.act !== act) ctx.onStage?.(r.act + 1, r);
     winInfo = null;
     offs = new Map();
     phase = 'idle';
@@ -411,6 +413,7 @@ export default function createShardbound(ctx: GameContext): Game {
     if (ended) return;
     ended = true;
     writeJSON(key(), null);
+    if (r.phase === 'done') ctx.onStage?.(1);
     ctx.onShareText?.(S.share(r.act + 1, r.fight + 1, r.score, r.phase === 'done'));
     loop.stop();
     render();
@@ -653,9 +656,12 @@ export default function createShardbound(ctx: GameContext): Game {
     const k = key();
     const saved = restored.has(k) ? null : readJSON<Run | null>(k, null);
     restored.add(k);
-    if (saved && Array.isArray(saved.board) && saved.board.length === N * N && saved.phase !== 'over' && saved.phase !== 'done') r = saved;
-    else {
-      r = createRun(Date.now(), diff());
+    if (saved && Array.isArray(saved.board) && saved.board.length === N * N && saved.phase !== 'over' && saved.phase !== 'done') {
+      r = saved;
+      ctx.onContinue?.(r.act + 1);
+    } else {
+      const snap = ctx.stage?.().data as Run | null | undefined;
+      r = snap && Array.isArray(snap.board) && snap.board.length === N * N && snap.phase === 'shop' ? snap : createRun(Date.now(), diff());
       writeJSON(k, null);
     }
     offs = new Map();

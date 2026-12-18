@@ -85,6 +85,8 @@ All keys are prefixed `pocketarcade:v1:`. `safeStorage` probes localStorage on s
 store when it's unavailable (e.g. blocked cookies); Settings then shows a notice that data won't persist.
 
 - `scores`: best score per game, option (`game:option`) and daily puzzle (`game:daily:day`).
+- `stages:<game>` (or `stages:<game>:<option>`): the stages reached in games with `stages` in their meta, each with the
+  game's snapshot from its start if it needs one, and the stage to offer first.
 - `progress`: the last 30 finished runs per game and option (`game:daily` for daily puzzles), for games that call
   `ctx.onProgress`. Each run is the day, the score and the game's own counts (e.g. `ok:x7`, `t:x7`). Settings'
   *Forget…* clears a game's best scores and progress together.

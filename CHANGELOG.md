@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.145.0] — 2026-12-19
+
+### Added
+
+- **Start from any stage you have reached.** Thirteen games with stages now save on your device each time you pass one, and
+  offer a *Start from* choice on the start, pause and game-over screens, separately for each difficulty:
+  - Brick Breaker, Pong, Lumo Leap, Dino Chomp and Ember Front used to start over every time. They start the chosen stage
+    with fresh lives and a score of 0.
+  - Aether Wing, Cannon Crest, Velvet Cue, Banner Tactics, Crownfall, Driftwood Isle, Ironvale and Shardbound used to lose
+    everything when a run ended. They bring back your upgrades and score as they were when you reached the stage.
+
+### Changed
+
+- **Restart** in these games goes back to the start of the current stage, unless you choose another.
+
 ## [1.144.0] — 2026-12-18
 
 ### Added

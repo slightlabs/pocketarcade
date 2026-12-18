@@ -86,6 +86,7 @@ export default function createBrickBreaker(ctx: GameContext): Game {
       } else if (e === 'level') {
         beep(ctx.settings.sound, 880, 150, 'triangle');
         banner = 2;
+        ctx.onStage?.(Math.min(s.level, LEVELS));
       }
     }
     if (events.includes('lost') || events.includes('level') || events.includes('life')) status();
@@ -279,7 +280,7 @@ export default function createBrickBreaker(ctx: GameContext): Game {
   const reset = () => {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
-    s = createBrickState(toDifficulty(ctx.variant()));
+    s = createBrickState(toDifficulty(ctx.variant()), ctx.stage?.().n);
     lastScore = 0;
     sparks = [];
     trail = [];

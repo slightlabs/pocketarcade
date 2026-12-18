@@ -6,6 +6,7 @@ import { dailyKey, getGame, localized, scoreKey, variantFor, variantLabel, type 
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { addRun, getHistory } from '../storage/progress';
+import { chooseStage, getStages, openStages, reachStage } from '../storage/stages';
 import { ProgressPanel } from './ProgressPanel';
 import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
@@ -62,6 +63,22 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const [newBest, setNewBest] = useState(false);
   /** Progress history goes per level, and the daily puzzle keeps its own series. */
   const progressKey = useCallback((v: string) => (day ? `${meta.id}:daily` : scoreKey(meta, v)), [day, meta]);
+  /**
+   * Where the next game starts, for games with stages. `pick` 0 means the
+   * unfinished game the module restored by itself (on stage `resumed`), until it starts.
+   * `stale`: the choice changed since the game was last reset.
+   */
+  const stageCount = day ? 0 : (meta.stages ?? 0);
+  const loadStages = (v: string) => {
+    const s = getStages(scoreKey(meta, v), stageCount);
+    return { open: openStages(s), pick: s.at, resumed: 0, stale: false };
+  };
+  const [stages, setStagesState] = useState(() => loadStages(variant));
+  const stagesRef = useRef(stages);
+  const setStages = useCallback((s: typeof stages) => {
+    stagesRef.current = s;
+    setStagesState(s);
+  }, []);
   const pendingProgress = useRef<{ stats: Record<string, number>; lines: string[] } | null>(null);
   const [progress, setProgress] = useState<{ lines: string[]; scores: number[] } | null>(null);
   const [shareText, setShareText] = useState<string | null>(null);
@@ -85,9 +102,18 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   // ---- Lifecycle actions -------------------------------------------------
   const start = useCallback(() => {
     if (statusRef.current !== 'ready') return;
+    const st = stagesRef.current;
+    // Only now, so that looking through the choices never drops an unfinished game.
+    if (stageCount) {
+      // Restarting a continued game goes back to the start of its stage, if that was saved.
+      const pick = st.pick || (st.open.includes(st.resumed) ? st.resumed : 1);
+      setStages({ ...st, pick, resumed: 0, stale: false });
+      chooseStage(scoreKey(meta, variantRef.current), stageCount, pick);
+      if (st.stale) gameRef.current?.reset();
+    }
     gameRef.current?.start();
     setStatus('running');
-  }, [setStatus]);
+  }, [meta, setStages, setStatus, stageCount]);
 
   const pause = useCallback(() => {
     if (statusRef.current !== 'running') return;
@@ -105,6 +131,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const restart = useCallback(() => {
     const g = gameRef.current;
     if (!g) return;
+    if (stageCount) chooseStage(scoreKey(meta, variantRef.current), stageCount, stagesRef.current.pick);
     g.reset();
     setNewBest(false);
     setProgress(null);
@@ -114,7 +141,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     g.start();
     setStatus('running');
     canvasRef.current?.focus({ preventScroll: true });
-  }, [setStatus]);
+  }, [meta, setStatus, stageCount]);
 
   /** Pick a difficulty / board size. Applies now on the start screen, else on the next game. */
   const chooseVariant = (id: string) => {
@@ -123,6 +150,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     setVariant(id);
     setBest(getBestScore(bestKey(id)));
     update({ variants: { ...prefs.variants, [meta.id]: id } });
+    setStages(loadStages(id));
     if (statusRef.current === 'ready') gameRef.current?.reset();
   };
 
@@ -174,6 +202,18 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
           settings: settingsRef.current,
           variant: () => variantRef.current,
           locale: () => locale,
+          stage: () => {
+            const n = stagesRef.current.pick || 1;
+            return { n, data: stageCount ? (getStages(scoreKey(meta, variantRef.current), stageCount).open[n] ?? null) : null };
+          },
+          onStage(n, data) {
+            if (!stageCount) return;
+            const s = reachStage(scoreKey(meta, variantRef.current), stageCount, n, data);
+            setStages({ open: openStages(s), pick: s.at, resumed: 0, stale: false });
+          },
+          onContinue(n) {
+            if (stageCount) setStages({ ...stagesRef.current, pick: 0, resumed: n, stale: false });
+          },
           onScore: setScore,
           onStatus: setHudStatus,
           onShareText: setShareText,
@@ -220,7 +260,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
       gameRef.current?.dispose();
       gameRef.current = null;
     };
-  }, [meta, day, shared, bestKey, progressKey, setStatus, sizeCanvas]);
+  }, [meta, day, shared, bestKey, progressKey, setStages, setStatus, sizeCanvas, stageCount]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {
@@ -409,6 +449,25 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
       </p>
     </fieldset>
   );
+  const stagePicker = stages.open.length > 1 && (
+    <label className="stage-picker">
+      {t.stageFrom}
+      <select
+        value={stages.pick}
+        onChange={(e) => {
+          const pick = Number(e.target.value);
+          setStages({ ...stages, pick, stale: pick !== 0 });
+        }}
+      >
+        {stages.resumed > 0 && <option value={0}>{t.stageContinue}</option>}
+        {stages.open.map((n) => (
+          <option key={n} value={n}>
+            {t.stage(n)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
   const fullShareText = streakDays >= 2 ? `${baseShare}\n${t.streak(streakDays)}` : baseShare;
   const shareUrl = day ? dailyUrl(meta.id, day) : gameUrl(meta.id);
   const share = async () => {
@@ -521,6 +580,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     <h2 id="overlay-title">{meta.title}</h2>
                     <p className="muted overlay-extra">{text.description}</p>
                     {picker}
+                    {stagePicker}
                     <button type="button" className="btn btn-accent btn-lg" onClick={start} autoFocus>
                       {t.start}
                     </button>
@@ -540,6 +600,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     <button type="button" className="btn btn-accent btn-lg" onClick={resume} autoFocus>
                       {t.resume}
                     </button>
+                    {stagePicker}
                     <div className="row">
                       <button type="button" className="btn btn-ghost" onClick={restart}>
                         {t.restart}
@@ -577,6 +638,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                       <a className="btn btn-ghost btn-lg" href={href.home()}>
                         {t.home}
                       </a>
+                      {stagePicker}
                     </div>
                     {progress && <ProgressPanel lines={progress.lines} scores={progress.scores} />}
                     {picker && <div className="overlay-extra">{picker}</div>}

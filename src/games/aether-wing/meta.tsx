@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows fly, Space drops a bomb',
   },
   input: { track: true, noTap: true },
+  stages: 5,
   variants: difficulty('Slower bullets, an extra ship', 'The full storm', 'Faster, denser fire'),
   scoreLabel: 'points',
   preview: svg(

@@ -14,6 +14,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move, Space picks a gem then an arrow swaps it, E casts Blaze',
   },
   input: { track: true, noTap: true },
+  stages: 3,
   variants: difficulty('Weaker monsters', 'The full quest', 'Tougher monsters'),
   scoreLabel: 'points',
   preview: svg(

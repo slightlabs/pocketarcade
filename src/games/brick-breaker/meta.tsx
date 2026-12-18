@@ -9,6 +9,7 @@ const meta: GameMeta = {
   height: 640,
   controls: { touch: 'Drag to move · tap to launch', keyboard: '← → to move · Space to launch' },
   input: { track: true },
+  stages: 30,
   variants: difficulty('5 lives, wider paddle, slower ball', '3 lives', '2 lives, narrow paddle, faster ball'),
   scoreLabel: 'points',
   preview: svg(

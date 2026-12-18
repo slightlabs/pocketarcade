@@ -84,6 +84,12 @@ export default function createMyGame(ctx: GameContext): Game {
 - If players make things worth sharing (a level, a tune), set `shares: true` in the meta and call
   `ctx.shareCreation(text, code)` from a tap or key press. The link opens `#/play/<id>/<code>`, and the game finds the code in
   `ctx.shared`. Anyone can edit a link, so decode it strictly and fall back politely (see Beetle Code's `decode`).
+- If your game has stages that end when the player loses, set `stages: <count>` in the meta and the host saves the ones
+  reached and offers them as *Start from*. Build the state in `reset()` from `ctx.stage()`, call `ctx.onStage(n)` as soon as
+  stage `n` is reached, and `ctx.onStage(1)` when the whole game is won. If upgrades carry over, pass the state as the second
+  argument and restore it from `ctx.stage().data`, after checking it. If `reset()` restores the game's own mid-run save
+  instead, call `ctx.onContinue(n)`. See Lumo Leap (simple) and Cannon Crest (with a snapshot). Games with their own level map
+  don't need this.
 - If your game offers difficulty levels or board sizes (see `variants` below), read `ctx.variant()` when you
   build state, in both the factory and `reset()`. The host calls `reset()` when the player changes it on the start
   screen. For Easy / Normal / Hard use `toDifficulty(ctx.variant())` from `src/games/shared/difficulty.ts`, and

@@ -182,7 +182,7 @@ export default function createCannonCrest(ctx: GameContext): Game {
         const off = d.coins < cost || (it === 'armor' && d.armor >= 3) || (it === 'fuel' && d.maxFuel >= 110) || (it === 'repair' && d.tanks[0].hp >= 100);
         btns.push({ x: 20, y: 122 + i * 66, w: W - 40, h: 58, label: `${name} · ${cost}${owned}`, sub: desc, off, on: () => buy(d, it) && (beep(snd(), 990, 80, 'triangle', 0.04), save()) });
       });
-      btns.push({ x: 70, y: 532, w: W - 140, h: 50, label: S.next, main: true, on: () => (nextDuel(d), (aiT = 0), save()) });
+      btns.push({ x: 70, y: 532, w: W - 140, h: 50, label: S.next, main: true, on: () => (nextDuel(d), (aiT = 0), save(), ctx.onStage?.(d.duel + 1, d)) });
     } else if (d.phase === 'lost' || d.phase === 'done') btns.push({ x: 70, y: 380, w: W - 140, h: 54, label: S.finish, main: true, on: () => finish() });
     focus = Math.min(focus, Math.max(0, btns.length - 1));
   };
@@ -389,6 +389,7 @@ export default function createCannonCrest(ctx: GameContext): Game {
     if (ended) return;
     ended = true;
     writeJSON(key(), null);
+    if (d.phase === 'done') ctx.onStage?.(1);
     ctx.onShareText?.(S.share(d.duel + 1, d.score, d.phase === 'done'));
     loop.stop();
     render();
@@ -475,8 +476,14 @@ export default function createCannonCrest(ctx: GameContext): Game {
       d.shells = [];
       if (d.phase === 'fly') d.phase = 'aim';
       if (d.ammo.shell == null) d.ammo.shell = 99;
+      ctx.onContinue?.(d.duel + 1);
     } else {
-      d = createDuel(Date.now(), diff());
+      const snap = ctx.stage?.().data as Duel | null | undefined;
+      // Back at the start of a duel: the same coins and kit, with the tank repaired.
+      if (snap && Array.isArray(snap.ground) && snap.ground.length === W && snap.phase === 'aim') {
+        d = snap;
+        d.tanks[0].hp = 100;
+      } else d = createDuel(Date.now(), diff());
       writeJSON(k, null);
     }
     booms = [];

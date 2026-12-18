@@ -622,6 +622,7 @@ export default function createIronvale(ctx: GameContext): Game {
     toast = null;
     speedI = 1;
     save();
+    ctx.onStage?.(g.map + 1, { g, total } satisfies Save);
   };
 
   const finish = () => {
@@ -629,6 +630,7 @@ export default function createIronvale(ctx: GameContext): Game {
     const final = total + score(g);
     ended = true;
     writeJSON(key(), null);
+    if (g.phase === 'won' && g.map >= MAPS - 1) ctx.onStage?.(1);
     ctx.onShareText?.(S.share(g.map + 1, final, g.phase === 'won' && g.map >= MAPS - 1));
     loop.stop();
     render();
@@ -671,9 +673,12 @@ export default function createIronvale(ctx: GameContext): Game {
     if (saved && saved.g && Array.isArray(saved.g.track) && saved.g.track.length === COLS * ROWS) {
       g = saved.g;
       total = saved.total ?? 0;
+      ctx.onContinue?.(g.map + 1);
     } else {
-      g = createRail(Date.now() | 0, diff(), 0);
-      total = 0;
+      const snap = ctx.stage?.().data as Save | null | undefined;
+      const ok = snap?.g && Array.isArray(snap.g.track) && snap.g.track.length === COLS * ROWS;
+      g = ok ? snap.g : createRail(Date.now() | 0, diff(), 0);
+      total = ok ? (snap.total ?? 0) : 0;
       writeJSON(k, null);
     }
     tool = 0;

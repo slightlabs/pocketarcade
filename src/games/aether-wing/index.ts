@@ -628,6 +628,7 @@ export default function createAetherWing(ctx: GameContext): Game {
     if ((r.phase === 'over' || r.phase === 'won') && endT < 0) {
       endT = 0;
       writeJSON(key(), null);
+      if (r.phase === 'won') ctx.onStage?.(1);
       ctx.onShareText?.(S.share(r.stage + 1, r.score, r.phase === 'won'));
     }
     if (endT >= 0) {
@@ -649,9 +650,14 @@ export default function createAetherWing(ctx: GameContext): Game {
     const k = key();
     const saved = restored.has(k) ? null : readJSON<Run | null>(k, null);
     restored.add(k);
-    if (saved && Array.isArray(saved.foes) && (saved.phase === 'play' || saved.phase === 'pick')) r = saved;
-    else {
+    if (saved && Array.isArray(saved.foes) && (saved.phase === 'play' || saved.phase === 'pick')) {
+      r = saved;
+      ctx.onContinue?.(r.stage + 1);
+    } else {
+      const snap = ctx.stage?.().data as Run | null | undefined;
       r = createRun(Date.now(), diff());
+      // Back at the start of a stage: your ship as it was, with at least a full set of lives.
+      if (snap && Array.isArray(snap.foes) && snap.phase === 'play') r = { ...snap, lives: Math.max(snap.lives, r.lives) };
       writeJSON(k, null);
     }
     tx = r.x;
@@ -678,6 +684,7 @@ export default function createAetherWing(ctx: GameContext): Game {
       stageBanner();
       beep(snd(), 880, 120, 'triangle', 0.05);
       saveStage();
+      ctx.onStage?.(r.stage + 1, r);
     }
   };
 

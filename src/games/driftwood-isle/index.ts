@@ -699,6 +699,7 @@ export default function createDriftwoodIsle(ctx: GameContext): Game {
           menu = false;
           snapCam();
           save();
+          ctx.onStage?.(g.isle + 1, g);
         }
       });
     }
@@ -708,6 +709,7 @@ export default function createDriftwoodIsle(ctx: GameContext): Game {
     if (ended) return;
     ended = true;
     writeJSON(key(), null);
+    if (g.phase === 'won') ctx.onStage?.(1);
     ctx.onShareText?.(S.share(g.isle + 1, g.days, totalScore(g), g.phase === 'won'));
     loop.stop();
     render();
@@ -773,9 +775,12 @@ export default function createDriftwoodIsle(ctx: GameContext): Game {
     const k = key();
     const saved = restored.has(k) ? null : readJSON<Isle | null>(k, null);
     restored.add(k);
-    if (saved && Array.isArray(saved.cells) && saved.cells.length === N * N && (saved.phase === 'play' || saved.phase === 'sailed')) g = saved;
-    else {
-      g = createIsle(Date.now() | 0, diff(), 0);
+    if (saved && Array.isArray(saved.cells) && saved.cells.length === N * N && (saved.phase === 'play' || saved.phase === 'sailed')) {
+      g = saved;
+      ctx.onContinue?.(g.isle + 1);
+    } else {
+      const snap = ctx.stage?.().data as Isle | null | undefined;
+      g = snap && Array.isArray(snap.cells) && snap.cells.length === N * N && snap.phase === 'play' ? snap : createIsle(Date.now() | 0, diff(), 0);
       writeJSON(k, null);
     }
     menu = false;

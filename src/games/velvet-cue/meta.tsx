@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Left/Right aim, Up/Down power, Space shoots',
   },
   input: { track: true, noTap: true },
+  stages: 7,
   variants: difficulty('Rivals miss more', 'The full ladder', 'Rivals rarely miss'),
   scoreLabel: 'points',
   preview: svg(

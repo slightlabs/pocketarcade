@@ -522,6 +522,7 @@ export default function createCrownfall(ctx: GameContext): Game {
     opts = [];
     mode = 'select';
     save();
+    ctx.onStage?.(g.level + 1, { g, total } satisfies Save);
   };
 
   const retry = () => {
@@ -537,6 +538,7 @@ export default function createCrownfall(ctx: GameContext): Game {
     const final = total + (g.phase === 'won' ? score(g) : 0);
     ended = true;
     writeJSON(key(), null);
+    if (g.phase === 'won' && g.level >= LEVELS - 1) ctx.onStage?.(1);
     ctx.onShareText?.(S.share(g.level + 1, final, g.phase === 'won' && g.level >= LEVELS - 1));
     loop.stop();
     render();
@@ -585,9 +587,12 @@ export default function createCrownfall(ctx: GameContext): Game {
     if (saved && saved.g && Array.isArray(saved.g.hexes) && saved.g.hexes.length === COLS * ROWS && saved.g.phase === 'play') {
       g = saved.g;
       total = saved.total ?? 0;
+      ctx.onContinue?.(g.level + 1);
     } else {
-      g = createIsle(Date.now() | 0, diff(), 0);
-      total = 0;
+      const snap = ctx.stage?.().data as Save | null | undefined;
+      const ok = snap?.g && Array.isArray(snap.g.hexes) && snap.g.hexes.length === COLS * ROWS && snap.g.phase === 'play';
+      g = ok ? snap.g : createIsle(Date.now() | 0, diff(), 0);
+      total = ok ? (snap.total ?? 0) : 0;
       writeJSON(k, null);
     }
     sel = -1;

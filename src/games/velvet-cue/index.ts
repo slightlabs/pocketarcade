@@ -455,8 +455,11 @@ export default function createVelvetCue(ctx: GameContext): GameT {
         for (const b of g.balls) b.vx = b.vy = 0;
         settle(g, 1 / 60);
       }
+      ctx.onContinue?.(g.rival + 1);
     } else {
-      g = createGame(Date.now(), diff());
+      const snap = ctx.stage?.().data as Game | null | undefined;
+      if (snap && Array.isArray(snap.balls) && snap.balls.length === 16 && RIVALS[snap.rival]) g = snap;
+      else g = createGame(Date.now(), diff());
       writeJSON(k, null);
     }
     angle = -Math.PI / 2;
@@ -475,7 +478,9 @@ export default function createVelvetCue(ctx: GameContext): GameT {
 
   const press = () => {
     if (g.phase === 'frame' || g.phase === 'match') {
+      const rival = g.rival;
       next(g);
+      if (g.rival !== rival) ctx.onStage?.(g.rival + 1, g);
       aiPlan = null;
       aiT = 0;
       angle = -Math.PI / 2;
@@ -486,6 +491,7 @@ export default function createVelvetCue(ctx: GameContext): GameT {
       ended = true;
       const beaten = g.rival + (g.winner === 0 && g.frames[0] >= 2 ? 1 : 0);
       writeJSON(key(), null);
+      if (beaten === RIVALS.length) ctx.onStage?.(1);
       ctx.onShareText?.(S.share(beaten, g.score));
       loop.stop();
       render();

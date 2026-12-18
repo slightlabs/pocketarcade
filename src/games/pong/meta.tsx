@@ -9,6 +9,7 @@ const meta: GameMeta = {
   height: 640,
   controls: { touch: 'Drag to move your paddle', keyboard: '← → or A D to move' },
   input: { track: true },
+  stages: 8,
   variants: difficulty('A forgiving opponent', 'The CPU sharpens each set', 'A sharp CPU from the first serve'),
   scoreLabel: 'points',
   preview: svg(
