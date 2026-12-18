@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move and attack, Space waits a turn, Q drinks a potion, 1–3 pick a relic',
   },
   input: { swipe: true, dpad: true, track: true, noTap: true },
+  stages: 15,
   variants: {
     label: 'Hero',
     default: 'warrior',

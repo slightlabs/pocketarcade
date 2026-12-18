@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move, 1–4 build, 5 upgrades, 0 sells, Space starts the wave or changes speed',
   },
   input: { track: true, noTap: true },
+  stages: 20,
   variants: difficulty('More lives and gold', 'A fair fight', 'Tough shadows, fewer lives'),
   scoreLabel: 'points',
   preview: svg(

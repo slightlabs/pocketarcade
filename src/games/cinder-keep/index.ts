@@ -203,6 +203,7 @@ export default function createCinderKeep(ctx: GameContext): Game {
           beep(snd(), 880, 300, 'triangle');
           focus = 0;
           save();
+          ctx.onStage?.(s.night, s);
         }
       } else if (e.t === 'lost') finish();
     }
@@ -213,6 +214,7 @@ export default function createCinderKeep(ctx: GameContext): Game {
     if (endT >= 0) return;
     endT = 0;
     const won = s.phase === 'won';
+    if (won) ctx.onStage?.(1);
     say(won ? S.won : S.lost, 4);
     beep(snd(), won ? 1046 : 80, 800, 'triangle');
     ctx.onShareText?.(S.share(won, s.night, score(s)));
@@ -763,8 +765,14 @@ export default function createCinderKeep(ctx: GameContext): Game {
     if (saved && saved.phase === 'day' && saved.walls?.length === SEGMENTS) {
       s = saved;
       say(S.day(s.night), 2.5);
+      ctx.onContinue?.(s.night);
     } else {
-      s = createKeep(Date.now(), toDifficulty(ctx.variant()));
+      const snap = ctx.stage?.().data as KeepState | null | undefined;
+      // Back at the dawn before a night: everything as it was, with the keep at least half repaired.
+      if (snap && snap.phase === 'day' && snap.walls?.length === SEGMENTS) {
+        s = { ...snap, keep: Math.max(snap.keep, Math.round(snap.keepMax / 2)) };
+        say(S.day(s.night), 2.5);
+      } else s = createKeep(Date.now(), toDifficulty(ctx.variant()));
       writeJSON(k, null);
     }
     n = null;

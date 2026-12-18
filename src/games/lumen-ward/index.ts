@@ -30,6 +30,8 @@ import {
   type Enemy,
   type TowerKind,
   type WardState,
+  packWard,
+  unpackWard,
 } from './logic';
 import { pickStrings } from '../shared/i18n';
 import { STRINGS } from './strings';
@@ -54,7 +56,7 @@ const cy = (r: number) => GY + r * CELL + CELL / 2;
 export default function createLumenWard(ctx: GameContext): Game {
   const S = pickStrings(STRINGS, ctx.locale());
   const rng = createRng();
-  const fresh = () => createWardState(ctx.daily ? dailyRng(ctx.daily, 'lumen-ward') : rng, toDifficulty(ctx.variant()));
+  const fresh = () => unpackWard(ctx.stage?.().data, toDifficulty(ctx.variant())) ?? createWardState(ctx.daily ? dailyRng(ctx.daily, 'lumen-ward') : rng, toDifficulty(ctx.variant()));
   let s: WardState = fresh();
   let sel: { c: number; r: number } | null = null;
   let pick: TowerKind | null = null;
@@ -85,6 +87,7 @@ export default function createLumenWard(ctx: GameContext): Game {
     if (before.phase === 'wave' && s.phase === 'build') {
       beep(ctx.settings.sound, 880, 120, 'triangle');
       say(S.held(s.wave, 20 + 4 * s.wave));
+      ctx.onStage?.(s.wave + 1, packWard(s));
       speed = 1;
     }
     if (before.gold !== s.gold || before.phase !== s.phase) {
@@ -93,6 +96,7 @@ export default function createLumenWard(ctx: GameContext): Game {
     }
     if ((s.phase === 'won' || s.phase === 'lost') && endT < 0) {
       endT = 0;
+      if (s.phase === 'won') ctx.onStage?.(1);
       beep(ctx.settings.sound, s.phase === 'won' ? 1046 : 110, 400, 'triangle');
       haptic(ctx.settings.vibration, s.phase === 'won' ? [30, 40, 30, 40, 60] : 120);
       ctx.onShareText?.(
@@ -435,7 +439,7 @@ export default function createLumenWard(ctx: GameContext): Game {
     endT = -1;
     lastLives = s.lives;
     toast = { text: '', t: 0 };
-    ctx.onScore(0);
+    ctx.onScore(s.score);
     status();
     render();
   };

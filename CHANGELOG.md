@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.146.0] — 2026-12-19
+
+### Added
+
+- **Lumen Ward**, **Cinder Keep** and **Deepdelve** can now start again from any wave, night or floor you have reached, with
+  your towers, upgrades or hero as they were then. Before, losing a run lost everything, and Lumen Ward also forgot the
+  run when you left.
+
+### Fixed
+
+- Switching difficulty (or hero, or board) on the start screen and back no longer erases an unfinished game.
+
 ## [1.145.0] — 2026-12-19
 
 ### Added

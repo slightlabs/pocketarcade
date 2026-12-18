@@ -37,3 +37,34 @@ for (const [id, third] of GAMES) test(`stages: ${id} starts from a reached stage
   await expect(page.locator('.hud-status')).toHaveText(third);
   check();
 });
+
+/** Games that save mid-run, with another option to switch to and the default one. */
+for (const [id, other, usual] of [['crownfall', 'Hard', 'Normal'], ['deepdelve', 'Rogue', 'Warrior'], ['cannon-crest', 'Easy', 'Normal']] as const)
+  test(`switching option and back keeps an unfinished game: ${id}`, async ({ page }) => {
+    const check = watchErrors(page);
+    const run = () => page.evaluate((g) => {
+      const k = Object.keys(localStorage).find((x) => new RegExp(`:${g}:(save:normal|run:warrior)$`).test(x));
+      const v = k ? JSON.parse(localStorage.getItem(k)!) : null;
+      return v && JSON.stringify(v.g?.hexes ?? v.map ?? v.ground);
+    }, id);
+    const leave = async () => {
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').getByRole('link', { name: 'Back to arcade' }).click();
+      await expect(page.locator('canvas')).toHaveCount(0); // the game has closed, and saved
+    };
+    await page.goto(`./#/play/${id}`);
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await leave();
+    await page.goto(`./#/play/${id}`);
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+    const before = await run();
+    expect(before).toBeTruthy();
+    await page.getByText(other, { exact: true }).click();
+    expect(await run()).toBe(before);
+    await page.getByText(usual, { exact: true }).click();
+    expect(await run()).toBe(before);
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await leave();
+    expect(await run()).toBe(before);
+    check();
+  });

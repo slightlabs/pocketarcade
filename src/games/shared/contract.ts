@@ -49,7 +49,8 @@ export interface GameContext {
   /**
    * The player's chosen option for this game (an id from the registry's
    * `variants`, e.g. 'easy' or '4'), or '' if the game has none. Read it when
-   * building state: the host calls reset() after the player changes it.
+   * building state. Changing it on the start screen disposes the game and
+   * creates a new one; after a game over it applies at the next reset().
    */
   variant(): string;
   /**

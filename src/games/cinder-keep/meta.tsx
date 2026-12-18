@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Arrows move, Space bursts; by day arrows pick a button and Space presses it',
   },
   input: { track: true, noTap: true },
+  stages: 10,
   variants: difficulty('Smaller, softer warbands', 'The full siege', 'Bigger, tougher warbands'),
   scoreLabel: 'points',
   preview: svg(

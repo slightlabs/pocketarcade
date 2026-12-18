@@ -48,6 +48,8 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const stageRef = useRef<HTMLDivElement>(null);
   const playRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<Game | null>(null);
+  /** Creates a new instance of the loaded game. */
+  const mountRef = useRef<(() => void) | null>(null);
   const statusRef = useRef<Status>('loading');
   const settingsRef = useRef<GameSettings>({ sound: prefs.sound, reducedMotion, vibration: prefs.vibration });
 
@@ -146,12 +148,16 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   /** Pick a difficulty / board size. Applies now on the start screen, else on the next game. */
   const chooseVariant = (id: string) => {
     if (id === variantRef.current) return;
+    // A new instance, as if the player had left and come back: the old one saves its unfinished
+    // game under its own option first, and the new one picks up whatever was saved for this one.
+    const remount = statusRef.current === 'ready';
+    if (remount) gameRef.current?.dispose();
     variantRef.current = id;
     setVariant(id);
     setBest(getBestScore(bestKey(id)));
     update({ variants: { ...prefs.variants, [meta.id]: id } });
     setStages(loadStages(id));
-    if (statusRef.current === 'ready') gameRef.current?.reset();
+    if (remount) mountRef.current?.();
   };
 
   const toggleSound = useCallback(() => update({ sound: !prefs.sound }), [update, prefs.sound]);
@@ -197,60 +203,64 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
       .then((mod) => {
         if (disposed) return;
         sizeCanvas();
-        gameRef.current = mod.default({
-          canvas,
-          settings: settingsRef.current,
-          variant: () => variantRef.current,
-          locale: () => locale,
-          stage: () => {
-            const n = stagesRef.current.pick || 1;
-            return { n, data: stageCount ? (getStages(scoreKey(meta, variantRef.current), stageCount).open[n] ?? null) : null };
-          },
-          onStage(n, data) {
-            if (!stageCount) return;
-            const s = reachStage(scoreKey(meta, variantRef.current), stageCount, n, data);
-            setStages({ open: openStages(s), pick: s.at, resumed: 0, stale: false });
-          },
-          onContinue(n) {
-            if (stageCount) setStages({ ...stagesRef.current, pick: 0, resumed: n, stale: false });
-          },
-          onScore: setScore,
-          onStatus: setHudStatus,
-          onShareText: setShareText,
-          daily: day ?? undefined,
-          shared,
-          shareCreation: meta.shares
-            ? (text, code) => shareResult({ title: `${meta.title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
-            : undefined,
-          history: () => getHistory(progressKey(variantRef.current)),
-          onProgress(stats, lines) {
-            pendingProgress.current = { stats, lines: lines.slice(0, 2) };
-          },
-          onGameOver(finalScore) {
-            const pending = pendingProgress.current;
-            pendingProgress.current = null;
-            if (pending) {
-              const runs = addRun(progressKey(variantRef.current), { day: dayKey(new Date()), score: finalScore, stats: pending.stats });
-              setProgress({ lines: pending.lines, scores: runs.map((r) => r.score) });
-            } else setProgress(null);
-            recordDay('play');
-            // Games that are always the day's puzzle (Prism) count from their normal page too.
-            const playedDay = day ?? (meta.daily && !meta.variants ? dayKey(new Date()) : null);
-            if (playedDay) markDailyDone(playedDay, meta.id);
-            if (playedDay === dayKey(new Date())) {
-              recordDay('daily');
-              recordDay(`daily:${meta.id}`);
-            }
-            setStreakDays(recordDay(`game:${meta.id}`).count);
-            setScore(finalScore);
-            const key = bestKey(variantRef.current);
-            const isBest = finalScore > 0 && submitScore(key, finalScore);
-            setNewBest(isBest);
-            setBest(getBestScore(key));
-            haptic(settingsRef.current.vibration, isBest ? [30, 60, 30, 60, 60] : [40, 60, 40]);
-            setStatus('over');
-          },
-        });
+        const mount = () => {
+          gameRef.current = mod.default({
+            canvas,
+            settings: settingsRef.current,
+            variant: () => variantRef.current,
+            locale: () => locale,
+            stage: () => {
+              const n = stagesRef.current.pick || 1;
+              return { n, data: stageCount ? (getStages(scoreKey(meta, variantRef.current), stageCount).open[n] ?? null) : null };
+            },
+            onStage(n, data) {
+              if (!stageCount) return;
+              const s = reachStage(scoreKey(meta, variantRef.current), stageCount, n, data);
+              setStages({ open: openStages(s), pick: s.at, resumed: 0, stale: false });
+            },
+            onContinue(n) {
+              if (stageCount) setStages({ ...stagesRef.current, pick: 0, resumed: n, stale: false });
+            },
+            onScore: setScore,
+            onStatus: setHudStatus,
+            onShareText: setShareText,
+            daily: day ?? undefined,
+            shared,
+            shareCreation: meta.shares
+              ? (text, code) => shareResult({ title: `${meta.title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
+              : undefined,
+            history: () => getHistory(progressKey(variantRef.current)),
+            onProgress(stats, lines) {
+              pendingProgress.current = { stats, lines: lines.slice(0, 2) };
+            },
+            onGameOver(finalScore) {
+              const pending = pendingProgress.current;
+              pendingProgress.current = null;
+              if (pending) {
+                const runs = addRun(progressKey(variantRef.current), { day: dayKey(new Date()), score: finalScore, stats: pending.stats });
+                setProgress({ lines: pending.lines, scores: runs.map((r) => r.score) });
+              } else setProgress(null);
+              recordDay('play');
+              // Games that are always the day's puzzle (Prism) count from their normal page too.
+              const playedDay = day ?? (meta.daily && !meta.variants ? dayKey(new Date()) : null);
+              if (playedDay) markDailyDone(playedDay, meta.id);
+              if (playedDay === dayKey(new Date())) {
+                recordDay('daily');
+                recordDay(`daily:${meta.id}`);
+              }
+              setStreakDays(recordDay(`game:${meta.id}`).count);
+              setScore(finalScore);
+              const key = bestKey(variantRef.current);
+              const isBest = finalScore > 0 && submitScore(key, finalScore);
+              setNewBest(isBest);
+              setBest(getBestScore(key));
+              haptic(settingsRef.current.vibration, isBest ? [30, 60, 30, 60, 60] : [40, 60, 40]);
+              setStatus('over');
+            },
+          });
+        };
+        mountRef.current = mount;
+        mount();
         setStatus('ready');
       })
       .catch(() => !disposed && setStatus('error'));
@@ -259,6 +269,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
       disposed = true;
       gameRef.current?.dispose();
       gameRef.current = null;
+      mountRef.current = null;
     };
   }, [meta, day, shared, bestKey, progressKey, setStages, setStatus, sizeCanvas, stageCount]);
 

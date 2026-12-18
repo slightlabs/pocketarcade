@@ -91,8 +91,8 @@ export default function createMyGame(ctx: GameContext): Game {
   instead, call `ctx.onContinue(n)`. See Lumo Leap (simple) and Cannon Crest (with a snapshot). Games with their own level map
   don't need this.
 - If your game offers difficulty levels or board sizes (see `variants` below), read `ctx.variant()` when you
-  build state, in both the factory and `reset()`. The host calls `reset()` when the player changes it on the start
-  screen. For Easy / Normal / Hard use `toDifficulty(ctx.variant())` from `src/games/shared/difficulty.ts`, and
+  build state, in both the factory and `reset()`. When the player changes it on the start screen, the host disposes the
+  game (save under the old option there) and creates a new one; after a game over it applies at the next `reset()`. For Easy / Normal / Hard use `toDifficulty(ctx.variant())` from `src/games/shared/difficulty.ts`, and
   keep the per-level numbers in your pure `logic.ts` so they're unit tested.
 
 ### Input

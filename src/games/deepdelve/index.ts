@@ -155,6 +155,7 @@ export default function createDeepdelve(ctx: GameContext): Game {
         fade = 1;
         snap();
         toast = { text: S.floor(s.floor), t: 1.8 };
+        ctx.onStage?.(s.floor, s);
         beep(snd, 220, 300, 'sine');
       } else if (e.t === 'relic') {
         burst(s.p.x, s.p.y, RELIC_COL[e.relic], 28, 100);
@@ -165,6 +166,7 @@ export default function createDeepdelve(ctx: GameContext): Game {
         endT = 0;
         toast = { text: e.t === 'won' ? S.won : S.dead, t: 3 };
         beep(snd, e.t === 'won' ? 1046 : 98, 600, 'triangle');
+        if (e.t === 'won') ctx.onStage?.(1);
         ctx.onShareText?.(S.share(e.t === 'won', s.floor, score(s)));
       }
     }
@@ -772,14 +774,22 @@ export default function createDeepdelve(ctx: GameContext): Game {
     const k = key();
     const saved = restored.has(k) ? null : readJSON<DelveState | null>(k, null);
     restored.add(k);
-    s = saved && saved.phase === 'play' && saved.p?.hero === hero() ? saved : createDelve(hero(), Date.now());
-    if (!saved || s !== saved) writeJSON(k, null);
+    if (saved && saved.phase === 'play' && saved.p?.hero === hero()) {
+      s = saved;
+      ctx.onContinue?.(s.floor);
+    } else {
+      const snap = ctx.stage?.().data as DelveState | null | undefined;
+      // Back at the top of a floor: your hero as they were, in full health.
+      if (snap && snap.phase === 'play' && snap.p?.hero === hero()) s = { ...snap, p: { ...snap.p, hp: snap.p.maxHp } };
+      else s = createDelve(hero(), Date.now());
+      writeJSON(k, null);
+    }
     fx = [];
     pops = [];
     endT = -1;
     ended = false;
     fade = 1;
-    toast = saved && s === saved ? { text: S.resumed(s.floor), t: 2.5 } : { text: S.floor(1), t: 2 };
+    toast = saved && s === saved ? { text: S.resumed(s.floor), t: 2.5 } : { text: S.floor(s.floor), t: 2 };
     snap();
     report();
     render();

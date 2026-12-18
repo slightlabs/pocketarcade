@@ -162,6 +162,26 @@ export function createWardState(rng: () => number, difficulty: Difficulty = 'nor
   return s;
 }
 
+/** The state between waves as plain JSON, so a run can start again from that wave. */
+export function packWard(s: WardState): unknown {
+  return { rocks: [...s.rocks], towers: s.towers, wave: s.wave, lives: s.lives, gold: s.gold, score: s.score, kills: s.kills };
+}
+
+/** Rebuild a packed state, with at least half the starting lives. Null if it isn't a valid one. */
+export function unpackWard(v: unknown, difficulty: Difficulty): WardState | null {
+  const p = v as Partial<Record<'wave' | 'lives' | 'gold' | 'score' | 'kills', number>> & { rocks?: number[]; towers?: Tower[] } | null;
+  if (!p || !Array.isArray(p.rocks) || p.rocks.length !== COLS * ROWS || !Array.isArray(p.towers)) return null;
+  const { wave, lives, gold, score, kills } = p;
+  if (![wave, lives, gold, score, kills].every(Number.isFinite) || wave! < 1 || wave! >= WAVES) return null;
+  if (!p.towers.every((t) => t && t.kind in TOWERS && inside(t.c, t.r) && t.level >= 1 && t.level <= MAX_LEVEL)) return null;
+  const s = createWardState(() => 0.5, difficulty);
+  s.rocks = Uint8Array.from(p.rocks);
+  s.towers = p.towers.map((t) => ({ ...t, cooldown: 0 }));
+  Object.assign(s, { wave, gold, score, kills, lives: Math.max(lives!, Math.ceil(SETTINGS[difficulty].lives / 2)) });
+  s.dist = distanceField(s);
+  return s.dist[idx(ENTRY.c, ENTRY.r)]! < 0 ? null : s;
+}
+
 /** The shadows of wave `w` (1-based), in spawn order. */
 export function waveList(w: number): { kind: EnemyKind; delay: number }[] {
   const out: { kind: EnemyKind; delay: number }[] = [];

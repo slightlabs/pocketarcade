@@ -8,12 +8,14 @@ import {
   distanceField,
   ENTRY,
   EXIT,
+  packWard,
   placeProblem,
   routeFromEntry,
   sell,
   startWave,
   step,
   towerStats,
+  unpackWard,
   upgrade,
   upgradeCost,
   waveList,
@@ -114,5 +116,24 @@ describe('Lumen Ward', () => {
     const s = playGame(createWardState(rng, 'easy'), (st) => botBuild(st, 1, rng));
     expect(s.phase).toBe('won');
     expect(s.score).toBeGreaterThan(5000);
+  });
+});
+
+describe('starting again from a wave', () => {
+  it('survives JSON and refuses anything broken', () => {
+    const s = createWardState(createRng(3), 'normal');
+    s.gold = 500;
+    const spot = [...Array(COLS).keys()].find((c) => !placeProblem(s, c, 5))!;
+    expect(build(s, 'beam', spot, 5)).toBe(true);
+    Object.assign(s, { wave: 7, lives: 1, score: 900, kills: 40 });
+    const json = JSON.parse(JSON.stringify(packWard(s)));
+    const r = unpackWard(json, 'normal')!;
+    expect(r).toMatchObject({ wave: 7, gold: s.gold, score: 900, kills: 40, phase: 'build', lives: 10 });
+    expect([...r.rocks]).toEqual([...s.rocks]);
+    expect([...r.dist]).toEqual([...s.dist]);
+    expect(r.towers).toEqual(s.towers);
+    expect(startWave(r)).toBe(true);
+    expect(r.wave).toBe(8);
+    for (const bad of [null, 'x', {}, { ...json, wave: 99 }, { ...json, rocks: [1] }, { ...json, towers: [{ kind: 'nope' }] }]) expect(unpackWard(bad, 'normal')).toBeNull();
   });
 });
