@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.146.1] — 2026-12-19
+
+### Changed
+
+- Updated the development dependencies, including Vite 8.4.3, ESLint 10.17.0, typescript-eslint 8.76.0 and Playwright
+  1.66.0. Nothing changes in the games.
+- A slow Tandem test has a longer time limit, so it no longer fails on a busy computer.
+
 ## [1.146.0] — 2026-12-19
 
 ### Added

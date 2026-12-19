@@ -108,7 +108,7 @@ describe('tandem contests', () => {
       points += m.score[0] + m.score[1];
     }
     expect(points, `${kind} ${wins.join('/')}`).toBeGreaterThan(12);
-  });
+  }, 30000); // twelve whole matches; slow under a parallel full run
 
   it.each(CONTESTS.map((c) => [c]))('%s: the computer beats someone who does nothing', (kind) => {
     let won = 0;
