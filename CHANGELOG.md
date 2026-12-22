@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.146.2] — 2026-12-22
+
+### Fixed
+
+- The daily check of the live site no longer reports the games as broken when Cloudflare's analytics script, added by
+  the host, fails to load, and it allows slow page loads over the internet a longer time limit and one more retry
+  ([#16](https://github.com/slightlabs/pocketarcade/issues/16)). Nothing changes in the games.
+
 ## [1.146.1] — 2026-12-19
 
 ### Changed

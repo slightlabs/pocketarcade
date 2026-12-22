@@ -26,8 +26,10 @@ export function watchErrors(page: Page): () => void {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
-    // Ignore noise from the browser itself (e.g. a missing favicon request in a test server).
-    if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`);
+    // Ignore noise from the browser itself (e.g. a missing favicon request in a test server), and from
+    // scripts the host adds to the live site (Cloudflare's analytics beacon), which are not part of the games.
+    if (m.type() === 'error' && !/favicon|Failed to load resource|cloudflareinsights\.com/.test(m.text()))
+      errors.push(`console: ${m.text()}`);
   });
   return () => expect(errors, errors.join('\n')).toEqual([]);
 }

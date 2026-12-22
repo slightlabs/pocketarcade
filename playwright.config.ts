@@ -17,10 +17,11 @@ export default defineConfig({
   testMatch: '**/*.e2e.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // The live site goes over the internet, where a page now and then loads slowly: give it a second retry.
+  retries: process.env.CI ? (remote ? 2 : 1) : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  timeout: 45_000,
+  timeout: remote ? 60_000 : 45_000,
   use: {
     baseURL: remote ?? `http://localhost:${port}/`,
     trace: 'retain-on-failure',
