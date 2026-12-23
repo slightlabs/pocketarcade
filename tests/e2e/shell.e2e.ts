@@ -64,3 +64,34 @@ test('a backup restores scores after the data is lost', async ({ page }, info) =
   await expect(page.locator('.score-list')).toContainText('4,321');
   check();
 });
+
+test('a starred game appears under Favourites', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.goto('./#/');
+  const row = page.getByRole('region', { name: 'Favourites' });
+  await expect(row).toHaveCount(0);
+  const star = page.getByRole('button', { name: 'Favourite: Snake', exact: true }).first();
+  await star.click();
+  await expect(star).toHaveAttribute('aria-pressed', 'true');
+  await row.getByRole('link', { name: 'Snake' }).click();
+  const onStart = page.getByRole('dialog').getByRole('button', { name: 'Favourite: Snake' });
+  await expect(onStart).toHaveAttribute('aria-pressed', 'true');
+  await onStart.click();
+  await page.goto('./#/');
+  await expect(row).toHaveCount(0);
+  check();
+});
+
+test('slow mode slows real-time games only, with their own best scores', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.goto('./#/settings');
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), seed('scores', { snake: 4321, 'snake:slow50': 77 }));
+  await page.getByLabel(/Game speed/).selectOption('0.5');
+  await page.goto('./#/play/snake');
+  await expect(page.getByText(/runs at 50% speed/)).toBeVisible();
+  await expect(page.locator('.hud-scores')).toContainText('77');
+  await page.goto('./#/play/chess');
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  await expect(page.getByText(/50% speed/)).toHaveCount(0);
+  check();
+});

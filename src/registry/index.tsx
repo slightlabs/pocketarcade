@@ -1,3 +1,4 @@
+import type { GameSpeed } from '../storage/preferences';
 import type { Category, GameMeta, MetaText } from './kit';
 import beetleCode from '../games/beetle-code/meta';
 import chimewright from '../games/chimewright/meta';
@@ -206,6 +207,14 @@ export function variantFor(meta: GameMeta, chosen: Record<string, string>): stri
 /** Storage key for best scores of a game + variant. */
 export function scoreKey(meta: GameMeta, variant: string): string {
   return !meta.variants || variant === meta.variants.default ? meta.id : `${meta.id}:${variant}`;
+}
+
+/** The speed a game runs at: the player's choice for real-time games, else full speed. */
+export const speedFor = (meta: GameMeta, chosen: GameSpeed): GameSpeed => (meta.realTime ? chosen : 1);
+
+/** Storage key for best scores and progress of a game + variant at a speed. Slower speeds are kept apart. */
+export function runKey(meta: GameMeta, variant: string, speed: GameSpeed): string {
+  return speed === 1 ? scoreKey(meta, variant) : `${scoreKey(meta, variant)}:slow${speed * 100}`;
 }
 
 /** Label for a non-default variant (for HUD and share text), else ''. */

@@ -2,6 +2,23 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.148.0] — 2026-12-24
+
+### Added
+
+- **Favourites.** Star a game on its card, start screen or game-over screen, and it appears in its own row on the home
+  screen.
+- **Slow mode.** *Settings → Game speed* runs 27 games that need quick reactions, such as Snake, Pong and Lumo Leap, at
+  75% or 50% speed. Each speed has its own best scores.
+
+### Changed
+
+- *Continue playing* remembers the last twelve games instead of four.
+
+### Fixed
+
+- On phones, the top of a tall start screen, such as Snake's, was cut off. You can now scroll up to it.
+
 ## [1.147.0] — 2026-12-24
 
 ### Added

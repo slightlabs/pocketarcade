@@ -11,6 +11,7 @@ const meta: GameMeta = {
   controls: { touch: 'Swipe or use the arrow pad; tap to pick a mode', keyboard: 'Arrow keys or WASD; Space picks' },
   input: { swipe: true, dpad: true, track: true, noTap: true },
   variants: difficulty('Slower, and the edges wrap around', 'Speeds up as you grow', 'Fast from the first move'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

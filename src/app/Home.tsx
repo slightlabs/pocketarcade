@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, scoreKey, variantFor, type Category, type GameMeta } from '../registry';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, speedFor, variantFor, type Category, type GameMeta } from '../registry';
 import { getBestScore } from '../storage/scores';
+import { getFavourites } from '../storage/favourites';
 import { getRecentGames } from '../storage/recent';
 import { dayKey, getStreak, playedToday } from '../storage/streaks';
 import { dailyGames, isDailyDone } from './dailyStatus';
@@ -57,20 +58,45 @@ function DailyPuzzles() {
   );
 }
 
+/** A row of links to games, with best scores; nothing when the list is empty. */
+function GameChips({ id, heading, list, bestOf }: { id: string; heading: string; list: GameMeta[]; bestOf: (g: GameMeta) => number }) {
+  if (!list.length) return null;
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      <ul className="recent-list one-row">
+        {list.map((g) => (
+          <li key={g.id}>
+            <a className="chip" href={href.play(g.id)}>
+              {g.title}
+              {bestOf(g) > 0 && <span className="muted"> · {t.best} {bestOf(g)}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Home() {
   const { prefs } = usePreferences();
   const [filter, setFilter] = useState<Filter>('all');
   const [length, setLength] = useState<Length>('all');
   const [query, setQuery] = useState('');
+  const [, setVersion] = useState(0);
+  const refresh = () => setVersion((n) => n + 1);
   // Best score at the difficulty / board size the player last chose.
-  const bestOf = (g: GameMeta) => getBestScore(scoreKey(g, variantFor(g, prefs.variants)));
+  const bestOf = (g: GameMeta) => getBestScore(runKey(g, variantFor(g, prefs.variants), speedFor(g, prefs.speed)));
   const featured = featuredGame();
   const streak = getStreak('play');
   const doneToday = playedToday('play');
-  const recent = getRecentGames()
-    .map(getGame)
-    .filter((g): g is NonNullable<typeof g> => !!g)
-    .map((g) => localized(g, locale));
+  const named = (ids: string[]) =>
+    ids
+      .map(getGame)
+      .filter((g): g is NonNullable<typeof g> => !!g)
+      .map((g) => localized(g, locale));
+  const recent = named(getRecentGames());
+  const favourites = named(getFavourites());
   const fits = (g: GameMeta) => length === 'all' || (length === 'long') === !!g.long;
   const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter)
     .map((c) => ({ ...c, list: games.filter((g) => inCategory(g, c.id) && fits(g)) }))
@@ -99,21 +125,8 @@ export function Home() {
         )}
       </section>
 
-      {recent.length > 0 && (
-        <section aria-labelledby="recent-h">
-          <h2 id="recent-h">{t.continuePlaying}</h2>
-          <ul className="recent-list">
-            {recent.map((g) => (
-              <li key={g.id}>
-                <a className="chip" href={href.play(g.id)}>
-                  {g.title}
-                  {bestOf(g) > 0 && <span className="muted"> · {t.best} {bestOf(g)}</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <GameChips id="recent-h" heading={t.continuePlaying} list={recent} bestOf={bestOf} />
+      <GameChips id="fav-h" heading={t.favourites} list={favourites} bestOf={bestOf} />
 
       <DailyPuzzles />
 
@@ -131,7 +144,7 @@ export function Home() {
       </section>
 
       <section aria-label={t.gameOfTheDay}>
-        <GameCard game={featured} best={bestOf(featured)} featured />
+        <GameCard game={featured} best={bestOf(featured)} featured onFavourite={refresh} />
       </section>
 
       <section aria-label={t.allGames}>
@@ -183,7 +196,7 @@ export function Home() {
             </h3>
             <div className="game-grid">
               {found.map((g) => (
-                <GameCard key={g.id} game={g} best={bestOf(g)} />
+                <GameCard key={g.id} game={g} best={bestOf(g)} onFavourite={refresh} />
               ))}
             </div>
           </div>
@@ -195,7 +208,7 @@ export function Home() {
               <h3 className="category-h">{t.categories[c.id] ?? c.label}</h3>
               <div className="game-grid">
                 {c.list.map((g) => (
-                  <GameCard key={g.id} game={g} best={bestOf(g)} />
+                  <GameCard key={g.id} game={g} best={bestOf(g)} onFavourite={refresh} />
                 ))}
               </div>
             </div>

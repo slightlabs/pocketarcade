@@ -15,6 +15,7 @@ const meta: GameMeta = {
   input: { track: true, noTap: true },
   stages: 20,
   variants: difficulty('More lives and gold', 'A fair fight', 'Tough shadows, fewer lives'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

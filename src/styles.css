@@ -457,8 +457,62 @@ h2 {
   padding: 0;
   margin: 0;
 }
+/* Phones: one line that scrolls sideways, so a long list doesn't push the games down. */
+@media (max-width: 559px) {
+  .recent-list.one-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding: 4px 1rem;
+  }
+  .one-row .chip {
+    white-space: nowrap;
+  }
+}
+.fav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.fav-btn svg {
+  fill: rgba(11, 21, 48, 0.75);
+  stroke: currentColor;
+}
+.fav-btn.on {
+  color: var(--amber);
+}
+.fav-btn.on svg {
+  fill: currentColor;
+}
+/* Over the link that covers the card. */
+.game-card .fav-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+@media (max-width: 559px) {
+  .game-card .card-body {
+    padding-right: 2.6rem;
+  }
+}
+.recent-list.one-row {
+  margin-bottom: 1.25rem;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .chip {
   display: inline-flex;
+  gap: 0.3em;
   align-items: center;
   min-height: 44px;
   padding: 0.4rem 0.9rem;
@@ -716,7 +770,8 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* safe: when it is taller than the board, the top can still be scrolled to. */
+  justify-content: safe center;
   gap: 0.75rem;
   padding: 1rem;
   overflow: auto;

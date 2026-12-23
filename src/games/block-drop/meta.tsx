@@ -13,6 +13,7 @@ const meta: GameMeta = {
   },
   input: { swipe: true, dpad: true, track: true, noTap: true },
   variants: difficulty('Slower fall, more time to think', 'The classic pace', 'Pieces fall faster'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

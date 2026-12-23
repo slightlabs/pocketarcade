@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Slower rivals', 'A proper race', 'Faster rivals'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

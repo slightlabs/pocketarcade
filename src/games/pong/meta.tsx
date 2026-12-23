@@ -11,6 +11,7 @@ const meta: GameMeta = {
   input: { track: true },
   stages: 8,
   variants: difficulty('A forgiving opponent', 'The CPU sharpens each set', 'A sharp CPU from the first serve'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

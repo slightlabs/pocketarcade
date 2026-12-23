@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true, pad: { move: true, action: 'Jump', action2: 'Dash' } },
   variants: difficulty('Wider ledges, fewer hazards', 'The honest climb', 'Narrow ledges, more hazards'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

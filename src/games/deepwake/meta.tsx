@@ -15,6 +15,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('More air, gentler creatures', 'The full expedition', 'Less air, fiercer creatures'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

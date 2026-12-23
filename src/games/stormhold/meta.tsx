@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('A slower enemy treasury', 'A fair war', 'A richer, tougher enemy'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

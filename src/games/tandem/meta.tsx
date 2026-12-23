@@ -14,6 +14,7 @@ const meta: GameMeta = {
     keyboard: 'WASD moves the red bird, arrows the blue bird, E restarts, 0 map',
   },
   input: { track: true, multitouch: true, noTap: true },
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

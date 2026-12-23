@@ -1,9 +1,10 @@
 import { localized, NEW_GAMES, type GameMeta } from '../registry';
+import { FavouriteButton } from './FavouriteButton';
 import { Preview } from './Preview';
 import { href } from './router';
 import { locale, t } from './strings';
 
-export function GameCard({ game: entry, best, featured = false }: { game: GameMeta; best: number; featured?: boolean }) {
+export function GameCard({ game: entry, best, featured = false, onFavourite }: { game: GameMeta; best: number; featured?: boolean; onFavourite?: () => void }) {
   const game = localized(entry, locale);
   return (
     <article className={`game-card${featured ? ' featured' : ''}`}>
@@ -37,6 +38,7 @@ export function GameCard({ game: entry, best, featured = false }: { game: GameMe
           </div>
         </div>
       </div>
+      <FavouriteButton gameId={game.id} title={game.title} onChange={onFavourite} />
     </article>
   );
 }

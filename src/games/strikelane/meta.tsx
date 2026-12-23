@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Gentler rivals', 'A fair league', 'Sharper rivals'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

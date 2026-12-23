@@ -11,6 +11,7 @@ const meta: GameMeta = {
   controls: { touch: 'Drag your mallet in your half (2P: one player at each end)', keyboard: 'Arrow keys move your mallet' },
   input: { track: true, multitouch: true, noTap: true },
   variants: opponent('Slow and shoots straight', 'Picks the open corner', 'Quick, reads your shots and banks off the rails'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

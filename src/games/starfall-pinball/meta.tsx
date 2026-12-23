@@ -12,6 +12,7 @@ const meta: GameMeta = {
     keyboard: 'Left/Right flippers, Space or Down to launch',
   },
   input: { track: true, multitouch: true, noTap: true },
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

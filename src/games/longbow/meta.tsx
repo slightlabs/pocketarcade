@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Steadier bow, gentler rivals', 'A fair tournament', 'More sway, sharper rivals'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

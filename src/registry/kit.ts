@@ -56,6 +56,8 @@ export interface GameMeta {
   long?: boolean;
   /** How many stages it has, if players can start from any they have reached (see GameContext.stage). */
   stages?: number;
+  /** Needs quick reactions, so the slower game speeds in Settings apply. Not for daily puzzles. */
+  realTime?: boolean;
   /** Offers a daily puzzle (same for everyone each day) at #/daily/<id>. */
   daily?: boolean;
   /** Players can share things they make: `#/play/<id>/<code>` opens one (see GameContext.shareCreation). */

@@ -1,7 +1,7 @@
 import { readJSON, writeJSON } from './safeStorage';
 
 const KEY = 'recent';
-const MAX = 4;
+const MAX = 12;
 
 export function getRecentGames(): string[] {
   const v = readJSON<unknown>(KEY, []);

@@ -15,6 +15,7 @@ const meta: GameMeta = {
   input: { track: true, noTap: true },
   stages: 3,
   variants: difficulty('Milder nights, smaller raft', 'The full voyage', 'Hungrier, colder, bigger raft'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

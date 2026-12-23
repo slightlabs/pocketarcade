@@ -17,6 +17,8 @@ PocketArcade aims to be playable and understandable by as many people as possibl
 - **Scalable text.** Sizes are in `rem` and respect the browser's font size.
 - **Touch targets** are at least 44×44 px.
 - **No surprise resumes.** Games pause when you switch away and only resume when you press *Resume*.
+- **Slow mode.** *Settings → Game speed* runs games that need quick reactions at 75% or 50% speed, with separate best
+  scores.
 - **Sound is optional** and never required to play.
 - A *Skip to content* button is available to keyboard users.
 - **Keyboard shortcuts** in every game: Space start, P/Esc pause, R restart, M sound, F full screen.
@@ -30,7 +32,7 @@ PocketArcade aims to be playable and understandable by as many people as possibl
 
 - The game playfields are canvases; screen-reader users get score and state updates but not a description of the
   board. Turn-based puzzle games (planned) are better suited to full screen-reader support.
-- Real-time games require some reaction speed. A future "slow mode" setting is on the roadmap.
+- Real-time games require some reaction speed, even in slow mode.
 
 ## Testing checklist
 

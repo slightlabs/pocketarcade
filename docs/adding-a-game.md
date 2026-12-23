@@ -121,6 +121,7 @@ const meta: GameMeta = {
   category: 'puzzle',             // home-screen group: 'words', 'board', 'versus', 'cards', 'puzzle', 'kids', 'brain', 'strategy' or 'arcade'
   daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
+  realTime: true,                 // optional: needs quick reactions, so slow mode applies (use createLoop for all timing)
   scoreLabel: 'points',
   load: () => import('./index'),  // keeps the game in its own lazily loaded chunk
 };

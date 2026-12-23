@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Weaker hordes', 'The full night', 'Tougher, faster hordes'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

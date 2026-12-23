@@ -15,6 +15,7 @@ const meta: GameMeta = {
   input: { pad: { move: true, action: 'Jump', action2: 'Chomp' } },
   stages: 12,
   variants: difficulty('5 lives, slower creatures', '3 lives', '2 lives, faster creatures'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { clearAll, initStorage, isPersistent, onStorageState, storageState, type KeyValueStore } from './safeStorage';
 import { clearBest, getBestScore, submitScore } from './scores';
+import { getFavourites, toggleFavourite } from './favourites';
 import { getRecentGames, markPlayed } from './recent';
 import { DEFAULT_PREFERENCES, getPreferences, savePreferences } from './preferences';
 import { addRun, clearProgress, getHistory, MAX_RUNS } from './progress';
@@ -53,6 +54,21 @@ describe('storage', () => {
     markPlayed('pong');
     markPlayed('snake');
     expect(getRecentGames()).toEqual(['snake', 'pong']);
+  });
+
+  it('stars and unstars favourites, newest first', () => {
+    expect(toggleFavourite('snake')).toBe(true);
+    expect(toggleFavourite('chess')).toBe(true);
+    expect(getFavourites()).toEqual(['chess', 'snake']);
+    expect(toggleFavourite('snake')).toBe(false);
+    expect(getFavourites()).toEqual(['chess']);
+  });
+
+  it('forgets slow-mode scores with the rest', () => {
+    submitScore('snake:slow75', 5);
+    submitScore('snake:hard:slow50', 5);
+    clearBest('snake');
+    expect(getBestScore('snake:slow75') + getBestScore('snake:hard:slow50')).toBe(0);
   });
 
   it('merges stored preferences with defaults', () => {

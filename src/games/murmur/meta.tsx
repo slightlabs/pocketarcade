@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Fewer hawks, wider gaps', 'A real migration', 'Hawks and tight gaps'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

@@ -11,6 +11,7 @@ const meta: GameMeta = {
   input: { track: true },
   stages: 30,
   variants: difficulty('5 lives, wider paddle, slower ball', '3 lives', '2 lives, narrow paddle, faster ball'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

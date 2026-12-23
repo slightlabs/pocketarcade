@@ -9,6 +9,13 @@ export interface Loop {
   readonly running: boolean;
 }
 
+let speed = 1;
+
+/** Slow mode: how fast game time passes compared with real time. The host sets it before a game is created. */
+export function setGameSpeed(s: number): void {
+  speed = s;
+}
+
 export function createLoop(
   update: (dtSeconds: number) => void,
   render: () => void,
@@ -24,7 +31,7 @@ export function createLoop(
     if (!running) return;
     const dt = Math.min((now - last) / 1000, maxFrame);
     last = now;
-    acc += dt;
+    acc += dt * speed;
     while (acc >= stepSeconds && running) {
       update(stepSeconds);
       acc -= stepSeconds;

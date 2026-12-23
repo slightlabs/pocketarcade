@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Calmer seas', 'A keeper’s night', 'Rough water'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

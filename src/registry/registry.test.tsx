@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadLocale } from '../app/strings';
 import { games as esText } from '../app/i18n/es.pack';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, scoreKey, variantFor, variantLabel } from './index';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, scoreKey, speedFor, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   beforeAll(() => loadLocale('es'));
@@ -39,6 +39,16 @@ describe('game registry', () => {
     expect(scoreKey(getGame('prism')!, '')).toBe('prism');
     expect(variantLabel(snake, 'normal')).toBe('');
     expect(variantLabel(snake, 'easy')).toBe('Easy');
+  });
+
+  it('keeps slow-mode scores apart, only for real-time games', () => {
+    const snake = getGame('snake')!;
+    expect(runKey(snake, 'normal', 1)).toBe('snake');
+    expect(runKey(snake, 'normal', 0.75)).toBe('snake:slow75');
+    expect(runKey(snake, 'hard', 0.5)).toBe('snake:hard:slow50');
+    expect(speedFor(snake, 0.5)).toBe(0.5);
+    expect(speedFor(getGame('chess')!, 0.5)).toBe(1);
+    for (const g of games) expect(!!(g.realTime && g.daily), g.id).toBe(false);
   });
 
   it('falls back to the default for unknown saved choices', () => {

@@ -15,6 +15,7 @@ const meta: GameMeta = {
   input: { track: true, noTap: true },
   stages: 10,
   variants: difficulty('Smaller, softer warbands', 'The full siege', 'Bigger, tougher warbands'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

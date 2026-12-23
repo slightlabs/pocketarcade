@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Wider caves, slower owls', 'The real dark', 'Tight caves, fast owls'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

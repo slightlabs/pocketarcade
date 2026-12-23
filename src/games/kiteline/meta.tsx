@@ -13,6 +13,7 @@ const meta: GameMeta = {
     keyboard: 'Down or Space reels in, Up locks the line, Left and Right steer; release to give line',
   },
   input: { track: true, noTap: true },
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

@@ -14,6 +14,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('Patient customers, smaller goals', 'The full season', 'Hurried customers, bigger goals'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

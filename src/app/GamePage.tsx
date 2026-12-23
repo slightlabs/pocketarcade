@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Direction, Game, GameSettings, InputAction } from '../games/shared/contract';
+import { setGameSpeed } from '../games/shared/loop';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
-import { dailyKey, getGame, localized, scoreKey, variantFor, variantLabel, type GameMeta } from '../registry';
+import { dailyKey, getGame, localized, runKey, scoreKey, speedFor, variantFor, variantLabel, type GameMeta } from '../registry';
 import { markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { addRun, getHistory } from '../storage/progress';
@@ -13,6 +14,7 @@ import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
+import { FavouriteButton } from './FavouriteButton';
 import { useFullscreen, useWakeLock } from './device';
 import { StorageNotice } from './StorageNotice';
 import { usePreferences } from './preferences';
@@ -60,13 +62,14 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   // The daily puzzle is always played at the default level.
   const [variant, setVariant] = useState(() => (day ? (meta.variants?.default ?? '') : variantFor(meta, prefs.variants)));
   const variantRef = useRef(variant);
+  const speed = day ? 1 : speedFor(meta, prefs.speed);
   /** Where best scores go: per level normally, per day for the daily puzzle. */
-  const bestKey = useCallback((v: string) => (day ? dailyKey(meta.id, day) : scoreKey(meta, v)), [day, meta]);
+  const bestKey = useCallback((v: string) => (day ? dailyKey(meta.id, day) : runKey(meta, v, speed)), [day, meta, speed]);
   const [best, setBest] = useState(() => getBestScore(bestKey(variant)));
   const [hudStatus, setHudStatus] = useState('');
   const [newBest, setNewBest] = useState(false);
   /** Progress history goes per level, and the daily puzzle keeps its own series. */
-  const progressKey = useCallback((v: string) => (day ? `${meta.id}:daily` : scoreKey(meta, v)), [day, meta]);
+  const progressKey = useCallback((v: string) => (day ? `${meta.id}:daily` : runKey(meta, v, speed)), [day, meta, speed]);
   /**
    * Where the next game starts, for games with stages. `pick` 0 means the
    * unfinished game the module restored by itself (on stage `resumed`), until it starts.
@@ -198,6 +201,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     let disposed = false;
     const canvas = canvasRef.current!;
     setStatus('loading');
+    setGameSpeed(speed);
     markPlayed(meta.id);
 
     meta
@@ -270,11 +274,12 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
 
     return () => {
       disposed = true;
+      setGameSpeed(1);
       gameRef.current?.dispose();
       gameRef.current = null;
       mountRef.current = null;
     };
-  }, [meta, day, shared, bestKey, progressKey, setStages, setStatus, sizeCanvas, stageCount]);
+  }, [meta, day, shared, bestKey, progressKey, setStages, setStatus, sizeCanvas, speed, stageCount]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {
@@ -413,7 +418,9 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   /** The game's entry with its text in the player's language. */
   const text = localized(meta, locale);
   const vLabel = variantLabel(text, variant);
-  const level = day ? (isToday ? t.today : dayName) : vLabel && (t.difficulty[variant] ?? vLabel);
+  const level = day
+    ? (isToday ? t.today : dayName)
+    : [vLabel && (t.difficulty[variant] ?? vLabel), speed < 1 && t.speed(speed * 100)].filter(Boolean).join(' · ');
   /** A button you hold: sends the press on touch-down and the release on lift. */
   const holdProps = (press: InputAction, release: InputAction) => ({
     onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -591,10 +598,18 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                 )}
                 {status === 'ready' && (
                   <>
-                    <h2 id="overlay-title">{text.title}</h2>
+                    <div className="title-row">
+                      <h2 id="overlay-title">{text.title}</h2>
+                      <FavouriteButton gameId={meta.id} title={text.title} />
+                    </div>
                     <p className="muted overlay-extra">{text.description}</p>
                     {picker}
                     {stagePicker}
+                    {speed < 1 && (
+                      <p className="small">
+                        {t.slowNote(speed * 100)} <a href={href.settings()}>{t.settings}</a>
+                      </p>
+                    )}
                     <button type="button" className="btn btn-accent btn-lg" onClick={start} autoFocus>
                       {t.start}
                     </button>
@@ -652,6 +667,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                       <a className="btn btn-ghost btn-lg" href={href.home()}>
                         {t.home}
                       </a>
+                      <FavouriteButton gameId={meta.id} title={text.title} />
                       {stagePicker}
                     </div>
                     {progress && <ProgressPanel lines={progress.lines} scores={progress.scores} />}

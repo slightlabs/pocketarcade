@@ -10,6 +10,7 @@ const meta: GameMeta = {
   controls: { touch: 'Drag to move, tap to turn, flick down to drop', keyboard: '← → move, ↑ turn, ↓ faster, Space drops' },
   input: { track: true, noTap: true },
   variants: difficulty('4 colours, slow start', '4 colours', '5 colours, fast start'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

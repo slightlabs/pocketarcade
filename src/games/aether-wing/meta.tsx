@@ -15,6 +15,7 @@ const meta: GameMeta = {
   input: { track: true, noTap: true },
   stages: 5,
   variants: difficulty('Slower bullets, an extra ship', 'The full storm', 'Faster, denser fire'),
+  realTime: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };
