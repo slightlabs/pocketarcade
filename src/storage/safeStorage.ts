@@ -40,6 +40,22 @@ function probe(store: KeyValueStore | undefined): store is KeyValueStore {
 
 let backing: KeyValueStore;
 let persistent: boolean;
+/** Values that could not be saved (storage full), kept for this session on top of what is stored. */
+let unsaved = new Map<string, string>();
+
+const listeners = new Set<() => void>();
+function setUnsaved(change: () => void): void {
+  const before = unsaved.size > 0;
+  change();
+  // Later, because a save can happen while React is rendering.
+  if (unsaved.size > 0 !== before) queueMicrotask(() => listeners.forEach((l) => l()));
+}
+
+/** Be told when storageState() changes. Returns a function that stops it. */
+export function onStorageState(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
 
 export function initStorage(store?: KeyValueStore): void {
   let candidate = store;
@@ -52,16 +68,20 @@ export function initStorage(store?: KeyValueStore): void {
   }
   persistent = probe(candidate);
   backing = persistent ? candidate! : memoryStore();
+  setUnsaved(() => (unsaved = new Map()));
 }
 
 initStorage();
 
 /** True when data will survive a reload. */
-export const isPersistent = (): boolean => persistent;
+export const isPersistent = (): boolean => storageState() === 'ok';
+
+/** 'blocked': the browser allows no storage at all. 'full': the latest saves did not fit. */
+export const storageState = (): 'ok' | 'full' | 'blocked' => (!persistent ? 'blocked' : unsaved.size > 0 ? 'full' : 'ok');
 
 export function readJSON<T>(key: string, fallback: T): T {
   try {
-    const raw = backing.getItem(PREFIX + key);
+    const raw = unsaved.get(PREFIX + key) ?? backing.getItem(PREFIX + key);
     return raw === null ? fallback : (JSON.parse(raw) as T);
   } catch {
     return fallback;
@@ -69,21 +89,26 @@ export function readJSON<T>(key: string, fallback: T): T {
 }
 
 export function writeJSON(key: string, value: unknown): void {
+  const k = PREFIX + key;
+  let raw: string;
   try {
-    backing.setItem(PREFIX + key, JSON.stringify(value));
+    raw = JSON.stringify(value);
   } catch {
-    // Quota exceeded or storage revoked mid-session: degrade to memory.
-    if (persistent) {
-      persistent = false;
-      const mem = memoryStore();
-      mem.setItem(PREFIX + key, JSON.stringify(value));
-      backing = mem;
-    }
+    return;
+  }
+  try {
+    backing.setItem(k, raw);
+    setUnsaved(() => unsaved.delete(k));
+  } catch {
+    // Quota exceeded or storage revoked mid-session: keep this value in memory, and everything
+    // stored before stays readable. The next save tries the real storage again.
+    setUnsaved(() => unsaved.set(k, raw));
   }
 }
 
 /** Remove every PocketArcade key (leaves other sites' data alone). */
 export function clearAll(): void {
+  setUnsaved(() => unsaved.clear());
   try {
     const keys: string[] = [];
     for (let i = 0; i < backing.length; i++) {

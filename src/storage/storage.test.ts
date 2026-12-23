@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { clearAll, initStorage, isPersistent, type KeyValueStore } from './safeStorage';
+import { clearAll, initStorage, isPersistent, onStorageState, storageState, type KeyValueStore } from './safeStorage';
 import { clearBest, getBestScore, submitScore } from './scores';
 import { getRecentGames, markPlayed } from './recent';
 import { DEFAULT_PREFERENCES, getPreferences, savePreferences } from './preferences';
@@ -90,6 +90,41 @@ describe('storage', () => {
     expect(isPersistent()).toBe(false);
     submitScore('pong', 7);
     expect(getBestScore('pong')).toBe(7);
+  });
+});
+
+describe('full storage', () => {
+  it('keeps stored data readable, holds new saves in memory and recovers', async () => {
+    const store = fakeStore();
+    let full = false;
+    const set = store.setItem;
+    store.setItem = (k, v) => {
+      if (full) throw new Error('QuotaExceededError');
+      set(k, v);
+    };
+    initStorage(store);
+    submitScore('snake', 50);
+    markPlayed('snake');
+    let calls = 0;
+    const stop = onStorageState(() => calls++);
+    full = true;
+    submitScore('pong', 7);
+    expect(storageState()).toBe('full');
+    expect(getBestScore('pong')).toBe(7);
+    expect(getBestScore('snake')).toBe(50);
+    expect(getRecentGames()).toEqual(['snake']);
+    full = false;
+    submitScore('pong', 9);
+    expect(storageState()).toBe('ok');
+    expect(JSON.parse(store.map.get('pocketarcade:v1:scores')!)).toEqual({ snake: 50, pong: 9 });
+    full = true;
+    submitScore('pong', 11);
+    await Promise.resolve();
+    expect(calls).toBeGreaterThan(0);
+    stop();
+    clearAll();
+    expect(getBestScore('pong')).toBe(0);
+    expect(storageState()).toBe('ok');
   });
 });
 

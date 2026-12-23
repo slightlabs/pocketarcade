@@ -88,6 +88,7 @@ export const es: Strings = {
   dismiss: 'Cerrar',
   storageUnavailable:
     'Tu navegador no permite el almacenamiento local, así que las puntuaciones y los ajustes se perderán al cerrar esta página.',
+  storageFull: 'El almacenamiento del navegador para este sitio está lleno, así que las puntuaciones y el progreso nuevos se perderán al cerrar esta página.',
   footer: {
     help: 'Controles y ayuda',
     accessibility: 'Accesibilidad',
@@ -138,7 +139,7 @@ export const es: Strings = {
   },
   set: {
     language: 'Idioma',
-    languageHint: 'Menús y botones. El texto de los juegos está en inglés por ahora.',
+    languageHint: 'Menús, botones y el texto de todos los juegos.',
     languageAuto: 'Automático',
     sound: 'Efectos de sonido',
     soundHint: 'Pitidos cortos sintetizados durante la partida.',

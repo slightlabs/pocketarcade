@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.146.3] — 2026-12-24
+
+### Fixed
+
+- The English word games no longer accept, suggest or show rude words and slurs. **Anagram Rush** could list one when a
+  round ended, because it shows every word the letters make.
+- In Spanish, translated game names now also appear in *Seguir jugando*, today's puzzles, the calendar, the game screen
+  and shared results. These used to show the English name.
+- When the browser's storage is full, your saved scores and progress stay visible instead of seeming to vanish until you
+  reload. The game's start, pause and game-over screens now say when new progress can't be saved.
+- The language setting no longer says that game text is only in English.
+
 ## [1.146.2] — 2026-12-22
 
 ### Fixed

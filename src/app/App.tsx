@@ -9,8 +9,13 @@ import { Home } from './Home';
 import { Settings } from './Settings';
 import { DailyCalendar } from './DailyCalendar';
 import { useRoute } from './router';
-import { getGame } from '../registry';
-import { t } from './strings';
+import { getGame, localized } from '../registry';
+import { locale, t } from './strings';
+
+const playingTitle = (id: string) => {
+  const g = getGame(id);
+  return g && localized(g, locale).title;
+};
 
 export function App() {
   const route = useRoute();
@@ -19,7 +24,7 @@ export function App() {
   useEffect(() => {
     const title =
       route.name === 'play'
-        ? getGame(route.gameId)?.title
+        ? playingTitle(route.gameId)
         : route.name === 'calendar'
           ? t.calendarTitle
           : route.name === 'settings'

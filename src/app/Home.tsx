@@ -19,7 +19,7 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 function DailyPuzzles() {
   const today = dayKey(new Date());
   const entries = dailyGames().map((g) => ({
-    game: g,
+    game: localized(g, locale),
     link: href.daily(g.id),
     best: getBestScore(dailyKey(g.id, today)),
     done: isDailyDone(today, g.id),
@@ -68,7 +68,8 @@ export function Home() {
   const doneToday = playedToday('play');
   const recent = getRecentGames()
     .map(getGame)
-    .filter((g): g is NonNullable<typeof g> => !!g);
+    .filter((g): g is NonNullable<typeof g> => !!g)
+    .map((g) => localized(g, locale));
   const fits = (g: GameMeta) => length === 'all' || (length === 'long') === !!g.long;
   const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter)
     .map((c) => ({ ...c, list: games.filter((g) => inCategory(g, c.id) && fits(g)) }))

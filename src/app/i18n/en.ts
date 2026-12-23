@@ -92,6 +92,7 @@ export const en = {
   dismiss: 'Dismiss',
   storageUnavailable:
     'Your browser is not allowing local storage, so scores and settings will be lost when you close this page.',
+  storageFull: 'Your browser’s storage for this site is full, so new scores and progress will be lost when you close this page.',
   footer: {
     help: 'Controls & help',
     accessibility: 'Accessibility',
@@ -143,7 +144,7 @@ export const en = {
   } as Record<string, string>,
   set: {
     language: 'Language',
-    languageHint: 'Menus and buttons. Game text is in English for now.',
+    languageHint: 'Menus, buttons and the text in every game.',
     languageAuto: 'Automatic',
     sound: 'Sound effects',
     soundHint: 'Short synthesized beeps during play.',

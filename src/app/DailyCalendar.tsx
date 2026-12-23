@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { dailyKey } from '../registry';
+import { dailyKey, localized } from '../registry';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { getBestScore } from '../storage/scores';
 import { dayKey, getStreak } from '../storage/streaks';
 import { dailyGames, isDailyDone } from './dailyStatus';
 import { href } from './router';
-import { t } from './strings';
+import { locale, t } from './strings';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -24,7 +24,7 @@ export function DailyCalendar() {
   const now = new Date();
   const [view, setView] = useState({ year: now.getFullYear(), month: now.getMonth() });
   const [selected, setSelected] = useState(today);
-  const list = dailyGames();
+  const list = dailyGames().map((g) => localized(g, locale));
   const first = parseDay(FIRST_DAY)!;
   const canPrev = view.year * 12 + view.month > first.getFullYear() * 12 + first.getMonth();
   const canNext = view.year * 12 + view.month < now.getFullYear() * 12 + now.getMonth();

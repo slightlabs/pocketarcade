@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { clearAll, isPersistent } from '../storage/safeStorage';
+import { clearAll } from '../storage/safeStorage';
 import { DEFAULT_PREFERENCES } from '../storage/preferences';
 import { clearProgress } from '../storage/progress';
 import { clearBest, getAllScores } from '../storage/scores';
 import { games, localized, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
+import { StorageNotice } from './StorageNotice';
 import { usePreferences } from './preferences';
 import { href } from './router';
 import { isLocale, LANGUAGE_NAMES, locale, LOCALE_CODES, t } from './strings';
@@ -100,7 +101,7 @@ export function Settings() {
     <main id="main" className="page">
       <h1>{t.settings}</h1>
 
-      {!isPersistent() && <p className="notice">{t.storageUnavailable}</p>}
+      <StorageNotice />
 
       <form className="settings" onSubmit={(e) => e.preventDefault()}>
         <label className="setting">

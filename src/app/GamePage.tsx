@@ -13,6 +13,7 @@ import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { useFullscreen, useWakeLock } from './device';
+import { StorageNotice } from './StorageNotice';
 import { usePreferences } from './preferences';
 import { href } from './router';
 import { locale, t } from './strings';
@@ -227,7 +228,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
             daily: day ?? undefined,
             shared,
             shareCreation: meta.shares
-              ? (text, code) => shareResult({ title: `${meta.title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
+              ? (text, code) => shareResult({ title: `${localized(meta, locale).title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
               : undefined,
             history: () => getHistory(progressKey(variantRef.current)),
             onProgress(stats, lines) {
@@ -432,8 +433,8 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const padOn = !!meta.input.pad && prefs.showDpad;
 
   const baseShare = day
-    ? (shareText ?? t.shareDaily(score, meta.title, day))
-    : (shareText ?? t.shareDefault(score, level ? `${meta.title} (${level})` : meta.title));
+    ? (shareText ?? t.shareDaily(score, text.title, day))
+    : (shareText ?? t.shareDefault(score, level ? `${text.title} (${level})` : text.title));
   const picker = day ? (
     <p className="daily-note">
       <span className="eyebrow">{t.dailyPuzzle}</span> {isToday ? t.dailyNote : t.pastDailyNote(dayName)}
@@ -484,7 +485,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const share = async () => {
     setShareOutcome(
       await shareResult({
-        title: `${meta.title} · PocketArcade`,
+        title: `${text.title} · PocketArcade`,
         text: fullShareText,
         url: shareUrl,
       }),
@@ -496,12 +497,12 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
 
   return (
     <main id="main" className="game-page">
-      <div className="hud" role="group" aria-label={`${meta.title} controls`}>
+      <div className="hud" role="group" aria-label={`${text.title} controls`}>
         {/* The name matches the visible word, so voice control ("tap Home") works. */}
         <a className="btn btn-ghost" href={href.home()} aria-label={t.home}>
           <span aria-hidden="true">←</span> <span className="hide-narrow">{t.home}</span>
         </a>
-        <h1 className="hud-title">{meta.title}</h1>
+        <h1 className="hud-title">{text.title}</h1>
         <div className="hud-scores" aria-live="polite">
           <span>
             {t.score} <strong>{score}</strong>
@@ -569,7 +570,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
               ref={canvasRef}
               className="game-canvas"
               tabIndex={0}
-              aria-label={`${meta.title} game area. ${text.controls.keyboard}.`}
+              aria-label={`${text.title} game area. ${text.controls.keyboard}.`}
             />
 
             {status !== 'running' && (
@@ -588,7 +589,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                 )}
                 {status === 'ready' && (
                   <>
-                    <h2 id="overlay-title">{meta.title}</h2>
+                    <h2 id="overlay-title">{text.title}</h2>
                     <p className="muted overlay-extra">{text.description}</p>
                     {picker}
                     {stagePicker}
@@ -674,6 +675,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     )}
                   </>
                 )}
+                {(status === 'ready' || status === 'paused' || status === 'over') && <StorageNotice />}
               </div>
             )}
           </div>

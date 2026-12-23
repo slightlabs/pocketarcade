@@ -267,8 +267,8 @@ For ages 7 to 8.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Feedback** — report a bug, improve a game or suggest a new one from the footer or any game's pause screen.
 - **English and Spanish** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists. More languages welcome (see CONTRIBUTING).
-- **Daily puzzles** — Sudoku, Mahjong, Word Search, Prism, Drift Garden, Number Forge and Market Day each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
-- **Categories** — filter the home screen by Cards & tiles, Puzzles, Brain & maths, Strategy or Arcade.
+- **Daily puzzles** — sixteen games (Sudoku, Mahjong, Prism, Drift Garden, Number Forge, Market Day, Nonogram, Mines, Waterworks, Sixfold, Word Search, Daily Five, Letter Ladder, Anagram Rush, Word Fit and Unravel) each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
+- **Categories** — filter the home screen by any of fourteen groups, from Action & arcade to Maths for kids, by quick rounds or long play, or search by name.
 - **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, how to solve the scales, what each clock hand tells you, or how to count up the change. After each game, *Your progress* charts your recent scores and says what's going well and what's worth practising (say, the 7 times table).
 - **Accessible** — keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.
