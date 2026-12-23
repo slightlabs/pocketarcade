@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { en as appEn } from '../app/i18n/en';
 import { games as esGames, strings as appEs } from '../app/i18n/es.pack';
 import { addMetaText, CATEGORIES, games, inCategory, localized } from '../registry';
+import { previews } from '../registry/previews.pack';
 import type { Category, GameMeta } from '../registry/kit';
 import css from './pages.css?raw';
 import { COLLECTION_SLUGS, en, es, type PageText } from './text';
@@ -117,7 +118,7 @@ function Cards({ list, lang, base, level = 3 }: { list: GameMeta[]; lang: Lang; 
         const g = localized(entry, lang);
         return (
           <li key={g.id}>
-            <div className="thumb">{g.preview}</div>
+            <div className="thumb">{previews[g.id]}</div>
             <div>
               <Heading>
                 <a href={`${base}${prefix(lang)}${gamePath(g.id)}`}>{g.title}</a>

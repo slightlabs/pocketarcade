@@ -489,6 +489,15 @@ kbd {
   border: 1px solid var(--border);
 }
 
+/* The file input inside is visually hidden; show its focus on the button. */
+.file-btn {
+  position: relative;
+  cursor: pointer;
+}
+.file-btn:focus-within {
+  box-shadow: var(--focus);
+}
+
 .feedback-kind {
   margin-top: 1.5rem;
 }

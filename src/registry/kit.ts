@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
 import type { GameModule } from '../games/shared/contract';
 
 /**
  * Types and small helpers for game metadata. Each game's `meta.tsx` builds
- * its registry entry from these; `index.tsx` collects them.
+ * its registry entry from these; `index.tsx` collects them. Its preview drawing is
+ * separate, in `preview.tsx`, so the drawings don't hold up the first page.
  */
 
 export interface GameMeta {
@@ -62,7 +62,6 @@ export interface GameMeta {
   shares?: boolean;
   /** Unit used in score text, e.g. "points". */
   scoreLabel: string;
-  preview: ReactNode;
   /** Lazy-loaded so each game is its own chunk. */
   load: () => Promise<GameModule>;
 }
@@ -124,12 +123,3 @@ export const opponent = (easy: string, normal: string, hard: string): Variants =
     { id: '2p', label: '2P', hint: 'Two players take turns on one device' },
   ],
 });
-
-export const C = { bg: '#0b1530', cyan: '#2dd4bf', teal: '#14b8a6', amber: '#fbbf24', red: '#f87171', text: '#e6edf7', panel: '#16264d' };
-
-export const svg = (children: ReactNode) => (
-  <svg viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-    <rect width="120" height="80" fill={C.bg} />
-    {children}
-  </svg>
-);

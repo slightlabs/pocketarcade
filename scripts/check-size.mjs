@@ -9,7 +9,7 @@ const BUDGET = {
   shellKB: 150,
   /** Any single game chunk. */
   chunkKB: 14,
-  /** A language pack (interface strings plus every game's translated text). */
+  /** A shared pack that loads after the first page: a language, or every game's preview drawing. */
   packKB: 36,
   /** Everything precached for offline use. */
   totalKB: 1200,
@@ -31,7 +31,7 @@ const biggest = chunks.map((f) => [f, gz(f)]).sort((a, b) => b[1] - a[1]);
 const rows = [
   ['App shell', shellKB, BUDGET.shellKB],
   [`Largest game chunk (${biggest[0]?.[0] ?? '-'})`, biggest[0]?.[1] ?? 0, BUDGET.chunkKB],
-  [`Largest language pack (${packs[0]?.[0] ?? '-'})`, packs[0]?.[1] ?? 0, BUDGET.packKB],
+  [`Largest shared pack (${packs[0]?.[0] ?? '-'})`, packs[0]?.[1] ?? 0, BUDGET.packKB],
   ['All JS + CSS', total, BUDGET.totalKB],
 ];
 let failed = false;

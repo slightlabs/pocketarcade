@@ -8,6 +8,7 @@ import { getBestScore, submitScore } from '../storage/scores';
 import { addRun, getHistory } from '../storage/progress';
 import { chooseStage, getStages, openStages, reachStage } from '../storage/stages';
 import { ProgressPanel } from './ProgressPanel';
+import { protectQuietly } from '../storage/persist';
 import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
@@ -242,6 +243,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                 setProgress({ lines: pending.lines, scores: runs.map((r) => r.score) });
               } else setProgress(null);
               recordDay('play');
+              protectQuietly();
               // Games that are always the day's puzzle (Prism) count from their normal page too.
               const playedDay = day ?? (meta.daily && !meta.variants ? dayKey(new Date()) : null);
               if (playedDay) markDailyDone(playedDay, meta.id);

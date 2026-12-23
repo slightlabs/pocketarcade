@@ -25,7 +25,7 @@ public/
 | Layer | Responsibility |
 | --- | --- |
 | App shell (`src/app`) | Hash routing, home, settings, about, install/update UI. |
-| Game registry (`src/registry`) | Collects each game's `meta.tsx` (metadata, preview, `load()`) in home-screen order; adding a game is one import. |
+| Game registry (`src/registry`) | Collects each game's `meta.tsx` (metadata, `load()`) in home-screen order; adding a game is one import. Each game's `preview.tsx` drawing goes into one chunk (`previews.pack.ts`) that loads after the first page. |
 | Game contract (`src/games/shared/contract.ts`) | Lifecycle + normalised input shared by all games. |
 | Game implementation (`src/games/<id>`) | Rules, collisions, scoring, rendering for one game. |
 | Persistence (`src/storage`) | Best scores (one per game and difficulty / board size), preferences, recent games, streaks; falls back to memory if storage is blocked. |

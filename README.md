@@ -262,7 +262,7 @@ For ages 7 to 8.
 - **Installable PWA** — use the *Install* button, or *Share → Add to Home Screen* on iOS.
 - **Offline-first** — after the first visit the app and all games are cached on your device.
 - **Private by default** — best scores, progress and settings are stored only in your browser. No accounts, analytics or
-  network calls are needed to play. (Clearing browser data removes them.)
+  network calls are needed to play. Clearing browser data removes them, so Settings can save a backup file and restore it on any device.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Feedback** — report a bug, improve a game or suggest a new one from the footer or any game's pause screen.

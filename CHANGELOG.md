@@ -2,6 +2,19 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.147.0] — 2026-12-24
+
+### Added
+
+- **Back up your progress.** Settings can save your scores, unfinished games, streaks and settings to a file, and restore
+  it on another phone or browser. The file stays with you: there is still no account, and nothing is uploaded.
+- PocketArcade asks the browser to keep your data when the device runs low on space. Settings shows whether it agreed.
+
+### Changed
+
+- The first page loads faster: the games' preview drawings now arrive just after it, in a file of their own. This also
+  makes room for many more games.
+
 ## [1.146.3] — 2026-12-24
 
 ### Fixed

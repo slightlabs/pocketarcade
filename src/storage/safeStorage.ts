@@ -106,6 +106,45 @@ export function writeJSON(key: string, value: unknown): void {
   }
 }
 
+/** Every stored value, without the key prefix, including any that didn't fit in storage. */
+export function dumpAll(): Record<string, string> {
+  const out: [string, string][] = [];
+  try {
+    for (let i = 0; i < backing.length; i++) {
+      const k = backing.key(i);
+      const v = k?.startsWith(PREFIX) ? backing.getItem(k) : null;
+      if (k && v !== null) out.push([k.slice(PREFIX.length), v]);
+    }
+  } catch {
+    // Storage revoked: only what is in memory.
+  }
+  for (const [k, v] of unsaved) out.push([k.slice(PREFIX.length), v]);
+  return Object.fromEntries(out);
+}
+
+/** Replace everything with these values. If they don't all fit, puts the old ones back and returns false. */
+export function replaceAll(values: Record<string, string>): boolean {
+  const before = dumpAll();
+  const write = (all: Record<string, string>) => {
+    clearAll();
+    for (const [k, v] of Object.entries(all)) backing.setItem(PREFIX + k, v);
+  };
+  try {
+    write(values);
+    return true;
+  } catch {
+    clearAll();
+    for (const [k, v] of Object.entries(before)) {
+      try {
+        backing.setItem(PREFIX + k, v);
+      } catch {
+        setUnsaved(() => unsaved.set(PREFIX + k, v));
+      }
+    }
+    return false;
+  }
+}
+
 /** Remove every PocketArcade key (leaves other sites' data alone). */
 export function clearAll(): void {
   setUnsaved(() => unsaved.clear());

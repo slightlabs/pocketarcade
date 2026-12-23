@@ -67,7 +67,7 @@ test('settings can forget one game\'s best scores and progress', async ({ page }
   await expect(list.getByText('Normal: 50 · Hard: 20')).toBeVisible();
   await page.getByRole('button', { name: 'Forget best score and progress for Snake…' }).click();
   await page.getByRole('button', { name: 'Yes, forget' }).click();
-  await expect(page.getByRole('status')).toContainText('Forgot your best scores and progress for Snake.');
+  await expect(page.getByRole('status').filter({ hasText: 'Forgot your best scores and progress for Snake.' })).toBeVisible();
   await expect(list.getByText('Snake')).toHaveCount(0);
   await expect(list.getByText('Pong vs. CPU')).toBeVisible();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:scores') ?? '{}'));

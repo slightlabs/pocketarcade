@@ -4,6 +4,7 @@ import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { getBestScore } from '../storage/scores';
 import { dayKey, getStreak } from '../storage/streaks';
 import { dailyGames, isDailyDone } from './dailyStatus';
+import { Preview } from './Preview';
 import { href } from './router';
 import { locale, t } from './strings';
 
@@ -101,7 +102,7 @@ export function DailyCalendar() {
               <li key={g.id}>
                 <a className={`cal-game${done ? ' done' : ''}`} href={href.daily(g.id, selected === today ? undefined : selected)}>
                   <span className="cal-game-preview" aria-hidden="true">
-                    {g.preview}
+                    <Preview id={g.id} />
                   </span>
                   <span className="cal-game-title">{g.title}</span>
                   <span className={`daily-state small${done ? ' done' : ''}`}>

@@ -5,6 +5,7 @@ import { clearProgress } from '../storage/progress';
 import { clearBest, getAllScores } from '../storage/scores';
 import { games, localized, type GameMeta } from '../registry';
 import { canVibrate } from '../games/shared/sound';
+import { BackupPanel } from './BackupPanel';
 import { StorageNotice } from './StorageNotice';
 import { usePreferences } from './preferences';
 import { href } from './router';
@@ -96,6 +97,7 @@ export function Settings() {
   const { prefs, update } = usePreferences();
   const [confirming, setConfirming] = useState(false);
   const [cleared, setCleared] = useState(false);
+  const [restored, setRestored] = useState(0);
 
   return (
     <main id="main" className="page">
@@ -177,7 +179,14 @@ export function Settings() {
         </label>
       </form>
 
-      {!cleared && <BestScores />}
+      {!cleared && <BestScores key={restored} />}
+
+      <BackupPanel
+        onRestored={() => {
+          setRestored((n) => n + 1);
+          setCleared(false);
+        }}
+      />
 
       <section className="danger-zone" aria-labelledby="data-h">
         <h2 id="data-h">{t.set.dataHeading}</h2>

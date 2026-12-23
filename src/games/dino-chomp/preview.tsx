@@ -1,0 +1,26 @@
+import { svg } from '../../registry/draw';
+
+export default svg(
+  <>
+    <rect x="0" y="62" width="120" height="18" fill="#5b3a24" />
+    <rect x="0" y="62" width="120" height="4" fill="#22c55e" />
+    <rect x="6" y="48" width="12" height="4" fill="#4ade80" />
+    <rect x="14" y="42" width="16" height="14" rx="5" fill="#4ade80" />
+    <rect x="16" y="38" width="3" height="4" fill="#f59e0b" />
+    <rect x="21" y="36" width="3" height="5" fill="#f59e0b" />
+    <rect x="16" y="56" width="4" height="6" fill="#16a34a" />
+    <rect x="24" y="56" width="4" height="6" fill="#16a34a" />
+    <rect x="27" y="30" width="16" height="7" rx="2" fill="#4ade80" />
+    <rect x="29" y="40" width="12" height="4" rx="1" fill="#4ade80" />
+    <rect x="31" y="37" width="2" height="2" fill="#fff" />
+    <rect x="35" y="37" width="2" height="2" fill="#fff" />
+    <rect x="39" y="38" width="2" height="2" fill="#fff" />
+    <rect x="32" y="31" width="3" height="3" fill="#fff" />
+    <rect x="50" y="52" width="14" height="10" rx="4" fill="#2563eb" />
+    <rect x="72" y="24" width="8" height="8" fill="#fbbf24" />
+    <rect x="86" y="18" width="8" height="8" fill="#fbbf24" />
+    <rect x="100" y="40" width="12" height="4" fill="#fbbf24" />
+    <rect x="104" y="44" width="4" height="10" fill="#fbbf24" />
+    <rect x="100" y="54" width="12" height="8" fill="#64748b" />
+  </>,
+);

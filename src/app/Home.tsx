@@ -5,6 +5,7 @@ import { getRecentGames } from '../storage/recent';
 import { dayKey, getStreak, playedToday } from '../storage/streaks';
 import { dailyGames, isDailyDone } from './dailyStatus';
 import { GameCard } from './GameCard';
+import { Preview } from './Preview';
 import { href } from './router';
 import { locale, t } from './strings';
 import { usePreferences } from './preferences';
@@ -42,7 +43,7 @@ function DailyPuzzles() {
           <li key={game.id}>
             <a className={`daily-card${done ? ' done' : ''}`} href={link}>
               <span className="daily-preview" aria-hidden="true">
-                {game.preview}
+                <Preview id={game.id} />
               </span>
               <span className="daily-title">{game.title}</span>
               <span className={`daily-state small${done ? ' done' : ''}`}>

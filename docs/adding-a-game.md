@@ -109,7 +109,7 @@ export default function createMyGame(ctx: GameContext): Game {
 Describe the game in `src/games/my-game/meta.tsx`:
 
 ```tsx
-import { C, difficulty, svg, type GameMeta } from '../../registry/kit';
+import { difficulty, type GameMeta } from '../../registry/kit';
 
 const meta: GameMeta = {
   id: 'my-game',                  // url + storage key; lowercase and dashes
@@ -122,14 +122,22 @@ const meta: GameMeta = {
   daily: true,                    // optional: offers a daily puzzle at #/daily/my-game
   variants: difficulty('Easy hint', 'Normal hint', 'Hard hint'), // optional: shown as a picker on the start screen
   scoreLabel: 'points',
-  preview: svg(<>…</>),           // small original SVG on a 120×80 viewBox
   load: () => import('./index'),  // keeps the game in its own lazily loaded chunk
 };
 
 export default meta;
 ```
 
-Then import it in `src/registry/index.tsx` and add it to `games` where it should appear on the home screen:
+Draw its picture for the home screen in `src/games/my-game/preview.tsx`. The drawings load as one separate chunk after
+the first page, so they don't slow it down:
+
+```tsx
+import { C, svg } from '../../registry/draw';
+
+export default svg(<>…</>);       // small original SVG on a 120×80 viewBox
+```
+
+Then import the game in `src/registry/index.tsx` and add it to `games` where it should appear on the home screen:
 
 ```ts
 import myGame from '../games/my-game/meta';

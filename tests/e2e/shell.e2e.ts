@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { watchErrors } from './helpers';
 
@@ -28,5 +29,38 @@ test('when storage is full, old scores stay and the player is warned', async ({ 
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   await expect(page.getByText(/storage for this site is full/)).toBeVisible();
   await expect(page.locator('.hud-scores')).toContainText('4321');
+  check();
+});
+
+test('home cards get their drawings', async ({ page }) => {
+  await page.goto('./#/');
+  // More than the plain background rectangle of an empty one.
+  const shapes = () => page.locator('.game-card .preview svg').evaluateAll((all) => all.map((s) => s.querySelectorAll('*').length));
+  await expect.poll(async () => Math.min(...(await shapes()))).toBeGreaterThan(1);
+  expect((await shapes()).length).toBeGreaterThan(100);
+});
+
+test('a backup restores scores after the data is lost', async ({ page }, info) => {
+  const check = watchErrors(page);
+  await page.goto('./#/settings');
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), seed('scores', { snake: 4321 }));
+  await page.reload();
+  const saving = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save a backup' }).click();
+  const file = info.outputPath('backup.json');
+  await (await saving).saveAs(file);
+  expect(JSON.parse(readFileSync(file, 'utf8')).data.scores).toEqual({ snake: 4321 });
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByText('No best scores yet')).toBeVisible();
+  const input = page.getByLabel('Restore a backup…');
+  await input.setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"not":"ours"}') });
+  await expect(page.getByText(/not a PocketArcade backup/)).toBeVisible();
+  await input.setInputFiles(file);
+  await expect(page.getByText(/best scores in 1 game\. It replaces/)).toBeVisible();
+  await page.getByRole('button', { name: 'Yes, replace everything' }).click();
+  await expect(page.getByText('Backup restored.')).toBeVisible();
+  await expect(page.locator('.score-list')).toContainText('4,321');
   check();
 });

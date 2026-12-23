@@ -93,6 +93,23 @@ export const en = {
   storageUnavailable:
     'Your browser is not allowing local storage, so scores and settings will be lost when you close this page.',
   storageFull: 'Your browser’s storage for this site is full, so new scores and progress will be lost when you close this page.',
+  backup: {
+    heading: 'Back up your progress',
+    note: 'Save your scores, unfinished games, streaks and settings to a file. Use it to move to another phone or browser, or in case your browser data is cleared. The file stays with you; nothing is uploaded.',
+    last: (day: string) => `Last backup on this device: ${day}.`,
+    save: 'Save a backup',
+    restore: 'Restore a backup…',
+    saved: 'Backup file made. Keep it somewhere safe.',
+    invalid: 'That file is not a PocketArcade backup, or it is damaged. Nothing was changed.',
+    confirm: (day: string, theirs: number, here: number) =>
+      `This backup is from ${day} and has best scores in ${theirs} ${theirs === 1 ? 'game' : 'games'}. It replaces everything on this device, which has best scores in ${here} ${here === 1 ? 'game' : 'games'}.`,
+    restoreYes: 'Yes, replace everything',
+    restored: 'Backup restored.',
+    noRoom: 'There is not enough storage for this backup. Nothing was changed.',
+    keep: 'Ask the browser to keep my data',
+    kept: 'Your browser will not delete this data to free up space.',
+    keepRefused: 'Your browser said no for now. Installing the app can help, and a backup always does.',
+  },
   footer: {
     help: 'Controls & help',
     accessibility: 'Accessibility',

@@ -1,4 +1,5 @@
 import { localized, NEW_GAMES, type GameMeta } from '../registry';
+import { Preview } from './Preview';
 import { href } from './router';
 import { locale, t } from './strings';
 
@@ -8,7 +9,7 @@ export function GameCard({ game: entry, best, featured = false }: { game: GameMe
     <article className={`game-card${featured ? ' featured' : ''}`}>
       {/* The title is the link; its ::after covers the card so all of it is tappable. */}
       <div className="card-link">
-        <div className="preview">{game.preview}</div>
+        <div className="preview"><Preview id={game.id} /></div>
         <div className="card-body">
           {featured && <p className="eyebrow">{t.gameOfTheDay}</p>}
           {(NEW_GAMES.includes(game.id) || game.long) && (

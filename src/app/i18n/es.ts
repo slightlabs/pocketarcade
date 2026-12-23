@@ -89,6 +89,23 @@ export const es: Strings = {
   storageUnavailable:
     'Tu navegador no permite el almacenamiento local, así que las puntuaciones y los ajustes se perderán al cerrar esta página.',
   storageFull: 'El almacenamiento del navegador para este sitio está lleno, así que las puntuaciones y el progreso nuevos se perderán al cerrar esta página.',
+  backup: {
+    heading: 'Copia de seguridad',
+    note: 'Guarda en un archivo tus puntuaciones, partidas sin terminar, rachas y ajustes. Sirve para pasar a otro móvil o navegador, o por si se borran los datos del navegador. El archivo es solo tuyo: no se envía nada.',
+    last: (day) => `Última copia en este dispositivo: ${day}.`,
+    save: 'Guardar una copia',
+    restore: 'Restaurar una copia…',
+    saved: 'Copia creada. Guarda el archivo en un lugar seguro.',
+    invalid: 'Ese archivo no es una copia de PocketArcade o está dañado. No se ha cambiado nada.',
+    confirm: (day, theirs, here) =>
+      `Esta copia es del ${day} y tiene récords en ${theirs} ${theirs === 1 ? 'juego' : 'juegos'}. Sustituye todo lo que hay en este dispositivo, que tiene récords en ${here} ${here === 1 ? 'juego' : 'juegos'}.`,
+    restoreYes: 'Sí, sustituir todo',
+    restored: 'Copia restaurada.',
+    noRoom: 'No hay espacio suficiente para esta copia. No se ha cambiado nada.',
+    keep: 'Pedir al navegador que conserve mis datos',
+    kept: 'Tu navegador no borrará estos datos para liberar espacio.',
+    keepRefused: 'Por ahora, el navegador ha dicho que no. Instalar la aplicación puede ayudar, y una copia siempre ayuda.',
+  },
   footer: {
     help: 'Controles y ayuda',
     accessibility: 'Accesibilidad',

@@ -72,7 +72,7 @@ export function About({ section }: { section?: string }) {
       <h2 id="privacy">Privacy</h2>
       <p>
         No accounts, no analytics, no ads, and no network calls are needed to play. Scores and settings live only in
-        your browser’s local storage; clearing site data removes them. You can also clear them from{' '}
+        your browser’s local storage; clearing site data removes them. You can back them up to a file, or clear them, in{' '}
         <a href={href.settings()}>Settings</a>.
       </p>
       <p>
