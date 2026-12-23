@@ -95,3 +95,31 @@ test('slow mode slows real-time games only, with their own best scores', async (
   await expect(page.getByText(/50% speed/)).toHaveCount(0);
   check();
 });
+
+test('Surprise me opens a game that was not played lately', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), seed('recent', ['snake', 'chess']));
+  await page.goto('./#/');
+  await page.getByRole('button', { name: 'Surprise me' }).click();
+  await expect(page).toHaveURL(/#\/play\/(?!snake$|chess$)[a-z0-9-]+$/);
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  check();
+});
+
+test('the game-over screen suggests three more games', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.goto('./#/play/block-drop');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  const more = page.getByRole('region', { name: 'More like this' });
+  await expect(async () => {
+    await page.keyboard.press('Space'); // hard drops until the stack reaches the top
+    await expect(more).toBeVisible({ timeout: 100 });
+  }).toPass({ timeout: 30_000, intervals: [50] });
+  const links = more.getByRole('link');
+  await expect(links).toHaveCount(3);
+  const title = (await links.first().textContent())!;
+  await links.first().click();
+  await expect(page.getByRole('dialog').getByRole('heading', { name: title })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  check();
+});

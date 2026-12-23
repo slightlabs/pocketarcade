@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, speedFor, variantFor, type Category, type GameMeta } from '../registry';
+import { surprise } from '../registry/suggest';
 import { getBestScore } from '../storage/scores';
 import { getFavourites } from '../storage/favourites';
 import { getRecentGames } from '../storage/recent';
@@ -116,6 +117,17 @@ export function Home() {
       <section className="hero" aria-labelledby="tagline">
         <h1 id="tagline">{t.tagline}</h1>
         <p className="muted">{t.homeIntro}</p>
+        <p className="surprise">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              location.hash = href.play(surprise(games, getRecentGames()).id);
+            }}
+          >
+            <span aria-hidden="true">🎲</span> {t.surprise}
+          </button>
+        </p>
         {streak.count > 0 && (
           <p className={`streak${doneToday ? ' done' : ''}`}>
             <strong>{t.streak(streak.count)}</strong>

@@ -271,6 +271,7 @@ For ages 7 to 8.
 - **Categories** — filter the home screen by any of fourteen groups, from Action & arcade to Maths for kids, by quick rounds or long play, or search by name.
 - **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, how to solve the scales, what each clock hand tells you, or how to count up the change. After each game, *Your progress* charts your recent scores and says what's going well and what's worth practising (say, the 7 times table).
 - **Favourites** — star the games you like and find them at the top of the home screen, next to the last twelve you played.
+- **Something new** — *Surprise me* opens a random game you haven't played lately, and every game-over screen suggests three more like it.
 - **Accessible** — slow mode for games that need quick reactions, keyboard and touch controls for every game, labelled buttons, visible focus, reduced-motion support.
 - **Fully static / serverless** — no backend; it is hosted on GitHub Pages.
 

@@ -43,6 +43,8 @@ export const en = {
   badgeNew: 'New',
   badgeLong: 'Saves progress',
   continuePlaying: 'Continue playing',
+  surprise: 'Surprise me',
+  moreLike: 'More like this',
   favourites: 'Favourites',
   favourite: (title: string) => `Favourite: ${title}`,
   speed: (percent: number) => `${percent}% speed`,

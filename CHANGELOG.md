@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.149.0] — 2026-12-24
+
+### Added
+
+- **Surprise me**, at the top of the home screen, opens a random game that you haven't played lately.
+- **More like this**: the game-over screen suggests three similar games, putting ones you haven't played lately first.
+
+### Fixed
+
+- **Block Drop** no longer freezes without a game-over screen, and without saving your score, when you hard-drop or hold
+  a piece as the stack reaches the top.
+
 ## [1.148.0] — 2026-12-24
 
 ### Added

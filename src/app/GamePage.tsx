@@ -3,8 +3,9 @@ import type { Direction, Game, GameSettings, InputAction } from '../games/shared
 import { setGameSpeed } from '../games/shared/loop';
 import { bindPointer, keyToAction } from '../games/shared/input';
 import { haptic } from '../games/shared/sound';
-import { dailyKey, getGame, localized, runKey, scoreKey, speedFor, variantFor, variantLabel, type GameMeta } from '../registry';
-import { markPlayed } from '../storage/recent';
+import { dailyKey, games, getGame, localized, runKey, scoreKey, speedFor, variantFor, variantLabel, type GameMeta } from '../registry';
+import { moreLike } from '../registry/suggest';
+import { getRecentGames, markPlayed } from '../storage/recent';
 import { getBestScore, submitScore } from '../storage/scores';
 import { addRun, getHistory } from '../storage/progress';
 import { chooseStage, getStages, openStages, reachStage } from '../storage/stages';
@@ -444,6 +445,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const baseShare = day
     ? (shareText ?? t.shareDaily(score, text.title, day))
     : (shareText ?? t.shareDefault(score, level ? `${text.title} (${level})` : text.title));
+  const alike = status === 'over' ? moreLike(games, meta, getRecentGames()).map((g) => localized(g, locale)) : [];
   const picker = day ? (
     <p className="daily-note">
       <span className="eyebrow">{t.dailyPuzzle}</span> {isToday ? t.dailyNote : t.pastDailyNote(dayName)}
@@ -672,6 +674,18 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     </div>
                     {progress && <ProgressPanel lines={progress.lines} scores={progress.scores} />}
                     {picker && <div className="overlay-extra">{picker}</div>}
+                    <section className="more-like" aria-labelledby="more-h">
+                      <h3 id="more-h">{t.moreLike}</h3>
+                      <ul className="recent-list">
+                        {alike.map((g) => (
+                          <li key={g.id}>
+                            <a className="chip" href={href.play(g.id)}>
+                              {g.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
                     {shareOutcome === 'copied' && (
                       <p className="small" role="status">
                         {t.copied}

@@ -189,6 +189,8 @@ export default function createBlockDrop(ctx: GameContext): Game {
       }
     }
 
+    // However it ended: Hold can bring back a piece with no room, without locking one.
+    if (s.over && overT < 0) overT = 0;
     if (overT >= 0) {
       overT += dt;
       if (overT > (ctx.settings.reducedMotion ? 0.5 : 1.1)) {
@@ -364,7 +366,6 @@ export default function createBlockDrop(ctx: GameContext): Game {
   const doHardDrop = () => {
     if (!s.active || s.over || s.clearing) return;
     const { dist, result } = hardDrop(s);
-    if (dist === 0 && !result.rows.length) return;
     onLock(result, dist);
   };
 

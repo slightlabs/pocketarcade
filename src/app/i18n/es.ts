@@ -41,6 +41,8 @@ export const es: Strings = {
   badgeNew: 'Nuevo',
   badgeLong: 'Guarda el progreso',
   continuePlaying: 'Seguir jugando',
+  surprise: 'Sorpréndeme',
+  moreLike: 'Más juegos parecidos',
   favourites: 'Favoritos',
   favourite: (title) => `Favorito: ${title}`,
   speed: (percent) => `${percent} % de velocidad`,

@@ -272,6 +272,20 @@ h2 {
   font-size: clamp(1.8rem, 6vw, 2.8rem);
   margin: 0 0 0.5rem;
 }
+/* Beats .hero p. */
+.hero .surprise {
+  margin: 0.75rem 0 0.5rem;
+}
+.home > section > .recent-list {
+  margin-bottom: 1.25rem;
+}
+.more-like h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.more-like .recent-list {
+  justify-content: center;
+}
 .hero p {
   margin: 0;
   max-width: 40ch;
@@ -501,9 +515,6 @@ h2 {
   .game-card .card-body {
     padding-right: 2.6rem;
   }
-}
-.recent-list.one-row {
-  margin-bottom: 1.25rem;
 }
 .title-row {
   display: flex;
