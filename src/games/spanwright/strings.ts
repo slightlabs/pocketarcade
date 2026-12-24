@@ -1,4 +1,5 @@
 const en = {
+  title: 'Spanwright',
   regions: ['Meadow Creek', 'Red Canyon', 'Frost Fjord'],
   level: (n: number) => `Bridge ${n}`,
   mats: { road: 'Road', wood: 'Wood', steel: 'Steel' } as Record<string, string>,
@@ -29,6 +30,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Spanwright',
   regions: ['Arroyo del Prado', 'Cañón Rojo', 'Fiordo Helado'],
   level: (n) => `Puente ${n}`,
   mats: { road: 'Calzada', wood: 'Madera', steel: 'Acero' },
@@ -58,4 +60,36 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Spanwright · ${n} puentes construidos · ${s} estrellas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '造桥匠',
+  regions: ['草甸溪', '红色峡谷', '霜雪峡湾'],
+  level: (n) => `桥 ${n}`,
+  mats: { road: '路面', wood: '木材', steel: '钢材' },
+  vehicles: { car: '轿车', truck: '卡车', bus: '公交车' },
+  erase: '擦除',
+  undo: '撤销',
+  clear: '清空',
+  test: '▶ 测试',
+  stop: '■ 停止',
+  locked: '钢材在红色峡谷解锁',
+  long: '这种材料没有这么长',
+  blocked: '那里不能建造',
+  hint: '从红色锚点拖动铺梁。路面承载车辆，木材和钢材用来支撑。然后“测试”！',
+  passed: '撑住了！',
+  failed: '掉进水里了！',
+  timeUp: '车辆卡住了',
+  next: '▶ 下一座桥',
+  retry: '✎ 继续建造',
+  better: '✎ 改进',
+  menu: '☰ 桥梁',
+  overBudget: '超出预算：能通过，但没有星',
+  starsAt: (a, b) => `★★★ ≤ $${a} · ★★ ≤ $${b}`,
+  total: (s, of) => `★ ${s} / ${of}`,
+  done: '所有桥都建成了！',
+  finish: '▶ 结束',
+  status: (l, s) => `桥 ${l} · ★ ${s}`,
+  share: (s, n) => `PocketArcade 造桥匠 · 建成 ${n} 座桥 · ${s} 颗星`,
+};
+
+export const STRINGS = { en, es, zh };

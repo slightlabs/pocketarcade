@@ -15,7 +15,7 @@ const spot = (i: number) => ({ x: 10 + (i % 3) * 115, y: 94 + Math.floor(i / 3) 
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'majority', title: 'Majority', colors: ['#26365f', '#0e1428', '#3a4f86'], names: S.names, rules: S.rules,
+    id: 'majority', title: S.title, colors: ['#26365f', '#0e1428', '#3a4f86'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), pick: 0 }),
     head: (s) => S.head(s.week, s.lv.weeks),
     result: (s) => {

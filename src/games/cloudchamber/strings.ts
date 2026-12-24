@@ -36,4 +36,25 @@ const es: typeof en = {
   why: 'Tus cristales explican todos los rayos.',
   lost: 'Arriba están los cristales.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '迷雾晶盒',
+  tagline: '用光线找出隐藏的水晶。',
+  tips: {
+    0: '两颗水晶藏在雾里。点边缘射入光线。正对水晶的光会被吞掉，从旁边经过的会转弯。标出水晶的位置，再点“检查”。',
+    2: '紧贴边缘的水晶会把旁边入口的光弹回来。从两颗水晶中间射入的光也会原路返回。',
+    9: '盒子更大，光线相对更少。每一束都要选最有用的。',
+  },
+  legend: '● 被吞掉   ↩ 返回   A–A 一进一出',
+  rays: (n) => `光线：${n}`,
+  marks: (n, of) => `💎 ${n}/${of}`,
+  check: '检查 ✓',
+  count: (n) => `请正好标出 ${n} 颗水晶`,
+  none: '光线用完了：靠已知的来推断',
+  no: '与光线的结果不符',
+  left: (n) => `还可检查 ${n} 次`,
+  why: '你标的水晶解释了每一束光。',
+  lost: '水晶的位置已显示在上面。',
+};
+
+export const STRINGS = { en, es, zh };

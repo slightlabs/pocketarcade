@@ -38,4 +38,25 @@ const es: typeof en = {
   share: (stars, levels) => `PocketArcade Lily Shove · ${levels}/60 niveles · ★${stars}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  chapters: ['芦苇塘', '柳湾', '苔痕石阶', '萤火谷', '月光沼泽', '老磨坊池'],
+  chapter: (n, name) => `第 ${n} 章 · ${name}`,
+  level: (n) => `第 ${n} 关`,
+  moves: (n) => `步数 ${n}`,
+  pushes: (n, par) => `推动 ${n} · 标准 ${par}`,
+  undo: '↶ 撤销',
+  restart: '⟲ 重来',
+  map: '☰ 地图',
+  solved: '解开了！',
+  next: '▶ 下一关',
+  finishChapter: '▶ 完成本章',
+  replay: '重玩',
+  stars: (n, of) => `★ ${n}/${of}`,
+  hint: '滑动或点击来跳。把每个箱子推到睡莲叶上',
+  locked: '先完成上一关才能解锁',
+  status: (lv, s) => `第 ${lv} 关 · ★${s}`,
+  share: (stars, levels) => `PocketArcade 推推睡莲 · ${levels}/60 关 · ★${stars}`,
+};
+
+export const STRINGS = { en, es, zh };

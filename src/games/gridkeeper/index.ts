@@ -10,7 +10,7 @@ const BOX = { x: 14, y: 80, w: 332, h: 128 };
 export default (ctx: GameContext) => createCampaign<State>(ctx, (locale): Spec<State> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'gridkeeper', title: 'Gridkeeper', colors: ['#27304f', '#0d1120', '#39456f'], names: S.names, rules: S.rules,
+    id: 'gridkeeper', title: S.title, colors: ['#27304f', '#0d1120', '#39456f'], names: S.names, rules: S.rules,
     create: (level) => create(level),
     head: (s) => {
       const t = Math.min(s.turn, turns(s.lv) - 1);

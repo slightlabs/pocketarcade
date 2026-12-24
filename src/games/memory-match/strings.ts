@@ -46,4 +46,28 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (l) => ({ easy: '6 对', normal: '8 对', hard: '10 对' })[l],
+  turns: (n) => `${n} 次翻牌`,
+  found: (f, all) => `${f}/${all} 对`,
+  allFound: '全部找到！',
+  share: (l, turns) => `记忆翻牌：${turns} 次翻完 ${{ easy: 6, normal: 8, hard: 10 }[l]} 对`,
+  title: '记忆翻牌',
+  trail: (s, n) => `⭐ 贴纸之路 · ${s}/${n}`,
+  trailHint: '十五张棋盘，有双胞胎和会交换的牌',
+  quick: '▶ 快速游戏',
+  quickHint: '按你选的大小玩一局',
+  trailTitle: '贴纸之路',
+  trailTurns: (n, par) => `${n} 次 · 标准 ${par}`,
+  trailStatus: (s) => `贴纸之路 ★ ${s}`,
+  twins: '仔细看：双胞胎形状相同，颜色不同',
+  swaps: '翻错后，会有两张牌交换位置',
+  cleared: '全部翻完！',
+  next: '▶ 下一张',
+  again: '↻ 再玩一次',
+  map: '☰ 路线',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

@@ -113,4 +113,62 @@ const es: typeof en = {
   why: (r) => `La regla: ${r}.`,
   rule: regla,
 };
-export const STRINGS = { en, es };
+// Chinese
+const ZH_SH = ['圆形', '三角形', '正方形', '星形'];
+const ZH_FI = ['实心', '条纹', '空心'];
+const zhNoun: Record<Attr, string> = { shape: '形状', fill: '填充', dots: '点数' };
+const zhValue = (a: Attr, v: number) => (a === 'shape' ? ZH_SH[v]! : a === 'fill' ? `${ZH_FI[v]}的` : `${v} 个点`);
+function guize(r: Rule): string {
+  switch (r.k) {
+    case 'is': return r.a === 'dots' ? `有 ${r.v} 个点` : `是${zhValue(r.a, r.v)}`;
+    case 'not': return r.a === 'dots' ? `不是 ${r.v} 个点` : `不是${zhValue(r.a, r.v)}`;
+    case 'min': return `有 ${r.v} 个或更多的点`;
+    case 'max': return `有 ${r.v} 个或更少的点`;
+    case 'even': return '点数是双数';
+    case 'odd': return '点数是单数';
+    case 'and': return `${guize(r.l)}，并且${guize(r.r)}`;
+    case 'or': return `${guize(r.l)}，或者${guize(r.r)}（两者都满足也行）`;
+    case 'xor': return `${guize(r.l)}，或者${guize(r.r)}，但不能两者都满足`;
+    case 'any': return `至少有一个是${zhValue(r.a, r.v)}`;
+    case 'none': return `没有一个是${zhValue(r.a, r.v)}`;
+    case 'one': return `正好有一个是${zhValue(r.a, r.v)}`;
+    case 'same': return `所有图形的${zhNoun[r.a]}都相同`;
+    case 'differ': return `所有图形的${zhNoun[r.a]}都不同`;
+    case 'ends': return `两端的${zhNoun[r.a]}相同`;
+    case 'neighbours': return `相邻图形的${zhNoun[r.a]}都不相同`;
+    case 'sumEven': return '点数总和是双数';
+    case 'sumOdd': return '点数总和是单数';
+    case 'rising': return '点数从左到右递增';
+    case 'falling': return '点数从左到右递减';
+    case 'midMost': return '中间的点最多';
+    case 'sumMin': return `点数总和不少于 ${r.v}`;
+    case 'sumMax': return `点数总和不多于 ${r.v}`;
+  }
+}
+
+const zh: typeof en = {
+  title: '规则工匠',
+  tagline: '一条秘密规则会点亮灯。用图形来试出它。',
+  tips: {
+    0: '图形符合秘密规则时，灯会变绿。改变图形，点“测试”，推断规则。然后把六个新图形分类来证明。',
+    4: '规则现在可能说“不能”是什么，或者数点数。',
+    9: '现在必须同时满足两个条件。一次只改一个特征。',
+    14: '现在满足其中一个条件即可。试试你认为会失败的图形。',
+    18: '图形现在排成一行，规则可能会比较它们。',
+  },
+  tests: (n, par) => `测试：${n} · ${par} 次内得 3★`,
+  test: '测试',
+  ready: '我知道规则了 ▶',
+  again: '已经测试过',
+  full: '测试次数用完：来分类吧',
+  sort: '哪些符合规则？点击标记。',
+  back: '◀ 继续测试',
+  submit: '检查答案',
+  attr: { shape: '形状', fill: '填充', dots: '点数' },
+  hint: (a) => `注意：${a}`,
+  parts: '各个图形之间的关系',
+  why: (r) => `规则：${r}。`,
+  rule: guize,
+};
+
+export const STRINGS = { en, es, zh };

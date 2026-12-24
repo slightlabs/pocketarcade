@@ -1,4 +1,5 @@
 const en = {
+  title: 'Longbow',
   events: ['Village Fair', 'Riverside Open', 'Deer Run', 'County Show', 'Lantern Night', 'Castle Lists', 'Forest Chase', 'The Royal Final'],
   rivals: ['Wren', 'Ashby', 'Maud'],
   you: 'You',
@@ -35,6 +36,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Longbow',
   events: ['Feria del Pueblo', 'Abierto del Río', 'Carrera del Ciervo', 'Feria del Condado', 'Noche de Farolillos', 'Liza del Castillo', 'Caza en el Bosque', 'La Final Real'],
   rivals: ['Wren', 'Ashby', 'Maud'],
   you: 'Tú',
@@ -70,4 +72,42 @@ const es: typeof en = {
   share: (medals, champ) => `PocketArcade Longbow · ${medals} medallas${champ ? ' · Campeón real' : ''}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '长弓手',
+  events: ['乡村集市', '河畔公开赛', '猎鹿场', '郡展览会', '灯笼之夜', '城堡竞技场', '林间追猎', '皇家决赛'],
+  rivals: ['鹪鹩', '阿什比', '莫德'],
+  you: '你',
+  career: '长弓手',
+  coins: (c) => `🪙 ${c}`,
+  shoot: '▶ 开射',
+  locked: '🔒 上一场需进前两名',
+  end: (e, of) => `第 ${e}/${of} 轮`,
+  arrow: (a, of) => `第 ${a}/${of} 箭`,
+  dist: (m) => `${m} 米`,
+  wind: (w) => `${w > 0 ? '→' : w < 0 ? '←' : '·'} ${Math.abs(w).toFixed(1)} 米/秒`,
+  hint: '按住拉弓，拖动瞄准，静止稳住，松手放箭',
+  moving: '移动靶：留出提前量！',
+  steady: '稳住…',
+  tired: '手臂累了！',
+  endScores: '各轮得分',
+  total: '总分',
+  next: '▶ 下一轮',
+  results: '▶ 成绩',
+  places: ['第 1', '第 2', '第 3', '第 4'],
+  placed: (p) => `你获得${p}名`,
+  prize: (c) => `奖金 🪙 ${c}`,
+  advance: '下一场赛事已解锁！',
+  again: '⟲ 再射一次',
+  back: '☰ 生涯',
+  gear: '制箭师的摊位',
+  gearNames: { bow: '弓', arrows: '箭', breath: '气息' },
+  gearHint: { bow: '晃动更小', arrows: '受风影响更小', breath: '稳得更久' },
+  max: '满级',
+  champion: '👑 皇家冠军！',
+  finish: '🏁 结束',
+  status: (e, c) => `${e} · 🪙 ${c}`,
+  share: (medals, champ) => `PocketArcade 长弓手 · ${medals} 枚奖牌${champ ? ' · 皇家冠军' : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

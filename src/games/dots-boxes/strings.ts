@@ -46,4 +46,28 @@ const es: typeof en = {
   share: (result, a, b) => `Puntos y cajas: ${result} (${a}–${b})`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  vsCpu: '你是红方，先走',
+  versus: '红方对青方',
+  you: '你',
+  cpu: '电脑',
+  side: (p) => (p === 1 ? '红方' : '青方'),
+  youMark: '你',
+  cpuMark: '电',
+  mark: (p) => (p === 1 ? '1' : '2'),
+  thinking: '思考中…',
+  yourTurn: '你的回合：画一条线',
+  sideTurn: (p) => `${p === 1 ? '红方' : '青方'}：画一条线`,
+  again: '得一格！再走一步',
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (p) => `${p === 1 ? '红方' : '青方'}获胜！`,
+  draw: '平局',
+  legend: '围成一格就归你，并可再走一步。',
+  legendCpu: '尽量别画格子的第三条边。',
+  legend2p: '轮流画线。',
+  share: (result, a, b) => `点格棋：${result}（${a}–${b}）`,
+};
+
+export const STRINGS = { en, es, zh };

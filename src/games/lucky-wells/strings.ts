@@ -28,4 +28,21 @@ const es: typeof en = {
   tally: (hits, n) => (n ? `${hits} de ${n}` : 'sin probar'),
   why: (pct) => `Tus elecciones valieron un ${pct}% de elegir siempre el mejor pozo.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '幸运井',
+  tagline: '试试新的，还是守住好用的？',
+  tips: {
+    0: '每放下一只水桶都可能捞起一枚金币。有的井更幸运。先都试试，再把大部分水桶用在最好的井上。评分看你选的井，而不是运气。',
+    3: '现在有三口井。空一桶不代表是坏井。',
+    12: '有些关卡中雨云会移动一次，井也随之改变。如果好井不出金币了，就再找找看。',
+    15: '有些井一次给两三枚金币，但可能更少见。',
+  },
+  buckets: (n) => `🪣 ${n}`,
+  coins: (n) => `🪙 ${n}`,
+  rain: '🌦 雨云可能会移动',
+  tally: (hits, n) => (n ? `${hits}/${n}` : '还没试'),
+  why: (pct) => `你的选择达到了始终选中最佳井的 ${pct}%。`,
+};
+
+export const STRINGS = { en, es, zh };

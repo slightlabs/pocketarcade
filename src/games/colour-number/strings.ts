@@ -22,4 +22,16 @@ const es: typeof en = {
   share: (name, slips) => `¡He pintado: ${name.toLowerCase()} en Colorea por números${slips ? '' : ' sin fallos'}!`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (s) => (s === 'big' ? '大图' : '小图'),
+  progress: (pct) => `已涂 ${pct}%`,
+  slips: (n) => (n ? `${n} 次涂错` : '没有涂错'),
+  done: '完成！',
+  lovely: '画得真好！',
+  left: (n) => (n ? `这个颜色还剩 ${n} 格` : '换一个颜色吧'),
+  names: { heart: '爱心', fish: '鱼', mushroom: '蘑菇', house: '房子', rocket: '火箭', tree: '苹果树', cat: '猫', sailboat: '帆船' },
+  share: (name, slips) => `我在《数字填色》里画了${name}${slips ? '' : '，一格都没涂错'}！`,
+};
+
+export const STRINGS = { en, es, zh };

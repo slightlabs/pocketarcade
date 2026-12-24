@@ -50,4 +50,31 @@ const es: typeof en = {
   shareDaily: (day, words, helps, time) => `PocketArcade Unravel · ${day}\n${'🧶'.repeat(words)}\n💡 ${helps} · ⏱ ${time}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  packs: ['抹布', '围巾', '手套', '毛衣', '毯子'],
+  status: (lv, s) => `第 ${lv} 关 · ★${s}`,
+  daily: (n, all) => `单词 ${n}/${all}`,
+  map: '☰ 地图',
+  undo: '↶ 撤销',
+  hint: '💡 提示',
+  restart: '⟲ 重来',
+  next: '▶ 下一关',
+  finish: '▶ 完成一组',
+  again: '再玩一次',
+  solved: '全部拆开！',
+  helps: (n) => (n ? `提示与撤销：${n}` : '没用提示，也没撤销'),
+  notHere: '不是隐藏的单词',
+  noPath: '这些字母在这里连不起来',
+  tangled: '缠住了！撤销来解开其他单词',
+  locked: '先完成上一关才能解锁',
+  tips: {
+    0: '拖过相邻的字母，拼出符合主题的英文单词。每个字母都会用到。',
+    1: '单词消失后，上面的字母会落下。',
+    2: '顺序很重要！如果剩下的缠住了就撤销。',
+  },
+  share: (stars, done) => `PocketArcade 拆字毛衣 · ${done}/60 关 · ★${stars}`,
+  shareDaily: (day, words, helps, time) => `PocketArcade 拆字毛衣 · ${day}\n${'🧶'.repeat(words)}\n💡 ${helps} · ⏱ ${time}`,
+};
+
+export const STRINGS = { en, es, zh };

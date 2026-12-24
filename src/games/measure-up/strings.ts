@@ -30,4 +30,22 @@ const es: typeof en = {
   more: 'Un poco más',
   less: 'Un poco menos',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '量一量',
+  tagline: '剪一剪、倒一倒、称一称，正正好！',
+  tips: {
+    0: '看刻度，做出正好的量。拖动标记或用按钮，再点“完成”。',
+    3: '现在不是每个刻度都有数字。从前面的数字往后数。',
+    6: '有些丝带不从 0 开始。想想从头到尾有多长。',
+    9: '数字十个十个地增加。两个刻度的正中间是 5。',
+    15: '仔细看：每个小刻度代表多少？',
+    21: '现在刻度到 1000 了。',
+  },
+  ask: { ribbon: '剪丝带', jug: '倒果汁到', scales: '称出', heat: '把水加热到' },
+  done: '完成',
+  more: '还要再多一点',
+  less: '要再少一点',
+};
+
+export const STRINGS = { en, es, zh };

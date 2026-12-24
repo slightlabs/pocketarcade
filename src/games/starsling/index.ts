@@ -480,7 +480,7 @@ export default function createStarsling(ctx: GameContext): Game {
 
   const renderMenu = (c: CanvasRenderingContext2D) => {
     backdrop(c, 0);
-    text(c, 'Starsling', W / 2, 32, '900 30px Georgia, serif', '#e0f2fe', 'center');
+    text(c, S.title, W / 2, 32, '900 30px Georgia, serif', '#e0f2fe', 'center');
     text(c, S.stars(totalStars(prog), LEVELS * 3), W / 2, 60, '800 14px system-ui, sans-serif', '#fde047', 'center');
     let y = 80;
     for (let sIdx = 0; sIdx < 4; sIdx++) {

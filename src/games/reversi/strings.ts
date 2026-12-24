@@ -32,4 +32,21 @@ const es: typeof en = {
   share: (dark, light, cpu) => `Reversi: ${dark}–${light}${cpu ? ' contra el ordenador' : ''}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  vsCpu: '你执黑，先走',
+  versus: '黑方 ● 对白方 ○',
+  yourTurn: '你的回合',
+  thinking: '思考中…',
+  sideTurn: (s) => (s === 1 ? '黑方落子' : '白方落子'),
+  passes: (s) => (s === 1 ? '黑方无处可下：跳过' : '白方无处可下：跳过'),
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (s) => (s === 1 ? '黑方获胜！' : '白方获胜！'),
+  draw: '平局',
+  legend: '虚线圈表示可以落子的位置',
+  legend2p: '每步后把设备交给对方',
+  share: (dark, light, cpu) => `黑白棋：${dark}–${light}${cpu ? '，对战电脑' : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

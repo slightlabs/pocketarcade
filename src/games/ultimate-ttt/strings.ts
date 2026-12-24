@@ -36,4 +36,23 @@ const es: typeof en = {
   share: (result, x, o) => `Tres en raya definitivo: ${result} (tableros ${x}–${o})`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  vsCpu: '你执 X，先走',
+  versus: 'X 对 O',
+  thinking: '思考中…',
+  sentTo: '下在发光的小棋盘里',
+  anywhere: '自由落子：任选发光的小棋盘',
+  sideSent: (p) => `${p === 1 ? 'X' : 'O'}：下在发光的小棋盘里`,
+  sideAnywhere: (p) => `${p === 1 ? 'X' : 'O'}：自由落子，任选发光棋盘`,
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (p) => `${p === 1 ? 'X' : 'O'} 获胜！`,
+  draw: '平局',
+  legend: '你下的格子决定对方去哪个小棋盘。',
+  legendCpu: '三个小棋盘连成一线即获胜。',
+  legend2p: '三个小棋盘连成一线即获胜。轮流进行。',
+  share: (result, x, o) => `终极井字棋：${result}（小棋盘 ${x}–${o}）`,
+};
+
+export const STRINGS = { en, es, zh };

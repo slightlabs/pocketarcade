@@ -25,7 +25,12 @@ const es: typeof en = {
   no: ['Casi. ¡Prueba otra vez!', '¡Por poco! Otra vez.', 'Buen intento. Mira bien.'],
   why: (slips) => (slips === 0 ? 'Ni un solo fallo. ¡Fantástico!' : slips === 1 ? 'Solo un fallo. ¡Muy bien!' : 'Seguiste hasta lograrlo. ¡Bien hecho!'),
 };
-const STRINGS = { en, es };
+const zh: typeof en = {
+  yes: ['对了！', '真棒！', '你做到了！', '太厉害了！', '就是这样！'],
+  no: ['不太对，再试一次！', '差一点！再来一次。', '想得不错，再看看。'],
+  why: (slips) => (slips === 0 ? '一次都没错，太棒了！' : slips === 1 ? '只错了一次，真厉害！' : '你一直坚持到做对，好样的！'),
+};
+const STRINGS = { en, es, zh };
 
 /** Everyone who finishes gets a star. */
 export const starsFor = (slips: number) => (slips === 0 ? 3 : slips <= 2 ? 2 : 1);

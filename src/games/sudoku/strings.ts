@@ -22,4 +22,17 @@ const es: typeof en = {
   three: 'Tres errores',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (m, max, hints) => `错误 ${m}/${max}${hints ? ` · 提示 ${hints}` : ''}`,
+  mistakes: (m, max) => `错误 ${m}/${max}`,
+  undo: '撤销',
+  erase: '擦除',
+  notes: '笔记',
+  notesOn: '笔记 开',
+  hint: '提示',
+  solved: (t) => `用时 ${t} 解开！`,
+  three: '错了三次',
+};
+
+export const STRINGS = { en, es, zh };

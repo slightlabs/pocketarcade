@@ -61,7 +61,7 @@ export default function createPrism(ctx: GameContext): Game {
   /** Spoiler-free result: one gem per puzzle (💎 par, 🔷 close, 🔹 solved). */
   const shareCard = () => {
     const gems = results.map((p) => (p >= 100 ? '💎' : p >= 80 ? '🔷' : '🔹')).join('');
-    return [`PocketArcade Prism · ${label}`, `${gems}  ${total}/${DAILY_SPECS.length * 100}`].join('\n');
+    return [`PocketArcade ${S.title} · ${label}`, `${gems}  ${total}/${DAILY_SPECS.length * 100}`].join('\n');
   };
 
   const cellSize = () => (W - PAD * 2) / puzzle.size;

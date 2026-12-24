@@ -44,4 +44,28 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Kiteline · ★ ${s} · ${n} días volados`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '风筝线',
+  subtitle: '看懂风，控好线',
+  places: ['草地', '海边', '丰收田', '屋顶', '沙丘', '湖畔', '山顶集市', '梯田', '海崖', '雪原', '旧港', '风暴前线'],
+  day: (n, p) => `第 ${n} 天 · ${p}`,
+  ribbons: (n, t) => `🎀 ${n}/${t}`,
+  hint: '按住收线 · 松手放线 · 左右拖动转向',
+  gust: '阵风！让线跑出去',
+  lull: '风停了！收线保持飞行',
+  strain: '线快绷断了',
+  lost: { snap: '线断了！', crash: '风筝落地了', bird: '鸟撕破了风筝', '': '' },
+  doneTitle: '飞得真漂亮！',
+  lostTitle: '落地了',
+  summary: (n, t) => `${n} 条彩带 · 需要 ${t}`,
+  retry: '↻ 再试一次',
+  next: '▶ 下一天',
+  map: '☰ 日子',
+  finish: '🏁 结束',
+  best: (n) => `最高 ${n}`,
+  status: (s, n) => `★ ${s} · 放飞 ${n} 天`,
+  share: (s, n) => `PocketArcade 风筝线 · ★ ${s} · 放飞 ${n} 天`,
+};
+
+export const STRINGS = { en, es, zh };

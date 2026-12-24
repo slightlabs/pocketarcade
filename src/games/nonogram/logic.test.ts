@@ -78,6 +78,7 @@ describe('picture book', () => {
     for (const pic of PICTURES) {
       expect(STRINGS.en.names[pic.id]).toBeTruthy();
       expect(STRINGS.es.names[pic.id]).toBeTruthy();
+      expect(STRINGS.zh.names[pic.id]).toBeTruthy();
     }
   });
 });

@@ -92,4 +92,52 @@ const es: typeof en = {
   result: (stars, done) => `PocketArcade Chimewright · ${done}/30 melodías · ★${stars}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  worlds: ['音钟', '斜坡', '多颗弹珠', '分流器', '翻板'],
+  tunes: [
+    '第一滴', '两步', '花园门', '茶杯', '门廊灯', '风铃',
+    '下楼梯', '纸船', '蜗牛邮差', '窗边雨', '锡兵', '赶集日',
+    '绕池塘', '夜班火车', '风筝线', '钟表店', '屋顶', '旋转木马',
+    '双胞胎', '萤火虫', '两条河', '灯笼', '雪花球', '港口钟声',
+    '左与右', '跷跷板', '风车', '木偶戏', '月下漫步', '华丽终章',
+  ],
+  studio: '工作室',
+  studioSub: '创作自己的曲子并分享',
+  status: (lv, s) => `第 ${lv} 首 · ★${s}`,
+  theirs: '为你做的曲子',
+  pieces: (n, par) => `零件 ${n} · ★★★ ${par}`,
+  map: '☰ 地图',
+  hint: '💡 提示',
+  listen: '♪ 试听',
+  play: '▶ 播放',
+  stop: '■ 停止',
+  marbles: '● 弹珠',
+  board: '▦ 板子',
+  sound: (n) => `♫ ${['明亮', '月光', '朴素', '朦胧'][n]!}`,
+  clear: '清空',
+  share: '↗ 分享',
+  next: '▶ 下一首',
+  finish: '▶ 完成世界',
+  better: '用更少的零件',
+  again: '再玩一次',
+  solved: '音准正好！',
+  wrong: (missed, extra) => [missed ? `少了 ${missed} 个` : '', extra ? `错了 ${extra} 个` : ''].filter(Boolean).join(' · '),
+  locked: '先完成上一首才能解锁',
+  noNotes: '先让它响起来，再分享',
+  copied: '链接已复制',
+  shareFailed: '这里无法分享',
+  badLink: '链接已损坏，先看看这些曲子吧',
+  shareText: '我用落下的弹珠做了一首曲子，来《弹珠乐师》里听听：',
+  beats: '点一列和一个节拍来放下弹珠',
+  tips: {
+    0: '把音钟放在弹珠下方。列决定音高，行决定何时响。',
+    1: '一个音钟可以为多颗弹珠敲响。',
+    6: '斜坡会让弹珠移动一列。',
+    18: '分流器把一颗弹珠变成两颗。',
+    24: '翻板让弹珠先往左，再往右，再往左…',
+  },
+  result: (stars, done) => `PocketArcade 弹珠乐师 · ${done}/30 首 · ★${stars}`,
+};
+
+export const STRINGS = { en, es, zh };

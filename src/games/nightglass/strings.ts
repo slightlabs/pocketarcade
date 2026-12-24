@@ -1,4 +1,5 @@
 const en = {
+  title: 'Nightglass',
   sites: ['The Museum', 'Ashgrove Manor', 'The Vault'],
   level: (n: number) => `Heist ${n}`,
   turns: (n: number, par: number) => `Turn ${n} · par ${par}`,
@@ -22,6 +23,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Nightglass',
   sites: ['El Museo', 'Mansión Ashgrove', 'La Cámara'],
   level: (n) => `Golpe ${n}`,
   turns: (n, par) => `Turno ${n} · par ${par}`,
@@ -44,4 +46,29 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Nightglass · ${n} golpes · ${s} estrellas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '夜光窃影',
+  sites: ['博物馆', '白蜡林庄园', '金库'],
+  level: (n) => `行动 ${n}`,
+  turns: (n, par) => `第 ${n} 步 · 标准 ${par}`,
+  gems: (a, b) => `💎 ${a}/${b}`,
+  undo: '↶ 撤销',
+  restart: '⟲ 重来',
+  wait: '⏸ 等待',
+  menu: '☰',
+  caught: '被发现了！',
+  caughtSub: '撤销一两步，换条路试试',
+  escaped: '全身而退！',
+  next: '▶ 下一次行动',
+  again: '⟲ 试试更少步数',
+  heists: '行动',
+  locked: '先拿走所有宝石',
+  hint: '滑动或用方向键：每回合一步。你动守卫也动，别走进他们的光里',
+  stars: (s, of) => `★ ${s} / ${of}`,
+  finish: '▶ 结束',
+  status: (l, s) => `行动 ${l} · ★ ${s}`,
+  share: (s, n) => `PocketArcade 夜光窃影 · 完成 ${n} 次行动 · ${s} 颗星`,
+};
+
+export const STRINGS = { en, es, zh };

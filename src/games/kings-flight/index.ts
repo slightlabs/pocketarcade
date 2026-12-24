@@ -16,7 +16,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
   const S = pickStrings(STRINGS, locale);
   const mine = (s: State, c: number) => s.b[c] !== 0 && (s.b[c] === KING ? DEF : s.b[c]) === s.you;
   return {
-    id: 'kings-flight', title: 'King’s Flight', colors: ['#4a2f1d', '#1d120b', '#6b4426'], names: S.names, rules: S.rules,
+    id: 'kings-flight', title: S.title, colors: ['#4a2f1d', '#1d120b', '#6b4426'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), from: -1, wait: 0 }),
     head: (s) => (s.turn === s.you ? (s.you === DEF ? S.king : S.siege) : S.foe),
     result: (s) => (!s.winner ? null : s.winner === s.you ? { won: true, stars: starsFor(s), note: S.won(s.moves) } : { won: false, stars: 0, note: s.moves >= s.lv.limit ? S.time : s.you === DEF ? S.caught : S.fled }),

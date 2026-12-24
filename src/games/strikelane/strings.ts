@@ -1,4 +1,5 @@
 const en = {
+  title: 'STRIKELANE',
   venues: ['Starlite Lanes', 'Neon Alley', 'Retro Rollers', 'Harbor Bowl', 'Thunder Lanes', 'Galaxy Grand'],
   oil: (m: number) => `Oil ${m} m`,
   rivals: ['Dot', 'Buzz', 'Lou', 'Mags', 'Rocco', 'Pearl', 'Hank', 'Vi', 'Duke', 'Tilly', 'Gus', 'Roxy'],
@@ -35,6 +36,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'STRIKELANE',
   venues: ['Bolera Starlite', 'Callejón Neón', 'Rodillos Retro', 'Bolera del Puerto', 'Pistas Trueno', 'Gran Galaxia'],
   oil: (m) => `Aceite ${m} m`,
   rivals: en.rivals,
@@ -70,4 +72,42 @@ const es: typeof en = {
   share: (h, t) => `PocketArcade Strikelane · récord ${h} · ${t} títulos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '全中球道',
+  venues: ['星光球馆', '霓虹巷', '复古滚球', '港口保龄', '雷霆球道', '银河大球馆'],
+  oil: (m) => `油区 ${m} 米`,
+  rivals: ['多特', '巴兹', '小卢', '玛格斯', '洛可', '珀尔', '汉克', '小薇', '杜克', '蒂莉', '格斯', '洛克西'],
+  rounds: ['第一轮', '半决赛', '决赛'],
+  best: ['', '首轮', '半决', '决赛', '🏆'],
+  you: '你',
+  coins: (c) => `🪙 ${c}`,
+  high: (h) => `最高 ${h}`,
+  enter: '▶ 开球',
+  train: '装备店',
+  stats: { power: '力量', hook: '弧线', aim: '准度' },
+  statHint: { power: '球速更快', hook: '出油区后弧度更大', aim: '出手更直' },
+  max: '满级',
+  vs: (n) => `对阵 ${n}`,
+  play: '▶ 开始比赛',
+  back: '☰ 联赛',
+  hint: '拖动球选站位 · 上滑投球 · 最后侧甩打弧线',
+  strike: '全中！',
+  spare: '补中！',
+  gutter: '落沟',
+  pins: (n) => `${n} 瓶`,
+  frame: (f) => `第 ${f} 格`,
+  won: '你赢了！',
+  lost: '你输了',
+  champion: '🏆 冠军！',
+  scoreLine: (a, b) => `${a} – ${b}`,
+  prize: (c) => `🪙 +${c}`,
+  nextRound: '▶ 下一轮',
+  toLeague: '▶ 回到联赛',
+  finish: '🏁 结束',
+  spin: '弧线',
+  status: (h, c) => `最高 ${h} · 🪙 ${c}`,
+  share: (h, t) => `PocketArcade 全中球道 · 单局最高 ${h} · ${t} 个冠军`,
+};
+
+export const STRINGS = { en, es, zh };

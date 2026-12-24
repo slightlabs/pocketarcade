@@ -52,4 +52,32 @@ const es: typeof en = {
   share: (m, won, t) => (won ? `PocketArcade Cragspire · cima alcanzada en ${t}` : `PocketArcade Cragspire · ${m} m escalados`),
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  biomes: ['山麓', '冰霜洞穴', '风暴山脊', '余烬之冠'],
+  height: (m) => `${m} 米`,
+  best: (m) => `最高 ${m} 米`,
+  rest: '🔥 休息',
+  camp: '营火',
+  campLit: (m) => `营火已点燃 · ${m} 米`,
+  shopTitle: '营火商人',
+  items: {
+    double: ['二段跳', '在空中再跳一次'],
+    dash: ['冲刺', '横向冲刺（冲刺按钮或 ↓）'],
+    glide: ['滑翔', '下落时按住跳跃可飘浮'],
+    heart: ['额外红心', '多承受一次伤害'],
+  },
+  owned: '✓',
+  climb: '▶ 继续攀登',
+  hint: '◀ ▶ 移动，跳跃攀登。到达营火可保存位置',
+  ouch: '好痛！',
+  fell: '回到营火处…',
+  enter: (b) => `进入${b}`,
+  summit: '登顶！',
+  summitSub: (t) => `你用 ${t} 登上顶峰`,
+  finish: '🏆 结束',
+  status: (m, g) => `${m} 米 · 💎 ${g}`,
+  share: (m, won, t) => (won ? `PocketArcade 险峰攀登 · 用时 ${t} 登顶` : `PocketArcade 险峰攀登 · 爬了 ${m} 米`),
+};
+
+export const STRINGS = { en, es, zh };

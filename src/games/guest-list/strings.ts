@@ -32,4 +32,23 @@ const es: typeof en = {
   what: (n) => `¿Qué quería ${n}?`,
   why: (got, of) => (got === of ? `¡${of} de ${of}! Una fiesta perfecta.` : `${got} de ${of} aciertos.`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '宾客名单',
+  tagline: '过目不忘每张脸。',
+  tips: {
+    0: '宾客一个个到来并告诉你名字。然后派对开始：叫出每个人的名字。把名字和脸上的特征联系起来。',
+    5: '现在每位宾客还会要一份点心，要送对。',
+    13: '里面很暖和。宾客进门后会换上衣，所以要看脸。',
+  },
+  door: (n, of) => `门口：${n}/${of}`,
+  party: (n, of) => `派对上：${n}/${of}`,
+  hi: (n) => `你好，我是 ${n}！`,
+  want: (t) => `请给我${t}。`,
+  next: '记住了 ➜',
+  who: '这是谁？',
+  what: (n) => `${n} 要的是什么？`,
+  why: (got, of) => (got === of ? `${of} 个全对，真是好主人！` : `${of} 个里答对 ${got} 个。`),
+};
+
+export const STRINGS = { en, es, zh };

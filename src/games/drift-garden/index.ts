@@ -84,7 +84,7 @@ export default function createDriftGarden(ctx: GameContext): Game {
 
   const shareCard = () => {
     const marks = results.map((r) => (r.swipes <= r.par ? '🌼' : '🌿')).join('');
-    return [`PocketArcade Drift Garden · ${dailyLabel(date)}`, `${marks}  ${total()}/${DAILY_SPECS.length * 100}`].join('\n');
+    return [`PocketArcade ${S.title} · ${dailyLabel(date)}`, `${marks}  ${total()}/${DAILY_SPECS.length * 100}`].join('\n');
   };
 
   const update = (dt: number) => {
@@ -208,7 +208,7 @@ export default function createDriftGarden(ctx: GameContext): Game {
     g.fillStyle = swipes > gd.par ? '#fca5a5' : '#86efac';
     g.fillText(S.swipes(swipes), W - 92, 32);
     g.fillStyle = palette.muted;
-    g.fillText(`Par ${gd.par}`, W - 12, 32);
+    g.fillText(S.par(gd.par), W - 12, 32);
 
     // Soil.
     g.fillStyle = '#0f2a1b';

@@ -27,7 +27,7 @@ function arrow(g: G, x: number, y: number, w: Wind): void {
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'firebreak', title: 'Firebreak', colors: ['#7c2d12', '#231009', '#8a3f1c'], names: S.names, rules: S.rules,
+    id: 'firebreak', title: S.title, colors: ['#7c2d12', '#231009', '#8a3f1c'], names: S.names, rules: S.rules,
     create: (level) => ({ ...create(level), job: 'dig' }),
     head: (s) => S.head(s.land.filter((v, c) => v === HOUSE && !s.fire[c]).length, s.lv.may),
     result: (s) => {

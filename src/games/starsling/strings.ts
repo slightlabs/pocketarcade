@@ -1,4 +1,5 @@
 const en = {
+  title: 'Starsling',
   sectors: ['Home Orbit', 'Moonrise Belt', 'Hollow Reach', 'Fold Space'],
   level: (n: number) => `Level ${n}`,
   tries: (n: number) => `Shot ${n}`,
@@ -19,6 +20,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Starsling',
   sectors: ['Órbita Natal', 'Cinturón Lunar', 'Vacío Hueco', 'Espacio Plegado'],
   level: (n) => `Nivel ${n}`,
   tries: (n) => `Tiro ${n}`,
@@ -38,4 +40,26 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Starsling · ${n} niveles · ${s} estrellas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '星际弹弓',
+  sectors: ['家园轨道', '月升带', '空洞区', '折叠空间'],
+  level: (n) => `第 ${n} 关`,
+  tries: (n) => `第 ${n} 次发射`,
+  aim: '向后拉，松手发射',
+  boost: (n) => `点击加速 · 剩 ${n}`,
+  crash: '撞毁了！',
+  lost: '迷失在太空',
+  home: '到达信标！',
+  next: '▶ 下一关',
+  again: '⟲ 再飞一次',
+  menu: '☰ 关卡',
+  hint: '💡 提示',
+  hintOn: '提示：虚影箭头是一种可行的发射',
+  stars: (s, of) => `★ ${s} / ${of}`,
+  finish: '🏆 结束',
+  status: (l, s) => `第 ${l} 关 · ★ ${s}`,
+  share: (s, n) => `PocketArcade 星际弹弓 · ${n} 关 · ${s} 颗星`,
+};
+
+export const STRINGS = { en, es, zh };

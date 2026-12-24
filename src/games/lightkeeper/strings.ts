@@ -44,4 +44,28 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Lightkeeper · ★ ${s} · ${n} barcos a salvo`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '守灯人',
+  subtitle: '带每艘船回家',
+  night: (n) => `第 ${n} 夜`,
+  saved: (a, b) => `⚓ ${a}/${b}`,
+  wind: (dir) => (dir < 0 ? '🌬 ←' : '🌬 →'),
+  storm: '⛈',
+  fog: (p) => `🌫 ${p}%`,
+  wide: '宽光',
+  focused: '聚光',
+  hint: '拖动转动光束 · 点灯塔聚光',
+  hint2: '被照亮的船能看见礁石并驶向港口 · 黑暗中的船会漂流',
+  won: '天亮了',
+  lost: '沉船太多',
+  stars: (n) => `★ ${n}`,
+  again: '↻ 重试这一夜',
+  next: '▶ 下一夜',
+  map: '☰ 夜晚',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ⚓ ${n}`,
+  share: (s, n) => `PocketArcade 守灯人 · ★ ${s} · ${n} 艘船回家`,
+};
+
+export const STRINGS = { en, es, zh };

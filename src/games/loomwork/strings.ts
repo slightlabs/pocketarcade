@@ -48,4 +48,30 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Loomwork · ★ ${s} · ${n} telas tejidas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '织机谜题',
+  subtitle: '根据织图织出花纹',
+  chapters: { plain: '平纹', twill: '斜纹', colour: '色织', thread: '穿综', both: '完整织图' },
+  intro: {
+    plain: '点右侧的提综方格：每一行会提起你标记的综框。',
+    twill: '现在有四个综框。同时提起相邻两个，并逐行移动，就是斜纹。',
+    colour: '条纹纱线：同样的织法能织出格子、阶梯和千鸟格。',
+    thread: '提综已定好。点上方的穿综图，把每根经线放到一个综框上。',
+    both: '什么都没定好。只要织出同样的布都算对。',
+  },
+  levelName: (ch, n) => `${ch} ${n}`,
+  match: (p) => `吻合 ${p}%`,
+  target: '花纹',
+  tip: '💡 提示',
+  clear: '⟲ 清空',
+  solved: '下机啦！',
+  tips: (n) => `你用了 ${n} 次提示`,
+  next: '▶ 下一块布',
+  levels: '☰ 花纹',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 块布`,
+  share: (s, n) => `PocketArcade 织机谜题 · ★ ${s} · 织成 ${n} 块布`,
+};
+
+export const STRINGS = { en, es, zh };

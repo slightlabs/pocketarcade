@@ -50,4 +50,29 @@ const es: typeof en = {
     won ? `PocketArcade Cinder Keep · resistí las diez noches · ${score} puntos` : `PocketArcade Cinder Keep · caí en la noche ${n} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  towers: { archer: '箭塔', brazier: '火盆', ballista: '弩炮' },
+  slots: ['东南', '西南', '西北', '东北'],
+  perks: { sword: '剑', armor: '盔甲', burst: '余烬爆发' },
+  day: (n) => `第 ${n} 天 · 准备迎接第 ${n} 夜`,
+  start: (n) => `▶ 开始第 ${n} 夜`,
+  night: (n, of) => `第 ${n}/${of} 夜`,
+  repairWalls: (c) => (c ? `修城墙 ◆${c}` : '城墙完好'),
+  repairKeep: (c) => (c ? `修主堡 ◆${c}` : '主堡完好'),
+  upgrade: (lv, c) => (Number.isFinite(c) ? `${lv} 级 → ◆${c}` : `${lv} 级 · 满级`),
+  perk: (name, c) => (Number.isFinite(c) ? `${name} ◆${c}` : `${name} ✓`),
+  keep: '主堡',
+  burst: '爆发',
+  boss: '灰烬巨人来了！',
+  dawn: (g) => `天亮了。+◆${g}`,
+  down: '你倒下了…马上回来',
+  wallDown: '城墙被攻破！',
+  won: '守住了十个夜晚，城堡屹立不倒！',
+  lost: '主堡陷落了',
+  hint: '拖动移动 · 自动攻击',
+  status: (n, keep, gold) => `第 ${n}/10 夜 · 主堡 ${keep} · ◆ ${gold}`,
+  share: (won, n, score) => (won ? `PocketArcade 灰烬城堡 · 守住全部十夜 · ${score} 分` : `PocketArcade 灰烬城堡 · 第 ${n} 夜陷落 · ${score} 分`),
+};
+
+export const STRINGS = { en, es, zh };

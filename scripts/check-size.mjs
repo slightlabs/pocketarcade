@@ -8,11 +8,11 @@ const BUDGET = {
   /** Code needed before any game loads (entry JS + CSS). */
   shellKB: 150,
   /** Any single game chunk. */
-  chunkKB: 14,
+  chunkKB: 16,
   /** A shared pack that loads after the first page: a language, or every game's preview drawing. */
   packKB: 36,
   /** Everything precached for offline use. */
-  totalKB: 1200,
+  totalKB: 1300,
 };
 
 const dir = 'dist/assets';

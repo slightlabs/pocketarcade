@@ -80,4 +80,46 @@ const es: typeof en = {
   share: (r, t) => `PocketArcade Baseline · n.º ${r} mundial · ${t} títulos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  tours: ['公园公开赛', '赤陶杯', '草甸经典赛', '海港室内赛', '山脉红土大师赛', '皇家草地赛', '北极光总决赛', '王冠公开赛'],
+  surf: { hard: '硬地', clay: '红土', grass: '草地', indoor: '室内' },
+  names: ['奥卡福', '林奎斯特', '莫罗', '田中', '席尔瓦', '诺瓦克', '布伦南', '哈达德', '科瓦尔斯基', '鲁伊斯', '彼得罗夫', '阿坎德', '瓦尔加', '卡斯特尔', '石田', '门德斯', '杜波依斯', '凯勒', '阿尔斯兰', '奎因', '佐藤', '维达尔', '霍尔瓦特', '法雷尔'],
+  rounds: ['四分之一决赛', '半决赛', '决赛'],
+  best: ['', '8强', '4强', '决赛', '🏆'],
+  you: '你',
+  title: '底线之王',
+  rank: (r) => `世界排名第 ${r}`,
+  coins: (c) => `🪙 ${c}`,
+  record: (w, l, t) => `${w} 胜 ${l} 负 · ${t} 冠`,
+  enter: '▶ 参赛',
+  locked: '🔒',
+  train: '训练',
+  stats: { speed: '速度', power: '力量', control: '控制', serve: '发球' },
+  statHint: { speed: '能追到更远的球', power: '击球更快', control: '失误更少', serve: '发球更有威力' },
+  max: '满级',
+  vs: (n) => `对阵 ${n}`,
+  play: '▶ 开始比赛',
+  back: '☰ 巡回赛',
+  serveHint: '按下抛球，松开发球 · 滑动瞄准',
+  rallyHint: '圆环收拢时松手 · 上滑加力，左右瞄准，下滑放小球',
+  tooFar: '太远了！',
+  why: { ace: 'Ace 球！', winner: '制胜球！', out: '出界', net: '下网', fault: '发球失误', double: '双误', reach: '制胜球！', miss: '没打到' },
+  yourPoint: '你得分',
+  theirPoint: '对手得分',
+  game: (n) => `第 ${n} 局`,
+  tiebreak: '抢七',
+  matchWon: '赢得比赛！',
+  matchLost: '输掉比赛',
+  champion: '🏆 冠军！',
+  setScore: (a, b) => `${a}–${b}`,
+  line: (aces, winners, errors, longest) => `Ace ${aces} · 制胜 ${winners} · 失误 ${errors} · 最长 ${longest} 拍`,
+  prize: (c, p) => `🪙 +${c} · 排名积分 +${p}`,
+  nextRound: '▶ 下一轮',
+  toTour: '▶ 返回巡回赛',
+  finish: '🏁 结束',
+  status: (r, c) => `#${r} · 🪙 ${c}`,
+  share: (r, t) => `PocketArcade 底线之王 · 世界第 ${r} · ${t} 冠`,
+};
+
+export const STRINGS = { en, es, zh };

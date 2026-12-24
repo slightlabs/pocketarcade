@@ -80,4 +80,44 @@ const es: typeof en = {
     won ? `PocketArcade Deepdelve · conquisté los 15 pisos · ${score} puntos` : `PocketArcade Deepdelve · caí en el piso ${f} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  foes: {
+    rat: '老鼠', bat: '蝙蝠', slime: '史莱姆', skeleton: '骷髅', spider: '蜘蛛', orc: '兽人', wraith: '怨灵',
+    golem: '石魔像', lich: '巫妖', wyrm: '余烬巨龙',
+  },
+  heroes: { warrior: '战士', rogue: '盗贼', seer: '先知' },
+  relics: {
+    ember: ['余烬之刃', '攻击 +2'],
+    iron: ['铁皮', '防御 +1'],
+    heart: ['心之石', '生命上限 +8'],
+    fang: ['吸血獠牙', '每次击杀回复 2'],
+    thorns: ['荆棘甲', '攻击者受到 2 点伤害'],
+    lantern: ['明亮灯笼', '视野 +2 格'],
+    coin: ['幸运币', '金币 +50%'],
+    frost: ['霜之戒', '攻击可能冰冻敌人'],
+    echo: ['回声护符', '攻击可能打两次'],
+    tonic: ['强效药瓶', '药水回复 +50%'],
+  },
+  log: {
+    enter: (f) => `第 ${f} 层。楼梯通向更深处…`,
+    slain: (foe) => `${foe}倒下了。`,
+    level: (l) => `${l} 级！你感觉更强了。`,
+    bossDown: () => '守护者倒下，楼梯打开了。',
+    sealed: () => '守护者还活着，楼梯被封住了。',
+    relic: (name) => `你拿走了${name}。`,
+    died: (foe) => `被${foe}击杀。`,
+  },
+  floor: (f) => `第 ${f}/15 层`,
+  lv: (l) => `${l} 级`,
+  potion: '药水',
+  chest: '选择一件遗物',
+  chestHint: '点一件，或按 1–3',
+  resumed: (f) => `进度已恢复 · 第 ${f} 层`,
+  won: '余烬巨龙被斩杀！',
+  dead: '你的火把熄灭了',
+  status: (f, hp, max, gold) => `第 ${f}/15 层 · ♥ ${hp}/${max} · ◆ ${gold}`,
+  share: (won, f, score) => (won ? `PocketArcade 深渊探险 · 征服全部 15 层 · ${score} 分` : `PocketArcade 深渊探险 · 倒在第 ${f} 层 · ${score} 分`),
+};
+
+export const STRINGS = { en, es, zh };

@@ -38,4 +38,25 @@ const es: typeof en = {
   share: (score, pars, of) => `Letter Ladder: ${score} puntos, ${pars}/${of} escaleras en par o mejor`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  loading: '正在加载单词…',
+  goal: (from, to) => `把 ${from} 变成 ${to}，每次改一个字母`,
+  status: (n, of, par) => `阶梯 ${n}/${of} · 标准 ${par}`,
+  steps: (n, par) => `步数 ${n} · 标准 ${par}`,
+  back: '↶ 退回',
+  hint: '提示',
+  hintUsed: '已用提示',
+  enter: '确定',
+  errors: {
+    short: '要用满四个字母',
+    unknown: '词表里没有',
+    notOne: '只能改一个字母',
+    used: '阶梯上已经有了',
+  },
+  underPar: (n, par) => (n < par ? `低于标准！${n} 步` : `达到标准！${n} 步`),
+  overPar: (n, par) => `${n} 步（标准 ${par}）`,
+  share: (score, pars, of) => `单词阶梯：${score} 分，${of} 座阶梯中 ${pars} 座达标`,
+};
+
+export const STRINGS = { en, es, zh };

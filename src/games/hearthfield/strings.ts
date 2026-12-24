@@ -1,4 +1,5 @@
 const en = {
+  gold: (n: number) => `${n}g`,
   seasons: ['Spring', 'Summer', 'Autumn'],
   crops: { turnip: 'Turnip', potato: 'Potato', berry: 'Strawberry', tomato: 'Tomato', corn: 'Corn', melon: 'Melon', yam: 'Yam', grape: 'Grape', pumpkin: 'Pumpkin' } as Record<string, string>,
   day: (s: string, d: number) => `${s} · Day ${d}`,
@@ -41,6 +42,7 @@ const en = {
 };
 
 const es: typeof en = {
+  gold: (n) => `${n}g`,
   seasons: ['Primavera', 'Verano', 'Otoño'],
   crops: { turnip: 'Nabo', potato: 'Patata', berry: 'Fresa', tomato: 'Tomate', corn: 'Maíz', melon: 'Melón', yam: 'Boniato', grape: 'Uva', pumpkin: 'Calabaza' },
   day: (s, d) => `${s} · Día ${d}`,
@@ -82,4 +84,48 @@ const es: typeof en = {
   share: (score, done) => `PocketArcade Hearthfield · un año en la granja · ${done} encargos · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  gold: (n) => `${n}金`,
+  seasons: ['春', '夏', '秋'],
+  crops: { turnip: '芜菁', potato: '土豆', berry: '草莓', tomato: '番茄', corn: '玉米', melon: '甜瓜', yam: '山药', grape: '葡萄', pumpkin: '南瓜' },
+  day: (s, d) => `${s} · 第 ${d} 天`,
+  tools: ['锄头', '浇水', '种子', '洒水器'],
+  shop: '商店',
+  board: '订单',
+  sleep: '睡觉',
+  close: '关闭',
+  seedsTitle: (s) => `${s}季种子`,
+  grow: (d, r) => (r ? `${d} 天 · 每 ${r} 天再结果` : `${d} 天`),
+  buy1: (g) => `买 ${g}金`,
+  buy5: (g) => `×5 ${g}金`,
+  upgrades: '升级',
+  up: {
+    row: '再开垦一行田',
+    sprinkler: '洒水器：每天早上浇灌周围 8 格',
+    energy: '丰盛饭菜：每天体力 +20',
+    can: '铜水壶：一次浇 3×3',
+  },
+  maxed: '完成',
+  reqTitle: (s) => `${s}季订单`,
+  reqLine: (n, got, of) => `${n}：${got}/${of}`,
+  reward: (g) => `奖励 ${g}金`,
+  doneMark: '✓ 已交付',
+  why: { energy: '太累了，该睡觉了', seeds: '没有了，去商店买些', blocked: '' },
+  night: (d) => `第 ${d} 夜`,
+  shippedLine: (g) => `卖出 ${g}金 的作物`,
+  nothing: '今天没有卖出东西',
+  rainTomorrow: '明天下雨：田地会自己浇好',
+  sunTomorrow: '明天晴天',
+  seasonOver: (s) => `${s}季结束，没收的作物枯萎了。`,
+  newSeason: (s) => `${s}季开始！有新的种子和订单`,
+  harvestEnd: '一年的收获完成了！',
+  wake: '▶ 起床',
+  finish: '▶ 结束',
+  locked: (g) => `商店：花 ${g}金 开垦这一行`,
+  hint: '选工具，再点田地。点成熟的作物收获',
+  status: (s, d, g) => `${s} ${d} · ${g}金`,
+  share: (score, done) => `PocketArcade 炉边农场 · 农场的一年 · 完成 ${done} 份订单 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

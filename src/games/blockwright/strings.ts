@@ -24,4 +24,19 @@ const es: typeof en = {
   fit: '¡Las sombras coinciden!',
   why: (par, n) => (n <= par ? `${n} bloques es lo mínimo posible.` : `Usaste ${n}. Se puede con ${par}: una torre puede servir a una columna y a una fila de la misma altura.`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '积木投影',
+  tagline: '用最少的积木堆出相符的影子。',
+  tips: {
+    0: '点平面图升高塔。每列最高的塔在后墙投影，每行最高的塔在侧墙投影。每个白格都需要有积木。',
+    11: '现在没有俯视图了：由你决定用哪些格子。一座塔可以同时满足一列和一行。',
+    15: '斜线格是软地：上面什么都不能放。',
+  },
+  blocks: (n, par) => `积木：${n} · 用 ${par} 块得 3★`,
+  done: '完成 ✓',
+  fit: '影子吻合！',
+  why: (par, n) => (n <= par ? `${n} 块已是最少。` : `你用了 ${n} 块，其实 ${par} 块就够：让一座塔同时满足等高的一列和一行。`),
+};
+
+export const STRINGS = { en, es, zh };

@@ -100,6 +100,7 @@ describe('pattern sense logic', () => {
         const q = makeQuestion(rng, level);
         expect(STRINGS.en.topics[q.topic]).toBeTruthy();
         expect(STRINGS.es.topics[q.topic]).toBeTruthy();
+        expect(STRINGS.zh.topics[q.topic]).toBeTruthy();
       }
     }
   });

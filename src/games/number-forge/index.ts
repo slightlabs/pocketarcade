@@ -90,7 +90,7 @@ export default function createNumberForge(ctx: GameContext): Game {
       render();
       if (ctx.daily) {
         const marks = results.map((p) => (p === 100 ? '🎯' : p > 0 ? '🟨' : '⬛')).join('');
-        ctx.onShareText?.(`PocketArcade Number Forge · ${dailyLabel(parseDay(ctx.daily) ?? new Date())}\n${marks}  ${total()}/${ROUNDS * 100}`);
+        ctx.onShareText?.(`PocketArcade ${S.title} · ${dailyLabel(parseDay(ctx.daily) ?? new Date())}\n${marks}  ${total()}/${ROUNDS * 100}`);
       }
       if (ctx.onProgress) {
         const earlier = ctx.history?.() ?? [];

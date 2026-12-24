@@ -487,7 +487,7 @@ export default function createLongbow(ctx: GameContext): Game {
     scenery(g, 0);
     g.fillStyle = 'rgba(15,23,42,0.78)';
     g.fillRect(0, 0, W, H);
-    text(g, 'Longbow', W / 2, 34, '900 30px Georgia, serif', '#fef3c7', 'center');
+    text(g, S.title, W / 2, 34, '900 30px Georgia, serif', '#fef3c7', 'center');
     text(g, S.coins(c.coins), W / 2, 62, '900 15px system-ui, sans-serif', '#facc15', 'center');
     let y = 80;
     EVENTS.forEach((ev, i) => {

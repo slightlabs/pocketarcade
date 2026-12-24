@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { prepareContext, roundRectPath } from '../shared/canvas';
 import { beep, haptic } from '../shared/sound';
 import { pickStrings } from '../shared/i18n';
+import { wrapLines } from '../shared/wrap';
 import { toDifficulty } from '../shared/difficulty';
 import { readJSON, writeJSON } from '../../storage/safeStorage';
 import { STRINGS } from './strings';
@@ -763,18 +764,7 @@ export default function createBrambleborn(ctx: GameContext): Game {
       roundRectPath(c, 14, Y0 + ROWS * RH + 20, W - 28, 60, 12);
       c.fill();
       c.font = '700 11px system-ui, sans-serif';
-      const words = S.hint.split(' ');
-      let line = '';
-      let ly = Y0 + ROWS * RH + 36;
-      for (const w of words) {
-        if (c.measureText(line + w).width > W - 50) {
-          text(c, line.trim(), W / 2, ly, '700 11px system-ui, sans-serif', '#f8fafc', 'center');
-          line = '';
-          ly += 15;
-        }
-        line += w + ' ';
-      }
-      text(c, line.trim(), W / 2, ly, '700 11px system-ui, sans-serif', '#f8fafc', 'center');
+      wrapLines(S.hint, W - 50, (l) => c.measureText(l).width).forEach((l, i) => text(c, l, W / 2, Y0 + ROWS * RH + 36 + i * 15, '700 11px system-ui, sans-serif', '#f8fafc', 'center'));
     }
     // Dragged unit follows the finger.
     if (drag && drag.moved) {

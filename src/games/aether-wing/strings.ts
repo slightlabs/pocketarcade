@@ -46,4 +46,29 @@ const es: typeof en = {
   share: (stage, score, won) => `PocketArcade Aether Wing · ${won ? 'superadas las 5 fases' : `llegó a la fase ${stage}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  stages: ['珊瑚海岸', '云海', '沙丘荒原', '霓虹城', '星落边缘'],
+  stage: (n) => `第 ${n} 关`,
+  warning: '警告 · 首领接近',
+  clear: '过关！',
+  pickTitle: '选择一项升级',
+  perks: {
+    wing: ['僚机', '一架无人机伴飞并开火'],
+    bomb: ['炸弹舱', '炸弹 +1，每关补满'],
+    shield: ['护盾', '每关抵挡一次攻击'],
+    magnet: ['磁铁', '吸引勋章和道具'],
+    power: ['过载', '武器威力 +1'],
+    life: ['备用机', '生命 +1'],
+  },
+  bomb: '炸弹',
+  extra: '额外战机！',
+  power: (n) => (n >= 5 ? '威力全满' : `威力 ${n}`),
+  over: '游戏结束',
+  won: '天空自由了！',
+  hint: '在任意处拖动飞行 · 自动开火',
+  status: (s, l) => `第 ${s} 关 · ${l} 架`,
+  share: (stage, score, won) => `PocketArcade 以太之翼 · ${won ? '通过全部 5 关' : `打到第 ${stage} 关`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

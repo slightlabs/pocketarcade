@@ -54,4 +54,32 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (l) => ({ easy: '数到 5', normal: '数到 10', hard: '数到 15' })[l],
+  round: (n, all) => `第 ${n}/${all} 轮`,
+  howMany: '有多少个',
+  share: (right, all) => `数一数：${all} 题中 ${right} 题一次答对！`,
+  title: '数一数',
+  trail: (s, n) => `⭐ 数数之路 · ${s}/${n}`,
+  trailHint: '十二个阶段：数数、快看、加法等等',
+  quick: '▶ 快速游戏',
+  quickHint: '按你选的难度玩十轮',
+  trailTitle: '数数之路',
+  trailStatus: (s) => `数数之路 ★ ${s}`,
+  stage: (n) => `阶段 ${n}`,
+  altogether: '一共有多少个？',
+  moreA: '多出几个',
+  moreB: '，相比',
+  makeTen: '再加几个是 10？',
+  remember: '你看到了几个？',
+  kinds: { count: '数数', flash: '快看一眼', add: '加起来', more: '多几个', ten: '凑成十', mix: '混合' },
+  cleared: '阶段完成！',
+  firstTry: (n, all) => `${all} 题中 ${n} 题一次答对`,
+  next: '▶ 下一阶段',
+  again: '↻ 再玩一次',
+  map: '☰ 路线',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

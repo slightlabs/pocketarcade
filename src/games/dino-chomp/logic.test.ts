@@ -55,6 +55,7 @@ describe('dino chomp worlds', () => {
     for (const l of LEVELS) expect(l.gravity !== undefined && l.gravity < 1).toBe(l.world === 3);
     expect(STRINGS.en.levels).toEqual(LEVELS.map((l) => l.name));
     expect(STRINGS.es.levels).toHaveLength(LEVELS.length);
+    expect(STRINGS.zh.levels).toHaveLength(LEVELS.length);
   });
 
   it('every stage has a checkpoint nest', () => {

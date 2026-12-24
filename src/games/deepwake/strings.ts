@@ -66,4 +66,39 @@ const es: typeof en = {
   share: (r, score) => `PocketArcade Deepwake · ${r}/5 reliquias · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  zones: ['阳光浅滩', '海藻洞穴', '暮光海沟', '深渊'],
+  ups: {
+    tank: ['氧气瓶', '在水下待更久'],
+    hull: ['船壳装甲', '安全下潜更深'],
+    lamp: ['探照灯', '在黑暗中看得更远'],
+    engine: ['引擎', '推进更快'],
+    cargo: ['货舱', '装下更多宝物'],
+  },
+  maxed: '满级',
+  dive: '▼ 下潜',
+  end: '结束远征',
+  rescue: (fee) => `▲ 拖回港（−${fee} 金币）`,
+  dock: '码头',
+  sold: (c) => `卖出收获，得 ${c} 金币`,
+  relicFound: '★ 发现遗物！带回家吧',
+  relicHome: (n) => `遗物已找回！${n}/5`,
+  lost: '潜艇被困住了',
+  lostWhy: (air) => (air ? '氧气耗尽：收获全失' : '船壳破裂：收获全失'),
+  won: '五件遗物全部找回！',
+  finish: '▶ 结束',
+  depth: (m) => `${m} 米`,
+  safe: (m) => `安全深度 ${m} 米`,
+  coins: (c) => `${c} 金币`,
+  relics: (n) => `遗物 ${n}/5`,
+  cargo: (n, max) => `货舱 ${n}/${max}`,
+  full: '货舱满了！',
+  crush: '船壳吱嘎作响：太深了！',
+  lowAir: '氧气不足：快上浮！',
+  hint: '在任意处拖动操控 · 回码头出售',
+  status: (r, c) => `遗物 ${r}/5 · ${c} 金币`,
+  share: (r, score) => `PocketArcade 深海之灯 · 遗物 ${r}/5 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

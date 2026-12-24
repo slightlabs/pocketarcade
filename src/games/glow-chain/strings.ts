@@ -12,4 +12,12 @@ const es: typeof en = {
   chain: (n) => `¡Cadena ×${n}!`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (level, chain) => `等级 ${level} · 最长连锁 ×${chain}`,
+  next: '下一个',
+  level: (n) => `等级 ${n}`,
+  chain: (n) => `连锁 ×${n}！`,
+};
+
+export const STRINGS = { en, es, zh };

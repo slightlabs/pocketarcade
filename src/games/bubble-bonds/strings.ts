@@ -24,4 +24,19 @@ const es: typeof en = {
   },
   ask: { add: (n) => `Suma ${n}`, gap: (n) => `Dos con diferencia de ${n}`, times: (n) => `Multiplica para dar ${n}` },
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '数字泡泡',
+  tagline: '哪些数字是好朋友？',
+  tips: {
+    0: '戳破两个加起来等于上方数字的泡泡。',
+    8: '凑成 100！想想整十数：3 和 7 凑成 10，所以 30 和 70 凑成 100。',
+    11: '现在选三个加起来等于目标的泡泡。',
+    17: '新玩法：找出两个正好相差这么多的数。',
+    24: '现在来乘法。哪两个数相乘等于目标？',
+    27: '又是三个泡泡，数字更大。',
+  },
+  ask: { add: (n) => `凑成 ${n}`, gap: (n) => `找出相差 ${n} 的两个数`, times: (n) => `相乘得 ${n}` },
+};
+
+export const STRINGS = { en, es, zh };

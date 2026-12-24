@@ -22,7 +22,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
   };
   const mineTowns = (s: State) => s.towns.filter((t) => s.held[t] === 0).length;
   return {
-    id: 'frostline', title: 'Frostline', colors: ['#33475b', '#141d28', '#41586f'], names: S.names, rules: S.rules,
+    id: 'frostline', title: S.title, colors: ['#33475b', '#141d28', '#41586f'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), pick: null, aim: null, wait: 0, lines: false }),
     head: (s) => `${s.side ? S.foe : S.you} · ${S.turn(Math.min(s.turn, s.lv.turns), s.lv.turns)}`,
     result: (s) => (s.winner === null ? null : { won: s.winner === 0, stars: starsFor(s), note: s.winner === 0 ? S.won(s.lost) : s.turn > s.lv.turns ? S.time : S.lost }),

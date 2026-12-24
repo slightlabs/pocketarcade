@@ -61,4 +61,36 @@ const es: typeof en = {
             ? 'Solo importa lo que sobra de cada montón al dividir entre 4. Equilibra esos restos como si fueran montones.'
             : 'Equilibra como siempre hasta que quede un solo montón grande. Entonces deja un número impar de piedras sueltas.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '最后一石',
+  tagline: '智胜从不失误的电脑。开局总是你占优。',
+  tips: {
+    0: '轮流进行。点石子选择数量，再点“拿走”。取走最后一颗的人获胜。电脑下得完美，但你从开局总能赢。',
+    6: '现在有好几堆。想拿多少都行，但每回合只能从一堆里拿。',
+    13: '又是几堆，但每次最多拿三颗。',
+    17: '奇怪的规则：只能拿特定的数量。从结尾倒推。',
+    25: '规则反转！现在取走最后一颗的人输。',
+  },
+  rule: (r) => (r.takes ? `每次拿 ${list(r.takes, '或')} 颗` : '从一堆里拿任意数量'),
+  goal: (loses) => (loses ? '拿到最后一颗者输' : '拿到最后一颗者赢'),
+  you: '你的回合',
+  they: '老莫斯思考中…',
+  take: (n) => (n ? `拿走 ${n} 颗` : '点石子来拿'),
+  bad: '不能拿这么多',
+  back: '这一步会让莫斯赢，收回来吧！',
+  won: '你赢了。',
+  lost: '老莫斯赢了。',
+  idea: (r) =>
+    r.idea === 'cycle'
+      ? `每次都留下 ${r.takes!.length + 1} 的倍数，怎么都能应对。`
+      : r.idea === 'odd'
+        ? '从零开始推：如果从某个数怎么走都会让对方赢，那它就是可以安全留下的数。'
+        : r.idea === 'nim'
+          ? '把每堆拆成 8、4、2、1。让每种大小都出现偶数次，就像两堆相等一样。'
+          : r.idea === 'capped'
+            ? '只看每堆除以 4 的余数，把它们当作小堆来平衡。'
+            : '照常平衡各堆，直到只剩一个大堆。然后留下奇数个单颗。',
+};
+
+export const STRINGS = { en, es, zh };

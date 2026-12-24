@@ -40,4 +40,27 @@ const es: typeof en = {
   late: (o) => `Muy lento: ${o}`,
   why: (n, back) => `Serviste bien a ${n}, recordando ${back} atrás.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '上菜啦',
+  tagline: '一边听新订单，一边凭记忆上菜。',
+  tips: {
+    0: '右边的客人说出要点的菜。等他走到左边窗口时，你必须记得是什么。给他上菜，同时听好下一位的。',
+    5: '队伍更长了：窗口现在是两位之前的客人。',
+    8: '客人会不耐烦了。注意窗口下的时间条。',
+    12: '现在每个人还要一杯饮料。选好菜和饮料。',
+    16: '三位之前，没有饮料。试着有节奏地默念订单。',
+    22: '三位之前，加上饮料。',
+    26: '四位之前。很少有人能坚持很久。',
+  },
+  next: '下一位 ▶',
+  learn: '记住这份订单',
+  serve: '这位点了什么？',
+  left: (n) => `还有 ${n} 位`,
+  right: '对了！',
+  wrong: (o) => `他们要的是 ${o}`,
+  late: (o) => `太慢了：${o}`,
+  why: (n, back) => `你答对 ${n} 位，记住了 ${back} 位之前的订单。`,
+};
+
+export const STRINGS = { en, es, zh };

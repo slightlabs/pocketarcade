@@ -28,4 +28,21 @@ const es: typeof en = {
   off: '¡Eso se sale de la recta!',
   long: (par) => `¡Llegaste! Se puede en ${par}.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '青蛙跳跳',
+  tagline: '沿着数轴跳，抓住苍蝇。',
+  tips: {
+    0: '点一种跳法，让青蛙沿数轴移动。要正好落在苍蝇上！跳的次数越少越好。',
+    3: '小心鳄鱼 🐊。青蛙不能落在那里。',
+    6: '现在数轴到 100 了。跳 10 就是一次走十步。',
+    15: '跳 9 或 11，都差不多是 10！',
+    18: '数轴一直到 1000。先跳大的！',
+  },
+  hops: (n, par) => `跳跃：${n}   最少：${par}`,
+  croc: '那里有鳄鱼！',
+  off: '超出数轴的尽头了！',
+  long: (par) => `到了！其实 ${par} 次就行。`,
+};
+
+export const STRINGS = { en, es, zh };

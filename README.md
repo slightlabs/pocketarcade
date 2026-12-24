@@ -169,7 +169,7 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 | Game | Touch | Keyboard |
 | --- | --- | --- |
-| **Unravel** — trace hidden words on a theme through a knitted grid; each comes undone, the letters above drop, and every letter gets used; sixty levels and a daily puzzle, in English or Spanish (saves as you go) | Drag through touching letters | Type a word, Enter; 1 hint, 2 undo, 3 restart, 0 map |
+| **Unravel** — trace hidden words on a theme through a knitted grid; each comes undone, the letters above drop, and every letter gets used; sixty levels and a daily puzzle, in English or Spanish (the Chinese version uses the English words; saves as you go) | Drag through touching letters | Type a word, Enter; 1 hint, 2 undo, 3 restart, 0 map |
 | **Daily Five** — find the hidden five-letter word in six guesses; a new word every day, or endless practice | Tap the letters, then Enter | Type a word, Enter or Space guesses, Backspace erases |
 | **Letter Ladder** — change one letter at a time to turn one word into another; five ladders, each with a par | Tap letters, then Enter; tap a rung to go back | Type a word, Enter adds it, 0 goes back, 1 for a hint |
 | **Anagram Rush** — make words from six letters against the clock; find a six-letter word to reach the next round | Tap letters, then Enter; Mix shuffles | Type a word, Enter scores it, 0 mixes, 1 next round |
@@ -266,7 +266,7 @@ For ages 7 to 8.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Feedback** — report a bug, improve a game or suggest a new one from the footer or any game's pause screen.
-- **English and Spanish** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists. More languages welcome (see CONTRIBUTING).
+- **English, Spanish and Simplified Chinese** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists (word games use English words in Chinese). More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — sixteen games (Sudoku, Mahjong, Prism, Drift Garden, Number Forge, Market Day, Nonogram, Mines, Waterworks, Sixfold, Word Search, Daily Five, Letter Ladder, Anagram Rush, Word Fit and Unravel) each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by any of fourteen groups, from Action & arcade to Maths for kids, by quick rounds or long play, or search by name.
 - **Learn as you play** — the Brain & maths games show the working after each answer: how to make the target, the rule behind a pattern, how to solve the scales, what each clock hand tells you, or how to count up the change. After each game, *Your progress* charts your recent scores and says what's going well and what's worth practising (say, the 7 times table).

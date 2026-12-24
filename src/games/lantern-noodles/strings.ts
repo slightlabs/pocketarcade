@@ -74,4 +74,43 @@ const es: typeof en = {
   share: (d, score, done) => `PocketArcade Lantern Noodles · ${done ? 'abrió las 24 noches' : `llegó a la noche ${d}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  districts: ['河畔小巷', '灯笼桥', '月门夜市'],
+  day: (d) => `第 ${d}/24 夜`,
+  goal: (e, g) => `${e} / ${g} 金币`,
+  broths: { miso: '味噌', clear: '清汤', spicy: '辣汤' },
+  tops: { scallion: '葱花', egg: '鸡蛋', pork: '猪肉', tofu: '豆腐' },
+  tea: '茶',
+  trash: '倒掉',
+  hint: '点锅煮面，再加汤底和配料。点碗，再点客人',
+  summary: '打烊了',
+  served: (n) => `招待 ${n} 位`,
+  lost: (n) => `离开 ${n} 位`,
+  earned: (e, g) => `赚得 ${e}/${g}`,
+  pass: '美好的一夜！',
+  fail: '没达到目标：这一夜再来一次（会稍微简单些）',
+  cont: '▶ 继续',
+  again: '↻ 再试一次',
+  shop: '升级面摊',
+  coins: (c) => `${c} 金币`,
+  ups: {
+    burner: ['第三个炉头', '同时煮三锅'],
+    stove: ['更旺的炉火', '面煮得更快'],
+    lantern: ['纸灯笼', '客人多等 15%'],
+    bowl: ['第四只碗', '多一只碗可用'],
+    steamer: ['第二个蒸笼', '同时蒸两笼饺子'],
+    tips: ['小费罐', '上菜快小费更多'],
+  },
+  owned: '已拥有',
+  open: '▶ 开张',
+  newItem: (s) => `今晚新品：${s}`,
+  newNames: { clear: '清汤', spicy: '辣汤', scallion: '葱花', egg: '鸡蛋', pork: '猪肉', tofu: '豆腐', tea: '茶', dumpling: '饺子' },
+  done: '全城最棒的面摊！',
+  finish: '▶ 结束',
+  total: (n) => `总收入 ${n}`,
+  status: (d, e, g) => `第 ${d} 夜 · ${e}/${g}`,
+  share: (d, score, done) => `PocketArcade 灯笼面摊 · ${done ? '经营完全部 24 夜' : `到第 ${d} 夜`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

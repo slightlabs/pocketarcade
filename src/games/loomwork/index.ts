@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { prepareContext, roundRectPath } from '../shared/canvas';
 import { beep, haptic } from '../shared/sound';
 import { pickStrings } from '../shared/i18n';
+import { wrapLines } from '../shared/wrap';
 import { createRng } from '../shared/math';
 import { readJSON, writeJSON } from '../../storage/safeStorage';
 import { STRINGS } from './strings';
@@ -205,18 +206,7 @@ export default function createLoomwork(ctx: GameContext): GameApi {
     if (solved) renderSolved(t);
   };
   const wrap = (t: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, lh: number, col: string) => {
-    const words = s.split(' ');
-    let line = '';
-    let yy = y;
-    for (const w of words) {
-      const test = line ? `${line} ${w}` : w;
-      if (t.measureText(test).width > maxW && line) {
-        text(t, line, x, yy, t.font, col, 'center');
-        line = w;
-        yy += lh;
-      } else line = test;
-    }
-    if (line) text(t, line, x, yy, t.font, col, 'center');
+    wrapLines(s, maxW, (l) => t.measureText(l).width).forEach((l, i) => text(t, l, x, y + i * lh, t.font, col, 'center'));
   };
 
   const renderSolved = (t: CanvasRenderingContext2D) => {

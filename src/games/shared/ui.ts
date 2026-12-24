@@ -1,5 +1,6 @@
 import type { Direction, InputAction } from './contract';
 import { palette, roundRectPath } from './canvas';
+import { wrapLines } from './wrap';
 
 /**
  * Small canvas UI kit for tap-driven games (the Brain & maths games):
@@ -117,17 +118,7 @@ export function createTapper(slop = 14) {
 
 /** Draw text wrapped to `maxW`; returns the y below the last line. */
 export function wrapText(g: CanvasRenderingContext2D, text: string, x: number, y: number, maxW: number, lineH: number): number {
-  const words = text.split(' ');
-  let line = '';
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (g.measureText(test).width > maxW && line) {
-      g.fillText(line, x, y);
-      y += lineH;
-      line = w;
-    } else line = test;
-  }
-  if (line) {
+  for (const line of wrapLines(text, maxW, (s) => g.measureText(s).width)) {
     g.fillText(line, x, y);
     y += lineH;
   }

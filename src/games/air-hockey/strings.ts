@@ -23,4 +23,17 @@ const es: typeof en = {
   share: (a, b, cpu, won) => (cpu ? `Hockey de aire: ${won ? 'gané' : 'perdí'} contra el ordenador ${a}–${b}` : `Hockey de aire: ${a}–${b}`),
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (n) => `先进 ${n} 球者胜`,
+  youScore: '进球！',
+  cpuScores: '电脑进球',
+  goal: '进球！',
+  faceoff: '开球',
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (side) => (side === 0 ? '红方获胜！' : '青方获胜！'),
+  share: (a, b, cpu, won) => (cpu ? `桌上冰球：${a}–${b} ${won ? '战胜' : '不敌'}电脑` : `桌上冰球：${a}–${b}`),
+};
+
+export const STRINGS = { en, es, zh };

@@ -452,7 +452,7 @@ export default function createNightglass(ctx: GameContext): Game {
         c.lineTo(gx + Math.cos(a + 0.12) * 800, H + Math.sin(a + 0.12) * 800);
         c.fill();
       }
-    text(c, 'Nightglass', W / 2, 34, '900 30px Georgia, serif', '#e0e7ff', 'center');
+    text(c, S.title, W / 2, 34, '900 30px Georgia, serif', '#e0e7ff', 'center');
     text(c, S.stars(totalStars(prog), LEVELS * 3), W / 2, 62, '800 14px system-ui, sans-serif', '#fde047', 'center');
     let y = 84;
     for (let sIdx = 0; sIdx < 3; sIdx++) {

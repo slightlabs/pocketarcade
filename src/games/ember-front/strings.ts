@@ -72,4 +72,42 @@ const es: typeof en = {
   back: '↶ Atrás',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  units: { guard: '卫兵', archer: '弓手', runner: '疾行者', spark: '火花' },
+  status: (b, of, yours, turn) => `战斗 ${b}/${of} · ${yours ? '你的回合' : '电脑回合'} · 第 ${turn} 回合`,
+  shareWon: (of, score) => `PocketArcade 余烬前线 · 赢下全部 ${of} 场战斗 · ${score} 分`,
+  shareLost: (b, of, score) => `PocketArcade 余烬前线 · 倒在第 ${b}/${of} 场战斗 · ${score} 分`,
+  battle: (b, of) => `战斗 ${b}/${of}`,
+  yourTurn: (n) => `你的回合 · 剩 ${n} 步`,
+  thinking: '电脑思考中…',
+  enemyLine: '敌方防线',
+  yourLine: '我方防线',
+  unitInfo: (enemy, name, hp, max) => `${enemy ? '敌方' : ''}${name} · 生命 ${hp}/${max}`,
+  goal: '到达敌方防线，或击败所有敌人。',
+  burst: '✷ 爆发',
+  endTurn: '结束回合',
+  stay: '原地并结束回合',
+  select: '选择单位',
+  battleWon: (b) => `第 ${b} 场战斗胜利！`,
+  campaign: '战役胜利！',
+  defeat: '战败',
+  brokeThrough: '突破了防线',
+  routed: '击败了所有敌人',
+  timeUp: '时间到：较强的一方获胜',
+  enemyBroke: '敌人突破了防线',
+  armyLost: '你的部队被击败',
+  points: (p) => `+${p} 分`,
+  nextBattle: (b) => `战斗 ${b} ›`,
+  ability: {
+    guard: '坚韧。攻击相邻敌人。',
+    archer: '直线射击 2–3 格。',
+    runner: '移动 2 格。攻击相邻敌人。',
+    spark: '也能斜走。爆发：对四周造成 2 点伤害。',
+  },
+  tapUnit: '点自己的单位移动，再攻击。',
+  watch: '看电脑行动…',
+  back: '↶ 返回',
+};
+
+export const STRINGS = { en, es, zh };

@@ -143,7 +143,7 @@ export default function createBlockFit(ctx: GameContext): Game {
     if (s.combo > 1) {
       g.textAlign = 'right';
       g.fillStyle = palette.amber;
-      g.fillText(`Combo ×${s.combo}`, BX + CELL * SIZE, 44);
+      g.fillText(S.chained(s.combo), BX + CELL * SIZE, 44);
     }
 
     // Board.

@@ -148,7 +148,7 @@ export default function createBloom(ctx: GameContext): Game {
     g.fillText(S.you(anim && !growing ? count(anim.before, YOU) : youN), GX, 40);
     g.textAlign = 'right';
     g.fillStyle = COL.cpu;
-    g.fillText(`${anim && !growing ? count(anim.before, CPU) : cpuN} CPU`, W - GX, 40);
+    g.fillText(S.cpu(anim && !growing ? count(anim.before, CPU) : cpuN), W - GX, 40);
     g.textAlign = 'center';
     g.fillStyle = palette.muted;
     g.font = '600 13px system-ui, sans-serif';

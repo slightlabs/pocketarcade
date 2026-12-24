@@ -440,7 +440,7 @@ export default function createBaseline(ctx: GameContext): Game {
     bg.addColorStop(1, '#052e16');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    text(g, 'Baseline', W / 2, 30, '900 30px Georgia, serif', '#ecfccb', 'center');
+    text(g, S.title, W / 2, 30, '900 30px Georgia, serif', '#ecfccb', 'center');
     text(g, `${S.rank(rank(c))} · ${S.coins(c.coins)}`, W / 2, 56, '800 12px system-ui, sans-serif', '#fde047', 'center');
     text(g, S.record(c.won, c.lost, c.titles), W / 2, 74, '700 10px system-ui, sans-serif', '#a7f3d0', 'center');
     let y = 88;

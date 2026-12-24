@@ -431,7 +431,7 @@ export default function createHearthfield(ctx: GameContext): Game {
         const y = 352 + i * 56;
         const can = canUpgrade(f, u);
         const cost = upgradeCost(f, u);
-        btns.push({ x: 254, y, w: 80, h: 44, label: can ? `${cost}g` : S.maxed, off: !can || f.gold < cost, on: () => buy(f, u) && bought() });
+        btns.push({ x: 254, y, w: 80, h: 44, label: can ? S.gold(cost) : S.maxed, off: !can || f.gold < cost, on: () => buy(f, u) && bought() });
       });
       btns.push({ x: 90, y: 580, w: 180, h: 48, label: S.close, on: () => (panel = 'none') });
     } else if (panel === 'board') {
@@ -492,7 +492,7 @@ export default function createHearthfield(ctx: GameContext): Game {
     roundRectPath(g, 6, 6, W - 12, 46, 12);
     g.fill();
     text(g, S.day(S.seasons[sn]!, f.day + 1), 16, 20, '800 13px system-ui, sans-serif', '#fef3c7');
-    text(g, `${f.gold}g`, 16, 38, '900 14px system-ui, sans-serif', '#fde047');
+    text(g, S.gold(f.gold), 16, 38, '900 14px system-ui, sans-serif', '#fde047');
     text(g, f.rain ? '🌧' : '☀', 132, 29, '400 20px system-ui, sans-serif', '#fff', 'center');
     const ew = 170;
     g.fillStyle = 'rgba(255,255,255,0.15)';
@@ -544,7 +544,7 @@ export default function createHearthfield(ctx: GameContext): Game {
   const drawShop = (g: CanvasRenderingContext2D) => {
     card(g, 64, 506);
     text(g, S.seedsTitle(S.seasons[f.season]!), 30, 96, '900 16px system-ui, sans-serif', '#78350f');
-    text(g, `${f.gold}g`, W - 30, 96, '900 15px system-ui, sans-serif', '#b45309', 'right');
+    text(g, S.gold(f.gold), W - 30, 96, '900 15px system-ui, sans-serif', '#b45309', 'right');
     CROPS.filter((c) => c.season === f.season).forEach((c, i) => {
       const y = 128 + i * 62;
       g.fillStyle = 'rgba(146,64,14,0.1)';

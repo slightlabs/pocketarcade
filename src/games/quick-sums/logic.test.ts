@@ -101,7 +101,7 @@ describe('quick sums logic', () => {
       for (let k = 0; k < 400; k++) {
         const t = topicOf(makeQuestion(mode, rng, k % 40), mode);
         expect(t).not.toBe('other');
-        for (const l of [STRINGS.en, STRINGS.es]) expect(l.topic(t)).not.toBe(t);
+        for (const l of [STRINGS.en, STRINGS.es, STRINGS.zh]) expect(l.topic(t)).not.toBe(t);
       }
     }
   });

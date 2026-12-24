@@ -24,4 +24,19 @@ const es: typeof en = {
   undo: '↶ Deshacer',
   why: (n, par) => (n <= par ? `${n} giros: no se puede mejorar.` : `${n} giros. Se puede en ${par}.`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '滚骰子',
+  tagline: '让正确的点数停在每个目标上。',
+  tips: {
+    0: '滚动骰子，让它停在目标上时朝上的点数与目标一致。窄边显示各侧的点数。向右滚，左侧就会翻上来。相对两面之和为 7。',
+    6: '现在有两个目标，顺序随意。落对一次后目标就算完成。',
+    10: '带锁的格子只有在朝上点数正好时才能进入。',
+    16: '三个目标。',
+  },
+  rolls: (n, par) => `滚动：${n} · ${par} 次得 3★`,
+  undo: '↶ 撤销',
+  why: (n, par) => (n <= par ? `${n} 次滚动：不可能更少了。` : `${n} 次滚动。其实 ${par} 次就行。`),
+};
+
+export const STRINGS = { en, es, zh };

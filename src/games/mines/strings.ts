@@ -50,4 +50,31 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (n) => `地雷 ${n}`,
+  cleared: '清除完毕！',
+  boom: '轰！',
+  flag: '⚑ 插旗',
+  dig: '⛏ 挖开',
+  start: '点任意格开始。长按插旗。',
+  startHearts: '三颗心：踩雷失去一颗。长按插旗。',
+  title: '扫雷',
+  tour: (s, n) => `♥ 雷区之旅 · ${s}/${n}`,
+  tourHint: '十五片形状各异的雷区，各三颗心',
+  classic: '▶ 经典',
+  classicHint: '踩雷即止，大小由你选',
+  tourTitle: '雷区之旅',
+  tourStatus: (s) => `旅程 ♥ ${s}`,
+  field: (n) => `雷区 ${n}`,
+  daily: '每日雷区',
+  fieldClear: '雷区清除！',
+  fieldLost: '红心用完了',
+  hitsLine: (n) => `踩到 ${n} 颗雷`,
+  next: '▶ 下一片',
+  again: '↻ 再试一次',
+  map: '☰ 雷区',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

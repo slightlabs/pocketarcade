@@ -126,7 +126,7 @@ export default function createDailyFive(ctx: GameContext): Game {
         loop.stop();
         render();
         if (ctx.daily) ctx.onShareText?.(`${S.share(dayNumber(ctx.daily) + 1, s.won ? String(s.guesses.length) : 'X')}\n${shareGrid(s)}`);
-        else ctx.onShareText?.(`Daily Five ${s.won ? s.guesses.length : 'X'}/6\n${shareGrid(s)}`);
+        else ctx.onShareText?.(`${S.title} ${s.won ? s.guesses.length : 'X'}/6\n${shareGrid(s)}`);
         ctx.onGameOver(s.score);
       }
     }

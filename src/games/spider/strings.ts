@@ -22,4 +22,16 @@ const es: typeof en = {
   share: (suits, runs, score) => `Araña (${suits} palo${suits === 1 ? '' : 's'}): ${runs === 8 ? '¡completada!' : `${runs} de 8 escaleras`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (suits, runs) => `${suits} 种花色 · ${runs}/8 组`,
+  runs: (n) => `${n}/8 组`,
+  undo: '撤销',
+  win: '你赢了！',
+  noMoves: '无路可走了',
+  stuckHelp: '撤销再试，或点这里结束',
+  fillFirst: '发牌前每一列都要有牌',
+  share: (suits, runs, score) => `蜘蛛纸牌（${suits} 种花色）：${runs === 8 ? '全部收走！' : `${runs}/8 组`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -150,4 +150,73 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+/** "三点一刻", "三点二十分", "三点零七分" */
+function zhWords(t: Time) {
+  const hour = `${ZH_HOURS[t.h % 12 === 0 ? 12 : t.h % 12]}点`;
+  if (t.m === 0) return `${hour}整`;
+  if (t.m === 15) return `${hour}一刻`;
+  if (t.m === 30) return `${hour}半`;
+  if (t.m === 45) return `${hour}三刻`;
+  const [tens, ones] = [Math.floor(t.m / 10), t.m % 10];
+  return `${hour}${tens === 0 ? '零' : `${tens > 1 ? ZH_DIGITS[tens] : ''}十`}${ones ? ZH_DIGITS[ones] : ''}分`;
+}
+const ZH_DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+const ZH_HOURS = ['十二', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+
+const zh: typeof en = {
+  words: zhWords,
+  whatTime: '现在几点？',
+  elapsed: (start, add) => `现在是 ${digital(start)}。${add} 分钟后是几点？`,
+  explainRead: (t) =>
+    t.m === 0
+      ? `长针正指上方的 12，短针指着 ${t.h}：${digital(t)}，${zhWords(t)}。`
+      : `短针：过了 ${t.h}。长针：${t.m} 分${t.m % 5 === 0 ? `（指着 ${t.m / 5}）` : ''}。所以是 ${digital(t)}，${zhWords(t)}。`,
+  explainElapsed: (start, add) => {
+    const s = steps(start, add);
+    if (!s.crosses) return `${start.m} + ${add} = ${start.m + add} 分，还在同一个小时里：${digital(s.ans)}。`;
+    return s.rest === 0
+      ? `从 ${digital(start)} 过 ${s.toHour} 分钟是 ${digital(s.hour)}。`
+      : `从 ${digital(start)} 过 ${s.toHour} 分钟是 ${digital(s.hour)}，再过 ${s.rest} 分钟是 ${digital(s.ans)}。`;
+  },
+  correct: (p) => `答对了！+${p}`,
+  notQuite: '不太对',
+  question: (n, of) => `第 ${n}/${of} 题`,
+  streak: (n) => `连对 ${n}`,
+  next: '下一题 ▶',
+  seeScore: '查看得分',
+  rightAnswers: '答对数',
+  topics: {
+    oclock: '整点',
+    half: '半点',
+    quarter: '一刻和三刻',
+    five: '五分钟刻度',
+    minute: '精确到分钟',
+    elapsed: '几分钟以后',
+  },
+  share: (right, of) => `PocketArcade 学看钟 · 答对 ${right}/${of}`,
+  title: '学看钟',
+  dayBtn: (s, n) => `⭐ 外出的一天 · ${s}/${n}`,
+  dayHint: '一天里的十二个时刻：读钟和拨钟',
+  classic: '▶ 经典测验',
+  classicHint: '按你选的难度出十个钟面',
+  dayTitle: '外出的一天',
+  dayStatus: (s) => `外出的一天 ★ ${s}`,
+  scenes: { wake: '起床', breakfast: '早餐', bus: '校车', school: '学校', break: '课间', lunch: '午餐', park: '公园', swim: '游泳', tea: '下午茶', film: '看电影', dinner: '晚餐', bed: '睡觉' },
+  kinds: { read: '读钟', set: '拨钟' },
+  setTo: (words, digits) => `把钟拨到${words}${digits ? `（${digits}）` : ''}。`,
+  setLater: (start, add) => `现在是 ${digital(start)}。拨到 ${add} 分钟后的时间。`,
+  dragHint: '拖动长针转圈，短针会跟着走',
+  hourDown: '−1 小时',
+  hourUp: '+1 小时',
+  check: '检查 ✓',
+  youSet: (t) => `你拨的是 ${t}。绿色指针是正确位置。`,
+  momentDone: '很准时！',
+  firstTry: (n, all) => `${all} 题中 ${n} 题一次答对`,
+  nextMoment: '▶ 下一个时刻',
+  again: '↻ 再玩一次',
+  map: '☰ 一天',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

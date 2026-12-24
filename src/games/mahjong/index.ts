@@ -183,7 +183,7 @@ export default function createMahjong(ctx: GameContext): Game {
     if (s.combo > 1) {
       g.textAlign = 'center';
       g.fillStyle = palette.amber;
-      g.fillText(`Combo ×${s.combo}`, W / 2, 28);
+      g.fillText(S.chained(s.combo), W / 2, 28);
     }
 
     const hintSet = new Set(hinted);

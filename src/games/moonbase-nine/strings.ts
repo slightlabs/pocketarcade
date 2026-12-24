@@ -1,4 +1,5 @@
 const en = {
+  title: 'Moonbase Nine',
   names: ['Touchdown', 'First Settlers', 'Science Wing', 'Long Shadows', 'Dust Season', 'Meteor Watch', 'Growing Town', 'Deep Veins', 'Far Side', 'Moon Harvest', 'Thin Ice', 'Moonbase Nine'],
   rules: ['Reach the goals at the top before the days run out. You can build one thing each day.', 'Pick a building, then tap the ground. Sun ridges suit panels, ice suits drills, and ore veins suit mines. Boulders can’t be built on.', 'Most buildings need power and one person to run. If either runs short, homes and farms come first, and labs go dark.', 'Every two people eat 1 food a day. Farms need 1 ice a day, and grow more beside a dome.', 'With a free bed and enough food, a new settler arrives every other day.', 'Labs do better beside another lab, and mines beside a store. Dust halves solar power; a red target shows where a meteor will land.'],
   day: (a: number, b: number) => `Day ${a} of ${b}`, goal: { crew: 'Crew', science: 'Science', ore: 'Ore', food: 'Food' }, ice: 'Ice', power: (a: number, b: number) => `Power ${a} / ${b}`, hands: (a: number, b: number) => `Beds ${a} / ${b}`, dust: 'Dust storm!', dustSoon: (n: number) => `Dust in ${n} days`,
@@ -6,10 +7,21 @@ const en = {
   off: 'Switch off', on: 'Switch on', scrap: 'Clear away', next: 'Next day', built: 'One building a day', poor: 'Not enough ore', rock: 'You can’t build on boulders', ban: 'Not available here', came: 'A new settler has landed!', starve: 'Not enough food: a settler left', hit: 'A meteor destroyed a building!', won: (n: number) => `Every goal reached on day ${n}.`, late: 'You ran out of days.', gone: 'The crew had to leave.', idle: 'idle',
 };
 const es: typeof en = {
+  title: 'Moonbase Nine',
   names: ['Alunizaje', 'Primeros colonos', 'Ala científica', 'Sombras largas', 'Temporada de polvo', 'Alerta de meteoros', 'Pueblo en marcha', 'Vetas profundas', 'Cara oculta', 'Cosecha lunar', 'Poco hielo', 'Base lunar nueve'],
   rules: ['Cumple las metas de arriba antes de que se acaben los días. Puedes construir una cosa al día.', 'Elige un edificio y toca el suelo. Las crestas soleadas van bien para paneles, el hielo para perforar y las vetas para minas. Sobre rocas no se construye.', 'Casi todo necesita energía y una persona. Si falta algo, primero van casas y granjas, y los laboratorios se apagan.', 'Cada dos personas comen 1 al día. Las granjas gastan 1 de hielo al día y rinden más junto a una cúpula.', 'Con una cama libre y comida suficiente, llega un colono cada dos días.', 'Los laboratorios rinden más juntos, y las minas junto a un almacén. El polvo reduce a la mitad la energía solar; una diana roja marca dónde caerá un meteoro.'],
   day: (a, b) => `Día ${a} de ${b}`, goal: { crew: 'Gente', science: 'Ciencia', ore: 'Mineral', food: 'Comida' }, ice: 'Hielo', power: (a, b) => `Energía ${a} / ${b}`, hands: (a, b) => `Camas ${a} / ${b}`, dust: '¡Tormenta de polvo!', dustSoon: (n) => `Polvo en ${n} días`,
   kinds: { solar: ['Panel solar', '+3 energía, +5 en cresta soleada'], drill: ['Perforadora', '+1 hielo, +3 sobre hielo · energía 1, gente 1'], farm: ['Granja', '+3 comida, +4 junto a cúpula · hielo 1, energía 1, gente 1'], mine: ['Mina', '+1 mineral, +3 en veta · energía 2, gente 1'], dome: ['Cúpula', '4 camas · energía 1'], lab: ['Laboratorio', '+1 ciencia, +2 junto a otro · energía 2, gente 1'], store: ['Almacén', '+1 mineral por cada mina al lado'] },
   off: 'Apagar', on: 'Encender', scrap: 'Desmontar', next: 'Siguiente día', built: 'Un edificio al día', poor: 'No hay mineral suficiente', rock: 'No se construye sobre rocas', ban: 'No disponible aquí', came: '¡Ha llegado un colono!', starve: 'Falta comida: se fue un colono', hit: '¡Un meteoro destruyó un edificio!', won: (n) => `Todas las metas cumplidas el día ${n}.`, late: 'Se acabaron los días.', gone: 'La gente tuvo que marcharse.', idle: 'parado',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '月球九号基地',
+  names: ['着陆', '首批居民', '科学之翼', '长长的影子', '沙尘季节', '流星警戒', '成长的小镇', '深层矿脉', '月球背面', '月球丰收', '薄冰', '月球九号基地'],
+  rules: ['在天数用完前达成顶部的目标。每天可以造一样东西。', '选建筑，再点地面。向阳脊适合太阳能板，冰面适合钻机，矿脉适合矿场。巨石上不能建造。', '多数建筑需要电和一名人手。不足时优先供住房和农场，实验室会停工。', '每两个人每天吃 1 份食物。农场每天需要 1 份冰，挨着穹顶收成更多。', '有空床且食物充足时，每隔一天会来一位新居民。', '实验室挨着实验室更高效，矿场挨着仓库更好。沙尘让太阳能减半；红色靶标显示流星的落点。'],
+  day: (a, b) => `第 ${a}/${b} 天`, goal: { crew: '居民', science: '科研', ore: '矿石', food: '食物' }, ice: '冰', power: (a, b) => `电力 ${a} / ${b}`, hands: (a, b) => `床位 ${a} / ${b}`, dust: '沙尘暴！', dustSoon: (n) => `${n} 天后有沙尘`,
+  kinds: { solar: ['太阳能板', '电 +3，向阳脊上 +5'], drill: ['钻冰机', '冰 +1，冰面上 +3 · 电 1，人 1'], farm: ['农场', '食物 +3，挨着穹顶 +4 · 冰 1，电 1，人 1'], mine: ['矿场', '矿石 +1，矿脉上 +3 · 电 2，人 1'], dome: ['穹顶', '4 张床 · 电 1'], lab: ['实验室', '科研 +1，挨着实验室 +2 · 电 2，人 1'], store: ['仓库', '旁边每座矿场，矿石 +1'] },
+  off: '关闭', on: '开启', scrap: '拆除', next: '下一天', built: '每天只能造一座', poor: '矿石不足', rock: '巨石上不能建造', ban: '这里不可用', came: '新居民降落了！', starve: '食物不足：一位居民离开了', hit: '流星摧毁了一座建筑！', won: (n) => `第 ${n} 天达成全部目标。`, late: '天数用完了。', gone: '船员只好离开。', idle: '闲置',
+};
+
+export const STRINGS = { en, es, zh };

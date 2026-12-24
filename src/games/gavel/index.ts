@@ -62,7 +62,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
   const S = pickStrings(STRINGS, locale);
   const who = (s: State, i: number) => (i ? `${S.style[s.lv.rivals[i - 1]!]} ${i}` : S.you);
   return {
-    id: 'gavel', title: 'Gavel', colors: ['#5b2333', '#1d0d14', '#7c3048'], names: S.names, rules: S.rules,
+    id: 'gavel', title: S.title, colors: ['#5b2333', '#1d0d14', '#7c3048'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), offer: 6, wait: 0.8 }),
     head: (s) => S.head(s.at + 1, s.lots.length),
     tick(s, dt, api) {

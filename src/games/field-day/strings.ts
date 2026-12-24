@@ -26,4 +26,20 @@ const es: typeof en = {
   many: 'Solo un cartel en cada campo',
   size: (w, h, n) => `${w} × ${h} son ${w * h}. El cartel dice ${n}.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '围田乐',
+  tagline: '把农场围成一块块大小正好的田。',
+  tips: {
+    0: '牌子上写着这块田需要几格。围着牌子拖出一个长方形。横 2 竖 3 的田有 2 × 3 = 6 格。把整个农场填满！',
+    3: '农场更大了。从角落和大数字开始比较容易。',
+    8: '想想乘法表：12 可以是 3 × 4、2 × 6 或 1 × 12。',
+    21: '最大的农场来了！',
+  },
+  drag: '围着牌子拖出一块田',
+  none: '这块田里没有牌子',
+  many: '每块田只能有一块牌子',
+  size: (w, h, n) => `${w} × ${h} 是 ${w * h}，牌子上写的是 ${n}。`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -517,7 +517,7 @@ export default function createStormhold(ctx: GameContext): Game {
       const y = 500 - r * 144 - 36;
       text(g, S.regions[r]!, W - 12, y + 128, '800 10px Georgia, serif', 'rgba(255,255,255,0.55)', 'right');
     }
-    text(g, 'Stormhold', W / 2, 26, '900 26px Georgia, serif', '#e0e7ff', 'center');
+    text(g, S.title, W / 2, 26, '900 26px Georgia, serif', '#e0e7ff', 'center');
     text(g, `${S.stars(totalStars(), LEVELS * 3)} · ${S.coins(c.coins)}`, W / 2, 50, '800 12px system-ui, sans-serif', '#fde047', 'center');
     // Path.
     g.strokeStyle = 'rgba(253,230,138,0.5)';

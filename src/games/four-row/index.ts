@@ -145,7 +145,7 @@ export default function createFourRow(ctx: GameContext): Game {
         endT = -1;
         loop.stop();
         render();
-        ctx.onShareText?.(vsCpu() ? S.share(score, wins) : `Four in a Row: ${result}`);
+        ctx.onShareText?.(vsCpu() ? S.share(score, wins) : `${S.title}: ${result}`);
         ctx.onGameOver(score);
       }
     }

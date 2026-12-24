@@ -7,7 +7,8 @@ import { W, type Ui } from './ui';
 
 const en = { check: 'Check', notes: '✎ Notes', left: (n: number) => (n === 1 ? '1 check left' : `${n} checks left`), full: 'Fill every square first', wrong: (n: number) => (n === 1 ? '1 square is wrong' : `${n} squares are wrong`) };
 const es: typeof en = { check: 'Comprobar', notes: '✎ Notas', left: (n) => (n === 1 ? 'Queda 1 intento' : `Quedan ${n} intentos`), full: 'Primero llena todas las casillas', wrong: (n) => (n === 1 ? 'Hay 1 casilla mal' : `Hay ${n} casillas mal`) };
-const STRINGS = { en, es };
+const zh: typeof en = { check: '检查', notes: '✎ 笔记', left: (n) => `还可检查 ${n} 次`, full: '先把每一格填满', wrong: (n) => `有 ${n} 格不对` };
+const STRINGS = { en, es, zh };
 
 export interface GridSkin {
   x: number;

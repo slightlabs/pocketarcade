@@ -52,4 +52,32 @@ const es: typeof en = {
   guess: '¿Cuál es la regla secreta?',
   misfit: (v) => `Mira otra vez el ${v}`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '数字分类',
+  tagline: '它该放进哪个圈？',
+  tips: {
+    0: '这个数字符合圈的规则吗？符合就点圈，不符合就点外面。',
+    4: '有时圈的规则是秘密。看看圈里和圈外的数字，选出规则。',
+    6: '两个圈！它们重叠的地方，数字必须同时符合两条规则。',
+    8: '新规则：更多乘法表，还有数字的末位。',
+  },
+  rule(r) {
+    if (r.kind === 'odd') return '单数';
+    if (r.kind === 'even') return '双数';
+    if (r.kind === 'over') return `大于 ${r.n}`;
+    if (r.kind === 'under') return `小于 ${r.n}`;
+    if (r.kind === 'ends') return `末位是 ${r.n}`;
+    return `${r.n} 的倍数`;
+  },
+  is(v, r, yes) {
+    if (r.kind === 'ends') return `${v} 的末位${yes ? '是' : '不是'} ${r.n}`;
+    if (r.kind === 'over' || r.kind === 'under') return `${v} ${yes ? '' : '不'}${this.rule(r)}`;
+    return `${v} ${yes ? '是' : '不是'}${this.rule(r)}`;
+  },
+  out: '外面',
+  guess: '秘密规则是什么？',
+  misfit: (v) => `再看看 ${v}`,
+};
+
+export const STRINGS = { en, es, zh };

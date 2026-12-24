@@ -66,4 +66,42 @@ const es: typeof en = {
   enemies: { wisp: ['fuego', 'fuegos'], runner: ['veloz', 'veloces'], brute: ['bruto', 'brutos'], boss: ['JEFE', 'JEFES'] },
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  towers: {
+    beam: { name: '光束', blurb: '射程远' },
+    pulse: { name: '脉冲', blurb: '攻击周围' },
+    frost: { name: '寒霜', blurb: '减速' },
+    prism: { name: '棱镜', blurb: '增强他塔' },
+  },
+  problems: {
+    'Off the board': '超出棋盘',
+    'Keep the gate clear': '大门前要留空',
+    Rock: '有岩石',
+    Taken: '已被占用',
+    'Shadow in the way': '有暗影挡着',
+    'Would block the path': '会堵死道路',
+    'Would trap a shadow': '会困住暗影',
+  },
+  status: (w, of, lives, gold) => `第 ${w}/${of} 波 · ♥ ${lives} · ◆ ${gold}`,
+  held: (w, gold) => `守住第 ${w} 波！+${gold} 金`,
+  shareWon: (of, lives, score) => `PocketArcade 光明守护 · 守住全部 ${of} 波，剩余 ♥ ${lives} · ${score} 分`,
+  shareLost: (w, score) => `PocketArcade 光明守护 · 灯笼在第 ${w} 波熄灭 · ${score} 分`,
+  wave: (w, of) => `第 ${w}/${of} 波`,
+  upgrade: '升级',
+  maxLevel: '满级',
+  sell: '出售',
+  towerLevel: (name, l, max) => `${name} · ${l}/${max} 级`,
+  boosts: '增强相邻的塔',
+  stats: (dmg, range) => `伤害 ${dmg} · 射程 ${range}`,
+  start: (n) => `▶ 开始第 ${n} 波`,
+  incoming: (n) => `第 ${n} 波来袭…`,
+  holds: '灯笼守住了！',
+  fell: '灯笼熄灭了',
+  need: (n) => `需要 ◆ ${n}`,
+  atMax: '已是满级',
+  tapToBuild: (name) => `点棋盘建造${name}`,
+  enemies: { wisp: ['幽火', '幽火'], runner: ['疾影', '疾影'], brute: ['蛮影', '蛮影'], boss: ['首领', '首领'] },
+};
+
+export const STRINGS = { en, es, zh };

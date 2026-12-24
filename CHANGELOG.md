@@ -2,6 +2,21 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.151.0] — 2026-12-24
+
+### Added
+
+- **Simplified Chinese (简体中文).** The menus, all 167 games with their titles, rules and in-game text, and the web page of
+  each game. It follows your device's language, or pick it in Settings. Word games keep their English words.
+- Web pages of games and groups link to the same page in every other language.
+
+### Changed
+
+- Game titles, and labels such as “Combo” and “Par”, are drawn from each language's own text inside the last few games that
+  still drew them in English.
+- Long text drawn inside games can wrap in languages without spaces.
+- Size budgets: 16 kB for the largest game (was 14) and 1,300 kB in all (was 1,200), to hold a third language.
+
 ## [1.150.0] — 2026-12-24
 
 ### Added

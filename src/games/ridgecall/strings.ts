@@ -46,4 +46,29 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Ridgecall · ★ ${s} · ${n} mapas con señal`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '山脊信号',
+  subtitle: '让信号翻过山丘',
+  regions: { meadow: '草地', coast: '海岸', highland: '高地', forest: '老林', peaks: '高峰' },
+  mapName: (region, n) => `${region} ${n}`,
+  relays: (used, budget) => `天线塔 ${used}/${budget}`,
+  par: (p) => `标准 ${p}`,
+  linked: (n, of) => `${n}/${of} 个村庄`,
+  hint: '在陆地上按住查看覆盖范围，松手建塔。山丘会挡住信号。',
+  undo: '↶ 撤销',
+  clear: '⟲ 清空',
+  tip: '💡 提示',
+  menu: '☰',
+  solved: '所有村庄都通了信号！',
+  usedTip: '用了提示：少一颗星',
+  used: (n, par) => `${n} 座塔 · 标准 ${par}`,
+  next: '▶ 下一张',
+  maps: '☰ 地图',
+  finish: '🏁 结束',
+  full: '没有天线塔了：撤销一座吧',
+  status: (s, n) => `★ ${s} · ${n} 张地图`,
+  share: (s, n) => `PocketArcade 山脊信号 · ★ ${s} · 接通 ${n} 张地图`,
+};
+
+export const STRINGS = { en, es, zh };

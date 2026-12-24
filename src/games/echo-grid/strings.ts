@@ -86,4 +86,49 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  round: (n) => `第 ${n} 轮`,
+  length: (n) => `路径 ${n} 步`,
+  status: (round, length, lives) => `第 ${round} 轮 · 路径 ${length} 步 · ♥ ${lives}`,
+  ready: '准备好…',
+  backwardsReady: '倒序轮！请反过来点',
+  watch: '看好路径…',
+  yourTurn: (done, of) => `轮到你：${done}/${of}`,
+  yourTurnBack: (done, of) => `倒序：${done}/${of}`,
+  passed: (p) => `记得真牢！+${p}`,
+  slip: '不是这个：下一个应是绿色的',
+  tips: [
+    '小技巧：边看边在心里念，比如“上、中、角”。',
+    '小技巧：把路径看成一个形状，比如字母或折线。',
+    '小技巧：把长路径分成三个一段。',
+  ],
+  longest: '最长路径',
+  backLine: (passed, tried) => `倒序轮：${tried} 轮中记住 ${passed} 轮。`,
+  spanNote: '多数人能记住 4 到 7 步；分段记忆能走得更远。',
+  share: (longest) => `PocketArcade 回响方格 · 记住了 ${longest} 步的路径`,
+  title: '回响方格',
+  charts: (s, n) => `⭐ 星图 · ${s}/${n}`,
+  chartsHint: '十五张星图，有倒序、镜像和干扰轮',
+  classic: '▶ 经典',
+  classicHint: '每轮多一步，看你能走多远',
+  chartsTitle: '星图',
+  chartStatus: (s) => `星图 ★ ${s}`,
+  skies: ['晨光', '黄昏', '午夜', '极光', '深空'],
+  twists: { none: '普通路径', back: '倒序', mirror: '镜像', decoy: '干扰', mix: '全部变化' },
+  chart: (n) => `星图 ${n}`,
+  toward: (n, target) => `路径 ${n} → ${target}`,
+  mirrorReady: '镜像轮！请左右翻转来点',
+  decoyReady: '干扰轮！忽略红色闪光',
+  watchDecoy: '看好，跳过红色的…',
+  yourTurnMirror: (done, of) => `镜像：${done}/${of}`,
+  cleared: '星图完成！',
+  failed: '生命用完了',
+  reached: (n, target) => `最长路径 ${n}/${target}`,
+  next: '▶ 下一张',
+  again: '↻ 再试一次',
+  map: '☰ 星图',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

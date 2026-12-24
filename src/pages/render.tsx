@@ -2,11 +2,12 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { en as appEn } from '../app/i18n/en';
 import { games as esGames, strings as appEs } from '../app/i18n/es.pack';
+import { games as zhGames, strings as appZh } from '../app/i18n/zh.pack';
 import { addMetaText, CATEGORIES, games, inCategory, localized } from '../registry';
 import { previews } from '../registry/previews.pack';
 import type { Category, GameMeta } from '../registry/kit';
 import css from './pages.css?raw';
-import { COLLECTION_SLUGS, en, es, type PageText } from './text';
+import { COLLECTION_SLUGS, en, es, zh, type PageText } from './text';
 
 /**
  * Static pages for search engines and link previews: one per game, one per
@@ -20,11 +21,13 @@ export interface SiteConfig {
   base: string;
 }
 
-type Lang = 'en' | 'es';
+type Lang = 'en' | 'es' | 'zh';
 const LANGS: Record<Lang, { text: PageText; app: typeof appEn }> = {
   en: { text: en, app: appEn },
   es: { text: es, app: appEs },
+  zh: { text: zh, app: appZh },
 };
+const CODES = Object.keys(LANGS) as Lang[];
 const prefix = (lang: Lang) => (lang === 'en' ? '' : `${lang}/`);
 
 export const gamePath = (id: string) => `games/${id}/`;
@@ -34,12 +37,12 @@ const INDEX_PATH = 'games/';
 /** Whole sentences up to about the length search results show; cut at a word when that would leave very little. */
 export function summary(text: string, max = 155): string {
   let out = '';
-  for (const sentence of text.match(/[^.!?]+[.!?]*\s*/g) ?? [text]) {
+  for (const sentence of text.match(/[^.!?。！？]+[.!?。！？]*\s*/g) ?? [text]) {
     if ((out + sentence).trimEnd().length > max) break;
     out += sentence;
   }
   if (out.trim().length >= Math.min(text.trim().length, max / 2)) return out.trim();
-  return `${text.slice(0, max - 1).replace(/[\s,;:]+\S*$/, '')}…`;
+  return `${text.slice(0, max - 1).replace(/[\s,;:，；：、]+[^\s，；：、]*$/, '')}…`;
 }
 
 interface Page {
@@ -55,7 +58,6 @@ interface Page {
 
 function shell({ site, base }: SiteConfig, page: Page): string {
   const { text } = LANGS[page.lang];
-  const other: Lang = page.lang === 'en' ? 'es' : 'en';
   const url = (lang: Lang) => `${site}${prefix(lang)}${page.path}`;
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': page.schema }).replace(/</g, '\\u003c');
   return `<!doctype html>${renderToStaticMarkup(
@@ -67,8 +69,9 @@ function shell({ site, base }: SiteConfig, page: Page): string {
         <meta name="description" content={page.description} />
         <meta name="theme-color" content="#0b1530" />
         <link rel="canonical" href={url(page.lang)} />
-        <link rel="alternate" hrefLang="en" href={url('en')} />
-        <link rel="alternate" hrefLang="es" href={url('es')} />
+        {CODES.map((l) => (
+          <link key={l} rel="alternate" hrefLang={LANGS[l].text.htmlLang} href={url(l)} />
+        ))}
         <link rel="alternate" hrefLang="x-default" href={url('en')} />
         <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
         <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
@@ -81,7 +84,7 @@ function shell({ site, base }: SiteConfig, page: Page): string {
         <meta property="og:image" content={`${site}${page.image}`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:locale" content={page.lang} />
+        <meta property="og:locale" content={text.htmlLang} />
         <meta name="twitter:card" content="summary_large_image" />
         <style dangerouslySetInnerHTML={{ __html: css }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
@@ -94,9 +97,11 @@ function shell({ site, base }: SiteConfig, page: Page): string {
           </a>
           <nav>
             <a href={`${base}${prefix(page.lang)}${INDEX_PATH}`}>{text.allGames}</a>
-            <a href={`${base}${prefix(other)}${page.path}`} lang={other} hrefLang={other}>
-              {text.otherLanguage}
-            </a>
+            {CODES.filter((l) => l !== page.lang).map((l) => (
+              <a key={l} href={`${base}${prefix(l)}${page.path}`} lang={LANGS[l].text.htmlLang} hrefLang={LANGS[l].text.htmlLang}>
+                {LANGS[l].text.name}
+              </a>
+            ))}
           </nav>
         </header>
         <main>{page.body}</main>
@@ -177,7 +182,7 @@ function gamePage(config: SiteConfig, entry: GameMeta, lang: Lang): string {
         url: `${site}${prefix(lang)}${path}`,
         image: `${site}${image}`,
         genre: app.categories[g.category],
-        inLanguage: ['en', 'es'],
+        inLanguage: CODES.map((l) => LANGS[l].text.htmlLang),
         applicationCategory: 'GameApplication',
         operatingSystem: 'Any (web browser)',
         gamePlatform: 'Web browser',
@@ -315,20 +320,21 @@ function indexPage(config: SiteConfig, lang: Lang): string {
 /** Every file to write, by path relative to the site root. */
 export function renderSite(config: SiteConfig): Record<string, string> {
   addMetaText('es', esGames);
+  addMetaText('zh', zhGames);
   const files: Record<string, string> = {};
   const paths = [INDEX_PATH, ...CATEGORIES.map((c) => collectionPath(c.id)), ...games.map((g) => gamePath(g.id))];
-  for (const lang of Object.keys(LANGS) as Lang[]) {
+  for (const lang of CODES) {
     files[`${prefix(lang)}${INDEX_PATH}index.html`] = indexPage(config, lang);
     for (const { id } of CATEGORIES) files[`${prefix(lang)}${collectionPath(id)}index.html`] = collectionPage(config, id, lang);
     for (const g of games) files[`${prefix(lang)}${gamePath(g.id)}index.html`] = gamePage(config, g, lang);
   }
   const alternates = (path: string) =>
-    (Object.keys(LANGS) as Lang[])
-      .map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${config.site}${prefix(l)}${path}"/>`)
+    CODES
+      .map((l) => `<xhtml:link rel="alternate" hreflang="${LANGS[l].text.htmlLang}" href="${config.site}${prefix(l)}${path}"/>`)
       .join('');
   const urls = [
     `<url><loc>${config.site}</loc></url>`,
-    ...(Object.keys(LANGS) as Lang[]).flatMap((l) =>
+    ...CODES.flatMap((l) =>
       paths.map((p) => `<url><loc>${config.site}${prefix(l)}${p}</loc>${alternates(p)}</url>`),
     ),
   ];

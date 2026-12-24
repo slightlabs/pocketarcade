@@ -38,4 +38,26 @@ const es: typeof en = {
   lost: 'Se marca un trío que faltaba.',
   lostMake: 'Se muestra la carta correcta.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '三张成组',
+  tagline: '要么全同，要么全不同。',
+  tips: {
+    0: '找出三张成组的牌：颜色全部相同或全部不同，形状也全部相同或全部不同。如果两张一样而第三张不同，就不成组。',
+    4: '现在由你来凑牌。已给出两张：选第三张，让颜色、形状和数量各自全同或全不同。',
+    5: '现在图形的数量也要算。',
+    15: '现在有四种特征：填充也算。',
+  },
+  find: (n) => `还要找 ${n} 组`,
+  make: (n, of) => `凑出第三张牌（${n}/${of}）`,
+  check: '就是它 ✓',
+  found: '这组已经找到了',
+  no: '不成组',
+  left: (n) => `♥ ${n}`,
+  why: '所有组都找到了。',
+  whyMake: '每张牌都对了。',
+  lost: '已标出你漏掉的一组。',
+  lostMake: '已显示正确的牌。',
+};
+
+export const STRINGS = { en, es, zh };

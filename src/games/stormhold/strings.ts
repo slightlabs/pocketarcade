@@ -1,4 +1,5 @@
 const en = {
+  title: 'Stormhold',
   regions: ['Greenvale', 'Ashen Marches', 'Frostpeak', 'Stormhold Keep'],
   units: { foot: 'Footman', archer: 'Archer', spear: 'Spearman', knight: 'Knight', mage: 'Mage', cleric: 'Cleric', ram: 'Ram' } as Record<string, string>,
   unitHint: {
@@ -38,6 +39,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Stormhold',
   regions: ['Valleverde', 'Marcas Cenicientas', 'Picohelado', 'Fortaleza Tormenta'],
   units: { foot: 'Infante', archer: 'Arquero', spear: 'Lancero', knight: 'Caballero', mage: 'Mago', cleric: 'Clérigo', ram: 'Ariete' },
   unitHint: {
@@ -76,4 +78,45 @@ const es: typeof en = {
   share: (s, w) => `PocketArcade Stormhold · ★ ${s} · ${w} victorias`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '风暴要塞',
+  regions: ['翠绿谷', '灰烬边境', '霜峰', '风暴主堡'],
+  units: { foot: '步兵', archer: '弓手', spear: '枪兵', knight: '骑士', mage: '法师', cleric: '牧师', ram: '攻城锤' },
+  unitHint: {
+    foot: '便宜又结实',
+    archer: '远程射击',
+    spear: '专克骑士',
+    knight: '速度快，克制弓手',
+    mage: '轰击一大片',
+    cleric: '治疗附近友军',
+    ram: '无视士兵，直撞城墙',
+  },
+  volley: '箭雨',
+  battle: (n) => `战役 ${n}`,
+  coins: (c) => `🪙 ${c}`,
+  map: '🗺 战役',
+  armory: '⚒ 军械库',
+  castle: '城墙',
+  castleHint: '城墙更厚，弓手更准',
+  income: '金库',
+  incomeHint: '金币来得更快',
+  max: '满级',
+  locked: (n) => `战役 ${n} 解锁`,
+  newUnit: (u) => `新兵种：${u}！`,
+  pick: '选兵种，再点一条路',
+  pickVolley: '点一条路降下箭雨',
+  victory: '胜利！',
+  defeat: '战败',
+  reward: (c) => `🪙 +${c}`,
+  next: '▶ 下一战',
+  retry: '⟲ 再试一次',
+  toMap: '🗺 战役',
+  start: '▶ 出征',
+  finish: '🏁 结束',
+  stars: (s, of) => `★ ${s}/${of}`,
+  status: (s, c) => `★ ${s} · 🪙 ${c}`,
+  share: (s, w) => `PocketArcade 风暴要塞 · ★ ${s} · ${w} 场胜利`,
+};
+
+export const STRINGS = { en, es, zh };

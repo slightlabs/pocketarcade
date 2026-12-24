@@ -16,4 +16,14 @@ const es: typeof en = {
   smash: 'REMATE LISTO',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (set, you, cpu) => `第 ${set} 局 · 你 ${you} – ${cpu} 电脑`,
+  you: '你',
+  rivals: ['新手蕾', '弧线基特', '铜墙', '闪客', '旋转教授', '闪电', '老铁', '冠军'],
+  traits: ['宽球拍，性子随和', '偶尔打出弧线', '巨大球拍，脚步慢', '小球拍，快如闪电', '每球都带旋转', '小巧、快速、犀利', '高大、老练、精准', '无人能敌'],
+  set: (n) => (n > 8 ? `再战 ${n - 7}` : `第 ${n}/8 局`),
+  smash: '扣杀就绪',
+};
+
+export const STRINGS = { en, es, zh };

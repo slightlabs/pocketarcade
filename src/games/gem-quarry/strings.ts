@@ -8,4 +8,10 @@ const es: typeof en = {
   share: (gem, broken) => `¡Saqué una gema de nivel ${gem} y rompí ${broken} piedras en Gem Quarry!`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (gem, stones) => `最高宝石 ${gem} · ${stones} 步后落石`,
+  share: (gem, broken) => `我在《宝石矿场》挖出了 ${gem} 级宝石，砸碎了 ${broken} 块石头！`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -28,4 +28,21 @@ const es: typeof en = {
   undo: '↶ Volver atrás',
   why: (n) => (n === 0 ? 'Un trazo perfecto.' : n === 1 ? 'Hecho, levantando 1 vez.' : `Hecho, levantando ${n} veces.`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '一笔画',
+  tagline: '一笔画完整个图形。',
+  tips: {
+    0: '不抬手指，把每条线都画一遍。选好起点，再从点到点拖动或点击。退回算一次抬笔，所以先想好。连着奇数条线的点很特别。',
+    8: '带箭头的线只能朝那个方向画。',
+    15: '双线要画两遍，方向不限。',
+  },
+  start: '选一个起点',
+  lines: (n) => `剩余线条：${n}`,
+  lifts: (n) => `抬笔：${n}`,
+  stuck: '走不通了！退一步',
+  undo: '↶ 退一步',
+  why: (n) => (n === 0 ? '完美的一笔。' : `完成，抬笔 ${n} 次。`),
+};
+
+export const STRINGS = { en, es, zh };

@@ -103,11 +103,27 @@ const es: typeof en = {
   secs: (s) => `${s.toFixed(1).replace('.', ',')} s cada una`,
 };
 
+const zh: typeof en = {
+  compare: (what, n, avg) =>
+    avg === null
+      ? `${what}：${n}。再玩几次就能看到变化趋势。`
+      : n > avg
+        ? `${what}：${n}，高于近期平均 ${avg}。`
+        : n < avg
+          ? `${what}：${n}（近期平均 ${avg}）。`
+          : `${what}：${n}，与近期平均持平。`,
+  practise: (topics) => `值得练习：${topics.join('、')}。`,
+  slowest: (topics) => `最花时间：${topics.join('、')}。`,
+  strong: (topics) => `掌握得好：${topics.join('、')}。`,
+  pct: (rate) => `正确率 ${Math.round(rate * 100)}%`,
+  secs: (s) => `每题 ${s.toFixed(1)} 秒`,
+};
+
 function list(items: string[], and: string): string {
   return items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
 }
 
-export const PROGRESS_WORDS = { en, es };
+export const PROGRESS_WORDS = { en, es, zh };
 export type ProgressWords = typeof en;
 
 /**

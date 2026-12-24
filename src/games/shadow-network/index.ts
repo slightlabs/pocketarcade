@@ -13,7 +13,7 @@ const OFF = 23;
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'shadow-network', title: 'Shadow Network', colors: ['#263238', '#0c1114', '#3f545e'], names: S.names, rules: S.rules,
+    id: 'shadow-network', title: S.title, colors: ['#263238', '#0c1114', '#3f545e'], names: S.names, rules: S.rules,
     create: (level) => ({ ...create(level), pick: -1, marks: new Set() }),
     head: (s) => S.head(Math.min(s.day, s.lv.days), s.lv.days),
     result: (s) => {

@@ -13,7 +13,7 @@ const size = (people: number) => 15 + people / 22;
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'fever-map', title: 'Fever Map', colors: ['#2b3a55', '#10151f', '#3d5073'], names: S.names, rules: S.rules,
+    id: 'fever-map', title: S.title, colors: ['#2b3a55', '#10151f', '#3d5073'], names: S.names, rules: S.rules,
     create: (level) => {
       const s = create(level);
       return { ...s, pick: s.towns.reduce((a, t, i) => (t.sick > s.towns[a]!.sick ? i : a), 0) };

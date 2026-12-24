@@ -73,4 +73,41 @@ const es: typeof en = {
     }
   },
 };
-export const STRINGS = { en, es };
+// Chinese
+const zhPair = (me: number, a: number, b: number) => (a === me ? `我和 ${N(b)} ` : b === me ? `我和 ${N(a)} ` : `${N(a)} 和 ${N(b)} `);
+
+const zh: typeof en = {
+  title: '真假面具',
+  tagline: '有人永远说真话，其余永远说谎。谁是谁？',
+  tips: {
+    0: '每位岛民要么永远说真话，要么永远说谎。读他们的话，再点面具：蓝色是真话，红色是谎话。所有话必须同时成立。',
+    7: '现在有人会数说谎者。试着假设某人说谎，看看会推出什么。',
+    15: '“Bo 会说 Cleo 是说谎者。”想想 Bo 真正会怎么说：如果 Bo 诚实呢？如果 Bo 说谎呢？',
+    23: '现在其中一位是捣蛋鬼（黄色），什么都可能说。捣蛋鬼既不算说谎者，也不算说真话的人。',
+  },
+  check: '检查',
+  fill: '先给每个人戴上面具',
+  oneTrick: '正好有一位捣蛋鬼',
+  clash: (i) => `${N(i)} 说的话对不上`,
+  left: (n) => `还可检查 ${n} 次`,
+  kind: { true: '真话', liar: '说谎', trick: '捣蛋鬼' },
+  why: (w) => {
+    const liars = w.flatMap((k, i) => (k === 'liar' ? [N(i)] : []));
+    const t = w.indexOf('trick');
+    return `${liars.length ? `说谎者：${liars.join('、')}。` : '没有人说谎。'}${t >= 0 ? `捣蛋鬼：${N(t)}。` : ''}`;
+  },
+  say: (c, me) => {
+    switch (c.k) {
+      case 'is': return c.v === 'true' ? `${N(c.a)} 说真话。` : `${N(c.a)} 是说谎者。`;
+      case 'same': return `${zhPair(me, c.a, c.b)}是同一类人。`;
+      case 'differ': return `${zhPair(me, c.a, c.b)}是不同类的人。`;
+      case 'exactly': return `我们所有人中正好有 ${c.n} 个说谎者。`;
+      case 'atLeast': return `我们所有人中至少有 ${c.n} 个说谎者。`;
+      case 'either': return `${zhPair(me, c.a, c.b)}中至少有一个是说谎者。`;
+      case 'both': return `${zhPair(me, c.a, c.b)}都是说谎者。`;
+      case 'would': return `${N(c.a)} 会说 ${N(c.b)} ${c.v === 'true' ? '说真话' : '是说谎者'}。`;
+    }
+  },
+};
+
+export const STRINGS = { en, es, zh };

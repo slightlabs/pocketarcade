@@ -66,4 +66,39 @@ const es: typeof en = {
   share: (map, score, done) => `PocketArcade Ironvale · ${done ? 'las tres regiones conectadas' : `llegó a la región ${map}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  maps: ['磨坊溪谷', '林木渡口', '铁谷'],
+  months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  year: (y) => `第 ${y} 年`,
+  tools: ['铁轨', '车站', '火车', '拆除', '速度'],
+  speed: (s) => (s === 0 ? '⏸' : `${s}×`),
+  cargo: { grain: '谷物', wood: '木材', ore: '矿石', flour: '面粉', planks: '木板', steel: '钢材' },
+  inds: { farm: '农场', camp: '伐木场', mine: '铁矿', mill: '面粉厂', sawmill: '锯木厂', smelter: '冶炼厂', town: '城镇' },
+  makes: (c) => `出产${c}`,
+  wants: (c) => `需要${c}`,
+  goal: (d, g) => `已运货物 ${d}/${g}`,
+  deadline: (y) => `期限：第 ${y} 年年底`,
+  tip: [
+    '在地图上拖动铺轨（山会阻挡；桥更贵）',
+    '点产业旁的铁轨建车站（服务周围 8 格）',
+    '点一座车站，再点另一座轨道相连的车站，开通列车',
+    '点铁轨或车站拆除；点火车出售',
+    '改变游戏速度',
+  ],
+  pickB: '现在点目的地车站',
+  noRoute: '两站之间没有轨道相连',
+  noMoney: '资金不足',
+  upkeep: (n) => `列车维护 每月 −$${n}`,
+  intro: (g, y) => `在第 ${y} 年前向城镇运送 ${g} 件货物（面粉、木板、钢材）。原料要先送进工厂。`,
+  won: '地区已连通！',
+  lost: '铁路没能按期完成',
+  broke: '铁路破产了',
+  next: '▶ 下一个地区',
+  finish: '▶ 结束',
+  total: (s) => `战役得分 ${s}`,
+  status: (map, d, g) => `${map} · 货物 ${d}/${g}`,
+  share: (map, score, done) => `PocketArcade 铁谷铁路 · ${done ? '连通全部三个地区' : `到达第 ${map} 个地区`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

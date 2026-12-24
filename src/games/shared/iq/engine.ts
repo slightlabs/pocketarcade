@@ -91,7 +91,27 @@ const es: typeof en = {
   share: (t, s) => `PocketArcade ${t} · ★ ${s} de ${LEVELS * 3}`,
   done: 'Listo',
 };
-const STRINGS = { en, es };
+const zh: typeof en = {
+  level: (n) => `第 ${n} 关`,
+  endless: '无尽模式',
+  endlessLevel: (n) => `无尽 · 第 ${n} 级`,
+  hint: '💡 提示',
+  restart: '⟲ 重来',
+  next: '▶ 下一关',
+  retry: '⟲ 再试一次',
+  levels: '☰ 关卡',
+  gotIt: '明白了',
+  finish: '🏁 结束',
+  great: ['这次没成功', '解开了', '做得好', '太精彩了！'],
+  hintCost: '每次提示少一颗星',
+  over: (n) => `你到达了第 ${n} 级`,
+  best: (n) => `最好：第 ${n} 级`,
+  locked: '完成 5 关后开启无尽模式',
+  status: (s) => `★ ${s}/${LEVELS * 3}`,
+  share: (t, s) => `PocketArcade ${t} · ★ ${s}/${LEVELS * 3}`,
+  done: '完成',
+};
+const STRINGS = { en, es, zh };
 /** The level a daily puzzle is set at. */
 const DAILY_LEVEL = 14;
 

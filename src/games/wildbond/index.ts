@@ -431,7 +431,7 @@ export default function createWildbond(ctx: GameContext): Game {
     bg.addColorStop(1, '#4d7c0f');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    text(g, 'Wildbond', W / 2, 70, '900 38px Georgia, serif', '#14532d', 'center');
+    text(g, S.title, W / 2, 70, '900 38px Georgia, serif', '#14532d', 'center');
     text(g, S.choose, W / 2, 112, '800 14px system-ui, sans-serif', '#166534', 'center');
     STARTERS.forEach((sp, i) => {
       const y = 170 + i * 140;
@@ -491,7 +491,7 @@ export default function createWildbond(ctx: GameContext): Game {
     bg.addColorStop(1, '#1e293b');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    text(g, 'Wildbond', 12, 20, '900 18px Georgia, serif', '#bbf7d0');
+    text(g, S.title, 12, 20, '900 18px Georgia, serif', '#bbf7d0');
     text(g, `${S.badges(c.badges)}  ${S.dex(caughtN(), SPECIES.length)}  ${S.coins(c.coins)}`, W - 12, 20, '800 11px system-ui, sans-serif', '#fde68a', 'right');
     teamRow(g, 36);
     let y = 128;

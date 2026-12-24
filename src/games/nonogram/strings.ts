@@ -52,4 +52,32 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (n) => `${n}×${n} 网格`,
+  goal: '让每行每列都符合提示',
+  solved: '解开了！',
+  hintsUsed: (n) => (n ? `${n} 次提示` : '未用提示'),
+  fill: '填格',
+  cross: '打叉',
+  hint: '提示',
+  share: (n, secs, hints) =>
+    `数织 ${n}×${n} 用时 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}${hints ? `，${hints} 次提示` : ''}`,
+  title: '数织',
+  book: (s, n) => `⭐ 图画册 · ${s}/${n}`,
+  bookHint: '二十四幅隐藏的画等你上色',
+  quick: '▶ 快速一局',
+  quickHint: '按你选的大小生成随机图案',
+  bookTitle: '图画册',
+  bookStatus: (s) => `图画册 ★ ${s}`,
+  daily: '每日网格',
+  pictureN: (n) => `图画 ${n}`,
+  names: { heart: '爱心', house: '房子', tree: '树', mushroom: '蘑菇', fish: '鱼', arrow: '箭头', cat: '猫', boat: '小船', duck: '鸭子', rocket: '火箭', key: '钥匙', umbrella: '雨伞', apple: '苹果', car: '汽车', star: '星星', note: '音符', owl: '猫头鹰', sailboat: '帆船', castle: '城堡', rabbit: '兔子', teapot: '茶壶', whale: '鲸鱼', bird: '小鸟', flower: '花' },
+  itsA: (name) => `是${name}！`,
+  next: '▶ 下一幅',
+  again: '↻ 再玩一次',
+  map: '☰ 图画册',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

@@ -24,4 +24,18 @@ const es: typeof en = {
   clear: '¡Limpia!',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  next: '下一个',
+  hold: '暂存',
+  used: '已用',
+  score: '得分',
+  level: '等级',
+  lines: '行数',
+  status: (level, lines) => `等级 ${level} · ${lines} 行`,
+  hint: '滑动或方向键移动 · 点击或空格落下',
+  clearNames: ['消一行', '消两行', '消三行', '四行全消！'],
+  clear: '全部清空！',
+};
+
+export const STRINGS = { en, es, zh };

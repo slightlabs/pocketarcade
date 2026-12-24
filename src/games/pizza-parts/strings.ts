@@ -32,4 +32,23 @@ const es: typeof en = {
   got: (n, d) => `Eso son ${n} de ${d} porciones`,
   cannot: (d) => `Con ${d} porciones no sale. Prueba otro corte.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '披萨分一分',
+  tagline: '一片一片，拼出分数。',
+  tips: {
+    0: '下面的数字表示平均切成几片，上面的数字表示要铺几片。点披萨片加料，再点“上菜”。',
+    5: '现在披萨也由你来切。看下面的数字，选切成几片。',
+    10: '这张披萨切的片数比订单上的多。8 片的一半是 4 片！',
+    16: '一张披萨两种配料。选一种配料，再点它的那几片。',
+    22: '把两部分加起来，再全部铺上。',
+    23: '仔细读：拿走一些后还剩多少？',
+  },
+  cut: '切成几片？',
+  serve: '上菜！',
+  eaten: '铺满，除了',
+  got: (n, d) => `这是 ${d} 片中的 ${n} 片`,
+  cannot: (d) => `切成 ${d} 片不行，换个切法。`,
+};
+
+export const STRINGS = { en, es, zh };

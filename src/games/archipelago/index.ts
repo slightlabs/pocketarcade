@@ -30,7 +30,7 @@ function mark(g: G, b: Build, x: number, y: number): void {
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'archipelago', title: 'Archipelago', colors: ['#0c4a6e', '#082033', '#14638f'], names: S.names, rules: S.rules,
+    id: 'archipelago', title: S.title, colors: ['#0c4a6e', '#082033', '#14638f'], names: S.names, rules: S.rules,
     create: (level, attempt) => {
       const s = create(level, attempt + 1);
       return { ...s, from: s.isles.findIndex((o) => o.owner === 0), to: -1, n: 1 };

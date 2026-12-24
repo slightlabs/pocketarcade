@@ -95,4 +95,54 @@ const es: typeof en = {
   share: (won, us, them) => `PocketArcade 304 · ${won ? 'gané' : 'perdí'} con ${us} piedras contra ${them}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const SEATS_ZH = ['你', '右家', '搭档', '左家'];
+
+const zh: typeof en = {
+  seats: SEATS_ZH,
+  us: '我方',
+  them: '对方',
+  stones: '石子',
+  bidBy: (bid, seat) => `叫分 ${bid} · ${SEATS_ZH[seat]}`,
+  noBid: '叫分中',
+  pts: (us, them) => `分数 ${us}–${them}`,
+  trumps: '主牌',
+  secret: '只有你知道',
+  dealer: '发牌',
+  pass: '不叫',
+  bid: (n) => `叫 ${n}`,
+  trumpTag: '主牌',
+  yourBid4: '根据前四张牌叫分，或不叫',
+  yourBid8: '根据全部八张牌叫 250 或更多，或不叫',
+  mustPass: '你现在不能叫分：请选不叫',
+  bidding: (seat) => `${SEATS_ZH[seat]}正在叫分…`,
+  layYours: '你赢得叫分：选一张牌扣下，它的花色就是主牌',
+  laying: (seat) => `${SEATS_ZH[seat]}扣下一张主牌…`,
+  laid: (seat) => (seat === 0 ? '你的主牌已放在一边' : `${SEATS_ZH[seat]}扣下了一张秘密主牌`),
+  yourLead: '你先出：任意出一张牌',
+  yourLeadNoTrump: '你先出：第一墩不能出主牌',
+  yourTurn: (suit) => `轮到你：有 ${suit} 就要跟`,
+  yourVoid: (suit) => `没有 ${suit}：你的牌将扣着出`,
+  yourVoidTrumper: (suit) => `没有 ${suit}：用主牌切，或扣着垫一张非主牌`,
+  toPlay: (seat) => `轮到${SEATS_ZH[seat]}…`,
+  takes: (seat, pts) => `${SEATS_ZH[seat]}赢得这一墩（${pts} 分）`,
+  cut: (suit) => `用主牌切了！主牌是 ${suit}`,
+  revealed: (suit) => `主牌揭晓：${suit}`,
+  noCut: '扣着的牌里没有主牌',
+  thrown: '都不叫：重新发牌',
+  spoilt: '主牌作废：对方一张也没有。由同一人重新发牌',
+  madeOurs: '你们完成了叫分',
+  failedOurs: '你们没有完成叫分',
+  madeTheirs: '对方完成了叫分',
+  failedTheirs: '你们阻止了对方的叫分',
+  bidLine: (bid, seat, ours, got) => `${SEATS_ZH[seat]}叫 ${bid}；${ours ? '你们' : '对方'}拿到 ${got} 分`,
+  pay: (ours, n) => `${ours ? '你们付出' : '对方付出'} ${n} 颗石子`,
+  caps: '八墩全收：多得一颗石子',
+  tap: '点击继续',
+  next: '下一手',
+  result: '查看结果',
+  status: (hand, us, them) => `第 ${hand} 手 · 石子：我方 ${us}，对方 ${them}`,
+  share: (won, us, them) => `PocketArcade 304 · 石子 ${us} 比 ${them}，${won ? '获胜' : '落败'}`,
+};
+
+export const STRINGS = { en, es, zh };

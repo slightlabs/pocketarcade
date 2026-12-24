@@ -368,7 +368,7 @@ export default function createEchowing(ctx: GameContext): GameApi {
       t.lineTo(x + 20, 0);
       t.fill();
     }
-    text(t, 'ECHOWING', W / 2, 56, '900 30px system-ui, sans-serif', '#c4b5fd', 'center');
+    text(t, S.title, W / 2, 56, '900 30px system-ui, sans-serif', '#c4b5fd', 'center');
     text(t, S.stars(total()), W / 2, 84, '800 13px system-ui, sans-serif', '#facc15', 'center');
     for (let s = 0; s < 4; s++) {
       const y0 = 108 + s * 118;

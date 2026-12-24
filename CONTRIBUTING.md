@@ -48,17 +48,19 @@ The device language is picked automatically; players can override it in Settings
 
 ### Translating a game
 
-Every game is in English and Spanish. A game without a translation for some language simply stays in English, so
+Every game is in English, Spanish and Simplified Chinese. A game without a translation for some language simply stays in English, so
 new languages can arrive one game at a time.
 
 1. Text drawn on the canvas goes in the game's `strings.ts`: add your language next to `en`, typed `typeof en` so
    TypeScript flags anything missing. Sentences built from parts (like Balance Bench's working) are functions, so
    each language can get its grammar right rather than patching English.
 2. The description, controls, option hints and the touch action button (`padAction`) go in the game's
-   `meta.<code>.ts` (default export, typed `MetaText`). Game titles are names and stay as they are.
+   `meta.<code>.ts` (default export, typed `MetaText`). Most game titles are names and stay as they are
+   in languages with the Latin alphabet; Chinese has its own title for each.
    Content that is language-specific, like Word Search's word lists, lives in `strings.ts` too.
 3. Check the game at phone width in your language: canvas text doesn't wrap by itself, so shorten it if it
-   overflows.
+   overflows. For longer text use `wrapLines` (`games/shared/wrap.ts`), which also breaks Chinese, where there are no
+   spaces.
 
 - **Assets:** only original work or assets under a license compatible with MIT. Record the source and license of any
   asset in the PR and in `docs/architecture.md#assets`. Never use trademarked game names, logos, artwork or sounds.

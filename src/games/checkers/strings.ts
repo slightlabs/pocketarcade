@@ -1,6 +1,7 @@
 import type { Side } from './logic';
 
 const en = {
+  title: 'Checkers',
   vsCpu: 'You play Red and move first',
   versus: 'Red vs White',
   yourTurn: 'Your turn',
@@ -18,6 +19,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Damas',
   vsCpu: 'Juegas con rojas y empiezas',
   versus: 'Rojas contra blancas',
   yourTurn: 'Te toca',
@@ -34,4 +36,23 @@ const es: typeof en = {
   share: (score, won) => (won ? `Damas: le gané al ordenador, ${score} puntos` : 'Damas: esta vez ganó el ordenador'),
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '西洋跳棋',
+  vsCpu: '你执红，先走',
+  versus: '红方对白方',
+  yourTurn: '你的回合',
+  thinking: '思考中…',
+  sideTurn: (s) => (s === 1 ? '红方走棋' : '白方走棋'),
+  mustJump: '必须跳吃',
+  cantMove: '这枚棋子不能走',
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (s) => (s === 1 ? '红方获胜！' : '白方获胜！'),
+  draw: '平局',
+  legend: '带圈的棋子可以走。能吃必须吃。',
+  legend2p: '每步后把设备交给对方',
+  share: (score, won) => (won ? `西洋跳棋：战胜电脑，得 ${score} 分` : '西洋跳棋：这次电脑赢了'),
+};
+
+export const STRINGS = { en, es, zh };

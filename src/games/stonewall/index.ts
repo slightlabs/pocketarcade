@@ -26,7 +26,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
     return kind === 1 ? [x - u + 3, y - 3.5, u * 2 - 6, 7] : [x - 3.5, y - u + 3, 7, u * 2 - 6];
   };
   return {
-    id: 'stonewall', title: 'Stonewall', colors: ['#3f3a52', '#1c1826', '#57506f'], names: S.names, rules: S.rules,
+    id: 'stonewall', title: S.title, colors: ['#3f3a52', '#1c1826', '#57506f'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), mode: 0, plan: -1, wait: 0 }),
     head: (s) => (s.turn === 0 ? S.you : S.foe),
     result: (s) => (s.winner === null ? null : s.winner === 0 ? { won: true, stars: starsFor(s), note: S.note(away(s, 1)) } : { won: false, stars: 0, note: S.lost }),

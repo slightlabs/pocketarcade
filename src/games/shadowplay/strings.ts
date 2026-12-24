@@ -38,4 +38,25 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Shadowplay · ★ ${s} · ${n} figuras proyectadas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '光影剪纸',
+  subtitle: '在墙上投出图形',
+  names: ['太阳', '房子', '树', '冰淇淋', '雪人', '蘑菇', '帆船', '箭头', '猫', '鱼', '风筝', '火箭', '鸭子', '兔子', '汽车', '钥匙', '城堡', '气球', '雨伞', '蝴蝶结', '熊', '松树', '轮船', '蜗牛'],
+  make: (s) => `投出${s}`,
+  match: (p) => `吻合 ${p}%`,
+  hint: '点剪纸，在墙上拖动 · 越靠近灯影子越大',
+  rotate: '⟳ 旋转',
+  nearer: '🔆 靠近灯',
+  farther: '🔅 靠近墙',
+  peek: '👁 偷看',
+  solved: '好棒的影子！',
+  peeked: '偷看过：★★',
+  next: '▶ 下一个',
+  map: '☰ 图形',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 个图形`,
+  share: (s, n) => `PocketArcade 光影剪纸 · ★ ${s} · 投出 ${n} 个图形`,
+};
+
+export const STRINGS = { en, es, zh };

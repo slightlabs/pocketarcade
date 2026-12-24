@@ -16,7 +16,7 @@ const OFF = -10;
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'silk-roads', title: 'Silk Roads', colors: ['#7a4a1e', '#24140a', '#95602c'], names: S.names, rules: S.rules,
+    id: 'silk-roads', title: S.title, colors: ['#7a4a1e', '#24140a', '#95602c'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), pick: -1, show: 0, wait: 0.7 }),
     head: (s) => S.head(Math.min(s.round, s.lv.turns), s.lv.turns),
     tick(s, dt, api) {

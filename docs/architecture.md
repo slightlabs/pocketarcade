@@ -62,7 +62,7 @@ server rewrites.
 
 Search engines and chat apps ignore the hash, so to them the app is a single page. `scripts/build-pages.mjs` therefore
 renders `src/pages/` after the Vite build, from the same registry and translations as the app: `games/` lists everything,
-`games/<id>/` and `collections/<slug>/` cover each game and group, and `es/…` is the Spanish version. Each page has its own
+`games/<id>/` and `collections/<slug>/` cover each game and group, and `es/…` and `zh/…` are the Spanish and Chinese versions. Each page has its own
 title, description and preview image, and game pages have a Play button into the app. It also writes `sitemap.xml` and
 `robots.txt`. Share links point at these pages; `#daily/<date>` on one makes its Play button open that daily puzzle.
 

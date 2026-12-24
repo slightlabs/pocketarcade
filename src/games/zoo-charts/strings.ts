@@ -44,4 +44,29 @@ const es: typeof en = {
   },
   no: (a) => `Cuenta otra vez ${a}`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '动物园图表',
+  tagline: '数动物，读图表。',
+  tips: {
+    0: '数一数每种动物，用 + 和 − 把柱子调到正确的高度。有时要看图表回答问题。',
+    5: '计数符号！带一条横线的一捆是 5。',
+    6: '现在图表每格是 2。两条线中间就是多 1。',
+    12: '图画图表：看上方，每个图案代表几只。',
+    20: '图表更大，问题更难。',
+    24: '现在每格是 5 或 10。看看旁边的数字。',
+  },
+  done: '完成',
+  key: (a, n) => `${a} = ${n}`,
+  ask: {
+    count: (a) => `${a}有几只？`,
+    more: (a, b) => `${a}比${b}多几只？`,
+    both: (a, b) => `${a}和${b}一共几只？`,
+    all: '一共有几只动物？',
+    most: '哪种动物最多？',
+    fewest: '哪种动物最少？',
+  },
+  no: (a) => `再数一数${a}`,
+};
+
+export const STRINGS = { en, es, zh };

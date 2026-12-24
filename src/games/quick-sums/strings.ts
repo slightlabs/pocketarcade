@@ -42,4 +42,25 @@ const es: typeof en = {
     `PocketArcade Quick Sums (${mode}) · ${n} ${n === 1 ? 'acierto' : 'aciertos'} en ${seconds} s, mejor racha ${best}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  correct: (n) => `答对 ${n}`,
+  status: (n, streak) => `答对 ${n}${streak >= 3 ? ` · 连对 ${streak}` : ''}`,
+  streak: (n, bonus) => `连对 ${n} · +${bonus}`,
+  typeIt: '输入答案：会自动检查',
+  pickIt: '选出答案',
+  notQuite: (solution) => `不太对：${solution}`,
+  of: '×',
+  modes: { tables: '乘法表', mixed: '混合', fractions: '分数' },
+  rightAnswers: '答对数',
+  topic: (t) =>
+    t.startsWith('x')
+      ? `${t.slice(1)} 的乘法`
+      : ({
+          add: '加法', sub: '减法', mul: '乘法', div: '除法', missing: '填空', twostep: '两步运算',
+          simplify: '约分', same: '同分母加法', unlike: '异分母加法', of: '求一个数的几分之几',
+        } as Record<string, string>)[t] ?? t,
+  share: (mode, n, seconds, best) => `PocketArcade 速算（${mode}）· ${seconds} 秒答对 ${n} 题，最长连对 ${best}`,
+};
+
+export const STRINGS = { en, es, zh };

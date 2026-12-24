@@ -84,4 +84,42 @@ const es: typeof en = {
     `Resueltos sin ningún fallo: ${now} de ${of}${rate === null ? '' : ` (últimamente, ${Math.round(rate * 100)} %)`}.`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const ZH_NAMES = ['三角形', '圆形', '正方形', '星形'];
+const zhSome = (i: number, n: number) => `${n} 个${ZH_NAMES[i]}`;
+
+const zhSteps: typeof enSteps = {
+  name: (i) => ZH_NAMES[i]!,
+  some: zhSome,
+  scale: (n) => `天平 ${n}`,
+  lastResult: '上一步的结果',
+  alone: (i, rhs, w) => `1 个${ZH_NAMES[i]}与 ${rhs} 平衡，所以它重 ${w}。`,
+  equation: (lhs, rhs, i, n, w) => `${lhs} = ${rhs}：${n === 1 ? `1 个${ZH_NAMES[i]}重 ${w}` : `${zhSome(i, n)}共重 ${n * w}，所以每个重 ${w}`}。`,
+  compare: (a, b, d, v) => {
+    const items = d.reduce((x, y) => x + y, 0);
+    const list = d.map((n, i) => (n ? zhSome(i, n) : '')).filter(Boolean);
+    const so = items === 1 ? `所以 ${list[0]}重 ${v}` : `所以 ${list.join(' + ')} = ${v}`;
+    return `比较${a}和${b}：${a}多出的 ${list.join('和 ')}正好相差 ${v}，${so}。`;
+  },
+};
+
+const zh: typeof en = {
+  steps: zhSteps,
+  puzzle: (n, of) => `第 ${n}/${of} 题`,
+  allBalance: '每架天平都是平衡的',
+  fillAll: '请先给每个图形设定重量',
+  notRight: (n) => `还有 ${n} 个不对：标 ✗ 的`,
+  hint: '选图形，再选重量（1–9），然后点“检查”',
+  check: '检查',
+  balanced: '平衡了！',
+  points: (p, wrong) => `+${p} 分${wrong ? `（检查错 ${wrong} 次）` : ''}`,
+  howTo: '解题方法：',
+  compareHint: '比较两架有相同图形的天平：它们的差就是不相同的那部分。',
+  weights: (list) => `重量：${list}。`,
+  nextPuzzle: '下一题',
+  finish: '结束',
+  pointsLabel: '分数',
+  firstTime: (now, of, rate) => `一次检查就对：${now}/${of}${rate === null ? '' : `（近期 ${Math.round(rate * 100)}%）`}。`,
+};
+
+export const STRINGS = { en, es, zh };

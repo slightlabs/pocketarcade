@@ -34,4 +34,24 @@ const es: typeof en = {
   why: (wrong, fair) => (wrong <= fair ? `Solo ${wrong} fallos: cambias rápido de idea.` : `${wrong} fallos. Con rapidez bastan ${fair}.`),
   lost: 'Demasiados vagones por la vía equivocada.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '轨道换规则',
+  tagline: '规则一直在变，跟上它。',
+  tips: {
+    0: '把每节车厢送到匹配的标牌：看颜色，还是看货物？不会告诉你。信号灯会显示对错。连对几次后，规则会悄悄改变。',
+    6: '现在有三种可能的规则：颜色、货物或数量。',
+    10: '规则什么时候变，再也说不准了。',
+    17: '四条轨道，四种规则：旗子也算。',
+  },
+  rules: (n) => ['颜色', '货物', '数量', '旗子'].slice(0, n).join(' · '),
+  wrong: (n, of) => `错误：${n}（${of} 次内得 3★）`,
+  ask: '走哪条轨道？',
+  yes: '走对了！',
+  no: '走错了',
+  told: ['现在看：颜色', '现在看：货物', '现在看：数量', '现在看：旗子'],
+  why: (wrong, fair) => (wrong <= fair ? `只错 ${wrong} 次：转换得真快。` : `错了 ${wrong} 次。反应快的人最多错 ${fair} 次。`),
+  lost: '走错方向的太多了。',
+};
+
+export const STRINGS = { en, es, zh };

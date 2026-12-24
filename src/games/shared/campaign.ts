@@ -86,6 +86,10 @@ const STRINGS = {
     how: 'Cómo se juega', ok: 'Entendido', next: '▶ Siguiente nivel', finish: '▶ Terminar capítulo', again: '⟲ Jugar otra vez', retry: '⟲ Intentar de nuevo', map: '☰ Niveles', won: '¡Victoria!', lost: 'Esta vez no', locked: 'Gana el nivel anterior para desbloquearlo',
     status: (n: number, s: number) => `Nivel ${n} · ★${s}`, share: (t: string, s: number, all: number) => `PocketArcade ${t} · ★${s}/${all}`,
   },
+  zh: {
+    how: '玩法', ok: '明白了', next: '▶ 下一关', finish: '▶ 完成本章', again: '⟲ 再玩一次', retry: '⟲ 再试一次', map: '☰ 关卡', won: '胜利！', lost: '这次没成功', locked: '先赢下上一关才能解锁',
+    status: (n: number, s: number) => `第 ${n} 关 · ★${s}`, share: (t: string, s: number, all: number) => `PocketArcade ${t} · ★${s}/${all}`,
+  },
 };
 
 export function box(g: G, x: number, y: number, w: number, h: number, r: number, fill: string, edge?: string, lw = 1.5): void {

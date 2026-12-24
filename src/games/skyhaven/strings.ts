@@ -102,4 +102,59 @@ const es: typeof en = {
     won ? `PocketArcade Skyhaven · encendí el Faro Celeste el día ${day} con ${pop} colonos · ${score} puntos` : `PocketArcade Skyhaven · hasta ${pop} colonos, ${day} días · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const ZH_TOOLS: Record<Tool, [string, string]> = {
+  house: ['房屋', '可住 4 位居民'],
+  farm: ['农场', '2 个岗位 · 产食物（冬天很少）'],
+  lumber: ['伐木场', '2 个岗位 · 产木材，靠近树木'],
+  quarry: ['采石场', '2 个岗位 · 产石料，靠近岩石'],
+  mill: ['风车', '旁边的农场增产 50%'],
+  store: ['仓库', '每种物资多存 100'],
+  shrine: ['神龛', '居民更快乐'],
+  spire: ['避雷塔', '保护周围 2 格的建筑'],
+  dock: ['空港', '来更多居民；要建在边缘'],
+  beacon: ['天空灯塔', '需要 30 位居民和一座仓库；建成即胜利'],
+  land: ['扩展土地', '把一格天空变成陆地'],
+  clear: ['清除', '砍树、碎石、拆除'],
+};
+const ZH_SEASONS = ['春季', '夏季', '秋季', '冬季'];
+
+const zh: typeof en = {
+  tools: ZH_TOOLS,
+  problems: {
+    nope: '那里不行',
+    already: '那里已经是陆地',
+    notNext: '要在岛屿旁边扩展',
+    stone: '石料不足',
+    wood: '木材不足',
+    sky: '那里是空中',
+    empty: '没有可清除的',
+    taken: '那里已有建筑',
+    clearFirst: '先清除树木或岩石',
+    needTree: '伐木场要靠近树木',
+    needRock: '采石场要靠近岩石',
+    needEdge: '空港要建在岛屿边缘',
+    needPop: '灯塔需要 30 位居民',
+  },
+  seasons: ZH_SEASONS,
+  log: {
+    founded: () => '居民登上了浮空岛。',
+    land: () => '新的土地从云中升起。',
+    built: (k) => `${ZH_TOOLS[k as Tool][0]}建成。`,
+    won: () => '天空灯塔亮起，天空之家安全了！',
+    starve: () => '没有食物！一位居民离开了。',
+    unhappy: () => '一位居民不开心，飞走了。',
+    arrive: (n) => `${n} 位居民乘飞艇抵达。`,
+    season: (n) => (n === 3 ? '冬季：农场几乎不长，靠存粮度日。' : n === 2 ? '秋季：入冬前要储存食物！' : `${ZH_SEASONS[n]}开始了。`),
+    warn: () => '乌云聚集…明天有风暴。',
+    storm: (n) => (n ? `闪电击中 ${n} 座建筑！点击修理。` : '风暴平安过去。'),
+    lost: () => '最后一位居民离开了。',
+  },
+  day: (d, season, y) => `第 ${d} 天 · ${season} · 第 ${y} 年`,
+  repair: '再点一次修理（5 木材）',
+  speed: (n) => `${n}×`,
+  share: (won, pop, day, score) =>
+    won ? `PocketArcade 天空之家 · 第 ${day} 天以 ${pop} 位居民点亮灯塔 · ${score} 分` : `PocketArcade 天空之家 · 最多 ${pop} 位居民，${day} 天 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

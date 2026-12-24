@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { prepareContext, roundRectPath } from '../shared/canvas';
 import { beep, haptic } from '../shared/sound';
 import { pickStrings } from '../shared/i18n';
+import { wrapLines } from '../shared/wrap';
 import { createRng } from '../shared/math';
 import { readJSON, writeJSON } from '../../storage/safeStorage';
 import { STRINGS } from './strings';
@@ -79,17 +80,7 @@ export default function createWaggle(ctx: GameContext): GameApi {
   };
   const wrap = (t: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, lh: number, font: string, col: string) => {
     t.font = font;
-    let line = '';
-    let yy = y;
-    for (const w of s.split(' ')) {
-      const test = line ? `${line} ${w}` : w;
-      if (t.measureText(test).width > maxW && line) {
-        text(t, line, x, yy, font, col, 'center');
-        line = w;
-        yy += lh;
-      } else line = test;
-    }
-    if (line) text(t, line, x, yy, font, col, 'center');
+    wrapLines(s, maxW, (l) => t.measureText(l).width).forEach((l, i) => text(t, l, x, y + i * lh, font, col, 'center'));
   };
   const toMap = (m: { x: number; y: number }) => ({ x: MAP.x + (m.x / MAX_M) * MAP.r, y: MAP.y + (m.y / MAX_M) * MAP.r });
 

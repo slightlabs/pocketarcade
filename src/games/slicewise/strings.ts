@@ -36,4 +36,25 @@ const es: typeof en = {
   why: 'Coincide a la perfección.',
   lost: 'Arriba está el corte correcto.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '切面推理',
+  tagline: '调整刀片，切出你看到的形状。',
+  tips: {
+    0: '红色刀片把立体切成两半。想象留下的平面，倾斜刀片直到切面与轮廓一致（大小也要一样），再点“切”。',
+    4: '现在刀片还可以升降。',
+    10: '刀片也能旋转了。有些切面的边数会出乎意料。',
+    20: '立方体能切出三角形、正方形、五边形，甚至六边形。',
+  },
+  knobs: { tilt: '倾斜', turn: '旋转', lift: '高度' },
+  want: '切成这样',
+  yours: '你的切面',
+  cut: '切 ✂',
+  miss: '刀片没碰到立体',
+  no: '不是这个形状',
+  left: (n) => `还可切 ${n} 次`,
+  why: '完全吻合。',
+  lost: '正确的切法在上面。',
+};
+
+export const STRINGS = { en, es, zh };

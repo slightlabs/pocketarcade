@@ -38,4 +38,25 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Creasewise · ★ ${s} · ${n} hojas dobladas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '折纸推演',
+  subtitle: '把纸折成图中的样子',
+  level: (n) => `第 ${n} 张`,
+  folds: (n, par) => `折叠 ${n} · 标准 ${par}`,
+  target: '折成这样',
+  hint: '从边缘拖过折痕，把那部分折过来',
+  hint2: '折过来的格子露出背面——透过纸能看到下面',
+  undo: '⟲ 撤销',
+  reset: '↺ 重置',
+  help: '💡 提示',
+  offTrack: '请先撤销到正确的折法',
+  solved: '折好了！',
+  next: '▶ 下一张',
+  map: '☰ 纸张',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 张`,
+  share: (s, n) => `PocketArcade 折纸推演 · ★ ${s} · 折好 ${n} 张`,
+};
+
+export const STRINGS = { en, es, zh };

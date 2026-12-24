@@ -44,7 +44,7 @@ function tree(g: G, x: number, y: number, who: number, size: number, dim: boolea
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'sunhollow', title: 'Sunhollow', colors: ['#7c4a12', '#1f2a14', '#4d6b2a'], names: S.names, rules: S.rules,
+    id: 'sunhollow', title: S.title, colors: ['#7c4a12', '#1f2a14', '#4d6b2a'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), at: -1, wait: 0, peek: false }),
     head: (s) => `${s.active ? S.foe : S.you} · ${S.turn(Math.min(s.turn + 1, s.total), s.total)}`,
     result: (s) => (!s.over ? null : { won: s.score[0] > s.score[1], stars: starsFor(s), note: S.note(s.score[0], s.score[1]) }),

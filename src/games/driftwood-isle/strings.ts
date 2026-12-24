@@ -68,4 +68,40 @@ const es: typeof en = {
   share: (isle, days, score, won) => `PocketArcade Driftwood Isle · ${won ? 'escapó de las tres islas' : `llegó a la isla ${isle}`} en ${days} días · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  isles: ['浮木岛', '余烬岛', '霜雪岛'],
+  day: (d) => `第 ${d} 天`,
+  night: '夜晚',
+  items: { wood: '木头', stone: '石头', flint: '燧石', fiber: '纤维', rope: '绳子', berry: '浆果', coconut: '椰子', crab: '生螃蟹', cooked: '熟螃蟹' },
+  recipes: {
+    axe: ['石斧', '砍树，每棵得 3 木头'],
+    pick: ['镐', '敲碎岩石得石头'],
+    spear: ['长矛', '走近螃蟹就能抓住'],
+    rope: ['绳子', '把纤维搓成绳子造木筏'],
+    fire: ['营火', '夜里的光和暖；点击可添柴或烹饪'],
+  },
+  have: '已有',
+  craft: '制作',
+  eat: '进食',
+  close: '关闭',
+  raft: '木筏',
+  need: { axe: '需要斧头才能砍', pick: '需要镐才能采石' },
+  dusk: '夜幕降临：待在火边！',
+  dawn: '新的一天：海浪冲来了浮木',
+  cold: '好冷！快找火堆',
+  hungry: '好饿！吃点东西',
+  cook: (n) => `烤熟了 ${n} 只螃蟹`,
+  hint: '点任意东西走过去收集。制作工具，夜里守住火堆，造出木筏',
+  sailed: '扬帆启航！',
+  sailedSub: '木筏上只放得下工具和食物',
+  next: '▶ 驶向下一座岛',
+  won: '终于获救了！',
+  dead: '你没能在岛上活下来',
+  finish: '▶ 结束',
+  total: (s) => `得分 ${s}`,
+  status: (isle, d) => `${isle} · 第 ${d} 天`,
+  share: (isle, days, score, won) => `PocketArcade 浮木岛 · ${days} 天${won ? '逃离全部三座岛' : `到达第 ${isle} 座岛`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

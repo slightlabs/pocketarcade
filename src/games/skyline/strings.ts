@@ -20,4 +20,17 @@ const es: typeof en = {
   },
   why: 'Desde cada borde se ve ya el número correcto de torres.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '天际线',
+  tagline: '摆好高楼，让每一侧的视野都正确。',
+  tips: {
+    0: '每行每列放 1 到 4 层的楼，不能重复。边缘的数字表示从那里能看到几座楼：高楼会挡住后面的矮楼。1 表示最高的就在最前面。',
+    4: '用“笔记”先写下格子里可能的数。边上的 4 表示依次是 1、2、3、4。',
+    10: '现在是五乘五，有些边没有提示。',
+    21: '六乘六。先找出最高的楼。',
+  },
+  why: '现在每一侧看到的楼数都对了。',
+};
+
+export const STRINGS = { en, es, zh };

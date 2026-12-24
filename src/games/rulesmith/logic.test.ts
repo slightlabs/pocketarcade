@@ -34,6 +34,7 @@ describe('rulesmith', () => {
       for (const r of rules) {
         expect(STRINGS.en.rule(r)).not.toContain('undefined');
         expect(STRINGS.es.rule(r)).not.toContain('undefined');
+        expect(STRINGS.zh.rule(r)).not.toContain('undefined');
       }
       expect(tokens).toBeGreaterThan(0);
     }

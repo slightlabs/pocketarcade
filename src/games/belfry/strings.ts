@@ -56,4 +56,34 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Belfry · ★ ${s} · ${n} toques`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '钟楼变奏',
+  subtitle: '敲响变换',
+  chapters: ['口令变换', '高音钟领头', '追钟'],
+  rules: {
+    free: '可交换任意相邻的钟；一次变换中每口钟只能动一次',
+    fixed: '高音钟（1）留在最前：绝不能交换它',
+    hunt: '高音钟（1）每次变换都必须移动',
+  },
+  names: { backrounds: '倒序式', queens: '皇后式', kings: '国王式', tittums: '交错式', whittingtons: '惠廷顿式', priory: '修道院式' },
+  pealName: (name, n) => `${name} · ${n} 口钟`,
+  ringTo: '敲到',
+  changes: (n, par) => `变换 ${n} · 标准 ${par}`,
+  help: '点两口钟之间交换它们，再点“敲钟”',
+  ring: '🔔 敲钟',
+  undo: '↶ 撤销',
+  tip: '💡 提示',
+  pick: '选一对来交换',
+  broken: '违反了这首钟曲的规则',
+  solved: '敲得漂亮！',
+  tips: (n) => `你用了 ${n} 次提示`,
+  used: (n, par) => `${n} 次变换 · 标准 ${par}`,
+  next: '▶ 下一首',
+  peals: '☰ 钟曲',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 首`,
+  share: (s, n) => `PocketArcade 钟楼变奏 · ★ ${s} · 敲响 ${n} 首`,
+};
+
+export const STRINGS = { en, es, zh };

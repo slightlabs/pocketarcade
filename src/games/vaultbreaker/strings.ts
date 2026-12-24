@@ -32,4 +32,23 @@ const es: typeof en = {
   why: (left) => (left <= 1 ? 'Al final todas las pistas apuntaban a él.' : `Suerte: antes de ese intento aún encajaban ${left} códigos.`),
   lost: 'La caja sigue cerrada. El código está arriba.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '保险库密码',
+  tagline: '破解密码。每次猜测都该有收获。',
+  tips: {
+    0: '填好密码，点“试一试”。金点表示符号和位置都对；空心圈表示符号对但位置不对。点的顺序没有含义。',
+    4: '转盘显示还有多少密码符合线索。好的猜测能大幅减少它。',
+    9: '现在是四个符号，每个最多用一次。',
+    18: '小心：同一个符号现在可能出现多次。',
+    23: '五个符号，可以重复。',
+  },
+  fits: (n) => `${n} 个密码符合`,
+  guess: (n, par) => `第 ${n} 次 · ${par} 次得 3★`,
+  tryIt: '试一试',
+  once: '每个符号只能用一次',
+  why: (left) => (left <= 1 ? '到最后，所有线索都指向它。' : `运气不错：猜之前还有 ${left} 个密码符合。`),
+  lost: '保险库没打开。密码显示在上面。',
+};
+
+export const STRINGS = { en, es, zh };

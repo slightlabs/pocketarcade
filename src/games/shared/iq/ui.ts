@@ -1,6 +1,7 @@
 import type { InputAction } from '../contract';
 import { roundRectPath } from '../canvas';
 import { nextFocus, type Btn } from '../ui';
+import { wrapLines } from '../wrap';
 
 /**
  * Immediate-mode canvas UI for the IQ games. Each frame a game draws and
@@ -83,17 +84,11 @@ export function createUi(): UiHost {
     para(s, x, y, maxW, size, col, align = 'center') {
       const { g } = ui;
       g.font = `600 ${size}px ${FONT}`;
-      let line = '';
-      for (const w of s.split(' ')) {
-        const test = line ? `${line} ${w}` : w;
-        if (line && g.measureText(test).width > maxW) {
-          ui.text(line, x, y, size, col, align, undefined, 600);
-          y += size * 1.35;
-          line = w;
-        } else line = test;
+      for (const line of wrapLines(s, maxW, (l) => g.measureText(l).width)) {
+        ui.text(line, x, y, size, col, align, undefined, 600);
+        y += size * 1.35;
       }
-      ui.text(line, x, y, size, col, align, undefined, 600);
-      return y + size * 1.35;
+      return y;
     },
     box(x, y, w, h, r, fill, edge, lw = 1.5) {
       const { g } = ui;

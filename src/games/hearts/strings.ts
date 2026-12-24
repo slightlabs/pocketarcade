@@ -31,4 +31,20 @@ const es: typeof en = {
   share: (place, pts) => `Corazones: quedé ${place}.º con ${pts} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (hand, l) => `第 ${hand} 手 · ${{ easy: '简单', normal: '普通', hard: '困难' }[l]}对手`,
+  seats: ['你', '西家', '北家', '东家'],
+  passPrompt: (d) => `选三张牌传给${d === 'across' ? '对家' : d === 'left' ? '左家' : '右家'}`,
+  passButton: (d, n) => (n === 3 ? `传牌 ${d === 'left' ? '←' : d === 'right' ? '→' : '↑'}` : `已选 ${n}/3`),
+  yourLead: '你先出',
+  yourTurn: '你的回合',
+  broken: '红心已破',
+  handOver: (n) => `第 ${n} 手得分`,
+  moon: (who) => `${who}全收了！`,
+  tapToContinue: '点击发下一手牌',
+  final: '游戏结束：分数最低者胜',
+  share: (place, pts) => `红心大战：第 ${place} 名，${pts} 分`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -68,4 +68,40 @@ const es: typeof en = {
   share: (a, f, score, won) => `PocketArcade Shardbound · ${won ? 'venció al Dragón de Brasas' : `cayó en el acto ${a}, combate ${f}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  acts: ['荆棘林', '沉没地穴', '余烬峰'],
+  foes: {
+    slime: '沼泽史莱姆', bat: '洞穴蝙蝠', goblin: '哥布林', wolf: '恐狼', skeleton: '骷髅', wraith: '怨灵', golem: '石魔像', harpy: '鹰身女妖',
+    imp: '火焰小鬼', knight: '灰烬骑士', lich: '巫妖', drake: '幼龙', king: '哥布林王', hydra: '地穴九头蛇', dragon: '余烬巨龙',
+  },
+  fight: (a, f) => `第 ${a} 幕 · 战斗 ${f}/8`,
+  boss: '首领',
+  attackIn: (n) => `${n} 回合后攻击`,
+  attackNow: '下回合攻击！',
+  lv: (n) => `${n} 级`,
+  skill: '烈焰',
+  combo: (n) => `连击 ×${n}`,
+  victory: '胜利！',
+  levelUp: (n) => `升级！现在 ${n} 级`,
+  loot: (xp, g) => `经验 +${xp} · 金币 +${g}`,
+  cont: '▶ 继续',
+  shop: '流浪商人',
+  gold: (g) => `${g} 金币`,
+  ups: {
+    blade: ['磨刀石', '每颗剑宝石攻击 +1'],
+    plate: ['板甲', '开场自带防御；盾挡得更多'],
+    vigor: ['浓汤', '生命上限 +15'],
+    focus: ['专注护符', '烈焰所需法力 −2（最多 3 次）'],
+    potion: ['治疗药剂', '回复 40% 生命'],
+  },
+  leave: '▶ 继续前进',
+  over: '你倒下了',
+  done: '余烬巨龙被斩杀！',
+  finish: '▶ 结束',
+  hint: '交换两颗宝石凑成三连。剑攻击，盾防御，心治疗，法力充能烈焰',
+  status: (a, f, lv) => `第 ${a} 幕 · ${f}/8 · ${lv} 级`,
+  share: (a, f, score, won) => `PocketArcade 碎晶之缚 · ${won ? '斩杀余烬巨龙' : `倒在第 ${a} 幕第 ${f} 战`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

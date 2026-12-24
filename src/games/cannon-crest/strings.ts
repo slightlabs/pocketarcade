@@ -64,4 +64,38 @@ const es: typeof en = {
   share: (n, score, won) => `PocketArcade Cannon Crest · ${won ? 'ganó los 12 duelos' : `llegó al duelo ${n}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  lands: ['青翠丘陵', '赤色台地', '霜雪山脊', '余烬之夜'],
+  rivals: ['皮普', '铁锈', '莫特少校', '疾风', '铁甲夫人', '轰天', '灰烬', '峭壁船长', '新星', '男爵', '赫克斯', '雷霆将军'],
+  duel: (n) => `对决 ${n}/12`,
+  wind: (w) => (w === 0 ? '无风' : `风 ${w > 0 ? '→' : '←'} ${Math.abs(w)}`),
+  weapons: { shell: '炮弹', heavy: '重弹', triple: '三连', cluster: '集束' },
+  fire: '开火',
+  fuel: (n) => `燃料 ${n}`,
+  yourTurn: '你的回合：拖动瞄准',
+  theirTurn: (n) => `${n}正在瞄准…`,
+  won: '胜利！',
+  lost: '你的坦克被击毁',
+  done: '山巅霸主！',
+  prize: (c) => `奖金 ${c} 金币`,
+  armoury: '军械库',
+  coins: (c) => `${c} 金币`,
+  items: {
+    heavy: ['重型炮弹', '大范围，高伤害'],
+    triple: ['三连射', '三发扇形炮弹'],
+    cluster: ['集束炸弹', '炸成五颗小炸弹'],
+    armor: ['装甲板', '受到伤害减少 15%（最多 3 块）'],
+    fuel: ['燃料箱', '每场对决行驶燃料 +20'],
+    repair: ['修理包', '立即恢复 40 生命'],
+  },
+  owned: (n) => `已有 ${n}`,
+  next: '▶ 下一场',
+  cont: '▶ 继续',
+  finish: '▶ 结束',
+  hint: '在任意处向后拖动瞄准并设力度；松手后点“开火”',
+  status: (n, hp) => `对决 ${n} · 生命 ${hp}`,
+  share: (n, score, won) => `PocketArcade 炮轰山巅 · ${won ? '赢下全部 12 场对决' : `打到第 ${n} 场`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

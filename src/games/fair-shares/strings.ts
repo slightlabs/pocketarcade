@@ -42,4 +42,28 @@ const es: typeof en = {
   few: '¡Alcanza para más!',
   yes: (n, k, e, r) => `${n} ÷ ${k} = ${e}${r ? `, y ${r} para el perro` : ''}`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '公平分享',
+  tagline: '每个人都一样多！',
+  tips: {
+    0: '把点心平分给每位朋友。每次给每人几个，直到不够再分一轮，然后点“完成”。',
+    6: '有时会剩下几个。不够每人一个时，就给小狗！',
+    8: '现在先算一算：每位朋友能得几个？选好数字，再点“分享”。',
+    14: '新任务：装袋子。能装满几袋？',
+  },
+  share: (n, t, k) => `把 ${n} 个${t}分给 ${k} 位朋友`,
+  bags: (n, t, k) => `${n} 个${t}，每袋 ${k} 个`,
+  give: (n) => `每人 +${n}`,
+  done: '完成',
+  how: '每人几个？',
+  howBags: '能装满几袋？',
+  go: '分享！',
+  goBags: '装袋！',
+  short: '剩下的不够分这么多',
+  many: (a, b, n) => `太多了：${a} × ${b} 是 ${n}`,
+  few: '还够再分！',
+  yes: (n, k, e, r) => `${n} ÷ ${k} = ${e}${r ? `，小狗得 ${r} 个` : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

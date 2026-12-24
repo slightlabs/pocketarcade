@@ -1,4 +1,4 @@
-import type { Theme } from './logic';
+import { THEMES, type Theme } from './logic';
 
 /** Spanish themes. Words are written without accents, as Spanish word searches usually are. */
 const ES_THEMES: Theme[] = [
@@ -31,4 +31,16 @@ const es: typeof en = {
   allFound: (t) => `¡Todas en ${t}!`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+/** Chinese: the English words, with the theme names translated. */
+const ZH_NAMES = ['动物', '水果', '太空', '海洋', '天气', '运动', '厨房', '音乐', '旅行', '花园'];
+
+const zh: typeof en = {
+  themes: THEMES.map((t, i) => ({ name: ZH_NAMES[i]!, words: t.words })),
+  fill: null,
+  status: (theme, found, of) => `${theme} · 找到 ${found}/${of}`,
+  hint: '✷ 提示',
+  allFound: (t) => `${t} 全部找到！`,
+};
+
+export const STRINGS = { en, es, zh };

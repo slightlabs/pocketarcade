@@ -56,4 +56,34 @@ const es: typeof en = {
   share: (n, score, done) => `PocketArcade Crownfall · ${done ? 'conquistó las ocho islas' : `llegó a la isla ${n}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  isles: ['海鸥岩', '蕨岛', '盐湖岛', '蕨原', '荆棘岛', '高沼', '暮色沼', '王冠陨落'],
+  isle: (n, name) => `岛屿 ${n}/8 · ${name}`,
+  round: (r) => `第 ${r} 回合`,
+  houses: ['你', '朱砂家族', '琥珀家族', '莫罗家族'],
+  ranks: ['', '民兵', '长矛兵', '骑士', '勇士'],
+  gold: (g, inc) => `${g} 金（每回合 ${inc >= 0 ? '+' : ''}${inc}）`,
+  recruit: '招募',
+  tower: '塔楼',
+  end: '结束回合',
+  cost: (c) => `${c} 金`,
+  hintSelect: '点士兵移动。强的单位能打败较弱的防守',
+  hintUnit: (rank, s) => `${rank}（战力 ${s}）：点高亮的格子`,
+  hintRecruit: '点自己的土地放置民兵，或点士兵让他升级',
+  hintTower: '点自己的空地建塔楼（防御 2）',
+  thinking: (h) => `${h}正在谋划…`,
+  fallen: (h) => `${h}覆灭了！`,
+  starve: '金币不足：士兵逃走了！',
+  poor: '金币不足',
+  won: '这座岛是你的了！',
+  lost: '你的都城陷落了',
+  next: '▶ 下一座岛',
+  retry: '↻ 再试一次',
+  finish: '结束',
+  total: (s) => `战役得分 ${s}`,
+  status: (n, r) => `岛屿 ${n} · 第 ${r} 回合`,
+  share: (n, score, done) => `PocketArcade 王冠陨落 · ${done ? '征服全部八座岛' : `打到第 ${n} 座岛`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -26,4 +26,19 @@ const es: typeof en = {
   share: (score, top) => `PocketArcade 2048 · ${score} puntos, ficha ${top}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  score: '得分',
+  goal: '目标',
+  status: (score, top) => `得分 ${score} · 最大方块 ${top}`,
+  undo: '↶ 撤销',
+  won: (tile) => `你拼出了 ${tile}！`,
+  keepGoing: '继续滑动，冲击更高分',
+  scoreWord: '得分',
+  movesWord: '步',
+  reached2048: '拼出了 2048',
+  fellShort: '这局没有拼到 2048',
+  share: (score, top) => `PocketArcade 2048 · 得分 ${score}，最大方块 ${top}`,
+};
+
+export const STRINGS = { en, es, zh };

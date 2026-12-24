@@ -1,4 +1,5 @@
 const en = {
+  title: 'ECHOWING',
   systems: ['Dripstone Hollows', 'Glowworm Grotto', 'Owlroost Deep', 'The Long Dark'],
   cavern: (n: number) => `Cavern ${n}`,
   stars: (n: number) => `★ ${n}`,
@@ -21,6 +22,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'ECHOWING',
   systems: ['Huecos de Estalactitas', 'Gruta de Luciérnagas', 'Abismo de Búhos', 'La Larga Oscuridad'],
   cavern: (n) => `Caverna ${n}`,
   stars: (n) => `★ ${n}`,
@@ -42,4 +44,28 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Echowing · ★ ${s} · ${n} cavernas superadas`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '回声之翼',
+  systems: ['滴水石洞', '萤虫岩穴', '鸮栖深处', '漫长黑暗'],
+  cavern: (n) => `洞窟 ${n}`,
+  stars: (n) => `★ ${n}`,
+  fly: '▶ 起飞',
+  finish: '🏁 结束',
+  hint: '按住拖动飞行 · 点击发声 · 轻擦洞壁可以，别撞上',
+  hintKb: '方向键飞行 · 空格发声',
+  owl: '声波会吵醒猫头鹰！',
+  heal: '+1 ♥',
+  won: '飞入夜空！',
+  lost: '迷失在黑暗中',
+  moths: (a, b) => `🦋 ${a}/${b}`,
+  time: (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`,
+  goals: ['到达出口', '吃掉一半飞蛾', '吃光飞蛾，不丢红心'],
+  again: '↻ 再试一次',
+  next: '▶ 下一个洞窟',
+  map: '☰ 洞穴',
+  status: (s, n) => `★ ${s} · 洞窟 ${n}`,
+  share: (s, n) => `PocketArcade 回声之翼 · ★ ${s} · 逃出 ${n} 个洞窟`,
+};
+
+export const STRINGS = { en, es, zh };

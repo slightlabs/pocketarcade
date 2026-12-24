@@ -1,4 +1,5 @@
 const en = {
+  title: 'Number Forge',
   round: (n: number, of: number) => `Round ${n} of ${of}`,
   dailyRound: (n: number, of: number) => `Daily · round ${n} of ${of}`,
   target: 'TARGET',
@@ -25,6 +26,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Number Forge',
   round: (n, of) => `Ronda ${n} de ${of}`,
   dailyRound: (n, of) => `Diaria · ronda ${n} de ${of}`,
   target: 'OBJETIVO',
@@ -50,5 +52,32 @@ const es: typeof en = {
     `En el blanco en tus últimas ${games} partidas: ${hit} de ${rounds} rondas (${Math.round((hit / rounds) * 100)} %).`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '数字熔炉',
+  round: (n, of) => `第 ${n}/${of} 轮`,
+  dailyRound: (n, of) => `每日 · 第 ${n}/${of} 轮`,
+  target: '目标',
+  bullseye: '正中目标！',
+  closest: (best, away) => `目前最接近：${best}（差 ${away}）`,
+  notWhole: (a, b) => `${a} ÷ ${b} 不是整数`,
+  leavesNothing: (a, b) => `${a} − ${b} 就什么都不剩了`,
+  pickFirst: '先选一个数字',
+  pickOp: (a) => `${a} … 现在选 + − × 或 ÷`,
+  pickAnother: (a, op) => `${a} ${op} … 现在选另一个数字`,
+  howTo: '点数字、运算符，再点另一个数字',
+  undo: '↶ 撤销',
+  restart: '⟲ 重来',
+  done: '完成 ✓',
+  away: (best, away) => `${best} — 差 ${away}`,
+  points: (p) => `+${p} 分`,
+  yourWay: '你的算法：',
+  oneWay: (target) => `得到 ${target} 的一种算法：`,
+  nextRound: '下一轮',
+  finish: '结束',
+  pointsLabel: '分数',
+  bullseyes: (hit, rounds, games) => `最近 ${games} 局正中目标：${rounds} 轮中 ${hit} 轮（${Math.round((hit / rounds) * 100)}%）。`,
+};
+
+export const STRINGS = { en, es, zh };
 export type Strings = typeof en;

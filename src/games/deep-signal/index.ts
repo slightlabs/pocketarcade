@@ -45,7 +45,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
     if (i >= 0) s.ship = i;
   };
   return {
-    id: 'deep-signal', title: 'Deep Signal', colors: ['#0c3b52', '#04141d', '#14536f'], names: S.names, rules: S.rules,
+    id: 'deep-signal', title: S.title, colors: ['#0c3b52', '#04141d', '#14536f'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), ship: 0, aiming: false, show: [true, true, true], fx: [], heard: '' }),
     head: (s) => S.turn(Math.min(s.turn, s.lv.turns), s.lv.turns),
     result: (s) => (s.winner === null || s.fx.length ? null : { won: s.winner, stars: starsFor(s), note: s.winner ? S.won(s.turn) : s.ships.some((x) => x.hp > 0) ? S.time : S.lost }),

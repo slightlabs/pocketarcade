@@ -36,4 +36,16 @@ const es: typeof en = {
   share: (score) => `PocketArcade Starfall Pinball · ${score.toLocaleString('es')} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  ball: (n, of) => `第 ${n}/${of} 球`,
+  mult: (m) => `×${m}`,
+  hint: '按住拉杆蓄力，松手发射',
+  hint2: '点左侧或右侧控制挡板',
+  calls: { bank: '靶组全清！', lanes: '通道全亮！倍数提升', jackpot: '大奖！', saved: '救回一球！', extra: '奖励一球！', drain: '落袋了', multiball: '多球！' },
+  over: '游戏结束',
+  status: (n, m) => `第 ${n} 球 · ×${m}`,
+  share: (score) => `PocketArcade 星落弹珠台 · ${score.toLocaleString('en')} 分`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -10,4 +10,11 @@ const es: typeof en = {
   next: 'Siguiente · toca para cambiar',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (level, left) => `第 ${level} 关 · 再 ${left} 次顶板下降`,
+  clear: '全部清空！',
+  next: '下一个 · 点击交换',
+};
+
+export const STRINGS = { en, es, zh };

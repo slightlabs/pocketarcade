@@ -62,4 +62,37 @@ const es: typeof en = {
   share: (pos, pts, score) => `PocketArcade Pitchside · puesto ${pos} con ${pts} puntos · ${score} de puntuación`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  matchday: (n, of) => `第 ${n}/${of} 轮`,
+  home: '主场',
+  away: '客场',
+  next: '下一场',
+  table: '积分榜',
+  cols: ['场', '胜', '平', '负', '净', '分'],
+  training: (n) => `训练 · ${n} 点`,
+  stats: { pace: '速度', shot: '射门', pass: '传球', tackle: '抢断', keeper: '门将' },
+  play: '▶ 开球',
+  pass: '传球',
+  tackle: '抢断',
+  shoot: '射门',
+  goal: '进球！',
+  conceded: '对方进球',
+  half: '中场休息',
+  secondHalf: '▶ 下半场',
+  full: '全场结束',
+  won: '胜利！训练 +3',
+  drew: '平局 · 训练 +2',
+  lost: '落败 · 训练 +2',
+  continue: '▶ 继续',
+  hint: '在任意处拖动跑动。传球，无球时抢断。靠近球门射门',
+  last: '上一场结果',
+  champion: '冠军！',
+  finished: (pos) => `赛季结束：第 ${pos} 名`,
+  finish: '▶ 结束',
+  total: (s) => `得分 ${s}`,
+  status: (r, pos) => `第 ${r} 轮 · 第 ${pos} 名`,
+  share: (pos, pts, score) => `PocketArcade 绿茵场边 · 第 ${pos} 名，积 ${pts} 分 · 得分 ${score}`,
+};
+
+export const STRINGS = { en, es, zh };

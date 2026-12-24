@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadLocale } from '../app/strings';
 import { games as esText } from '../app/i18n/es.pack';
+import { games as zhText } from '../app/i18n/zh.pack';
 import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, scoreKey, speedFor, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
@@ -86,21 +87,26 @@ describe('game registry', () => {
     expect(leap.input.pad?.action).toBe('Saltar');
     // Translations only name choices the game really has.
     for (const g of games) {
-      for (const id of Object.keys(esText[g.id]?.choices ?? {})) expect(g.variants?.choices.some((c) => c.id === id)).toBe(true);
+      for (const text of [esText, zhText]) for (const id of Object.keys(text[g.id]?.choices ?? {})) expect(g.variants?.choices.some((c) => c.id === id)).toBe(true);
     }
-    // Every meta.es.ts sits in the folder of a real game.
-    for (const id of Object.keys(esText)) expect(getGame(id), id).toBeDefined();
+    // Every translation sits in the folder of a real game.
+    for (const id of Object.keys({ ...esText, ...zhText })) expect(getGame(id), id).toBeDefined();
   });
 
-  it('every game has Spanish start-screen text for each of its options', () => {
+  it.each([['Spanish', esText], ['Chinese', zhText]])('every game has %s start-screen text for each of its options', (_, texts) => {
     for (const g of games) {
-      const es = esText[g.id];
-      expect(es?.description, g.id).toBeTruthy();
-      expect(es?.controls?.touch, g.id).toBeTruthy();
-      expect(es?.scoreLabel, g.id).toBeTruthy();
-      if (g.variants) for (const c of g.variants.choices) expect(es?.choices?.[c.id]?.hint ?? (c.hint ? undefined : ''), `${g.id}:${c.id}`).toBeDefined();
-      if (g.input.pad?.action && g.input.pad.action !== 'Nitro') expect(es?.padAction, g.id).toBeTruthy();
-      if (g.input.pad?.action2) expect(es?.padAction2, g.id).toBeTruthy();
+      const text = texts[g.id];
+      expect(text?.description, g.id).toBeTruthy();
+      expect(text?.controls?.touch, g.id).toBeTruthy();
+      expect(text?.scoreLabel, g.id).toBeTruthy();
+      if (g.variants) for (const c of g.variants.choices) expect(text?.choices?.[c.id]?.hint ?? (c.hint ? undefined : ''), `${g.id}:${c.id}`).toBeDefined();
+      if (g.input.pad?.action && g.input.pad.action !== 'Nitro') expect(text?.padAction, g.id).toBeTruthy();
+      if (g.input.pad?.action2) expect(text?.padAction2, g.id).toBeTruthy();
     }
+  });
+
+  it('every game has its own Chinese title', () => {
+    for (const g of games) expect(zhText[g.id]?.title, g.id).toMatch(/[\u4e00-\u9fff]|^\d+$/);
+    expect(new Set(games.map((g) => zhText[g.id]!.title)).size).toBe(games.length);
   });
 });

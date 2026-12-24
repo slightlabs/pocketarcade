@@ -28,4 +28,21 @@ const es: typeof en = {
   more: (n) => (n === 1 ? 'Falta 1 flor' : `Faltan ${n} flores`),
   wrong: (n) => (n === 1 ? '1 flor está fuera de sitio' : `${n} flores están fuera de sitio`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '镜子花园',
+  tagline: '种出花园的另一半。',
+  tips: {
+    0: '蓝线是一面镜子。点空的那边种花，让两边一样。每朵花离镜子的距离要相同。',
+    3: '花不止一种，先选好花。',
+    6: '现在镜子也可以是横的，像池塘的边。',
+    10: '两面镜子！把三个空角都种好。',
+    17: '斜着的镜子。歪着头看看。',
+  },
+  say: '让两边一样',
+  done: '完成',
+  more: (n) => `还缺 ${n} 朵花`,
+  wrong: (n) => `有 ${n} 朵花种错了地方`,
+};
+
+export const STRINGS = { en, es, zh };

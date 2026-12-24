@@ -44,4 +44,29 @@ const es: typeof en = {
   why: 'Todos los dibujos salieron bien.',
   lost: (s) => `Un orden correcto: ${s}.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '印章工厂',
+  tagline: '把机器排成正确的顺序。',
+  tips: {
+    0: '上面的每张图案都要变成下面那样。从左到右填满机器，再点“运行”。“反色”会对调墨与纸。',
+    3: '新机器：“翻转”把图案上下颠倒。',
+    6: '新机器：“下落”让每个墨格掉到底部。',
+    9: '现在一排三台机器。新机器：“平移”让一切右移一格，掉出去的从左边回来。',
+    12: '新机器：“扩张”让墨向上下左右各扩一格。',
+    15: '新机器：“挖空”去掉四面都有墨的格子。',
+    25: '只有两个例子，所有机器都可选。',
+  },
+  names: { turn: '旋转', mirror: '镜像', flip: '翻转', negative: '反色', slide: '平移', drop: '下落', grow: '扩张', hollow: '挖空' },
+  goes: '输入',
+  want: '目标',
+  made: '你的结果',
+  run: '运行 ▶',
+  fill: '请先填满机器',
+  no: '不太对：比较最下面一行',
+  left: (n) => `还可运行 ${n} 次`,
+  why: '每张图案都对了。',
+  lost: (s) => `一种正确顺序：${s}。`,
+};
+
+export const STRINGS = { en, es, zh };

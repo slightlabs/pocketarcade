@@ -74,4 +74,43 @@ const es: typeof en = {
   share: (a, b, cpu) => (cpu ? `Dominó: ${a}–${b} contra el ordenador` : `Dominó: ${a}–${b}`),
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  you: '你',
+  cpu: '电脑',
+  player: (p) => `玩家 ${p + 1}`,
+  status: (a, b, cpu) => (cpu ? `你 ${a} · 电脑 ${b}` : `玩家 1 ${a} · 玩家 2 ${b}`),
+  to: (n) => `先到 ${n} 分`,
+  emptyTable: '先出任意一张',
+  thinking: '轮到电脑…',
+  whichEnd: '两端都能接：选一端',
+  passTo: (n) => `请把设备交给${n}`,
+  lead: '先出你最大的牌（带圈的）',
+  mustLead: '第一张必须出带圈的牌',
+  noFit: '这张牌接不上任何一端',
+  mustDraw: '接不上：从牌堆摸牌',
+  mustPass: '接不上且牌堆已空：跳过',
+  yourTurn: '你的回合：点一张带圈的牌',
+  sideTurn: (n) => `${n}：点一张带圈的牌`,
+  passed: (n) => `${n}跳过`,
+  cpuDraws: '电脑摸牌',
+  leads: (n) => `本轮${n}先出`,
+  domino: (n, p) => `${n}出完了：+${p}`,
+  blockedWin: (n, p) => `僵局！${n}点数更少：+${p}`,
+  blockedTie: '僵局且点数相同：不计分',
+  matchWin: (n) => (n === '你' ? '你赢得了比赛！' : `${n}赢得了比赛`),
+  matchTie: '比赛打平',
+  boneyard: (n) => `牌堆 ${n}`,
+  ends: (a, b) => `两端为 ${a} 和 ${b}`,
+  leftEnd: (v) => `◀ 左（${v}）`,
+  rightEnd: (v) => `右（${v}）▶`,
+  leftShort: '左',
+  rightShort: '右',
+  draw: (n) => `摸牌（剩 ${n}）`,
+  pass: '跳过',
+  nextRound: '下一轮',
+  show: '显示我的牌',
+  share: (a, b, cpu) => (cpu ? `多米诺骨牌：对电脑 ${a}–${b}` : `多米诺骨牌：${a}–${b}`),
+};
+
+export const STRINGS = { en, es, zh };

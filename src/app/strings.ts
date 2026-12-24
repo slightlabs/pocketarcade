@@ -23,6 +23,7 @@ interface Pack {
 const PACKS = {
   en: async (): Promise<Pack> => ({ strings: en, games: {} }),
   es: (): Promise<Pack> => import('./i18n/es.pack'),
+  zh: (): Promise<Pack> => import('./i18n/zh.pack'),
 } satisfies Record<string, () => Promise<Pack>>;
 export type Locale = keyof typeof PACKS;
 
@@ -30,7 +31,7 @@ export type Locale = keyof typeof PACKS;
 export const LOCALE_CODES = Object.keys(PACKS) as Locale[];
 
 /** Each language's own name for itself, for the picker. */
-export const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', es: 'Español' };
+export const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', es: 'Español', zh: '简体中文' };
 
 export const isLocale = (code: string): code is Locale => Object.hasOwn(PACKS, code);
 
@@ -64,5 +65,5 @@ export function setLocale(next: Locale): void {
   const strings = loaded[next];
   locale = strings ? next : 'en';
   t = strings ?? en;
-  if (typeof document !== 'undefined') document.documentElement.lang = locale;
+  if (typeof document !== 'undefined') document.documentElement.lang = locale === 'zh' ? 'zh-Hans' : locale;
 }

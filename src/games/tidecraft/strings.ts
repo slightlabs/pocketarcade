@@ -94,4 +94,52 @@ const es: typeof en = {
   share: (n, of, score) => `PocketArcade Tidecraft · ${n}/${of} especies · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  fish: {
+    sardine: '沙丁鱼', mackerel: '鲭鱼', bream: '海鲷', flounder: '比目鱼', bass: '海鲈鱼', eel: '港湾鳗',
+    clown: '小丑鱼', parrot: '鹦嘴鱼', angel: '神仙鱼', puffer: '河豚', lion: '狮子鱼', moray: '海鳝',
+    rockfish: '岩鱼', garibaldi: '加里波第雀鲷', sheephead: '羊头鱼', lingcod: '长蛇齿鱼', opah: '月鱼', sunfish: '翻车鱼',
+    lantern: '灯笼鱼', angler: '鮟鱇鱼', gulper: '宽咽鱼', viper: '蝰鱼', oarfish: '皇带鱼', leviathan: '黄金利维坦',
+  },
+  places: ['港口', '珊瑚礁', '海带林', '深渊'],
+  weather: { clear: '晴', cloudy: '多云', rain: '雨', storm: '风暴' },
+  when: { day: '白天', night: '夜晚', any: '任何时间' },
+  gear: {
+    rod: ['鱼竿', '收线区更宽'],
+    boat: ['渔船', '驶向更深的水域'],
+    cooler: ['冰箱', '多装 3 条鱼'],
+    lure: ['鱼饵', '上钩更快，鱼更稀有'],
+  },
+  cast: '点水面抛竿',
+  wait: '等鱼上钩…',
+  bite: '上钩了！快点！',
+  hold: '按住让区域上升，罩住鱼',
+  caught: (name, cm) => `${name} · ${cm} 厘米`,
+  first: '新鱼种！',
+  record: '新纪录！',
+  full: '冰箱满了，只好放走。去港口卖鱼',
+  lost: '它跑掉了…',
+  missed: '太慢了，脱钩了',
+  sell: (n) => `全部卖出 · ${n}`,
+  sold: (n) => `卖得 ${n} 金币`,
+  travel: '出航',
+  log: '图鉴',
+  shop: '商店',
+  back: '返回',
+  needBoat: '需要更好的船',
+  here: '你在这里',
+  level: (l, m) => `${l}/${m}`,
+  logTitle: (n, of) => `图鉴 · ${n}/${of}`,
+  unknown: '???',
+  best: (cm, n) => `最大 ${cm} 厘米 · ×${n}`,
+  hint: (place, when, w) => `${place}，${when}${w ? `，${w}` : ''}`,
+  dayLine: (d, w) => `第 ${d}/30 天 · ${w}`,
+  newDay: (d, w) => `第 ${d} 天：${w}`,
+  shopHarbour: '商店在港口',
+  done: '渔季结束！',
+  complete: '所有鱼种都记录了！',
+  share: (n, of, score) => `PocketArcade 潮汐垂钓 · 记录 ${n}/${of} 种 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

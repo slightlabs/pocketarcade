@@ -82,4 +82,45 @@ const es: typeof en = {
     won ? `PocketArcade Banner Tactics · liberé el reino · ${score} puntos` : `PocketArcade Banner Tactics · caí en la batalla ${n} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  kinds: {
+    knight: '骑士', archer: '弓手', mage: '法师', cleric: '牧师', goblin: '哥布林', wolf: '狼', bowman: '弩手',
+    orc: '兽人', shaman: '萨满', warlord: '军阀', wyrm: '余烬巨龙',
+  },
+  fields: ['磨坊溪原野', '狼林', '老渡口', '灰丘隘口', '苔痕废墟', '军阀营地', '盐沼', '荆棘谷', '鸦岩', '霜湖', '黑门', '巨龙巢穴'],
+  battle: (n, of) => `战斗 ${n}/${of}`,
+  turn: (n) => `第 ${n} 回合`,
+  yours: '你的回合',
+  theirs: '敌方回合',
+  endTurn: '结束回合',
+  wait: '待机',
+  cancel: '取消',
+  march: (field) => `▶ 进军${field}`,
+  camp: '营地',
+  pick: '选择奖励',
+  boon: {
+    hp: (n) => `${n}：生命上限 +6`,
+    atk: (n) => `${n}：攻击 +2`,
+    def: (n) => `${n}：防御 +1`,
+    mov: (n) => `${n}：移动 +1`,
+    xp: (n) => `${n}：升一级`,
+    recruit: (cls) => `招募${cls}`,
+  },
+  stats: (hp, max, atk, def, mov) => `生命 ${hp}/${max} · 攻 ${atk} · 防 ${def} · 移 ${mov}`,
+  lv: (n) => `${n} 级`,
+  forecast: (dmg, kill, counter) => `造成 ${dmg}${kill ? ' · 击败' : ''}${counter ? ` · 反击 ${counter}` : ''} · 再点一次`,
+  heal: (n) => `治疗 ${n} · 再点一次`,
+  levelUp: '升级！',
+  won: '胜利！',
+  lost: '战败：失去一面战旗',
+  over: '最后的战旗倒下了',
+  champion: '王国自由了！',
+  banners: '战旗',
+  hint: '点单位，点蓝色格移动，再点红色敌人攻击',
+  terrain: ['草地', '森林 · 防御 +2', '山丘 · 防御 +1，射程 +1', '水面', '岩石'],
+  status: (n, turn) => `战斗 ${n}/12 · 第 ${turn} 回合`,
+  share: (won, n, score) => (won ? `PocketArcade 战旗战术 · 解放王国 · ${score} 分` : `PocketArcade 战旗战术 · 止步第 ${n} 战 · ${score} 分`),
+};
+
+export const STRINGS = { en, es, zh };

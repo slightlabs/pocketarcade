@@ -89,4 +89,49 @@ const es: typeof en = {
   },
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zhRules: typeof enRules = {
+  more: (d) => `每个数都比前一个多 ${d}。`,
+  less: (d) => `每个数都比前一个少 ${d}。`,
+  times: (r) => `每个数都是前一个的 ${r} 倍。`,
+  alternate: (a, b) => `步子轮流变化：先加 ${a}，再加 ${b}。`,
+  squares: (s) => `这些是平方数：${s}×${s}、${s + 1}×${s + 1}、… ${s + 5}×${s + 5}。`,
+  growing: (d) => `间隔每次加一：+${d}、+${d + 1}、+${d + 2}、…`,
+  sumOfTwo: '每个数都是前两个数的和。',
+  doublePlusOne: '每个数都是前一个的两倍再加 1。',
+  woven: (a, b) => `两个数列交替出现：一个每次加 ${a}，另一个每次减 ${b}。`,
+  triangle: '间隔每次加一（这些是三角形数）。',
+  primes: '这些是质数：只能被 1 和它自己整除。',
+  multiplyAdd: (m, d) => `步子轮流变化：先乘 ${m}，再加 ${d}。`,
+  cubes: (s) => `这些是立方数：${s}×${s}×${s}、${s + 1}×${s + 1}×${s + 1}、…`,
+  grid: {
+    shape: { rows: '每行图形相同', cols: '每列图形相同', latin: '每行三种图形各一次' },
+    count: { rows: '每行数量相同', cols: '每行数量依次是 1、2、3', latin: '每行 1、2、3 各一次' },
+    fill: { rows: '每行填充相同', cols: '每列填充相同', latin: '每行三种填充各一次' },
+  },
+};
+
+const zh: typeof en = {
+  rules: zhRules,
+  level: (n) => `第 ${n} 级`,
+  streak: (n) => `连对 ${n}`,
+  lives: (n) => `生命 ${n}`,
+  status: (level, lives) => `第 ${level} 级 · 生命 ${lives}`,
+  whatNext: '接下来是什么？',
+  whichPiece: '哪一块能补全网格？',
+  correct: (p) => `答对了！+${p}`,
+  outOfLives: '生命用完了',
+  notQuite: '不太对',
+  lookAtRows: '看看每一行里什么在变化。',
+  seeScore: '查看得分',
+  next: '下一题 ▶',
+  levelReached: '到达级别',
+  topics: {
+    steps: '等差数列', times: '翻倍和三倍', alternate: '交替加法', squares: '平方数',
+    growing: '递增的间隔', sumOfTwo: '前两数相加', doublePlusOne: '两倍加一',
+    woven: '交织的两个数列', triangle: '三角形数', primes: '质数',
+    multiplyAdd: '先乘后加', cubes: '立方数', grid: '图形网格',
+  },
+};
+
+export const STRINGS = { en, es, zh };

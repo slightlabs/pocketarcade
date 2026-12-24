@@ -40,4 +40,26 @@ const es: typeof en = {
   status: (s) => `Viaje ★ ${s}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '贪吃蛇',
+  classic: '▶ 经典',
+  classicHint: '无尽模式：能长多长就长多长',
+  journey: (s, n) => `🌿 旅程 · ★ ${s}/${n}`,
+  journeyHint: '二十座围墙花园，各有苹果目标',
+  journeyTitle: '花园',
+  back: '‹ 返回',
+  score: (n) => `得分 ${n}`,
+  stage: (n) => `花园 ${n}`,
+  par: (n) => `标准 ${n} 秒`,
+  slow: '🫐 慢动作',
+  cleared: '花园通过！',
+  failed: '哎哟！',
+  time: (s, p) => `${s} 秒 · 标准 ${p} 秒`,
+  next: '▶ 下一座花园',
+  again: '↻ 再试一次',
+  map: '☰ 花园',
+  status: (s) => `旅程 ★ ${s}`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -181,7 +181,8 @@ Read the player's language with `ctx.locale()` (in the factory and in `reset()`)
 ```ts
 const en = { level: (n: number) => `Level ${n}`, next: 'Next' };
 const es: typeof en = { level: (n) => `Nivel ${n}`, next: 'Siguiente' };
-export const STRINGS = { en, es };
+const zh: typeof en = { level: (n) => `第 ${n} 关`, next: '下一关' };
+export const STRINGS = { en, es, zh };
 ```
 
 ```ts
@@ -189,9 +190,9 @@ import { pickStrings } from '../shared/i18n';
 let S = pickStrings(STRINGS, ctx.locale()); // falls back to English
 ```
 
-Translate the start-screen text in `meta.es.ts` beside `meta.tsx`: a default-exported `MetaText` with `description`,
-`controls`, `scoreLabel` and `choices` (use `opponentEs()` from `registry/kit.es` for the opponent picker). It is
-picked up automatically and loads only when Spanish is in use, so it costs English players nothing.
+Translate the start-screen text in `meta.es.ts` and `meta.zh.ts` beside `meta.tsx`: a default-exported `MetaText` with `description`,
+`controls`, `scoreLabel` and `choices` (use `opponentEs()` from `registry/kit.es` for the opponent picker). They are
+picked up automatically and load only when that language is in use. The Chinese one also needs a `title`.
 See CONTRIBUTING for the checklist.
 
 ## 4. Test and document

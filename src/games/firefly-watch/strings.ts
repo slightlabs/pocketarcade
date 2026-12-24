@@ -32,4 +32,23 @@ const es: typeof en = {
   miss: (n) => (n === 1 ? 'Perdiste una' : `Perdiste ${n}`),
   why: (got, of) => `Seguiste ${got} de ${of}.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '萤火虫追踪',
+  tagline: '盯住闪过的那几只。',
+  tips: {
+    0: '几只萤火虫会闪黄光，然后全都变得一样，四处飞舞。停下后点出闪过的那几只。共三轮，尽量别漏掉。',
+    6: '现在要追踪三只。看着它们的中间，而不是逐个追。',
+    10: '现在有灌木了。萤火虫飞到后面时仍在继续飞。',
+    18: '要追踪五只。把它们想象成一个图形的顶点。',
+  },
+  look: (n) => `记住这 ${n} 只`,
+  follow: '盯住它们…',
+  pick: (n) => `捉住闪过的 ${n} 只`,
+  round: (n, of) => `第 ${n}/${of} 轮`,
+  good: '全都找到了！',
+  miss: (n) => `跟丢了 ${n} 只`,
+  why: (got, of) => `${of} 只里你跟住了 ${got} 只。`,
+};
+
+export const STRINGS = { en, es, zh };

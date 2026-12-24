@@ -30,4 +30,21 @@ const es: typeof en = {
   share: (s, d, score) => `PocketArcade Fairway Isles · 18 hoyos en ${s} (${d}) · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  courses: ['草地球场', '沙湾', '水晶洞'],
+  hole: (n, par) => `第 ${n} 洞 · 标准 ${par} 杆`,
+  strokes: (n) => `杆数 ${n}`,
+  vsPar: (d) => (d === 0 ? '平' : d > 0 ? `+${d}` : `${d}`),
+  result: { ace: '一杆进洞！', eagle: '老鹰！', birdie: '小鸟！', par: '标准杆', bogey: '柏忌', double: '双柏忌', over: '放弃此洞' },
+  splash: '落水！+1 杆',
+  hint: '在任意处向后拖动瞄准并设力度，然后松手',
+  card: '记分卡',
+  next: '▶ 下一洞',
+  finish: '▶ 完成本轮',
+  total: (s, d) => `总杆 ${s}（${d}）`,
+  status: (n, d) => `第 ${n}/18 洞 · ${d}`,
+  share: (s, d, score) => `PocketArcade 球道群岛 · 18 洞 ${s} 杆（${d}）· ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

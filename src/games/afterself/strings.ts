@@ -48,4 +48,30 @@ const es: typeof en = {
   share: (n, c) => `PocketArcade Afterself · ${n} salas resueltas · ${c} limpias`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  rooms: ['第一步', '两个我', '沉重心事', '绕远路', '双手并用', '接力', '门后', '捷径', '长途搬运', '三块压板', '十字路口', '时间窗口'],
+  room: (n) => `房间 ${n}`,
+  self: (n, of) => `第 ${n}/${of} 个我`,
+  turn: (t, of) => `${t}/${of}`,
+  undo: '⟲ 撤销',
+  wait: '⏸ 等待',
+  rewind: '⏮ 倒流',
+  restart: '↻',
+  rooms_: '☰',
+  hint: '滑动或用方向键移动 · 时间用完后，过去的你会重演你的动作',
+  hint2: '有人（或箱子）压着时，压力板会让门保持打开',
+  solved: '房间破解！',
+  clean: '✦ 完美破解',
+  next: '▶ 下一间',
+  lost: '没有更多的我了',
+  lostHint: '撤销，或重新开始这个房间',
+  again: '↻ 重新开始',
+  title: '昨日的我',
+  subtitle: '每次循环，都是自己帮自己',
+  finish: '🏁 结束',
+  status: (n, of) => `${n}/${of} 间`,
+  share: (n, c) => `PocketArcade 昨日的我 · 破解 ${n} 间 · 完美 ${c} 间`,
+};
+
+export const STRINGS = { en, es, zh };

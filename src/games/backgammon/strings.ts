@@ -62,4 +62,36 @@ const es: typeof en = {
   share: (result, score) => `Backgammon: ${result}${score ? ` (${score} puntos)` : ''}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  vsCpu: '你执白 · 你的内盘在右下方',
+  versus: '白方对黑方',
+  opening: '开局掷骰',
+  youStart: '你的点数更大：你先走',
+  cpuStarts: '电脑点数更大，由它先走',
+  sideStarts: (s) => (s === 0 ? '白方点数更大，先走' : '黑方点数更大，先走'),
+  thinking: '轮到电脑…',
+  yourRoll: '轮到你：掷骰子',
+  sideRoll: (s) => (s === 0 ? '白方：掷骰子' : '黑方：掷骰子'),
+  yourMove: '选一枚带圈的棋子',
+  sideMove: (s) => (s === 0 ? '白方：选一枚棋子' : '黑方：选一枚棋子'),
+  pickTarget: '点圆点移动',
+  done: '点“完成”，或“撤销”',
+  noMoves: '无路可走：轮到对方',
+  cpuNoMoves: '电脑无路可走',
+  youWin: '你赢了！',
+  cpuWins: '电脑获胜',
+  sideWins: (s) => (s === 0 ? '白方获胜！' : '黑方获胜！'),
+  gammon: '全胜（×2）',
+  backgammon: '完胜（×3）',
+  pips: '点',
+  off: '已移出',
+  undo: '撤销',
+  roll: '掷骰',
+  doneBtn: '完成',
+  legend: '把十五枚棋子都送回家，再移出棋盘',
+  legend2p: '每回合后把设备交给对方',
+  share: (result, score) => `双陆棋：${result}${score ? `（${score} 分）` : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

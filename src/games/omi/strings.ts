@@ -61,4 +61,37 @@ const es: typeof en = {
   share: (won, us, them) => `PocketArcade Omi · ${won ? 'gané' : 'perdí'} ${us}–${them} con mi compañero`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const SEATS_ZH = ['你', '右家', '搭档', '左家'];
+
+const zh: typeof en = {
+  seats: SEATS_ZH,
+  us: '我方',
+  them: '对方',
+  firstTo: (n) => `先到 ${n} 分`,
+  trumps: '主牌',
+  dealer: '发牌',
+  tricks: '墩数',
+  chooseTrumps: '由你叫主：根据前四张牌选花色',
+  choosing: (seat) => `${SEATS_ZH[seat]}正在选主牌…`,
+  chose: (seat, suit) => `${SEATS_ZH[seat]}选了 ${suit} 为主牌`,
+  yourLead: '你先出：任意出一张牌',
+  yourTurn: (suit) => `轮到你：有 ${suit} 就要跟`,
+  toPlay: (seat) => `轮到${SEATS_ZH[seat]}…`,
+  takes: (seat) => `${SEATS_ZH[seat]}赢得这一墩`,
+  handWon: '你们赢下这一手',
+  handLost: '对方赢下这一手',
+  handTied: '各得四墩',
+  trickLine: (us, them) => `墩数：我方 ${us}，对方 ${them}`,
+  kapothi: (pts) => `卡波蒂！八墩全收：${pts} 分`,
+  beatCaller: (pts) => `击败叫主的一方：${pts} 分`,
+  calledWon: (pts) => `叫主并获胜：${pts} 分`,
+  tiedNote: '不计分。下一手的赢家多得 1 分。',
+  carried: (n) => `平局累积 +${n}`,
+  next: '下一手',
+  result: '查看结果',
+  status: (hand, us, them) => `第 ${hand} 手 · 我方 ${us} – 对方 ${them}`,
+  share: (won, us, them) => `PocketArcade 欧米牌 · 和搭档 ${us}–${them} ${won ? '获胜' : '落败'}`,
+};
+
+export const STRINGS = { en, es, zh };

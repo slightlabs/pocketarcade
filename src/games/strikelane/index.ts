@@ -382,7 +382,7 @@ export default function createStrikelane(ctx: GameContext): GameApi {
     t.fillRect(0, 0, W, H);
     t.shadowColor = '#f472b6';
     t.shadowBlur = rm() ? 0 : 14;
-    text(t, 'STRIKELANE', W / 2, 40, '900 30px system-ui, sans-serif', '#fbcfe8', 'center');
+    text(t, S.title, W / 2, 40, '900 30px system-ui, sans-serif', '#fbcfe8', 'center');
     t.shadowBlur = 0;
     text(t, `${S.high(c.high)} · ${S.coins(c.coins)}`, W / 2, 72, '800 12px system-ui, sans-serif', '#fde68a', 'center');
     let y = 92;

@@ -84,4 +84,48 @@ const es: typeof en = {
     `PocketArcade Wildmoor · ${won ? 'se hizo un santuario famoso' : 'cerró sus puertas'} tras ${years} años · ${visitors} visitantes · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  year: (n) => `第 ${n} 年`,
+  tools: { path: '小路', pen: '栖息地', kiosk: '小卖部', bench: '长椅', tree: '树', toilet: '厕所', clear: '清除' },
+  biomes: { meadow: '草地', savanna: '稀树草原', arctic: '极地', jungle: '丛林' },
+  species: {
+    rabbit: '兔子', goat: '山羊', deer: '鹿', zebra: '斑马', giraffe: '长颈鹿', lion: '狮子',
+    penguin: '企鹅', seal: '海豹', polarbear: '北极熊', parrot: '鹦鹉', monkey: '猴子', tiger: '老虎',
+  },
+  unlocks: (y) => `第 ${y} 年开放`,
+  money: '资金不足',
+  blocked: '那里放不下',
+  mixed: '每个栖息地只能养一种动物',
+  full: '这个栖息地满了',
+  ticket: '门票',
+  goal: '目标',
+  happy: (n) => `快乐 ${n}%`,
+  appeal: (n) => `吸引力 ${n}`,
+  tipDecor: '附近的树和池塘让动物开心，它们也喜欢有伴',
+  tipPath: '游客只能看到小路旁的栖息地',
+  adopt: '收养',
+  release: '放归一只',
+  remove: '拆除栖息地',
+  close: '关闭',
+  hint: '从大门铺小路，在旁边建栖息地，再点它收养动物',
+  month: (inc, out) => `上个月：+$${inc} / −$${out}`,
+  yearDone: '目标达成！',
+  yearMissed: '目标未达成',
+  yearMissedSub: '重新来过这一年',
+  yearDoneSub: (b) => (b ? `新栖息地：${b}` : '最后一年在等着你'),
+  visitors: (n) => `游客 ${n}`,
+  continue: '▶ 下一年',
+  won: '荒野保护区名声大噪！',
+  lost: '保护区关门了',
+  broke: '连续三个月负债',
+  outOfTime: '五年已过',
+  finish: '▶ 结束',
+  total: (s) => `得分 ${s}`,
+  status: (y, v) => `第 ${y} 年 · ${v} 名游客`,
+  share: (won, years, visitors, score) =>
+    `PocketArcade 荒野保护区 · ${years} 年后${won ? '成为著名保护区' : '关门了'} · ${visitors} 名游客 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

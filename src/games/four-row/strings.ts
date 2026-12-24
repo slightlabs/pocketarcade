@@ -1,6 +1,7 @@
 import type { Player } from './logic';
 
 const en = {
+  title: 'Four in a Row',
   status: (wins: number, games: number) => `Wins ${wins} · games ${games}`,
   versus: 'Gold ● vs Teal ○',
   yourTurn: 'Your turn',
@@ -17,6 +18,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Cuatro en Raya',
   status: (wins, games) => `Victorias ${wins} · partidas ${games}`,
   versus: 'Oro ● contra Turquesa ○',
   yourTurn: 'Te toca',
@@ -32,4 +34,22 @@ const es: typeof en = {
   share: (score, wins) => `Four in a Row: ${wins} victorias seguidas, ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '四子棋',
+  status: (wins, games) => `胜 ${wins} · 局数 ${games}`,
+  versus: '金方 ● 对青方 ○',
+  yourTurn: '你的回合',
+  thinking: '电脑思考中…',
+  playerTurn: (p) => (p === 1 ? '金方回合' : '青方回合'),
+  playerWins: (p) => (p === 1 ? '金方获胜！' : '青方获胜！'),
+  youWin: (pts) => `你赢了！+${pts}`,
+  cpuWins: '电脑获胜',
+  draw: '平局',
+  drawPoints: (pts) => `平局 · +${pts}`,
+  next: '点击或按空格开始下一局',
+  legend: '你是金色（●），电脑是青色（○）',
+  share: (score, wins) => `四子棋：连胜 ${wins} 局，${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

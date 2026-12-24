@@ -32,4 +32,23 @@ const es: typeof en = {
   full: 'Primero llena los huecos',
   no: (s) => `Revisa esta: ${s}`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '算式桥',
+  tagline: '用数字木板修好桥。',
+  tips: {
+    0: '有些木板不见了！点下面的数字，再点空位。每一行都必须是正确的算式。',
+    4: '现在木板多出来了，有些用不上。',
+    6: '现在每一列也是算式：横着竖着都要读。',
+    14: '乘法来了！',
+    17: '还有除法：20 ÷ 5 = 4，因为 4 × 5 = 20。',
+    22: '横竖都有乘法。',
+    26: '大数字，横竖都要对。',
+  },
+  say: '让每个算式都成立',
+  done: '完成',
+  full: '先把空位填满',
+  no: (s) => `检查这个：${s}`,
+};
+
+export const STRINGS = { en, es, zh };

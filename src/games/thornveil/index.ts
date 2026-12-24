@@ -596,7 +596,7 @@ export default function createThornveil(ctx: GameContext): Game {
       ground(g, mapSel, time * 8, time * 4);
       g.fillStyle = 'rgba(2,6,23,0.6)';
       g.fillRect(0, 0, W, H);
-      text(g, 'Thornveil', W / 2, 50, '900 34px Georgia, serif', THEME[mapSel]!.accent, 'center');
+      text(g, S.title, W / 2, 50, '900 34px Georgia, serif', THEME[mapSel]!.accent, 'center');
       text(g, S.coins(meta.coins), W / 2, 88, '800 15px system-ui, sans-serif', '#fde047', 'center');
       text(g, S.shop, W / 2, 242, '900 15px system-ui, sans-serif', '#e2e8f0', 'center');
       if (mapSel >= meta.unlocked) text(g, S.locked, W / 2, 226, '600 11px system-ui, sans-serif', '#94a3b8', 'center');

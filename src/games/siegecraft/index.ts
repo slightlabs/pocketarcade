@@ -14,7 +14,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
   const S = pickStrings(STRINGS, locale);
   const note = (s: State) => [...s.news.slice(0, 2).map((n) => S.news[n.kind](n.n ?? 0))].join(' ');
   return {
-    id: 'siegecraft', title: 'Siegecraft', colors: ['#5b6b7c', '#231d18', '#5d4a38'], names: S.names, rules: S.rules,
+    id: 'siegecraft', title: S.title, colors: ['#5b6b7c', '#231d18', '#5d4a38'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), sure: false }),
     head: (s) => S.day(s.day, s.lv.days + 1),
     result: (s) => (s.winner === null ? null : { won: s.winner, stars: starsFor(s), note: `${note(s)} ${S.left(s.men, s.lv.men)}` }),

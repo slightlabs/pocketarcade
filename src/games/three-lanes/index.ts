@@ -87,7 +87,7 @@ export default function createThreeLanes(ctx: GameContext): Game {
     const lead = scoreLanes(h.lanes);
     g.fillText(S.you(lead.you), W - PAD - 70, 30);
     g.fillStyle = CPU.ring;
-    g.fillText(`CPU ${lead.cpu}`, W - PAD, 30);
+    g.fillText(S.cpu(lead.cpu), W - PAD, 30);
 
     const animating = reveal >= 0 && s.last;
     h.lanes.forEach((l, i) => {
@@ -121,7 +121,7 @@ export default function createThreeLanes(ctx: GameContext): Game {
       }
       g.font = '700 13px system-ui, sans-serif';
       g.fillStyle = CPU.ring;
-      g.fillText(`CPU ${b}`, x + LANE_W / 2, MID - 18);
+      g.fillText(S.cpu(b), x + LANE_W / 2, MID - 18);
       g.fillStyle = YOU.ring;
       g.fillText(S.you(a), x + LANE_W / 2, MID + (l.low ? 44 : 34));
       g.strokeStyle = 'rgba(255,255,255,0.1)';

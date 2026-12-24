@@ -65,7 +65,7 @@ function building(g: G, kind: Kind, x: number, y: number, k: number): void {
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'moonbase-nine', title: 'Moonbase Nine', colors: ['#1e2440', '#080a14', '#37406b'], names: S.names, rules: S.rules,
+    id: 'moonbase-nine', title: S.title, colors: ['#1e2440', '#080a14', '#37406b'], names: S.names, rules: S.rules,
     create: (level) => ({ ...create(level), pick: 'mine', at: -1 }),
     head: (s) => S.day(Math.min(s.day, s.lv.days), s.lv.days),
     result: (s) => {

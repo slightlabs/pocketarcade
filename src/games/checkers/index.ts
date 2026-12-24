@@ -148,7 +148,7 @@ export default function createCheckers(ctx: GameContext): Game {
         endT = -1;
         loop.stop();
         render();
-        ctx.onShareText?.(opp.vsCpu ? S.share(score, b.winner === 1) : `Checkers: ${msg}`);
+        ctx.onShareText?.(opp.vsCpu ? S.share(score, b.winner === 1) : `${S.title}: ${msg}`);
         ctx.onGameOver(score);
       }
     }

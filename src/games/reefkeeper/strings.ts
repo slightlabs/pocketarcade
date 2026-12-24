@@ -102,4 +102,56 @@ const es: typeof en = {
   share: (stars, n) => `PocketArcade Reefkeeper · ★${stars}/36 · ${n}/30 especies`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  seasons: ['浅滩', '潟湖', '外海'],
+  reefs: ['第一缕光', '海藻坡', '浮游湾', '风暴角', '温暖陆架', '猎手峡', '海星滩', '绿水', '渔网水道', '鲨鱼崖', '艰难季节', '大珊瑚礁'],
+  names: {
+    staghorn: '鹿角珊瑚', brain: '脑珊瑚', table: '桌面珊瑚', fan: '海扇', mushroom: '蘑菇珊瑚', turf: '草皮藻', kelp: '海带', seagrass: '海草', plankton: '浮游生物',
+    krill: '磷虾', snail: '海螺', urchin: '海胆', clam: '砗磲', parrotfish: '鹦嘴鱼', tang: '蓝吊', clownfish: '小丑鱼', seahorse: '海马', turtle: '绿海龟', manta: '蝠鲼', butterfly: '蝴蝶鱼',
+    crab: '螃蟹', wrasse: '隆头鱼', lobster: '龙虾', octopus: '章鱼', triton: '法螺', grouper: '石斑鱼', moray: '海鳗', barracuda: '梭子鱼', reefshark: '礁鲨', hammerhead: '锤头鲨', starfish: '棘冠海星',
+  },
+  tabs: ['种植', '草食者', '捕食者', '帮助'],
+  kinds: { coral: '珊瑚：长在裸岩上', weed: '海藻：长得快，会闷死珊瑚', drift: '随水漂流，喂养许多生物', grazer: '', hunter: '' },
+  tools: { shade: '遮阳', wall: '防波堤', rake: '耙除海藻', dive: '清除海星' },
+  toolInfo: { shade: '热浪期间降温 7 天', wall: '减弱下一次风暴', rake: '清除一半海藻', dive: '清除大部分棘冠海星' },
+  events: { heat: '热浪', storm: '风暴', bloom: '海藻暴发', pest: '海星灾害', nets: '渔网' },
+  next: (what, days) => (days === 0 ? `${what}来了！` : `${days} 天后${what}`),
+  calm: '前方风平浪静',
+  goal: (g, name) => (g.kind === 'coral' ? `珊瑚 ${g.n}%` : g.kind === 'weed' ? `海藻低于 ${g.n + 1}%` : g.kind === 'species' ? `${g.n} 个物种` : g.kind === 'health' ? `健康 ${g.n}` : `${name} ×${g.n}`),
+  eats: (list) => `吃：${list}`,
+  eatenBy: (list) => `被吃：${list}`,
+  noFood: '这里没有它能吃的！',
+  day: (d, all) => `第 ${d}/${all} 天`,
+  status: (r, st, n) => `礁石 ${r} · ★${st} · ${n}/30`,
+  health: '健康',
+  lines: ['珊瑚', '海藻', '草食者', '捕食者'],
+  buy: (n) => `添加 · ${n}`,
+  spend: (n) => `使用 · ${n}`,
+  map: '☰ 地图',
+  play: '▶ 播放',
+  pause: '❚❚ 暂停',
+  slow: '1×',
+  fast: '3×',
+  log: (n) => `📖 物种图鉴 ${n}/30`,
+  logged: (name) => `图鉴新增：${name}`,
+  unknown: '还没见过。让它活满 8 天即可记录。',
+  won: '生机勃勃的珊瑚礁！',
+  lost: '这次没成功',
+  tryAgain: '⟲ 再试一次',
+  nextReef: '▶ 下一座',
+  finish: '▶ 完成本季',
+  again: '再玩一次',
+  locked: '先完成上一座才能解锁',
+  poor: '贝壳还不够',
+  full: '没有裸岩了',
+  tips: {
+    0: '海藻会闷死珊瑚。放入蓝吊去吃，种下鹿角珊瑚，按“播放”。“帮助”里有耙子！',
+    2: '小丑鱼需要浮游生物和磷虾。从底层开始搭建食物链。',
+    3: '看图表：风暴要来了。防波堤能减弱它。',
+    5: '目标只计算在这里生活满 5 天的物种。',
+  },
+  share: (stars, n) => `PocketArcade 珊瑚礁守护者 · ★${stars}/36 · ${n}/30 物种`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -3,6 +3,7 @@ import { createLoop } from '../shared/loop';
 import { prepareContext, roundRectPath } from '../shared/canvas';
 import { beep, haptic } from '../shared/sound';
 import { pickStrings } from '../shared/i18n';
+import { wrapLines } from '../shared/wrap';
 import { toDifficulty } from '../shared/difficulty';
 import { readJSON, writeJSON } from '../../storage/safeStorage';
 import { STRINGS } from './strings';
@@ -425,7 +426,7 @@ export default function createSpanwright(ctx: GameContext): Game {
       c.lineTo(W, y);
       c.stroke();
     }
-    text(c, 'Spanwright', W / 2, 34, '900 28px Georgia, serif', '#e0f2fe', 'center');
+    text(c, S.title, W / 2, 34, '900 28px Georgia, serif', '#e0f2fe', 'center');
     text(c, S.total(totalStars(prog), LEVELS.length * 3), W / 2, 62, '800 14px system-ui, sans-serif', '#fde047', 'center');
     let y = 84;
     for (let rg = 0; rg < 3; rg++) {
@@ -613,18 +614,7 @@ export default function createSpanwright(ctx: GameContext): Game {
       roundRectPath(c, 12, OY + 8, W - 24, 46, 10);
       c.fill();
       c.font = '700 11px system-ui, sans-serif';
-      const words = S.hint.split(' ');
-      let line = '';
-      let ly = OY + 23;
-      for (const w of words) {
-        if (c.measureText(line + w).width > W - 44) {
-          text(c, line.trim(), W / 2, ly, '700 11px system-ui, sans-serif', '#f8fafc', 'center');
-          line = '';
-          ly += 15;
-        }
-        line += w + ' ';
-      }
-      text(c, line.trim(), W / 2, ly, '700 11px system-ui, sans-serif', '#f8fafc', 'center');
+      wrapLines(S.hint, W - 44, (l) => c.measureText(l).width).forEach((l, i) => text(c, l, W / 2, OY + 23 + i * 15, '700 11px system-ui, sans-serif', '#f8fafc', 'center'));
     }
     if (toast) {
       c.globalAlpha = Math.min(1, 2.5 - toast.life);

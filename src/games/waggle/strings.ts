@@ -62,4 +62,37 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Waggle · ★ ${s} · ${n} días pecoreando`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '蜜蜂摇摆舞',
+  subtitle: '读懂舞蹈，找到花丛',
+  day: (n) => `第 ${n} 天`,
+  dance: (i, n) => `舞蹈 ${i}/${n}`,
+  nectar: (n) => `花蜜 ${n}`,
+  up: '↑ 上',
+  waggle: '摇摆段',
+  metres: (m) => `≈ ${m} 米`,
+  cloudy: '☁ 多云：根据时钟推算太阳位置',
+  intro: [
+    '摇摆段指出花丛相对太阳的方向：正上方表示朝太阳飞。摇摆段越长，距离越远。',
+    '注意太阳在移动：同样的舞蹈，晚些时候指的是另一个地方。',
+    '现在不显示米数：根据摇摆段的长度判断距离。',
+    '没有太阳光线了：自己在圆边上找太阳。',
+  ],
+  cloudyIntro: '云遮住了太阳，但蜜蜂仍知道它在哪：6:00 在东，12:00 在南，18:00 在西。',
+  tap: '在草地上点出花丛的位置',
+  got: (n) => `+${n} 花蜜`,
+  miss: '采蜜的蜜蜂空手而归',
+  next: '▶ 下一支舞',
+  dayDone: '今天完成！',
+  score: (n, most) => `花蜜 ${n}/${most}`,
+  short: '花蜜不够，无法继续：这一天再来一次',
+  nextDay: '▶ 下一天',
+  retry: '⟲ 再试一次',
+  days: '☰ 日子',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 天`,
+  share: (s, n) => `PocketArcade 蜜蜂摇摆舞 · ★ ${s} · 采蜜 ${n} 天`,
+};
+
+export const STRINGS = { en, es, zh };

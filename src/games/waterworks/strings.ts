@@ -56,4 +56,32 @@ const es: typeof en = {
   back: '‹ Volver',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (l) => ({ easy: '5×5 水管', normal: '7×7 水管', hard: '9×9 水管' })[l],
+  goal: '转动水管，让水流到每一格',
+  solved: '处处有水！',
+  turns: (n) => `转动 ${n} 次`,
+  flow: (wet, all) => `通水 ${wet}/${all}`,
+  hint: '提示',
+  share: (l, turns, par, hints) => `接水管 ${{ easy: '5×5', normal: '7×7', hard: '9×9' }[l]}：转动 ${turns} 次（标准 ${par}）${hints ? `，${hints} 次提示` : ''}`,
+  shareDaily: (day, turns, par, hints) => `接水管每日 ${day}：转动 ${turns} 次（标准 ${par}）${hints ? `，${hints} 次提示` : ''}`,
+  title: '接水管',
+  packs: (s, n) => `⭐ 水管关卡包 · ${s}/${n}`,
+  packsHint: '三个关卡包共三十张，有空缺要绕开',
+  quick: '▶ 快速一局',
+  quickHint: '按你选的大小随机生成',
+  packsTitle: '水管关卡包',
+  packStatus: (s) => `水管关卡包 ★ ${s}`,
+  packNames: ['花园水龙头', '小镇主管道', '城市水厂'],
+  levelPar: (n, par) => `第 ${n} 张 · 标准 ${par}`,
+  dailyTitle: '每日一局',
+  dailyStatus: '每日一局',
+  cleared: '处处有水！',
+  next: '▶ 下一张',
+  again: '↻ 再玩一次',
+  map: '☰ 关卡包',
+  back: '‹ 返回',
+};
+
+export const STRINGS = { en, es, zh };

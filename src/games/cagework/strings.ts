@@ -26,4 +26,20 @@ const es: typeof en = {
   },
   why: 'Todas las filas, columnas y jaulas cuadran.',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '算术笼',
+  tagline: '填满网格，让每个笼子算出自己的数。',
+  tips: {
+    0: '每行每列都用一次 1、2、3。每个框出的笼子里的数加起来要等于角上的数。',
+    3: '减法笼：用大数减小数，顺序无所谓。',
+    6: '四乘四：用 1 到 4。笔记可以先写下可能的数。',
+    11: '现在笼子也可能是乘法或除法。',
+    15: '运算符藏起来了。+ − × ÷ 都有可能。',
+    18: '五乘五。先从只有一种填法的笼子开始。',
+    26: '六乘六，笼子也更大。',
+  },
+  why: '每行、每列、每个笼子都成立。',
+};
+
+export const STRINGS = { en, es, zh };

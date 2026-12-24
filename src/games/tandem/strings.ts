@@ -88,4 +88,50 @@ const es: typeof en = {
   share: (stars, done) => `PocketArcade Tandem · ${done}/30 niveles · ★${stars}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  worlds: ['搬运', '小心', '移动的墙', '抛投', '天气'],
+  contests: '对抗赛',
+  contestsSub: '同一根绳子上的五种双人游戏',
+  names: { stars: '抢星星', potato: '烫手包裹', goals: '拉过线', bells: '敲铃铛', zone: '守圈人' },
+  rules: {
+    stars: '用包裹碰自己的星星。先得 7 分。',
+    potato: '引信烧完时别让它在你这边！先得 5 分。',
+    goals: '把包裹拉过对手那边的线。先得 5 分。',
+    bells: '敲响你在对手那边的铃铛，每次都会换位置。先得 5 分。',
+    zone: '让包裹留在你的圈里。先满 12 秒。',
+  },
+  two: '双人',
+  cpu: '对战电脑',
+  status: (lv, s) => `第 ${lv} 关 · ★${s}`,
+  level: (n) => `第 ${n} 关`,
+  drops: (n) => `掉落 ${n}`,
+  map: '☰ 地图',
+  back: '☰ 返回',
+  restart: '⟲ 重来',
+  next: '▶ 下一关',
+  finish: '▶ 完成世界',
+  again: '再玩一次',
+  rematch: '▶ 再战',
+  delivered: '送达！',
+  noDrops: '没有掉落',
+  allGems: '集齐宝石',
+  wins: (n) => `玩家 ${n} 获胜！`,
+  you: '你赢了！',
+  cpuWins: '电脑获胜',
+  draw: '平局！',
+  ready: '移动一只鸟开始',
+  locked: '先完成上一关才能解锁',
+  tips: {
+    0: '屏幕左侧控制红鸟，右侧控制蓝鸟。键盘：WASD 和方向键。',
+    1: '鸟能从墙前飞过，包裹不行！',
+    2: '让绳子倾斜，包裹就会向旁边摆动。',
+    6: '红刺会弄破包裹。',
+    12: '等缺口出现。',
+    18: '鸟不能进入风暴。快速拉开来抛出包裹！',
+    24: '风只推包裹，不推鸟。',
+  },
+  share: (stars, done) => `PocketArcade 双鸟同心 · ${done}/30 关 · ★${stars}`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -9,7 +9,7 @@ const OFF = 80;
 export default (ctx: GameContext) => createCampaign<State>(ctx, (locale): Spec<State> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'floodgate', title: 'Floodgate', colors: ['#1e4b6b', '#0a1a26', '#2b6288'], names: S.names, rules: S.rules,
+    id: 'floodgate', title: S.title, colors: ['#1e4b6b', '#0a1a26', '#2b6288'], names: S.names, rules: S.rules,
     create: (level) => create(level),
     head: (s) => S.day(Math.min(s.day + 1, s.lv.turns), s.lv.turns),
     result: (s) => {

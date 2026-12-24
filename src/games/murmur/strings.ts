@@ -48,4 +48,30 @@ const es: typeof en = {
   share: (best, m) => `PocketArcade Murmur · ${best} aves a casa · ${m} migraciones`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '椋鸟迁徙',
+  subtitle: '带鸟群回家',
+  legs: ['芦苇沼泽', '大麦田', '河湾', '老果园', '电塔草坡', '大风荒原', '石丘', '松岭', '风暴海岸', '峡湾隘口', '高原', '归巢'],
+  leg: (n) => `第 ${n}/12 段`,
+  birds: (n) => `🐦 ${n}`,
+  fly: (n) => `▶ 飞第 ${n} 段`,
+  best: (n) => `最多归巢：${n} 只`,
+  migrations: (n) => `迁徙：${n} 次`,
+  hint: '拖动带领鸟群 · 保持紧密——鹰会抓走掉队的鸟',
+  hint2: '从落单的椋鸟旁飞过，把它们收入队伍',
+  arrived: '这一段完成',
+  roost: '回到巢穴了！',
+  scattered: '鸟群散了',
+  tally: (a, b) => `${a} → ${b} 只`,
+  joined: (n) => `加入 +${n}`,
+  lost: (n) => `失去 −${n}`,
+  next: '▶ 下一段',
+  retry: '↻ 重飞这一段',
+  map: '☰ 路线',
+  finish: '🏁 结束',
+  status: (leg, b) => `第 ${leg} 段 · 🐦 ${b}`,
+  share: (best, m) => `PocketArcade 椋鸟迁徙 · ${best} 只归巢 · 迁徙 ${m} 次`,
+};
+
+export const STRINGS = { en, es, zh };

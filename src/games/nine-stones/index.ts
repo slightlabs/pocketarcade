@@ -19,7 +19,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
   const S = pickStrings(STRINGS, locale);
   const copy = (s: State): State => ({ ...s, b: s.b.slice(), took: [...s.took] });
   return {
-    id: 'nine-stones', title: 'Nine Stones', colors: ['#2f4a3a', '#101c16', '#3f6650'], names: S.names, rules: S.rules,
+    id: 'nine-stones', title: S.title, colors: ['#2f4a3a', '#101c16', '#3f6650'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ s: create(level, attempt + 1), past: [], mind: null, wait: 0, sure: false }),
     head: ({ s }) => (s.turn === 1 ? S.you : S.foe),
     result: ({ s, wait }) => {

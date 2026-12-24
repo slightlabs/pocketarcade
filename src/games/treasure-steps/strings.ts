@@ -48,4 +48,31 @@ const es: typeof en = {
   here: 'Aquí no hay nada. ¡Cuenta otra vez!',
   fewer: (n) => `¡Bien! Se puede hacer en ${n}`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '寻宝脚步',
+  tagline: '跟着地图找宝藏！',
+  tips: {
+    0: '宝藏埋在地下。(3, 2) 表示从 0 开始，横着走 3，再向上走 2。点那一格来挖。',
+    3: '现在从棕榈树出发。数好格子再挖。',
+    5: '写出海盗走到宝藏的步骤，再点“出发”。别撞到石头！',
+    11: '宝藏又埋起来了。用两个数字找出它的格子。',
+    14: '现在海盗会转身。“前进”是朝海盗面对的方向。弯箭头表示原地转身。',
+    20: '既要转身，宝藏又埋着！',
+  },
+  dig: (x, y) => `挖 (${x}, ${y})`,
+  near: (x, y) => `从 🌴 出发：${x}，${y}`,
+  right: (n) => `右 ${n}`,
+  left: (n) => `左 ${n}`,
+  up: (n) => `上 ${n}`,
+  down: (n) => `下 ${n}`,
+  find: '走到宝藏那里',
+  go: '出发！',
+  bump: '撞到了！再看看那一步',
+  stop: '还没到，再加几步',
+  there: (x, y) => `那是 (${x}, ${y})：横 ${x}，上 ${y}`,
+  here: '这里没有。再数一遍！',
+  fewer: (n) => `找到了！其实 ${n} 步就行`,
+};
+
+export const STRINGS = { en, es, zh };

@@ -46,4 +46,28 @@ const es: typeof en = {
   share: (pos, wins, score) => `PocketArcade Dust Rally · ${pos === 1 ? 'campeón' : `P${pos} en el campeonato`} · ${wins} victorias · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  you: '你',
+  tracks: ['三叶草坡', '干草环道', '赤色台地', '沙丘疾驰', '霜雪谷', '松岭', '琥珀林', '铜脊'],
+  parts: { engine: ['引擎', '极速和加速'], tyres: ['轮胎', '抓地更强，少打滑'], steering: ['转向', '入弯更灵敏'], nitro: ['氮气', '加速更久'] },
+  race: (n, of) => `第 ${n}/${of} 场`,
+  lap: (n, of) => `第 ${n}/${of} 圈`,
+  go: '出发！',
+  finalLap: '最后一圈！',
+  results: '成绩',
+  garage: '车库',
+  next: (name) => `▶ 前往${name}`,
+  standings: '锦标赛积分',
+  pts: (n) => `${n} 分`,
+  prize: (n) => `奖金 ◆${n}`,
+  buy: (c) => (Number.isFinite(c) ? `◆${c}` : '满级'),
+  champion: '赛季总冠军！',
+  over: (p) => `赛季结束：总排名第 ${p}`,
+  nitro: '氮气',
+  hint: '按住中央左侧或右侧转向 · 按住“氮气”加速',
+  status: (n, pos) => `第 ${n}/8 场 · 第 ${pos} 名`,
+  share: (pos, wins, score) => `PocketArcade 扬尘拉力赛 · ${pos === 1 ? '总冠军' : `锦标赛第 ${pos} 名`} · ${wins} 胜 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

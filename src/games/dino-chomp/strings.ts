@@ -26,4 +26,19 @@ const es: typeof en = {
   clank: '¡clonc!',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (world, stage, lives, stars) => `世界 ${world}-${stage} · ♥ ${lives} · ★ ${stars}`,
+  share: (score) => `我的恐龙在《恐龙大口咬》里一路咬到了太空奖杯！${score} 分`,
+  clear: '奖杯！',
+  world: (world, stage) => `世界 ${world}-${stage}`,
+  levels: [
+    '蕨类森林', '苔藓原木', '树顶小径',
+    '崩塌悬崖', '大风岩架', '鹰之峰',
+    '烈焰森林', '余烬洼地', '火光林地',
+    '星之漩涡', '月球陨坑', '彗星飞奔',
+  ],
+  clank: '当！',
+};
+
+export const STRINGS = { en, es, zh };

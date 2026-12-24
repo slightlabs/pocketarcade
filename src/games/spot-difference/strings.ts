@@ -48,4 +48,29 @@ const es: typeof en = {
     `Las diferencias: las ${{ easy: 3, normal: 5, hard: 7 }[l]} en ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}${wrong ? ` (${wrong} fallo${wrong === 1 ? '' : 's'})` : ''}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (l) => ({ easy: '找出 3 处不同', normal: '找出 5 处不同', hard: '找出 7 处不同' })[l],
+  found: (f, all) => `找到 ${f}/${all}`,
+  allFound: '全部找到！',
+  hint: '提示',
+  title: '找不同',
+  walk: (s, n) => `⭐ 图画漫步 · ${s}/${n}`,
+  walkHint: '四个地方的十二个场景，变化越来越巧妙',
+  quick: '▶ 快速游戏',
+  quickHint: '按你选的难度玩一张图',
+  walkTitle: '图画漫步',
+  walkStatus: (s) => `图画漫步 ★ ${s}`,
+  places: { meadow: '草地', beach: '海滩', night: '夜空', snow: '雪山' },
+  scene: (n, par) => `场景 ${n} · 标准 ${par} 秒`,
+  cleared: '场景完成！',
+  summary: (t, wrong, hints) => `${t} · 点错 ${wrong} 次 · 提示 ${hints} 次`,
+  next: '▶ 下一个场景',
+  again: '↻ 再玩一次',
+  map: '☰ 路线',
+  back: '‹ 返回',
+  share: (l, secs, wrong) =>
+    `找不同：${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} 找到全部 ${{ easy: 3, normal: 5, hard: 7 }[l]} 处${wrong ? `（点错 ${wrong} 次）` : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

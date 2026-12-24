@@ -36,4 +36,24 @@ const es: typeof en = {
   share: (score, round) => `Anagram Rush: ${score} puntos, llegué a la ronda ${round}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  loading: '正在加载单词…',
+  status: (round, found, of) => `第 ${round} 轮 · ${found}/${of} 个单词`,
+  roundLabel: (n) => `第 ${n} 轮`,
+  goal: '找到一个 6 字母单词即可晋级',
+  unlockedShort: '✓ 已解锁下一轮',
+  column: (len, got, of) => `${len} · ${got}/${of}`,
+  shuffle: '⟳ 打乱',
+  enter: '确定',
+  next: (bonus) => `下一轮 ▶ +${bonus}`,
+  tip: '点字母拼单词，再点“确定”',
+  errors: { short: '至少三个字母', unknown: '词表里没有', again: '已经找到了' },
+  unlocked: '六个字母！下一轮已解锁',
+  bonus: (n) => `时间奖励 +${n}`,
+  round: (n) => `第 ${n} 轮`,
+  missed: (w) => `时间到！单词是 ${w}`,
+  share: (score, round) => `拼词冲刺：${score} 分，打到第 ${round} 轮`,
+};
+
+export const STRINGS = { en, es, zh };

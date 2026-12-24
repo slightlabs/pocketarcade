@@ -14,4 +14,13 @@ const es: typeof en = {
   levels: ['Primera Luz', 'Escalones de Musgo', 'Hondonada de Luces', 'Cresta de Espinas', 'Cumbre del Faro'],
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (world, of, lives, sparks) => `世界 ${world}/${of} · ♥ ${lives} · ✦ ${sparks}`,
+  share: (score) => `我在《露莫跳跳》里登上了灯塔之巅！${score} 分`,
+  clear: '世界通关！',
+  world: (n) => `世界 ${n}`,
+  levels: ['第一缕光', '苔痕石阶', '幽火洼地', '荆棘山脊', '灯塔之巅'],
+};
+
+export const STRINGS = { en, es, zh };

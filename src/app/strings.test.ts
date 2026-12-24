@@ -14,6 +14,7 @@ describe('strings', () => {
     expect(pickLocale('auto', ['fr-FR', 'es-MX', 'en'])).toBe('es');
     expect(pickLocale('auto', ['en-US', 'es'])).toBe('en');
     expect(pickLocale('auto', ['fr', 'de'])).toBe('en');
+    expect(pickLocale('auto', ['zh-Hans-CN', 'en'])).toBe('zh');
     expect(pickLocale('xx', [])).toBe('en');
   });
 
@@ -35,6 +36,9 @@ describe('strings', () => {
     await loadLocale('es');
     setLocale('es');
     expect(t.settings).toBe('Ajustes');
+    await loadLocale('zh');
+    setLocale('zh');
+    expect(t.settings).toBe('设置');
     setLocale('en');
     expect(t.settings).toBe('Settings');
   });

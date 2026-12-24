@@ -112,4 +112,61 @@ const es: typeof en = {
   share: (won, act, score) => (won ? `PocketArcade Runeward · conquisté los tres actos · ${score} puntos` : `PocketArcade Runeward · caí en el acto ${act} · ${score} puntos`),
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  cards: {
+    strike: '打击', guard: '格挡', ember: '余烬', cleave: '横扫', twin: '双斩', bash: '重击', jab: '刺拳', brace: '架势',
+    sidestep: '侧闪', insight: '洞察', surge: '涌动', hex: '咒术', inferno: '炼狱', kindle: '引火', bulwark: '壁垒',
+    rage: '狂怒', flurry: '连打', smite: '惩击', mend: '疗伤', riposte: '还击', blight: '枯萎', reckless: '鲁莽',
+    pyre: '火葬堆', rally: '振奋',
+  },
+  foes: {
+    slime: '沼泽史莱姆', raider: '掠夺者', bats: '洞穴蝙蝠群', cultist: '邪教徒', knight: '堕落骑士', witch: '沼泽女巫',
+    golem: '石魔像', wraith: '怨灵', drake: '灰烬幼龙', sentinel: '哨卫', king: '空洞之王', hag: '双面老妪', titan: '灰烬泰坦',
+  },
+  relics: {
+    whetstone: ['磨刀石', '战斗开始时有 1 点力量'], oak: ['橡木盾', '战斗开始时有 8 点格挡'], lantern: ['灯笼', '第一回合能量 +1'],
+    satchel: ['背包', '第一回合多抽 2 张'], phoenix: ['凤凰羽毛', '每场战斗后回复 6'], coal: ['热炭', '你的灼烧 +1'],
+    thorn: ['荆棘甲', '攻击者受到 3 点伤害'], crown: ['余烬王冠', '每回合能量 +1'], idol: ['黄金神像', '金币 +25%'],
+    hexstone: ['咒石', '敌人开场处于虚弱'],
+  },
+  kinds: { fight: '战斗', elite: '精英', rest: '营火', shop: '商人', chest: '宝箱', event: '奇遇', boss: '首领' },
+  fx: {
+    dmg: (n, hits, all) => `${all ? '对全体' : ''}造成 ${n}${hits > 1 ? ` ×${hits}` : ''}`,
+    blk: (n) => `格挡 ${n}`,
+    burn: (n, all) => `${all ? '全体' : ''}灼烧 ${n}`,
+    weak: (n, all) => `${all ? '全体' : ''}虚弱 ${n}`,
+    expo: (n) => `易伤 ${n}`,
+    draw: (n) => `抽 ${n} 张`,
+    en: (n) => `能量 +${n}`,
+    heal: (n) => `回复 ${n}`,
+    self: (n) => `失去 ${n} 生命`,
+    might: (n) => `力量 +${n}`,
+    fort: (n) => `每回合格挡 ${n}`,
+    pyre: (n) => `每回合全体灼烧 ${n}`,
+    exhaust: '每场战斗一次',
+  },
+  act: (n) => `第 ${n} 幕`,
+  endTurn: '结束回合',
+  pick: '选择一张卡',
+  skip: '跳过',
+  take: '拿走',
+  gold: (n) => `+${n} 金币`,
+  heal: (n) => `休息：回复 ${n}`,
+  upgrade: '升级一张卡',
+  chooseUp: '选择要升级的卡',
+  remove: (n) => `移除一张卡 · ${n}金`,
+  chooseRemove: '选择要移除的卡',
+  leave: '离开',
+  shop: '商人',
+  rest: '营火',
+  deck: (n) => `卡组 ${n}`,
+  mystery: { gold: '你捡到钱袋：+60 金币', heal: '治愈之泉：生命 +15', upgrade: '符文发光：一张卡已升级', relic: '有陷阱的遗物！生命 −8', hurt: '落石：生命 −6' },
+  target: '点一个敌人',
+  won: '灰烬泰坦倒下，你赢了！',
+  lost: '你倒下了',
+  status: (act, floor, hp) => `第 ${act} 幕 · 第 ${floor} 层 · 生命 ${hp}`,
+  share: (won, act, score) => (won ? `PocketArcade 符文守卫 · 征服全部三幕 · ${score} 分` : `PocketArcade 符文守卫 · 倒在第 ${act} 幕 · ${score} 分`),
+};
+
+export const STRINGS = { en, es, zh };

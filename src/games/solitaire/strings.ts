@@ -12,4 +12,12 @@ const es: typeof en = {
   undo: '↶ Deshacer',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (moves, draw3) => `步数 ${moves}${draw3 ? ' · 抽 3 张' : ''}`,
+  win: '你赢了！',
+  noMoves: '无路可走了',
+  undo: '↶ 撤销',
+};
+
+export const STRINGS = { en, es, zh };

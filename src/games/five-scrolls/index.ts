@@ -30,7 +30,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
     fit(g, S.scrolls[card]!, x + w / 2, y + h - 8, w - 8, 12, '#3b2a12', 'center', 800);
   };
   return {
-    id: 'five-scrolls', title: 'Five Scrolls', colors: ['#4a2c3d', '#180f17', '#6b4058'], names: S.names, rules: S.rules,
+    id: 'five-scrolls', title: S.title, colors: ['#4a2c3d', '#180f17', '#6b4058'], names: S.names, rules: S.rules,
     create: (level, attempt) => {
       const s = create(level, attempt + 1);
       return { ...s, card: s.hands[0][0]!, from: -1, wait: 0.8 };

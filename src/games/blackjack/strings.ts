@@ -40,4 +40,25 @@ const es: typeof en = {
   share: (chips, hands) => `Blackjack: ${chips} fichas tras ${hands} manos (empecé con 100)`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (n, all) => `第 ${n}/${all} 手`,
+  chips: (n) => `${n} 筹码`,
+  hand: (n, all) => `第 ${n}/${all} 手`,
+  dealer: '庄家',
+  bust: '爆牌',
+  bet: (n) => `下注 ${n}`,
+  placeBet: '请下注',
+  clear: '清除',
+  deal: '发牌',
+  next: '下一手',
+  finish: '结束',
+  even: '持平',
+  hintButton: '提示',
+  hint: (m) => `基本策略：${m}`,
+  moves: { hit: '要牌', stand: '停牌', double: '加倍', split: '分牌' },
+  results: { blackjack: '黑杰克！', win: '赢', push: '平局', lose: '输', bust: '爆牌' },
+  share: (chips, hands) => `二十一点：${hands} 手后有 ${chips} 筹码（起始 100）`,
+};
+
+export const STRINGS = { en, es, zh };

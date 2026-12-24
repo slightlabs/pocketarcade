@@ -34,4 +34,22 @@ const es: typeof en = {
   share: (pts, won) => `Ochos locos: ${won ? 'gané' : 'jugué'} con ${pts} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  status: (round, l) => `第 ${round} 轮 · ${{ easy: '简单', normal: '普通', hard: '困难' }[l]}对手`,
+  seats: ['你', '左家', '右家'],
+  suits: ['黑桃', '红桃', '方块', '梅花'],
+  yourTurn: '你的回合：跟花色或点数',
+  mustDraw: '没有可出的牌：点牌堆摸牌',
+  pickSuit: '选择下一个花色',
+  suitNamed: (seat, suit) => `${['你', '左家', '右家'][seat]}选了${suit}`,
+  passed: (seat) => (seat === 0 ? '牌堆已空：你跳过' : `${['你', '左家', '右家'][seat]}跳过`),
+  cards: (n) => `${n} 张`,
+  lastCard: '最后一张！',
+  roundWon: (w, pts) => `${['你', '左家', '右家'][w]}赢下这轮：+${pts}`,
+  tapToContinue: '点击发下一轮牌',
+  final: '游戏结束：先到 100 分',
+  share: (pts, won) => `疯狂八点：${pts} 分${won ? '获胜' : ''}`,
+};
+
+export const STRINGS = { en, es, zh };

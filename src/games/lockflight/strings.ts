@@ -48,4 +48,30 @@ const es: typeof en = {
   share: (s, n) => `PocketArcade Lockflight · ★ ${s} · ${n} escaleras`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '运河船闸',
+  subtitle: '送船通过，节约用水',
+  flight: (n) => `第 ${n} 段`,
+  water: (n, par) => `用水 ${n} · 标准 ${par}`,
+  spilt: (n) => `溢出 ${n}`,
+  intro: [
+    '点船，再点 ▲ 让它进入空的船闸。打开闸阀（💧）用水库的水注满船闸。',
+    '下行：满的船闸让船从上方进入；放空后就能降到底部。',
+    '阶梯船闸：放空一座会注满下面那座，不花水。',
+    '下行的船上方若是满闸，就完全不用取水。',
+    '两艘船：上行的船可以用另一艘带下来的水。',
+  ],
+  hint: '点船，再点箭头。💧 打开闸阀：水落下一级。',
+  undo: '↶ 撤销',
+  restart: '⟲ 重来',
+  solved: '所有船都通过了！',
+  used: (n, par) => `用水 ${n} · 标准 ${par}`,
+  next: '▶ 下一段',
+  flights: '☰ 船闸',
+  finish: '🏁 结束',
+  status: (s, n) => `★ ${s} · ${n} 段`,
+  share: (s, n) => `PocketArcade 运河船闸 · ★ ${s} · 通过 ${n} 段`,
+};
+
+export const STRINGS = { en, es, zh };

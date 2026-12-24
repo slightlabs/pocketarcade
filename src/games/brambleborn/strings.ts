@@ -104,4 +104,58 @@ const es: typeof en = {
   share: (r, won, score) => `PocketArcade Brambleborn · ${won ? 'ganó las 20 rondas' : `cayó en la ronda ${r}`} · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  names: {
+    hedgehog: '刺猬', rabbit: '兔子', puffcap: '马勃菇', newt: '蝾螈', otter: '水獭',
+    badger: '獾', toadstool: '毒蘑菇', firefly: '萤火虫', heron: '苍鹭', bramblecat: '荆棘猫',
+    stag: '雄鹿', morel: '羊肚菌', salamander: '火蜥蜴', pike: '狗鱼', owl: '猫头鹰',
+    bear: '熊', phoenix: '凤凰', kraken: '海怪', elderoot: '古树根', mycelord: '菌丝之王',
+  },
+  fams: { beast: '野兽', shroom: '蘑菇', ember: '余烬', tide: '潮汐', thorn: '荆棘' },
+  famBonus: {
+    beast: '攻击 +20% / +45%',
+    shroom: '生命 +18% / +40%',
+    ember: '攻速 +18% / +40%',
+    tide: '开场自带法力',
+    thorn: '开场自带护盾',
+  },
+  abilities: {
+    none: '',
+    heal: '治疗受伤最重的两名队友',
+    blast: '轰击目标及其邻居',
+    shield: '升起护盾',
+    stun: '眩晕目标',
+    volley: '射击最近的三名敌人',
+    rage: '3 秒内攻速大增',
+  },
+  round: (n, of) => `第 ${n}/${of} 回合`,
+  boss: '首领！',
+  level: (n) => `${n} 级`,
+  board: (n, cap) => `场上 ${n}/${cap}`,
+  fight: '战斗！',
+  levelUp: (c) => `升级 ↑ ${c}`,
+  reroll: (c) => `刷新 ${c}`,
+  lock: '锁定',
+  sell: (n) => `出售 +${n}`,
+  bench: '备战席',
+  hint: '点商店里的生物购买，再点它和场上的格子放置。三只相同的会合成更强的一只',
+  won: '胜利！',
+  lost: '落败',
+  dmg: (n) => `−${n} ♥`,
+  income: (b, w, i, s) => `工资 +${b}${w ? ` 胜利 +${w}` : ''}${i ? ` 利息 +${i}` : ''}${s ? ` 连胜 +${s}` : ''}`,
+  next: '▶ 下一回合',
+  merged: (name) => `${name}升阶了！`,
+  full: '备战席已满',
+  capFull: '场上已满：升级可获得更多位置',
+  gameWon: '森林安全了！',
+  gameLost: '你的队伍倒下了',
+  finish: '▶ 结束',
+  total: (s) => `得分 ${s}`,
+  hp: '生命',
+  atk: '攻击',
+  status: (r, hp) => `第 ${r} 回合 · ♥ ${hp}`,
+  share: (r, won, score) => `PocketArcade 荆棘之子 · ${won ? '赢下全部 20 回合' : `止步第 ${r} 回合`} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

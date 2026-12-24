@@ -68,4 +68,40 @@ const es: typeof en = {
   share: (beaten, score) => `PocketArcade Velvet Cue · ${beaten}/7 rivales vencidos · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  you: '你',
+  vs: (n, of) => `第 ${n}/${of} 场`,
+  frames: (a, b) => `${a} – ${b}`,
+  open: '未定花色',
+  solids: '全色球',
+  stripes: '半色球',
+  eight: '打黑 8',
+  yourTurn: '你来击球',
+  theirTurn: (n) => `${n} 正在击球…`,
+  inHand: '自由球：拖动白球',
+  breakHint: '开球！在线后拖动白球，瞄准，再调力度',
+  power: '滑动调力度 · 松手击球',
+  notes: {
+    scratch: '白球落袋！自由球',
+    miss: '没碰到任何球，犯规',
+    wrong: '先碰到错误的球，犯规',
+    rail: '碰球后没有球碰库，犯规',
+    none: '没有进球',
+    again: '继续击球',
+    eight: '黑 8 进了！',
+    eightFoul: '黑 8 失误！',
+  },
+  frameWon: '赢下这局！',
+  frameLost: '输掉这局',
+  matchWon: (n) => `你击败了 ${n}！`,
+  matchLost: (n) => `${n} 赢得比赛`,
+  champion: '丝绒球室冠军！',
+  nextFrame: '▶ 下一局',
+  nextMatch: '▶ 下一位对手',
+  finish: '▶ 结束',
+  status: (n, a, b) => `对阵 ${n} · ${a}–${b}`,
+  share: (beaten, score) => `PocketArcade 丝绒球杆 · 击败 ${beaten}/7 位对手 · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

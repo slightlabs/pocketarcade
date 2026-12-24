@@ -48,4 +48,31 @@ const es: typeof en = {
   near: 'ORILLA DE CASA',
   why: (n, par, mins) => (n <= par ? `${n} ${mins ? 'minutos' : 'viajes'}: no se puede mejorar.` : `${n} ${mins ? 'minutos' : 'viajes'}. Se puede en ${par}.`),
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '摆渡人',
+  tagline: '把所有人送过河，别让谁和坏伙伴留在一起。',
+  tips: {
+    0: '点乘客上船，再点“划船”。只有农夫会划船。动物若和它的食物单独在一起就会吃掉它，除非农夫也在。',
+    5: '现在人人会划船，但船只能载 2。大人重 2，小孩重 1。',
+    7: '包裹重 1，自己不会划船。',
+    9: '巫师和哥布林都会划船。岸上的哥布林一旦多过巫师，就会出事。',
+    14: '现在比时间。船速取决于船上最慢的人；数字是每人所需的分钟。',
+    18: '这些哥布林中只有一个会划船：拿着桨的那个。',
+  },
+  trips: (n, par) => `渡河：${n} · ${par} 次得 3★`,
+  mins: (n, par) => `分钟：${n} · ${par} 分得 3★`,
+  row: '划船 ➜',
+  seats: (n) => `船：${n} 个座位`,
+  load: (n, of) => `船：${n}/${of}`,
+  full: '船满了',
+  noRow: '船上没人会划船',
+  heavy: '太重了',
+  eat: (a, b) => `${a} 会吃掉 ${b}！`,
+  crowd: '那边的 👹 太多了！',
+  far: '对岸',
+  near: '这岸',
+  why: (n, par, mins) => (n <= par ? `${n} ${mins ? '分钟' : '次'}：不可能更少了。` : `${n} ${mins ? '分钟' : '次'}。其实 ${par} 就够。`),
+};
+
+export const STRINGS = { en, es, zh };

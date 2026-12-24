@@ -48,4 +48,30 @@ const es: typeof en = {
   finish: '🏁 Terminar',
   share: (n) => `PocketArcade Sixfold · ${n} de 100`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  calm: '不含限时谜题',
+  title: '六维脑力',
+  tagline: '十二道谜题，每种思维能力两道，约十五分钟。',
+  skills: { reason: '推理', deduce: '演绎', space: '空间', memory: '记忆', plan: '规划', number: '数字' },
+  start: '▶ 开始测试',
+  resume: (i, n) => `▶ 继续（已完成 ${i}/${n}）`,
+  fresh: '重新开始',
+  daily: (d) => `每日六题 · ${d}`,
+  begin: '开始',
+  step: (i, n) => `${i}/${n}`,
+  skip: '跳过 ▸',
+  restart: '⟲ 重来',
+  next: '下一题 ▶',
+  results: '查看结果 ▶',
+  result: ['没有星', '一颗星', '两颗星', '三颗星'],
+  yours: '你的能力图',
+  overall: (n) => `总分 ${n}/100`,
+  trend: (d) => (d > 0 ? `比上次高 ${d}` : d < 0 ? `比上次低 ${-d}` : '和上次一样'),
+  advice: (skill, game) => `可以加强：${skill}。试试《${game}》。`,
+  note: '这是游戏分数，不是智商。多玩几次看看变化。',
+  finish: '🏁 结束',
+  share: (n) => `PocketArcade 六维脑力 · ${n}/100`,
+};
+
+export const STRINGS = { en, es, zh };

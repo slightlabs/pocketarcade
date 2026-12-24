@@ -1,4 +1,5 @@
 const en = {
+  title: 'Thornveil',
   maps: ['Moonlit Meadow', 'Ashen Ruins', 'Frozen Barrow'],
   locked: 'Win the previous map to unlock',
   weapons: {
@@ -48,6 +49,7 @@ const en = {
 };
 
 const es: typeof en = {
+  title: 'Thornveil',
   maps: ['Prado Lunar', 'Ruinas de Ceniza', 'Túmulo Helado'],
   locked: 'Gana el mapa anterior para desbloquear',
   weapons: {
@@ -96,4 +98,55 @@ const es: typeof en = {
   share: (map, won, t, kills, score) => `PocketArcade Thornveil · ${map} · ${won ? 'sobrevivió a la noche' : `aguantó ${t}`} · ${kills} enemigos · ${score} puntos`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '荆棘夜幕',
+  maps: ['月光草地', '灰烬废墟', '冰封古冢'],
+  locked: '先赢下前一张地图',
+  weapons: {
+    bolt: ['女巫飞弹', '追踪最近的敌人'],
+    orbit: ['荆棘之环', '刀刃环绕在你身边'],
+    nova: ['月之新星', '脉冲震退敌人'],
+    chain: ['风暴锁链', '闪电在敌人间跳跃'],
+    thorns: ['荆棘小径', '走过的地方留下荆棘'],
+    axe: ['飞斧', '弧线飞斧，穿透一切'],
+  },
+  passives: {
+    might: ['力量', '伤害 +12%'],
+    haste: ['急速', '武器冷却快 8%'],
+    swift: ['疾行靴', '移动速度 +10%'],
+    vigor: ['活力', '生命上限 +20 并持续回复'],
+    magnet: ['磁石', '从更远处拾取物品'],
+    armor: ['树皮皮肤', '每次受到的伤害更少'],
+  },
+  metas: {
+    power: ['威力', '每级伤害 +6%'],
+    health: ['生命', '每级生命上限 +12'],
+    speed: ['速度', '每级移动速度 +4%'],
+    greed: ['贪财', '每级金币 +10%'],
+    reach: ['范围', '每级拾取范围 +12%'],
+    revive: ['重整旗鼓', '每局一次，以半血复活'],
+  },
+  heal: ['治疗药剂', '回复全部生命'],
+  coins15: ['一袋金币', '+15 金币'],
+  newItem: '新',
+  lv: (n) => `${n} 级`,
+  max: '满级',
+  levelUp: '升级了！选一个',
+  chest: '宝箱！选一个',
+  begin: '▶ 入夜',
+  shop: '升级',
+  coins: (c) => `${c} 金币`,
+  best: (s) => (s ? `最高 ${s}` : '还没玩过'),
+  won: (n) => (n ? `胜利 ×${n}` : ''),
+  elite: '精英敌人来了！',
+  boss: '夜之领主降临！',
+  revive: '重整旗鼓！',
+  dawn: '天亮了：你活下来了！',
+  fallen: '你倒下了',
+  hint: '在任意处拖动移动。武器会自动攻击',
+  status: (t, lv) => `${t} · ${lv} 级`,
+  share: (map, won, t, kills, score) => `PocketArcade 荆棘夜幕 · ${map} · ${won ? '撑过了黑夜' : `坚持 ${t}`} · 击败 ${kills} · ${score} 分`,
+};
+
+export const STRINGS = { en, es, zh };

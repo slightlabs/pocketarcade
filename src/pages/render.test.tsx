@@ -8,8 +8,8 @@ const pages = Object.entries(files).filter(([path]) => path.endsWith('.html'));
 const images = Object.keys(import.meta.glob('../../public/{shots,og}/*.jpg'));
 
 describe('static pages', () => {
-  it('has an index, every group and every game in both languages', () => {
-    expect(pages).toHaveLength(2 * (1 + CATEGORIES.length + games.length));
+  it('has an index, every group and every game in every language', () => {
+    expect(pages).toHaveLength(3 * (1 + CATEGORIES.length + games.length));
     expect(files['sitemap.xml']!.match(/<loc>/g)).toHaveLength(pages.length + 1);
     expect(files['robots.txt']).toContain(`Sitemap: ${site}sitemap.xml`);
   });
@@ -17,19 +17,19 @@ describe('static pages', () => {
   it('gives every page its own title, description and canonical link', () => {
     const titles = new Set<string>();
     for (const [path, html] of pages) {
-      const lang = path.startsWith('es/') ? 'es' : 'en';
+      const lang = path.startsWith('es/') ? 'es' : path.startsWith('zh/') ? 'zh-Hans' : 'en';
       expect(html, path).toContain(`<html lang="${lang}">`);
       expect(html, path).toContain(`<link rel="canonical" href="${site}${path.replace('index.html', '')}"/>`);
       titles.add(lang + /<title>(.+?)<\/title>/.exec(html)![1]);
       const description = /<meta name="description" content="(.+?)"/.exec(html)![1]!;
-      expect(description.length, path).toBeGreaterThan(50);
+      expect(description.length, path).toBeGreaterThan(lang === 'zh-Hans' ? 20 : 50);
     }
     expect(titles.size).toBe(pages.length);
   });
 
   it('only links to pages that exist', () => {
     for (const [path, html] of pages)
-      for (const [, href] of html.matchAll(/href="\/arcade\/((?:es\/)?(?:games|collections)\/[^"#]*)"/g))
+      for (const [, href] of html.matchAll(/href="\/arcade\/((?:(?:es|zh)\/)?(?:games|collections)\/[^"#]*)"/g))
         expect(files[`${href}index.html`], `${path} → ${href}`).toBeDefined();
   });
 
@@ -43,5 +43,6 @@ describe('static pages', () => {
     expect(summary('A very long sentence indeed', 12)).toBe('A very…');
     expect(summary('Hi. A very long sentence indeed', 16)).toBe('Hi. A very…');
     expect(summary('Short.', 155)).toBe('Short.');
+    expect(summary('一二三四。五六七八九十。', 8)).toBe('一二三四。');
   });
 });

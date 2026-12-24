@@ -132,6 +132,25 @@ test.describe('on a Spanish-language device', () => {
   });
 });
 
+test.describe('on a Chinese-language device', () => {
+  test.use({ locale: 'zh-CN' });
+
+  test('menus, start screens and games are in Simplified Chinese', async ({ page }) => {
+    const check = watchErrors(page);
+    await page.goto('./#/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+    await expect(page.getByText('国际象棋', { exact: true }).first()).toBeVisible();
+    await page.goto('./#/play/quick-sums');
+    await expect(page.getByRole('dialog').getByRole('heading', { name: '速算' })).toBeVisible();
+    await page.getByRole('button', { name: '开始', exact: true }).click();
+    await expect(page.getByText('答对 0')).toBeVisible(); // the game's own status line
+    await page.goto('./#/settings');
+    await page.getByLabel('语言').selectOption('en');
+    await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    check();
+  });
+});
+
 test('a paused game links to feedback about that game', async ({ page, context }) => {
   const check = watchErrors(page);
   await page.goto('./#/play/snake');
@@ -164,6 +183,8 @@ test('static game pages lead into the game', async ({ page }) => {
   await page.getByRole('link', { name: 'Snake', exact: true }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Snake' })).toBeVisible();
   expect(await page.getByRole('img', { name: 'Screenshot of Snake' }).evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: '简体中文' }).click();
+  await expect(page.getByRole('heading', { name: '贪吃蛇怎么玩' })).toBeVisible();
   await page.getByRole('link', { name: 'Español' }).click();
   await expect(page.getByRole('heading', { name: 'Cómo se juega a Snake' })).toBeVisible();
   await page.getByRole('link', { name: 'Jugar ahora' }).click();

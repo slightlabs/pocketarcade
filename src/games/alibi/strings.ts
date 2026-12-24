@@ -76,4 +76,40 @@ const es: typeof en = {
   why: (n) => `Fue ${n}. ¡Caso cerrado!`,
   lost: (n) => `Fue ${n}; arriba está la verdad.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const MINGZI = ['艾达', '本', '克莉', '丹', '伊芙'];
+const FANGJIAN = ['图书室', '厨房', '花园', '音乐室', '浴室'];
+const DONGXI = ['钥匙', '雨伞', '帽子', '手套', '蜡烛'];
+const shei = (e: Ent) => (e.c === 0 ? MINGZI[e.v]! : e.c === 1 ? `在${FANGJIAN[e.v]} ${ic(e)} 的人` : e.c === 2 ? `${e.v + 1} 点 ${ic(e)} 到的人` : `带着${DONGXI[e.v]} ${ic(e)} 的人`);
+const zuo = (e: Ent, yes: boolean) =>
+  e.c === 0 ? `${yes ? '是' : '不是'}${MINGZI[e.v]}` : e.c === 1 ? `${yes ? '在' : '不在'}${FANGJIAN[e.v]} ${ic(e)}` : e.c === 2 ? `${yes ? '是' : '不是'} ${e.v + 1} 点 ${ic(e)} 到的` : `${yes ? '带着' : '没有带'}${DONGXI[e.v]} ${ic(e)}`;
+const shuo = (q: Clue) => {
+  const a = shei(q.a);
+  const s = q.t === 'is' || q.t === 'not' ? `${a}${zuo(q.b, q.t === 'is')}` : q.t === 'or' ? `${a}${zuo(q.b, true)}，或者${zuo(q.c, true)}` : q.t === 'before' ? `${a}比${shei(q.b)}到得早` : `${a}比${shei(q.b)}早到一小时`;
+  return `${s}。`;
+};
+
+const zh: typeof en = {
+  title: '不在场证明',
+  tagline: '谁在何时何地？指出小偷。',
+  tips: {
+    0: '每个嫌疑人都在不同的时间待在不同的房间。根据线索填表：点格子，再点要填的内容。点小偷的脸，然后点“指控”。点线索可以划掉它。',
+    3: '每个嫌疑人还各带着一样东西，互不相同。',
+    7: '四名嫌疑人。笔记模式可以在一个格子里记下几种可能。',
+    18: '直接的答案变少了：想想什么是不可能的。',
+    24: '五名嫌疑人，每条线索都用得上。',
+  },
+  names: MINGZI,
+  crime: (e) => `💎 小偷${zuo(e, true)}。`,
+  say: shuo,
+  accuse: '指控！',
+  notes: '✎ 笔记',
+  fill: '请先填满整张表',
+  point: '请先点小偷的脸',
+  no: '有些地方对不上',
+  left: (n) => `还剩 ${n} 次机会`,
+  why: (n) => `是${n}干的。结案！`,
+  lost: (n) => `小偷是${n}，真相就在上面。`,
+};
+
+export const STRINGS = { en, es, zh };

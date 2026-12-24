@@ -48,7 +48,7 @@ const save = (s: State) => JSON.stringify({ ships: s.ships, sunk: s.sunk });
 export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<View> => {
   const S = pickStrings(STRINGS, locale);
   return {
-    id: 'convoy', title: 'Convoy', colors: ['#0f3a52', '#071723', '#1c587a'], names: S.names, rules: S.rules,
+    id: 'convoy', title: S.title, colors: ['#0f3a52', '#071723', '#1c587a'], names: S.names, rules: S.rules,
     create: (level, attempt) => {
       const s = create(level, attempt + 1);
       return { ...s, pick: s.ships.find((o) => isEscort(o.kind))!.id, undo: save(s) };

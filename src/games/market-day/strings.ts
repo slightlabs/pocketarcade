@@ -93,4 +93,52 @@ const es: typeof en = {
   ownStall: 'Ya tienes un puesto',
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  goods: ['谷物', '布料', '玻璃', '香料'],
+  news: [
+    (g) => `节庆，${g}热销`,
+    (g) => `贵族婚礼，急需${g}`,
+    (g) => `${g}短缺`,
+    (g) => `商队运来${g}`,
+    (g) => `${g}大丰收`,
+    (g) => `商船卸下${g}`,
+  ],
+  when: (d) => (d <= 0 ? '现在' : d === 1 ? '明天' : `${d} 天后`),
+  status: (day, of, gold, load, space) => `第 ${day}/${of} 天 · ◆ ${gold} · 货车 ${load}/${space}`,
+  closed: '市场已关',
+  day: (d, of) => `第 ${d}/${of} 天`,
+  cart: (load, space, stall) => `货车 ${load}/${space}${stall ? ` · 摊位 每天 +${stall}` : ''}`,
+  newsTitle: '市场新闻',
+  quiet: '市场平静，暂无新闻。',
+  prices: (buy, sell) => `买 ${buy} · 卖 ${sell}`,
+  have: (n, paid) => `你有 ${n} · 成本约 ${paid}`,
+  usually: (n) => `平时约 ${n}`,
+  sell1: '− 卖 1',
+  buy1: '+ 买 1',
+  sellAll: '全部卖出',
+  buyMax: '买满',
+  biggerCart: (cost) => `更大货车 ◆${cost}`,
+  biggestCart: '最大货车',
+  stallOwned: '已有摊位 ✓',
+  stall: (cost) => `摊位 ◆${cost}`,
+  room: (n) => `可装 ${n} 件货`,
+  earns: (n) => `每天早上赚 ◆${n}`,
+  final: (gold) => `最终：◆ ${gold}`,
+  close: (left) => `收市${left ? `（剩货 +◆${left}）` : ''}`,
+  nextDay: '下一天 ▶',
+  cartFull: '货车满了',
+  noGold: '金币不足',
+  bought: (n, good) => `买入 ${n} ${good}`,
+  sold: (n, gold) => `卖出 ${n}，得 ◆${gold}`,
+  leftovers: (gold) => `剩货卖得 ◆${gold}`,
+  shareDaily: (day, gold) => `PocketArcade 赶集日 · ${day} · ◆ ${gold} 金币`,
+  share: (gold, days) => `PocketArcade 赶集日 · ${days} 天后 ◆ ${gold} 金币`,
+  stallEarned: (n) => `摊位赚了 ◆${n}`,
+  cartHolds: (n) => `货车现在可装 ${n}`,
+  biggestAlready: '已经是最大的货车',
+  stallBought: (n) => `买下摊位：每天早上 +◆${n}`,
+  ownStall: '你已经有摊位了',
+};
+
+export const STRINGS = { en, es, zh };

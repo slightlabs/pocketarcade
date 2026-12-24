@@ -74,4 +74,43 @@ const es: typeof en = {
   share: (stars, done) => `PocketArcade Sandfall · ${done}/40 niveles · ★${stars}`,
 };
 
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  worlds: ['沙', '水', '火', '木板', '全部'],
+  sandbox: '沙盒',
+  level: (n) => `第 ${n} 关`,
+  status: (lv, s) => `第 ${lv} 关 · ★${s}`,
+  effort: (n, par) => `用量 ${n} · ★★★ ${par}`,
+  dig: '⛏ 挖掘',
+  plank: (left) => `▰ 木板 ${left}`,
+  restart: '⟲ 重来',
+  hint: '💡 提示',
+  map: '☰ 地图',
+  clear: '清空',
+  next: '▶ 下一关',
+  finish: '▶ 完成世界',
+  better: '用得越少星越多',
+  again: '再玩一次',
+  solved: '解开了！',
+  burnt: '植物烧掉了！再试一次',
+  locked: '先完成上一关才能解锁',
+  noInk: '没有木板了。挖掉一块可以重新使用',
+  full: '种子够多了，先腾出些空间',
+  tips: {
+    0: '拖过泥土，让沙子落进罐子。',
+    2: '岩石挖不动，绕过去。',
+    3: '两个罐子！让沙子分流。',
+    8: '水几乎能沿任何斜坡流动。',
+    9: '植物喝水就会长大。帮它够到太阳。',
+    10: '植物上方要有空间才能生长。',
+    11: '把沙和水分开：装错了会清空罐子。',
+    16: '岩浆能烧木头。先打开木门。',
+    17: '岩浆遇水会变成岩石。别让它们碰面！',
+    24: '画一块木板让沙子滑下去，再放开它。',
+    29: '一次只能一块：挖掉木板就能重新使用。',
+  },
+  mats: { sand: '沙', water: '水', lava: '岩浆', fire: '火', wood: '木头', seed: '种子', dirt: '泥土', rock: '岩石', plank: '木板', erase: '擦除' },
+  share: (stars, done) => `PocketArcade 流沙物语 · ${done}/40 关 · ★${stars}`,
+};
+
+export const STRINGS = { en, es, zh };

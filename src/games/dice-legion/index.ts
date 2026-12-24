@@ -34,7 +34,7 @@ export default (ctx: GameContext) => createCampaign<View>(ctx, (locale): Spec<Vi
     api.play(s.last!.won ? 'hit' : 'bad');
   };
   return {
-    id: 'dice-legion', title: 'Dice Legion', colors: ['#14405c', '#0a1c2a', '#1f5675'], names: S.names, rules: S.rules,
+    id: 'dice-legion', title: S.title, colors: ['#14405c', '#0a1c2a', '#1f5675'], names: S.names, rules: S.rules,
     create: (level, attempt) => ({ ...create(level, attempt + 1), from: -1, wait: 0, shown: 9 }),
     head: (s) => (s.turn === 0 ? `${S.head(s.round)} · ${S.orders(s.orders)}` : S.foe),
     result: (s) => (s.winner === null || s.shown < 1 ? null : { won: s.winner === 0, stars: starsFor(s), note: s.winner === 0 ? S.won(s.round) : S.lost }),

@@ -30,7 +30,7 @@ describe('two faces', () => {
         expect(solutions(p)).toEqual([p.answer]);
         p.claims.forEach((c, i) => {
           expect(fits(i, p, p.answer)).toBe(true);
-          for (const S of [STRINGS.en, STRINGS.es]) expect(S.say(c, i)).not.toMatch(/undefined/);
+          for (const S of [STRINGS.en, STRINGS.es, STRINGS.zh]) expect(S.say(c, i)).not.toMatch(/undefined/);
         });
       }
     }

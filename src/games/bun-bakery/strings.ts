@@ -38,4 +38,26 @@ const es: typeof en = {
   less: 'Sobran panes',
   neat: 'Junta de diez en diez',
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '面包房',
+  tagline: '新鲜面包，一个、十个、一百个。',
+  tips: {
+    0: '一盘有 10 个面包。用整盘和单个，把订单上的数量装进盒子。点图片添加，点盒子里的可以放回。',
+    4: '一箱有 100 个面包，就是十盘！注意哪一位是零。',
+    9: '两张订单要加在一起。如果有十个散的面包，就装成一盘。',
+    15: '现在从架子上取走订单的数量。散面包不够？拆一盘就多十个。',
+    21: '订单更大了，还有整箱的。',
+    26: '从架子上取走大订单。拆一箱得到十盘。',
+  },
+  ask: { make: '请装好', add: '请把两份都装好', take: '请取走' },
+  shelf: '架子',
+  open: '拆开',
+  pack: '装 10 个',
+  serve: '上菜！',
+  more: '面包还不够',
+  less: '面包太多了',
+  neat: '把满十个的装成盘会更整齐',
+};
+
+export const STRINGS = { en, es, zh };

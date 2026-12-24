@@ -38,4 +38,26 @@ const es: typeof en = {
   score: (n) => `Puntos: ${n}`,
   why: (mean) => `${mean} puntos por ronda. Con 55 hay tres estrellas.`,
 };
-export const STRINGS = { en, es };
+// Chinese
+const zh: typeof en = {
+  title: '大概其估算',
+  tagline: '大约有多少？你有多大把握？',
+  tips: {
+    0: '用眼睛估计数量，再拖动两端，设定你认为包含答案的范围。范围越窄得分越高，但答案落在范围外就没有分。共五轮。',
+    2: '新题型：板子涂色的部分占多少？',
+    4: '新题型：粗略地把价格加起来。它们很快会消失。',
+    6: '新题型：这个角有多少度？',
+    8: '新题型：粗略算一道乘法。',
+  },
+  ask: { dots: '有多少个点？', length: '下面那条有多长？', part: '橙色占百分之几？', angle: '多少度？', sum: '加起来是多少？', times: '答案大约是多少？' },
+  round: (n, of) => `${n}/${of}`,
+  show: '给我看',
+  lock: '锁定',
+  next: '下一题 ➜',
+  points: (n) => (n ? `+${n} 分` : '不在你的范围内'),
+  was: (n) => `答案是 ${n}`,
+  score: (n) => `得分：${n}`,
+  why: (mean) => `平均每轮 ${mean} 分。55 分可得三颗星。`,
+};
+
+export const STRINGS = { en, es, zh };
