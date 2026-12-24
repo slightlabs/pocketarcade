@@ -66,11 +66,12 @@ export function App() {
       {route.name === 'home' && <Home />}
       {route.name === 'play' && (
         <GamePage
-          key={`${route.gameId}${route.shared ? `:shared:${route.shared}` : ''}${route.daily ? `:daily:${route.day ?? ''}` : ''}`}
+          key={`${route.gameId}${route.shared ? `:shared:${route.shared}` : ''}${route.challenge ? `:challenge:${route.challenge}` : ''}${route.daily ? `:daily:${route.day ?? ''}` : ''}`}
           gameId={route.gameId}
           daily={!!route.daily}
           day={route.day}
           shared={route.shared}
+          challenge={route.challenge}
         />
       )}
       {route.name === 'calendar' && <DailyCalendar />}

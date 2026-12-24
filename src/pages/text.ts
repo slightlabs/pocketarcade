@@ -9,6 +9,7 @@ export interface PageText {
   play: string;
   playDaily: string;
   playShared: string;
+  playChallenge: string;
   playHint: string;
   gameTitle: (game: string) => string;
   screenshot: (game: string) => string;
@@ -55,6 +56,7 @@ export const en: PageText = {
   play: 'Play now',
   playDaily: 'Play the daily puzzle',
   playShared: 'Open what was shared with you',
+  playChallenge: 'Take the challenge',
   playHint: 'Opens in your browser. Nothing to download, no account.',
   gameTitle: (game) => `${game} — play free, no ads | PocketArcade`,
   screenshot: (game) => `Screenshot of ${game}`,
@@ -99,6 +101,7 @@ export const es: PageText = {
   play: 'Jugar ahora',
   playDaily: 'Jugar el reto diario',
   playShared: 'Abrir lo que te han compartido',
+  playChallenge: 'Aceptar el desafío',
   playHint: 'Se abre en tu navegador. Sin descargas ni cuentas.',
   gameTitle: (game) => `${game}: juega gratis y sin anuncios | PocketArcade`,
   screenshot: (game) => `Captura de ${game}`,
@@ -143,6 +146,7 @@ export const zh: PageText = {
   play: '立即开始',
   playDaily: '玩每日谜题',
   playShared: '打开分享给你的内容',
+  playChallenge: '接受挑战',
   playHint: '在浏览器中打开，无需下载，无需账号。',
   gameTitle: (game) => `${game}：免费畅玩，没有广告 | PocketArcade`,
   screenshot: (game) => `${game}的截图`,

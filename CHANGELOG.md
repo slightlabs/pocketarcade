@@ -2,6 +2,18 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.153.0] — 2026-12-25
+
+### Added
+
+- **Challenge a friend.** After a game of Number Forge, Quick Sums, Letter Ladder, Anagram Rush or Market Day, send a link:
+  your friend gets the same puzzles at the same level, with your score to beat, and can challenge you back. No accounts, and
+  nothing is uploaded: the link holds it all. Challenge games don't change best scores.
+
+### Changed
+
+- **Five Scrolls** has new step patterns on twelve of its sixteen scrolls.
+
 ## [1.152.0] — 2026-12-24
 
 ### Added

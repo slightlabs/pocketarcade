@@ -7,7 +7,7 @@ import { currentId } from '../storage/renames';
  */
 export type Route =
   | { name: 'home' }
-  | { name: 'play'; gameId: string; daily?: boolean; day?: string; shared?: string }
+  | { name: 'play'; gameId: string; daily?: boolean; day?: string; shared?: string; challenge?: string }
   | { name: 'calendar' }
   | { name: 'settings' }
   | { name: 'feedback'; gameId?: string }
@@ -17,7 +17,7 @@ export type Route =
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   // Links to a game that was renamed still work.
-  if (parts[1] && ['play', 'daily', 'feedback'].includes(parts[0]!)) parts[1] = currentId(parts[1]);
+  if (parts[1] && ['play', 'daily', 'challenge', 'feedback'].includes(parts[0]!)) parts[1] = currentId(parts[1]);
   switch (parts[0]) {
     case 'play':
       if (!parts[1]) return { name: 'home' };
@@ -25,6 +25,9 @@ export function parseHash(hash: string): Route {
     case 'daily':
       if (!parts[1]) return { name: 'calendar' };
       return parts[2] ? { name: 'play', gameId: parts[1], daily: true, day: parts[2] } : { name: 'play', gameId: parts[1], daily: true };
+    case 'challenge':
+      if (!parts[1]) return { name: 'home' };
+      return parts[2] ? { name: 'play', gameId: parts[1], challenge: parts[2] } : { name: 'play', gameId: parts[1] };
     case 'settings':
       return { name: 'settings' };
     case 'feedback':

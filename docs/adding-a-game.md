@@ -158,6 +158,11 @@ With `daily: true`, the game appears under *Today's puzzles* on the home screen 
 `dailyRng(ctx.daily, '<id>')` (in `src/games/shared/daily.ts`) instead of your usual random generator, in both setup and
 `reset()`, so everyone gets the same puzzle. The host keeps a separate best score for each day and a daily streak.
 
+With `challenge: true`, the game-over screen offers *Challenge a friend*: a link (`#/challenge/<id>/<code>`) with the random
+seed, the level and the score to beat. Build every new game from `createRng(ctx.seed?.())`, in setup and in `reset()`, and use
+a separate generator for anything that depends on what the player does (mixing tiles, say), so both players really get
+the same puzzles. Challenge games don't count towards best scores or progress. See Number Forge and Quick Sums.
+
 Keyboard number keys arrive as `{ type: 'digit', value }` (1–9; 0, Backspace and Delete send 0, with `erase: true` for Backspace and Delete). Sudoku uses them; Quick Sums uses `erase` to tell 0 from Backspace.
 Word games set `input.letters`: while playing, letter keys arrive as `{ type: 'letter', letter: 'A' }` (upper case),
 Enter sends `primary`, and only Esc pauses (P, M, F and R are letters there). Daily Five has an on-screen keyboard

@@ -14,7 +14,8 @@ import { protectQuietly } from '../storage/persist';
 import { dayKey, recordDay } from '../storage/streaks';
 import { markDailyDone } from '../storage/daily';
 import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
-import { creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
+import { canChallenge, decodeChallenge, encodeChallenge, newSeed, type Challenge } from './challenge';
+import { challengeUrl, creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { FavouriteButton } from './FavouriteButton';
 import { useFullscreen, useWakeLock } from './device';
 import { usePadCount, usePadGame } from './gamepad';
@@ -25,7 +26,7 @@ import { locale, t } from './strings';
 
 type Status = 'loading' | 'error' | 'ready' | 'running' | 'paused' | 'over';
 
-export function GamePage({ gameId, daily = false, day, shared }: { gameId: string; daily?: boolean; day?: string; shared?: string }) {
+export function GamePage({ gameId, daily = false, day, shared, challenge }: { gameId: string; daily?: boolean; day?: string; shared?: string; challenge?: string }) {
   const meta = getGame(gameId);
   if (!meta || (daily && !meta.daily)) {
     return (
@@ -41,13 +42,18 @@ export function GamePage({ gameId, daily = false, day, shared }: { gameId: strin
   // Past days come from the calendar; anything invalid or in the future means today.
   const today = dayKey(new Date());
   const chosen = day && parseDay(day) && day >= FIRST_DAY && day <= today ? day : today;
-  return <GameHost meta={meta} day={daily ? chosen : null} shared={meta.shares ? shared : undefined} />;
+  return <GameHost meta={meta} day={daily ? chosen : null} shared={meta.shares ? shared : undefined} code={challenge} />;
 }
 
 const isInteractive = (el: EventTarget | null) =>
   el instanceof HTMLElement && !!el.closest('button, a, input, select, textarea');
 
-function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; shared?: string }) {
+function GameHost({ meta, day, shared, code }: { meta: GameMeta; day: string | null; shared?: string; code?: string }) {
+  /** A friend's challenge from the link. A damaged link opens the game as usual. */
+  const [rival] = useState<Challenge | null>(() => (code ? decodeChallenge(code, meta) : null));
+  /** What the current game was built from, for sending it on as a challenge. */
+  const seedRef = useRef(rival?.seed ?? 0);
+  const [sent, setSent] = useState<{ text: string; url: string } | null>(null);
   const { prefs, reducedMotion, update } = usePreferences();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -62,9 +68,9 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   const [status, setStatusState] = useState<Status>('loading');
   const [score, setScore] = useState(0);
   // The daily puzzle is always played at the default level.
-  const [variant, setVariant] = useState(() => (day ? (meta.variants?.default ?? '') : variantFor(meta, prefs.variants)));
+  const [variant, setVariant] = useState(() => (rival ? rival.variant : day ? (meta.variants?.default ?? '') : variantFor(meta, prefs.variants)));
   const variantRef = useRef(variant);
-  const speed = day ? 1 : speedFor(meta, prefs.speed);
+  const speed = day || rival ? 1 : speedFor(meta, prefs.speed);
   /** Where best scores go: per level normally, per day for the daily puzzle. */
   const bestKey = useCallback((v: string) => (day ? dailyKey(meta.id, day) : runKey(meta, v, speed)), [day, meta, speed]);
   const [best, setBest] = useState(() => getBestScore(bestKey(variant)));
@@ -147,6 +153,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     pendingProgress.current = null;
     setShareText(null);
     setShareOutcome(null);
+    setSent(null);
     g.start();
     setStatus('running');
     canvasRef.current?.focus({ preventScroll: true });
@@ -233,6 +240,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
             onStatus: setHudStatus,
             onShareText: setShareText,
             daily: day ?? undefined,
+            seed: () => (seedRef.current = rival?.seed ?? newSeed()),
             shared,
             shareCreation: meta.shares
               ? (text, code) => shareResult({ title: `${localized(meta, locale).title} · PocketArcade`, text, url: creationUrl(meta.id, code) })
@@ -244,7 +252,8 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
             onGameOver(finalScore) {
               const pending = pendingProgress.current;
               pendingProgress.current = null;
-              if (pending) {
+              // The same puzzles again prove little, so a challenge leaves records and progress alone.
+              if (pending && !rival) {
                 const runs = addRun(progressKey(variantRef.current), { day: dayKey(new Date()), score: finalScore, stats: pending.stats });
                 setProgress({ lines: pending.lines, scores: runs.map((r) => r.score) });
               } else setProgress(null);
@@ -260,10 +269,10 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
               setStreakDays(recordDay(`game:${meta.id}`).count);
               setScore(finalScore);
               const key = bestKey(variantRef.current);
-              const isBest = finalScore > 0 && submitScore(key, finalScore);
+              const isBest = !rival && finalScore > 0 && submitScore(key, finalScore);
               setNewBest(isBest);
               setBest(getBestScore(key));
-              haptic(settingsRef.current.vibration, isBest ? [30, 60, 30, 60, 60] : [40, 60, 40]);
+              haptic(settingsRef.current.vibration, isBest || (rival && finalScore > rival.score) ? [30, 60, 30, 60, 60] : [40, 60, 40]);
               setStatus('over');
             },
           });
@@ -281,7 +290,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
       gameRef.current = null;
       mountRef.current = null;
     };
-  }, [meta, day, shared, bestKey, progressKey, setStages, setStatus, sizeCanvas, speed, stageCount]);
+  }, [meta, day, shared, rival, bestKey, progressKey, setStages, setStatus, sizeCanvas, speed, stageCount]);
 
   // ---- Input -------------------------------------------------------------
   const send = useCallback((a: InputAction) => {
@@ -472,7 +481,11 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     ? (shareText ?? t.shareDaily(score, text.title, day))
     : (shareText ?? t.shareDefault(score, level ? `${text.title} (${level})` : text.title));
   const alike = status === 'over' ? moreLike(games, meta, getRecentGames()).map((g) => localized(g, locale)) : [];
-  const picker = day ? (
+  const picker = rival ? (
+    <p className="daily-note">
+      <span className="eyebrow">{t.challenge.heading}</span> {t.challenge.note(rival.score)}
+    </p>
+  ) : day ? (
     <p className="daily-note">
       <span className="eyebrow">{t.dailyPuzzle}</span> {isToday ? t.dailyNote : t.pastDailyNote(dayName)}
     </p>
@@ -519,15 +532,17 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
   );
   const fullShareText = streakDays >= 2 ? `${baseShare}\n${t.streak(streakDays)}` : baseShare;
   const shareUrl = day ? dailyUrl(meta.id, day) : gameUrl(meta.id);
-  const share = async () => {
-    setShareOutcome(
-      await shareResult({
-        title: `${text.title} · PocketArcade`,
-        text: fullShareText,
-        url: shareUrl,
-      }),
-    );
+  const sendLink = async (data: { text: string; url: string }) => {
+    setSent(data);
+    setShareOutcome(await shareResult({ title: `${text.title} · PocketArcade`, ...data }));
   };
+  const share = () => sendLink({ text: fullShareText, url: shareUrl });
+  const challengeOn = !!meta.challenge && !day && canChallenge(score);
+  const challengeFriend = () =>
+    sendLink({
+      text: t.challenge.share(score, level ? `${text.title} (${level})` : text.title),
+      url: challengeUrl(meta.id, encodeChallenge({ seed: seedRef.current, variant, score })),
+    });
 
   // Paddle and steering games hide the cursor; games you click on (noTap/precise) keep it.
   const hideCursor = status === 'running' && !!meta.input.track && !meta.input.precise && !meta.input.noTap;
@@ -545,7 +560,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
             {t.score} <strong>{score}</strong>
           </span>
           <span className="muted">
-            {level ? `${t.best} (${level})` : t.best} <strong>{Math.max(best, score)}</strong>
+            {rival ? t.challenge.toBeat : level ? `${t.best} (${level})` : t.best} <strong>{rival ? rival.score : Math.max(best, score)}</strong>
           </span>
         </div>
         <div className="hud-actions">
@@ -679,7 +694,11 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     <p className="final-score">
                       {score} <span className="muted small">{text.scoreLabel}</span>
                     </p>
-                    {newBest ? (
+                    {rival ? (
+                      <p className={score > rival.score ? 'new-best' : 'muted'}>
+                        {score > rival.score ? t.challenge.won(score, rival.score) : score === rival.score ? t.challenge.tie : t.challenge.lost(score, rival.score)}
+                      </p>
+                    ) : newBest ? (
                       <p className="new-best">★ {t.newBest}</p>
                     ) : (
                       <p className="muted">
@@ -690,6 +709,16 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                       <button type="button" className="btn btn-accent btn-lg" onClick={restart} autoFocus>
                         {t.playAgain}
                       </button>
+                      {challengeOn && (
+                        <button type="button" className="btn btn-ghost btn-lg" onClick={() => void challengeFriend()}>
+                          <span aria-hidden="true">🏁</span> {t.challenge.send}
+                        </button>
+                      )}
+                      {rival && (
+                        <a className="btn btn-ghost btn-lg" href={href.play(meta.id)}>
+                          {t.challenge.fresh}
+                        </a>
+                      )}
                       <button type="button" className="btn btn-ghost btn-lg" onClick={() => void share()}>
                         <span aria-hidden="true">↗</span> {t.share}
                       </button>
@@ -727,7 +756,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                           className="share-fallback"
                           readOnly
                           rows={3}
-                          value={`${fullShareText}\n${shareUrl}`}
+                          value={sent ? `${sent.text}\n${sent.url}` : ''}
                           onFocus={(e) => e.currentTarget.select()}
                         />
                       </>

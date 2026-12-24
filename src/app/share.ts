@@ -19,6 +19,9 @@ export function dailyUrl(gameId: string, day?: string): string {
 /** The same page, with its Play button set to something a player made. */
 export const creationUrl = (gameId: string, code: string): string => `${gameUrl(gameId)}#share/${code}`;
 
+/** The same page, with its Play button set to a friend's challenge (see challenge.ts). */
+export const challengeUrl = (gameId: string, code: string): string => `${gameUrl(gameId)}#challenge/${code}`;
+
 /**
  * Share via the system share sheet where available (phones), otherwise copy
  * to the clipboard. Never opens browser dialogs.

@@ -12,6 +12,7 @@ const meta: GameMeta = {
   controls: { touch: 'Tap a number, an operation, then another number', keyboard: '1–6 pick numbers · arrows and Space for everything else · 0 undoes' },
   input: { track: true, noTap: true },
   variants: difficulty('Small numbers, targets up to 60', 'Targets 101–500 with big numbers', 'Targets up to 999, one big number'),
+  challenge: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

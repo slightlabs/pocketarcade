@@ -61,6 +61,8 @@ export default function createAnagramRush(ctx: GameContext): Game {
   let s: RushState | null = null;
   let order: string[] = [];
   let rng = createRng();
+  /** Mixing the tiles has its own, so it never changes the rounds to come. */
+  const mixRng = createRng();
   let msg = '';
   let msgT = 0;
   let msgGood = false;
@@ -71,7 +73,7 @@ export default function createAnagramRush(ctx: GameContext): Game {
 
   const difficulty = () => (ctx.daily ? 'normal' : toDifficulty(ctx.variant()));
   const newRun = (d: Dictionary) => {
-    rng = ctx.daily ? dailyRng(ctx.daily, 'anagram-rush') : createRng();
+    rng = ctx.daily ? dailyRng(ctx.daily, 'anagram-rush') : createRng(ctx.seed?.());
     order = seedOrder(d.seeds, rng);
     return startRound(d, order[0]!, rng, null, difficulty());
   };
@@ -122,7 +124,7 @@ export default function createAnagramRush(ctx: GameContext): Game {
 
   const shuffle = () => {
     if (busy()) return;
-    s!.tiles = shuffleTiles(s!.tiles, rng);
+    s!.tiles = shuffleTiles(s!.tiles, mixRng);
     s!.picked = [];
     beep(ctx.settings.sound, 400, 40, 'triangle', 0.03);
   };

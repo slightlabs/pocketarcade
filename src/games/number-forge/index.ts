@@ -279,7 +279,7 @@ export default function createNumberForge(ctx: GameContext): Game {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
     diff = ctx.daily ? 'normal' : toDifficulty(ctx.variant());
-    rng = ctx.daily ? dailyRng(ctx.daily, 'number-forge') : createRng();
+    rng = ctx.daily ? dailyRng(ctx.daily, 'number-forge') : createRng(ctx.seed?.());
     roundNo = 0;
     results = [];
     focus = -1;

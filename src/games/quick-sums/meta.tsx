@@ -19,6 +19,7 @@ const meta: GameMeta = {
       { id: 'fractions', label: 'Fractions', hint: 'Simplify, add and take parts of numbers' },
     ],
   },
+  challenge: true,
   scoreLabel: 'points',
   load: () => import('./index'),
 };

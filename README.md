@@ -264,6 +264,7 @@ For ages 7 to 8.
   network calls are needed to play. Clearing browser data removes them, so Settings can save a backup file and restore it on any device.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
+- **Challenge a friend** — after a game of Number Forge, Quick Sums, Letter Ladder, Anagram Rush or Market Day, send a link that gives a friend the same puzzles and your score to beat. No accounts: everything is in the link.
 - **Feedback** — report a bug, improve a game or suggest a new one from the footer or any game's pause screen.
 - **English, Spanish and Simplified Chinese** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists (word games use English words in Chinese). More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — sixteen games (Sudoku, Mahjong, Prism, Drift Garden, Number Forge, Market Day, Nonogram, Mines, Waterworks, Sixfold, Word Search, Daily Five, Letter Ladder, Anagram Rush, Word Fit and Unravel) each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.

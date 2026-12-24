@@ -1,13 +1,12 @@
 import type { Game, GameContext, InputAction } from '../shared/contract';
 import { createLoop } from '../shared/loop';
 import { clear, palette, prepareContext, roundRectPath } from '../shared/canvas';
-import { createRng } from '../shared/math';
 import { beep, haptic } from '../shared/sound';
 import { createTapper, drawButton, hit, nextFocus, text, type Btn } from '../shared/ui';
 import { pickStrings } from '../shared/i18n';
 import { createTally, PROGRESS_WORDS, recentAverage, skillLine, skills } from '../shared/progress';
 import { STRINGS } from './strings';
-import { checkTyped, DURATION_S, makeQuestion, modeFromVariant, pointsFor, solutionText, topicOf, type Mode, type Question } from './logic';
+import { checkTyped, DURATION_S, modeFromVariant, pointsFor, questionAt, solutionText, topicOf, type Mode, type Question } from './logic';
 
 const W = 400;
 const H = 640;
@@ -60,7 +59,8 @@ function drawTokens(g: CanvasRenderingContext2D, toks: string[], cx: number, y: 
 }
 
 export default function createQuickSums(ctx: GameContext): Game {
-  const rng = createRng();
+  let seed = 0;
+  let count = 0;
   let S = pickStrings(STRINGS, ctx.locale());
   let mode: Mode = 'mixed';
   let q: Question;
@@ -81,7 +81,7 @@ export default function createQuickSums(ctx: GameContext): Game {
   const status = () => ctx.onStatus?.(S.status(correct, streak));
 
   const nextQuestion = () => {
-    q = makeQuestion(mode, rng, correct);
+    q = questionAt(mode, seed, count++, correct);
     typed = '';
     wrong = null;
     asked = DURATION_S - time;
@@ -237,6 +237,8 @@ export default function createQuickSums(ctx: GameContext): Game {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
     mode = modeFromVariant(ctx.variant());
+    seed = ctx.seed?.() ?? Date.now();
+    count = 0;
     time = DURATION_S;
     tally = createTally();
     correct = 0;

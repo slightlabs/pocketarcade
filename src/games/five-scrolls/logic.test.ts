@@ -12,6 +12,18 @@ describe('five scrolls', () => {
     // Every scroll can move forward, so nobody is stuck with two useless ones.
     for (const c of SCROLLS) expect(c.some(([, dy]) => dy > 0)).toBe(true);
   });
+  it('shares no step pattern with the cards of the board game Onitama', () => {
+    const theirs: [number, number][][] = [
+      [[0, 2], [0, -1]], [[-2, 1], [2, 1], [-1, -1], [1, -1]], [[-2, 0], [-1, 1], [1, -1]], [[2, 0], [1, 1], [-1, -1]],
+      [[-2, 0], [0, 1], [2, 0]], [[-1, 0], [1, 0], [-1, 1], [1, 1]], [[-1, 0], [-1, 1], [1, 0], [1, -1]], [[-1, 0], [-1, -1], [1, 0], [1, 1]],
+      [[-1, 1], [1, 1], [-1, -1], [1, -1]], [[-1, 1], [1, 1], [0, -1]], [[-1, 0], [0, 1], [0, -1]], [[1, 0], [0, 1], [0, -1]],
+      [[0, 1], [-1, -1], [1, -1]], [[-1, 0], [1, 0], [0, 1]], [[-1, 1], [-1, -1], [1, 0]], [[1, 1], [1, -1], [-1, 0]],
+      [[-2, 1], [2, 1], [0, -1]],
+    ];
+    const key = (c: [number, number][]) => c.map(String).sort().join(' ');
+    const known = new Set(theirs.map(key));
+    expect(SCROLLS.filter((c) => known.has(key(c)))).toEqual([]);
+  });
   it.each(LEVELS.map((lv, i) => [i + 1, lv] as const))('rival %i can be beaten', (n, lv) => {
     let won = 0;
     for (let k = 1; k <= 8; k++) {
@@ -37,11 +49,11 @@ describe('five scrolls', () => {
     s.board.fill(0);
     s.board[17] = 1;
     s.board[7] = -1;
-    expect(targets(s, 17, 4).sort((a, b) => a - b)).toEqual([12, 16, 18]);
+    expect(targets(s, 17, 4).sort((a, b) => a - b)).toEqual([12, 16, 18, 22]);
     s.board[12] = 9;
     expect(targets(s, 17, 4)).not.toContain(12);
     s.turn = 1;
-    expect(targets(s, 7, 4).sort((a, b) => a - b)).toEqual([6, 8]);
+    expect(targets(s, 7, 4).sort((a, b) => a - b)).toEqual([2, 6, 8]);
   });
   it('is won at the far gate or by taking the master', () => {
     for (const [from, to] of [[7, GATES[1]!], [12, 7]] as const) {

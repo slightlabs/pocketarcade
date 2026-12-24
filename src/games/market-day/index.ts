@@ -90,8 +90,7 @@ function drawIcon(g: CanvasRenderingContext2D, i: number, x: number, y: number) 
 
 export default function createMarketDay(ctx: GameContext): Game {
   const S = pickStrings(STRINGS, ctx.locale());
-  const rng = createRng();
-  const fresh = () => createMarket(ctx.daily ? dailyRng(ctx.daily, 'market-day') : rng, toDifficulty(ctx.variant()));
+  const fresh = () => createMarket(ctx.daily ? dailyRng(ctx.daily, 'market-day') : createRng(ctx.seed?.()), toDifficulty(ctx.variant()));
   let s: MarketState = fresh();
   let history: number[][] = GOODS.map((_, i) => [s.morning[i]!]);
   let cursor = 0;

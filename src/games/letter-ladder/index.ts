@@ -67,7 +67,7 @@ export default function createLetterLadder(ctx: GameContext): Game {
   const tapper = createTapper(16);
 
   const build = (w: Words) => {
-    const rng = ctx.daily ? dailyRng(ctx.daily, 'letter-ladder') : createRng();
+    const rng = ctx.daily ? dailyRng(ctx.daily, 'letter-ladder') : createRng(ctx.seed?.());
     return createLadderState(w.common, rng, ctx.daily ? 'normal' : toDifficulty(ctx.variant()));
   };
   const isWord = (w: string) => !!words?.all.has(w);

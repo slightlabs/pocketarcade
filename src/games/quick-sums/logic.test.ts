@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../shared/math';
-import { checkTyped, makeFraction, makeMixed, makeQuestion, makeTables, modeFromVariant, pointsFor, simplest, solutionText, tierFor, topicOf } from './logic';
+import { checkTyped, makeFraction, makeMixed, makeQuestion, makeTables, modeFromVariant, pointsFor, questionAt, simplest, solutionText, tierFor, topicOf } from './logic';
 import { STRINGS } from './strings';
 
 const value = (s: string) => {
@@ -103,6 +103,19 @@ describe('quick sums logic', () => {
         expect(t).not.toBe('other');
         for (const l of [STRINGS.en, STRINGS.es, STRINGS.zh]) expect(l.topic(t)).not.toBe(t);
       }
+    }
+  });
+});
+
+describe('a challenge', () => {
+  it('asks the same questions, whatever was answered before', () => {
+    for (const mode of ['tables', 'mixed', 'fractions'] as const) {
+      const run = (seed: number, order: number[]) => new Map(order.map((n) => [n, JSON.stringify(questionAt(mode, seed, n, 3))]));
+      const a = run(7, [0, 1, 2, 3, 4, 5, 6, 7]);
+      const b = run(7, [7, 5, 3, 1, 0, 2, 4, 6]);
+      for (const [n, q] of a) expect(b.get(n)).toBe(q);
+      expect(new Set(a.values()).size).toBeGreaterThan(5);
+      expect([...run(8, [0, 1, 2, 3]).values()]).not.toEqual([...a.values()].slice(0, 4));
     }
   });
 });

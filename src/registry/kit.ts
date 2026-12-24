@@ -62,6 +62,11 @@ export interface GameMeta {
   daily?: boolean;
   /** Players can share things they make: `#/play/<id>/<code>` opens one (see GameContext.shareCreation). */
   shares?: boolean;
+  /**
+   * Offers "Challenge a friend" after a game: a link to the very same puzzles. The game must build
+   * everything random from GameContext.seed, so that nothing the player does changes what comes next.
+   */
+  challenge?: boolean;
   /** Unit used in score text, e.g. "points". */
   scoreLabel: string;
   /** Lazy-loaded so each game is its own chunk. */

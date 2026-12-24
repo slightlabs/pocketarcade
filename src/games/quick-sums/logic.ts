@@ -7,6 +7,8 @@
  *   +10). A wrong answer shows the right one and resets the streak.
  */
 
+import { createRng } from '../shared/math';
+
 export type Mode = 'tables' | 'mixed' | 'fractions';
 export const DURATION_S = 60;
 
@@ -211,4 +213,12 @@ export function topicOf(q: Question, mode: Mode): string {
   const b = Number(t[2]);
   if (mode === 'tables') return `x${t[1] === '÷' ? Math.max(b, a / b) : Math.max(a, b)}`;
   return { '+': 'add', '−': 'sub', '×': 'mul', '÷': 'div' }[t[1]!] ?? 'other';
+}
+
+/**
+ * Question number `n` of a run. Each has its own random numbers, so players with
+ * the same seed get the same questions even if one of them slips on the way.
+ */
+export function questionAt(mode: Mode, seed: number, n: number, correct: number): Question {
+  return makeQuestion(mode, createRng((seed ^ Math.imul(n + 1, 0x9e3779b1)) >>> 0), correct);
 }

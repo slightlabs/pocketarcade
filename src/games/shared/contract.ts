@@ -101,6 +101,12 @@ export interface GameContext {
    */
   daily?: string;
   /**
+   * For games with `challenge` in their meta: the random seed for the game now
+   * being built. Call it once per new game (in setup and in reset()). A friend's
+   * challenge gives the friend's seed each time; otherwise it is a new one.
+   */
+  seed?(): number;
+  /**
    * Set when the player followed a link to something another player made: the
    * code passed to shareCreation(). It comes from a URL, so check it strictly.
    */

@@ -15,6 +15,7 @@ const meta: GameMeta = {
   },
   input: { track: true, noTap: true },
   variants: difficulty('More gold, news 3 days ahead', 'News 2 days ahead', 'Less gold, news a day ahead, wilder prices'),
+  challenge: true,
   scoreLabel: 'gold',
   load: () => import('./index'),
 };
