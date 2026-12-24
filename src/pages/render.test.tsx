@@ -4,7 +4,9 @@ import { renderSite, summary } from './render';
 
 const site = 'https://example.com/arcade/';
 const files = renderSite({ site, base: '/arcade/' });
-const pages = Object.entries(files).filter(([path]) => path.endsWith('.html'));
+const html = Object.entries(files).filter(([path]) => path.endsWith('.html'));
+const moved = html.filter(([, text]) => text.includes('http-equiv="refresh"'));
+const pages = html.filter((page) => !moved.includes(page));
 const images = Object.keys(import.meta.glob('../../public/{shots,og}/*.jpg'));
 
 describe('static pages', () => {
@@ -12,6 +14,16 @@ describe('static pages', () => {
     expect(pages).toHaveLength(3 * (1 + CATEGORIES.length + games.length));
     expect(files['sitemap.xml']!.match(/<loc>/g)).toHaveLength(pages.length + 1);
     expect(files['robots.txt']).toContain(`Sitemap: ${site}sitemap.xml`);
+  });
+
+  it('sends old addresses of renamed games to the new page', () => {
+    expect(moved.map(([path]) => path)).toEqual(['games/pong/index.html', 'es/games/pong/index.html', 'zh/games/pong/index.html']);
+    for (const [path, text] of moved) {
+      const to = path.replace('pong', 'paddle-tour');
+      expect(text).toContain(`url=/arcade/${to.replace('index.html', '')}"`);
+      expect(files[to]).toBeDefined();
+      expect(files['sitemap.xml']).not.toContain(path.replace('index.html', ''));
+    }
   });
 
   it('gives every page its own title, description and canonical link', () => {

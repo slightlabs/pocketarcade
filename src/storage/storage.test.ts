@@ -39,21 +39,21 @@ describe('storage', () => {
     submitScore('snake:hard', 20);
     submitScore('snake:daily:2026-12-04', 70);
     submitScore('snake-two', 5);
-    submitScore('pong', 30);
+    submitScore('paddle-tour', 30);
     clearBest('snake');
     expect(getBestScore('snake')).toBe(0);
     expect(getBestScore('snake:hard')).toBe(0);
     expect(getBestScore('snake:daily:2026-12-04')).toBe(70);
     expect(getBestScore('snake-two')).toBe(5);
-    expect(getBestScore('pong')).toBe(30);
+    expect(getBestScore('paddle-tour')).toBe(30);
     expect(submitScore('snake', 10)).toBe(true);
   });
 
   it('tracks recent games, most recent first, without duplicates', () => {
     markPlayed('snake');
-    markPlayed('pong');
+    markPlayed('paddle-tour');
     markPlayed('snake');
-    expect(getRecentGames()).toEqual(['snake', 'pong']);
+    expect(getRecentGames()).toEqual(['snake', 'paddle-tour']);
   });
 
   it('stars and unstars favourites, newest first', () => {
@@ -104,8 +104,8 @@ describe('storage', () => {
     };
     initStorage(broken);
     expect(isPersistent()).toBe(false);
-    submitScore('pong', 7);
-    expect(getBestScore('pong')).toBe(7);
+    submitScore('paddle-tour', 7);
+    expect(getBestScore('paddle-tour')).toBe(7);
   });
 });
 
@@ -124,22 +124,22 @@ describe('full storage', () => {
     let calls = 0;
     const stop = onStorageState(() => calls++);
     full = true;
-    submitScore('pong', 7);
+    submitScore('paddle-tour', 7);
     expect(storageState()).toBe('full');
-    expect(getBestScore('pong')).toBe(7);
+    expect(getBestScore('paddle-tour')).toBe(7);
     expect(getBestScore('snake')).toBe(50);
     expect(getRecentGames()).toEqual(['snake']);
     full = false;
-    submitScore('pong', 9);
+    submitScore('paddle-tour', 9);
     expect(storageState()).toBe('ok');
-    expect(JSON.parse(store.map.get('pocketarcade:v1:scores')!)).toEqual({ snake: 50, pong: 9 });
+    expect(JSON.parse(store.map.get('pocketarcade:v1:scores')!)).toEqual({ snake: 50, 'paddle-tour': 9 });
     full = true;
-    submitScore('pong', 11);
+    submitScore('paddle-tour', 11);
     await Promise.resolve();
     expect(calls).toBeGreaterThan(0);
     stop();
     clearAll();
-    expect(getBestScore('pong')).toBe(0);
+    expect(getBestScore('paddle-tour')).toBe(0);
     expect(storageState()).toBe('ok');
   });
 });

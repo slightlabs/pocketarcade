@@ -542,6 +542,13 @@ h2 {
   max-width: 720px;
   padding-bottom: 2rem;
 }
+.licence {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .prose li {
   margin-bottom: 0.4rem;
 }

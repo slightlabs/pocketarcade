@@ -123,6 +123,10 @@ export const es: Strings = {
     sponsor: 'Apoya el proyecto',
     tagline: 'Libre y de código abierto (MIT) · Sin cuentas, sin anuncios, sin rastreo.',
   },
+  licences: {
+    title: 'Licencias',
+    intro: 'PocketArcade está hecho con el software y las listas de palabras de código abierto que aparecen abajo. Gracias a quienes los crearon. Los textos legales están en inglés.',
+  },
   feedback: {
     title: 'Comentarios',
     intro: '¿Has encontrado un problema o tienes una idea? Cuéntanoslo. Cada mensaje ayuda a mejorar los juegos.',

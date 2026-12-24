@@ -2,16 +2,16 @@ import type { Game, GameContext, InputAction } from '../shared/contract';
 import { createLoop } from '../shared/loop';
 import { prepareContext, roundRectPath } from '../shared/canvas';
 import { beep, haptic } from '../shared/sound';
-import { BALL_R, CPU_Y, createPongState, H, PADDLE_H, PADDLE_W, PLAYER_Y, rivalOf, RIVALS, stepPong, W, type PongState } from './logic';
+import { BALL_R, CPU_Y, createPaddleState, H, PADDLE_H, PADDLE_W, PLAYER_Y, rivalOf, RIVALS, stepPaddle, W, type PaddleState } from './logic';
 import { toDifficulty } from '../shared/difficulty';
 import { pickStrings } from '../shared/i18n';
 import { STRINGS } from './strings';
 
 const YOU = '#2dd4bf';
 
-export default function createPong(ctx: GameContext): Game {
+export default function createPaddleTour(ctx: GameContext): Game {
   let S = pickStrings(STRINGS, ctx.locale());
-  let s: PongState = createPongState(Math.random, toDifficulty(ctx.variant()));
+  let s: PaddleState = createPaddleState(Math.random, toDifficulty(ctx.variant()));
   let trail: { x: number; y: number }[] = [];
   let sparks: { x: number; y: number; vx: number; vy: number; life: number; col: string }[] = [];
   let intro = 2.2;
@@ -31,7 +31,7 @@ export default function createPong(ctx: GameContext): Game {
   const update = (dt: number) => {
     intro = Math.max(0, intro - dt);
     flash = Math.max(0, flash - dt);
-    const events = stepPong(s, dt);
+    const events = stepPaddle(s, dt);
     for (const e of events) {
       const r = rivalOf(s.set);
       if (e === 'paddle') {
@@ -202,7 +202,7 @@ export default function createPong(ctx: GameContext): Game {
   const reset = () => {
     loop.stop();
     S = pickStrings(STRINGS, ctx.locale());
-    s = createPongState(Math.random, toDifficulty(ctx.variant()), ctx.stage?.().n);
+    s = createPaddleState(Math.random, toDifficulty(ctx.variant()), ctx.stage?.().n);
     trail = [];
     sparks = [];
     intro = 2.2;
@@ -211,7 +211,7 @@ export default function createPong(ctx: GameContext): Game {
     render();
   };
   reset();
-  if (import.meta.env.DEV) Object.assign(window, { __pong: () => s });
+  if (import.meta.env.DEV) Object.assign(window, { __paddle: () => s });
 
   return {
     start: () => loop.start(),

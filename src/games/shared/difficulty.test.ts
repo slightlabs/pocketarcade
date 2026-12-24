@@ -3,7 +3,7 @@ import { createRng } from './math';
 import { toDifficulty } from './difficulty';
 import { createSnakeState, stepSnake, ticksPerSecond } from '../snake/logic';
 import { baseSpeed, createBrickState } from '../brick-breaker/logic';
-import { createPongState, strength } from '../pong/logic';
+import { createPaddleState, strength } from '../paddle-tour/logic';
 
 describe('difficulty levels', () => {
   it('parses unknown variants as normal', () => {
@@ -42,10 +42,10 @@ describe('difficulty levels', () => {
     expect(createBrickState().lives).toBe(3);
   });
 
-  it('pong: hard starts where normal is two sets in; easy below', () => {
+  it('paddle tour: hard starts where normal is two sets in; easy below', () => {
     const rng = createRng(3);
-    expect(strength(createPongState(rng, 'normal'))).toBe(1);
-    expect(strength(createPongState(rng, 'hard'))).toBe(3);
-    expect(strength(createPongState(rng, 'easy'))).toBeLessThan(1);
+    expect(strength(createPaddleState(rng, 'normal'))).toBe(1);
+    expect(strength(createPaddleState(rng, 'hard'))).toBe(3);
+    expect(strength(createPaddleState(rng, 'easy'))).toBeLessThan(1);
   });
 });

@@ -2,6 +2,22 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.152.0] — 2026-12-24
+
+### Added
+
+- **Licences** page, linked from the footer and About, with the notices of the open-source software and word lists in the
+  app. It works offline.
+
+### Changed
+
+- **Paddle Tour** is the new name of the paddle-and-ball game against eight rivals. Best scores, progress, streaks,
+  reached sets and favourites move over by themselves, also from older backups, and old links still work.
+
+### Removed
+
+- **Block Drop.**
+
 ## [1.151.0] — 2026-12-24
 
 ### Added

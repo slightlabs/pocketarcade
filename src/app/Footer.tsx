@@ -13,6 +13,7 @@ export function Footer() {
         <a href={href.feedback()}>{t.feedback.title}</a>
         <a href={href.about('accessibility')}>{t.footer.accessibility}</a>
         <a href={href.about('privacy')}>{t.footer.privacy}</a>
+        <a href={href.licences()}>{t.licences.title}</a>
         {links && (
           <>
             <a href={links.source} rel="noopener">{t.footer.source}</a>

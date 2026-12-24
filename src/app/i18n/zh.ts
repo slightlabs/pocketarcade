@@ -121,6 +121,10 @@ export const zh: Strings = {
     sponsor: '支持本项目',
     tagline: '免费开源（MIT）· 无账号、无广告、无跟踪。',
   },
+  licences: {
+    title: '许可证',
+    intro: 'PocketArcade 使用了以下开源软件和词表。感谢所有作者。法律文本为英文原文。',
+  },
   feedback: {
     title: '反馈',
     intro: '发现问题，或者有想法？告诉我们。每条反馈都能让游戏变得更好。',

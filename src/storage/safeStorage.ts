@@ -106,6 +106,15 @@ export function writeJSON(key: string, value: unknown): void {
   }
 }
 
+export function removeKey(key: string): void {
+  setUnsaved(() => unsaved.delete(PREFIX + key));
+  try {
+    backing.removeItem(PREFIX + key);
+  } catch {
+    // Storage revoked: nothing to remove.
+  }
+}
+
 /** Every stored value, without the key prefix, including any that didn't fit in storage. */
 export function dumpAll(): Record<string, string> {
   const out: [string, string][] = [];

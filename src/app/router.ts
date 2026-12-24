@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { currentId } from '../storage/renames';
 
 /**
  * Minimal hash router. Hash URLs work on any static host (including
@@ -10,10 +11,13 @@ export type Route =
   | { name: 'calendar' }
   | { name: 'settings' }
   | { name: 'feedback'; gameId?: string }
-  | { name: 'about'; section?: string };
+  | { name: 'about'; section?: string }
+  | { name: 'licences' };
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  // Links to a game that was renamed still work.
+  if (parts[1] && ['play', 'daily', 'feedback'].includes(parts[0]!)) parts[1] = currentId(parts[1]);
   switch (parts[0]) {
     case 'play':
       if (!parts[1]) return { name: 'home' };
@@ -27,6 +31,8 @@ export function parseHash(hash: string): Route {
       return { name: 'feedback', gameId: parts[1] };
     case 'about':
       return { name: 'about', section: parts[1] };
+    case 'licences':
+      return { name: 'licences' };
     default:
       return { name: 'home' };
   }
@@ -39,6 +45,7 @@ export const href = {
   calendar: () => '#/daily',
   settings: () => '#/settings',
   feedback: (gameId?: string) => (gameId ? `#/feedback/${encodeURIComponent(gameId)}` : '#/feedback'),
+  licences: () => '#/licences',
   about: (section?: string) => (section ? `#/about/${section}` : '#/about'),
 };
 

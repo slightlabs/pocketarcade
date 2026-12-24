@@ -29,7 +29,7 @@ describe('backup', () => {
   it('brings everything back on another device, and removes what was there', () => {
     submitScore('snake', 50);
     submitScore('snake:hard', 5);
-    submitScore('pong', 3);
+    submitScore('paddle-tour', 3);
     writeJSON('deepdelve:run:warrior', { floor: 7, name: 'Zoë' });
     expect(gamesWithScores()).toBe(2);
     const text = makeBackup(new Date('2026-12-24T10:00:00Z'));
@@ -53,9 +53,9 @@ describe('backup', () => {
     submitScore('snake', 50);
     const b = readBackup(makeBackup())!;
     initStorage(store(200));
-    submitScore('pong', 3);
+    submitScore('paddle-tour', 3);
     expect(restoreBackup(b)).toBe(false);
-    expect(getBestScore('pong')).toBe(3);
+    expect(getBestScore('paddle-tour')).toBe(3);
     expect(getBestScore('snake')).toBe(0);
   });
 

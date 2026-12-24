@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { About } from './About';
 import { Banners } from './Banners';
 import { Feedback } from './Feedback';
@@ -12,6 +12,8 @@ import { DailyCalendar } from './DailyCalendar';
 import { useRoute } from './router';
 import { getGame, localized } from '../registry';
 import { locale, t } from './strings';
+
+const Licences = lazy(() => import('./licences/Licences'));
 
 const playingTitle = (id: string) => {
   const g = getGame(id);
@@ -36,6 +38,8 @@ export function App() {
             ? t.feedback.title
           : route.name === 'about'
             ? t.about
+          : route.name === 'licences'
+            ? t.licences.title
             : null;
     document.title = title ? `${title} · ${t.appName}` : `${t.appName} — ${t.tagline}`;
     document.documentElement.classList.toggle('playing', playing);
@@ -73,6 +77,11 @@ export function App() {
       {route.name === 'settings' && <Settings />}
       {route.name === 'feedback' && <Feedback key={route.gameId ?? ''} gameId={route.gameId} />}
       {route.name === 'about' && <About section={route.section} />}
+      {route.name === 'licences' && (
+        <Suspense fallback={<main id="main" className="page" />}>
+          <Licences />
+        </Suspense>
+      )}
       {!playing && <Footer />}
     </div>
   );

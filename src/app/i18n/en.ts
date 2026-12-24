@@ -127,6 +127,10 @@ export const en = {
     sponsor: 'Support the project',
     tagline: 'Free & open source (MIT) · No accounts, no ads, no tracking.',
   },
+  licences: {
+    title: 'Licences',
+    intro: 'PocketArcade is built with the open-source software and word lists below. Thank you to everyone who made them.',
+  },
   feedback: {
     title: 'Feedback',
     intro: 'Found a problem, or have an idea? Tell us. Every report helps make the games better.',

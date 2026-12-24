@@ -3,7 +3,7 @@ import { describeDevice, FEEDBACK_KINDS, issueUrl, mailUrl } from './feedbackLin
 
 const templates = import.meta.glob<string>('../../.github/ISSUE_TEMPLATE/*.yml', { eager: true, query: '?raw', import: 'default' });
 const repo = 'https://github.com/o/r';
-const ctx = { game: 'Pong & Co', version: '1.2.3', device: 'Chrome 142 on Android, 412×915, en' };
+const ctx = { game: 'Paddles & Co', version: '1.2.3', device: 'Chrome 142 on Android, 412×915, en' };
 const facts = { touchPoints: 0, width: 412, height: 915, installed: false, language: 'en' };
 
 describe('feedback links', () => {
@@ -32,7 +32,7 @@ describe('feedback links', () => {
     expect(url).not.toContain('+');
     const parsed = new URL(url);
     expect(parsed.pathname).toBe('a@b.c');
-    expect(parsed.searchParams.get('subject')).toBe('Bug: Pong & Co');
+    expect(parsed.searchParams.get('subject')).toBe('Bug: Paddles & Co');
     expect(parsed.searchParams.get('body')).toContain('What happened?\r\n');
     expect(parsed.searchParams.get('body')).toContain('version: 1.2.3');
   });

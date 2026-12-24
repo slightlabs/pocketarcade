@@ -317,6 +317,13 @@ function indexPage(config: SiteConfig, lang: Lang): string {
   });
 }
 
+/** Old addresses of renamed games: send visitors, and search engines, to the new page. */
+const MOVED = { pong: 'paddle-tour' };
+function movedPage({ site, base }: SiteConfig, lang: Lang, to: string): string {
+  const path = `${prefix(lang)}${gamePath(to)}`;
+  return `<!doctype html><html lang="${LANGS[lang].text.htmlLang}"><meta charset="utf-8"><title>PocketArcade</title><link rel="canonical" href="${site}${path}"/><meta http-equiv="refresh" content="0; url=${base}${path}"><a href="${base}${path}">PocketArcade</a></html>\n`;
+}
+
 /** Every file to write, by path relative to the site root. */
 export function renderSite(config: SiteConfig): Record<string, string> {
   addMetaText('es', esGames);
@@ -327,6 +334,7 @@ export function renderSite(config: SiteConfig): Record<string, string> {
     files[`${prefix(lang)}${INDEX_PATH}index.html`] = indexPage(config, lang);
     for (const { id } of CATEGORIES) files[`${prefix(lang)}${collectionPath(id)}index.html`] = collectionPage(config, id, lang);
     for (const g of games) files[`${prefix(lang)}${gamePath(g.id)}index.html`] = gamePage(config, g, lang);
+    for (const [from, to] of Object.entries(MOVED)) files[`${prefix(lang)}${gamePath(from)}index.html`] = movedPage(config, lang, to);
   }
   const alternates = (path: string) =>
     CODES

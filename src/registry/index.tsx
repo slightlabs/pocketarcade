@@ -28,7 +28,7 @@ import reefkeeper from '../games/reefkeeper/meta';
 import sandfall from '../games/sandfall/meta';
 import snake from '../games/snake/meta';
 import brickBreaker from '../games/brick-breaker/meta';
-import pong from '../games/pong/meta';
+import paddleTour from '../games/paddle-tour/meta';
 import gemQuarry from '../games/gem-quarry/meta';
 import prism from '../games/prism/meta';
 import lumoLeap from '../games/lumo-leap/meta';
@@ -59,7 +59,6 @@ import echoGrid from '../games/echo-grid/meta';
 import twoOhFourEight from '../games/2048/meta';
 import dailyFive from '../games/daily-five/meta';
 import letterLadder from '../games/letter-ladder/meta';
-import blockDrop from '../games/block-drop/meta';
 import anagramRush from '../games/anagram-rush/meta';
 import wordFit from '../games/word-fit/meta';
 import fourRow from '../games/four-row/meta';
@@ -290,7 +289,7 @@ export const games: GameMeta[] = [
   beetleCode,
   snake,
   brickBreaker,
-  pong,
+  paddleTour,
   gemQuarry,
   prism,
   lumoLeap,
@@ -428,7 +427,6 @@ export const games: GameMeta[] = [
   spareChange,
   echoGrid,
   twoOhFourEight,
-  blockDrop,
 ];
 
 export const getGame = (id: string): GameMeta | undefined => games.find((g) => g.id === id);

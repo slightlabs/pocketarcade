@@ -4,7 +4,7 @@ import { watchErrors } from './helpers';
 /** Games whose stages need no snapshot, with the status line on stage 3. */
 const GAMES: [string, RegExp][] = [
   ['brick-breaker', /Level 3 ·/],
-  ['pong', /Set 3 ·/],
+  ['paddle-tour', /Set 3 ·/],
   ['lumo-leap', /World 3\/5/],
   ['dino-chomp', /World 1-3/],
   ['ember-front', /Battle 3\/8/],

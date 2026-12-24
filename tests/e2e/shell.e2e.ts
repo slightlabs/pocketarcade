@@ -108,11 +108,11 @@ test('Surprise me opens a game that was not played lately', async ({ page }) => 
 
 test('the game-over screen suggests three more games', async ({ page }) => {
   const check = watchErrors(page);
-  await page.goto('./#/play/block-drop');
+  await page.goto('./#/play/snake');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   const more = page.getByRole('region', { name: 'More like this' });
   await expect(async () => {
-    await page.keyboard.press('Space'); // hard drops until the stack reaches the top
+    await page.keyboard.press('Space'); // picks Classic, then the snake runs into the wall
     await expect(more).toBeVisible({ timeout: 100 });
   }).toPass({ timeout: 30_000, intervals: [50] });
   const links = more.getByRole('link');

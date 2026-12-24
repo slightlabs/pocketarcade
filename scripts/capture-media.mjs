@@ -202,10 +202,10 @@ if (!only.length) {
   await page.waitForTimeout(1300);
   shots['brick-breaker'] = await page.locator('canvas').screenshot();
 
-  await openGame(page, 'pong');
+  await openGame(page, 'paddle-tour');
   await press(page, 'Space');
   await page.waitForTimeout(1700);
-  shots.pong = await page.locator('canvas').screenshot();
+  shots['paddle-tour'] = await page.locator('canvas').screenshot();
 
   // Gem Quarry: a mid-game board with a few stones dropped in.
   await openGame(page, 'gem-quarry');
@@ -678,17 +678,6 @@ if (!only.length) {
   await page.waitForTimeout(300);
   shots['word-fit'] = await page.locator('canvas').screenshot();
 
-  // Block Drop: a few pieces down.
-  await openGame(page, 'block-drop');
-  await press(page, 'Space');
-  for (const keys of [['ArrowLeft', 'ArrowLeft', 'ArrowLeft'], ['ArrowRight', 'ArrowRight', 'ArrowRight'], ['ArrowUp'], ['ArrowLeft'], []]) {
-    for (const k of keys) await press(page, k);
-    await press(page, 'Space');
-    await page.waitForTimeout(250);
-  }
-  await page.waitForTimeout(500);
-  shots['block-drop'] = await page.locator('canvas').screenshot();
-
   // Board games: click squares in game coordinates (canvas is W wide).
   const clickAt = async (w, x, y) => {
     const box = await page.locator('canvas').boundingBox();
@@ -1086,7 +1075,7 @@ const titles = {};
       afterself alibi ballpark beetle-code belfry blockwright bubble-bonds bun-bakery cagework cloudchamber creasewise cubefold
       fair-shares field-day firefly-watch frog-hop gridlock guest-list inkworks kiteline last-stone lightkeeper
       lily-shove lockflight longbow loomwork lucky-wells measure-up mirror-garden murmur nightglass number-sorters
-      pong ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
+      paddle-tour ridgecall rulesmith shadowplay skyline slicewise spanwright starsling stormhold sum-bridge switchback
       reefkeeper treasure-steps triad two-faces unravel waggle zoo-charts
     `.trim().split(/\s+/).map((id) => [id, 1]),
     ...`

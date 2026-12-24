@@ -95,7 +95,7 @@ export function About({ section }: { section?: string }) {
       <h2 id="open-source">Open source</h2>
       <p>
         Version {APP_VERSION}. Released under the MIT License. All artwork and sounds are original and generated in
-        code.
+        code. <a href={href.licences()}>{t.licences.title}</a> lists the open-source code and word lists we use.
       </p>
       {links && (
         <ul>

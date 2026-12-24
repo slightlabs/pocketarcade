@@ -6,6 +6,7 @@ const PAGES = [
   ['calendar', './#/daily'],
   ['settings', './#/settings'],
   ['about', './#/about'],
+  ['licences', './#/licences'],
   ['feedback', './#/feedback/snake'],
   ['static game page', './games/snake/'],
   ['static collection page', './es/collections/maths-games-for-kids/'],

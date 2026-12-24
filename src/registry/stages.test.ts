@@ -13,7 +13,7 @@ import { ISLES } from '../games/driftwood-isle/logic';
 import { BATTLES } from '../games/ember-front/logic';
 import { MAPS } from '../games/ironvale/logic';
 import { LEVELS as lumo } from '../games/lumo-leap/levels';
-import { RIVALS as pong } from '../games/pong/logic';
+import { RIVALS as paddle } from '../games/paddle-tour/logic';
 import { ACTS } from '../games/shardbound/logic';
 import { RIVALS as cue } from '../games/velvet-cue/logic';
 
@@ -22,6 +22,6 @@ it('every stage count in the registry matches the game', () => {
   expect(counts).toEqual({
     'aether-wing': aether, 'banner-tactics': banner, 'brick-breaker': bricks, 'cannon-crest': DUELS, 'cinder-keep': NIGHTS, deepdelve: FLOORS, 'lumen-ward': WAVES, crownfall: crown,
     'dino-chomp': dino.length, 'driftwood-isle': ISLES, 'ember-front': BATTLES, ironvale: MAPS, 'lumo-leap': lumo.length,
-    pong: pong.length, shardbound: ACTS, 'velvet-cue': cue.length,
+    'paddle-tour': paddle.length, shardbound: ACTS, 'velvet-cue': cue.length,
   });
 });

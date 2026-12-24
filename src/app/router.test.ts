@@ -17,7 +17,13 @@ describe('router', () => {
     expect(parseHash(href.daily('mahjong', '2026-11-30'))).toEqual({ name: 'play', gameId: 'mahjong', daily: true, day: '2026-11-30' });
   });
 
+  it('follows renamed games from old links', () => {
+    expect(parseHash('#/play/pong')).toEqual({ name: 'play', gameId: 'paddle-tour' });
+    expect(parseHash('#/feedback/pong')).toEqual({ name: 'feedback', gameId: 'paddle-tour' });
+  });
+
   it('round-trips links', () => {
+    expect(parseHash(href.licences())).toEqual({ name: 'licences' });
     expect(parseHash(href.feedback())).toEqual({ name: 'feedback' });
     expect(parseHash(href.feedback('snake'))).toEqual({ name: 'feedback', gameId: 'snake' });
     expect(parseHash(href.play('brick-breaker'))).toEqual({ name: 'play', gameId: 'brick-breaker' });

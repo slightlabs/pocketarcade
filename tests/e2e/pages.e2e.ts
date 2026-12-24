@@ -69,11 +69,19 @@ test('settings can forget one game\'s best scores and progress', async ({ page }
   await page.getByRole('button', { name: 'Yes, forget' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Forgot your best scores and progress for Snake.' })).toBeVisible();
   await expect(list.getByText('Snake')).toHaveCount(0);
-  await expect(list.getByText('Pong vs. CPU')).toBeVisible();
+  await expect(list.getByText('Paddle Tour')).toBeVisible();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:scores') ?? '{}'));
-  expect(stored).toEqual({ 'snake:daily:2026-12-04': 70, pong: 30 });
+  expect(stored).toEqual({ 'snake:daily:2026-12-04': 70, 'paddle-tour': 30 });
   const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('pocketarcade:v1:progress') ?? '{}'));
-  expect(Object.keys(progress)).toEqual(['pong']);
+  expect(Object.keys(progress)).toEqual(['paddle-tour']);
+});
+
+test('the licences page shows the notices of everything we ship', async ({ page }) => {
+  await page.goto('./#/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Licences' }).click();
+  await expect(page.getByRole('heading', { name: 'Licences', level: 1 })).toBeVisible();
+  for (const owner of ['Meta Platforms', 'Google LLC', 'Anthony Fu', 'VoidZero', 'Kevin Atkinson', 'Princeton University', 'J Ross Beresford'])
+    await expect(page.locator('pre', { hasText: owner }).first()).toBeVisible();
 });
 
 test('Brain & maths games keep a progress history', async ({ page }) => {

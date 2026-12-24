@@ -13,7 +13,7 @@ const PLAYER_SPEED = 560;
 const SERVE_DELAY = 0.9;
 const MAX_BOUNCE = (55 * Math.PI) / 180;
 
-export interface PongState {
+export interface PaddleState {
   player: number; // paddle centre x
   cpu: number;
   target: number | null;
@@ -61,18 +61,18 @@ export const RIVALS: Rival[] = [
 export const rivalOf = (set: number): Rival => RIVALS[Math.min(set, RIVALS.length) - 1]!;
 export const SMASH_AFTER = 5;
 
-export type PongEvent = 'paddle' | 'smash' | 'smash-ready' | 'wall' | 'player-point' | 'cpu-point' | 'set' | 'over';
+export type PaddleEvent = 'paddle' | 'smash' | 'smash-ready' | 'wall' | 'player-point' | 'cpu-point' | 'set' | 'over';
 
 /** Difficulty shifts the CPU's strength as if you were this many sets further on. */
 const SET_OFFSET: Record<Difficulty, number> = { easy: -1, normal: 0, hard: 2 };
 /** Effective strength used for CPU and ball speed (1 = Normal, first set). */
-export const strength = (s: Pick<PongState, 'set' | 'difficulty'>): number => s.set + SET_OFFSET[s.difficulty];
+export const strength = (s: Pick<PaddleState, 'set' | 'difficulty'>): number => s.set + SET_OFFSET[s.difficulty];
 
 export const cpuSpeed = (set: number): number => Math.min(520, 250 + (set - 1) * 45);
 export const ballSpeed = (set: number): number => Math.min(560, 320 + (set - 1) * 30);
 
-export function createPongState(rng: () => number = Math.random, difficulty: Difficulty = 'normal', startSet = 1): PongState {
-  const s: PongState = {
+export function createPaddleState(rng: () => number = Math.random, difficulty: Difficulty = 'normal', startSet = 1): PaddleState {
+  const s: PaddleState = {
     player: W / 2,
     cpu: W / 2,
     target: null,
@@ -98,13 +98,13 @@ export function createPongState(rng: () => number = Math.random, difficulty: Dif
   return s;
 }
 
-function rollCpuError(s: PongState, rng: () => number): void {
+function rollCpuError(s: PaddleState, rng: () => number): void {
   // CPU gets more accurate in later sets.
   const spread = Math.max(14, 46 - strength(s) * 6) * rivalOf(s.set).aim * (s.smashing ? 2.4 : 1);
   s.cpuError = (rng() - 0.5) * 2 * spread;
 }
 
-function serve(s: PongState, rng: () => number): void {
+function serve(s: PaddleState, rng: () => number): void {
   const speed = ballSpeed(strength(s));
   const angle = (rng() - 0.5) * 0.8;
   const dir = s.serveTo === 'player' ? 1 : -1;
@@ -113,7 +113,7 @@ function serve(s: PongState, rng: () => number): void {
   s.smashing = false;
 }
 
-function bounce(s: PongState, paddleX: number, towards: 1 | -1, width = PADDLE_W, boost = 1): void {
+function bounce(s: PaddleState, paddleX: number, towards: 1 | -1, width = PADDLE_W, boost = 1): void {
   const b = s.ball;
   const offset = clamp((b.x - paddleX) / (width / 2), -1, 1);
   const speed = Math.min(Math.hypot(b.vx, b.vy) * 1.03, ballSpeed(strength(s)) * 1.6) * boost;
@@ -124,8 +124,8 @@ function bounce(s: PongState, paddleX: number, towards: 1 | -1, width = PADDLE_W
 
 const rect = (x: number, y: number, w = PADDLE_W): Rect => ({ x: x - w / 2, y, w, h: PADDLE_H });
 
-export function stepPong(s: PongState, dt: number, rng: () => number = Math.random): PongEvent[] {
-  const events: PongEvent[] = [];
+export function stepPaddle(s: PaddleState, dt: number, rng: () => number = Math.random): PaddleEvent[] {
+  const events: PaddleEvent[] = [];
   if (s.over) return events;
   const half = PADDLE_W / 2;
 

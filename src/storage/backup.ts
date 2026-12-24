@@ -1,4 +1,5 @@
 import { getAllScores } from './scores';
+import { renameValues } from './renames';
 import { dumpAll, readJSON, replaceAll } from './safeStorage';
 
 /**
@@ -69,7 +70,7 @@ export function readBackup(text: string): Backup | null {
 
 /** Replace everything on this device with a backup. Returns false, changing nothing, if it doesn't fit. */
 export function restoreBackup(b: Backup): boolean {
-  return replaceAll(b.values);
+  return replaceAll(renameValues(b.values)); // it may be from before a game was renamed
 }
 
 /** When the player last saved a backup on this device, if ever. */
