@@ -86,6 +86,7 @@ export const en = {
   shortcutsHint: 'P pause · M sound · F fullscreen · R restart',
   /** Word games use letter keys, so only Esc pauses while playing. */
   shortcutsHintLetters: 'Esc pauses',
+  padHint: 'Left stick or D-pad moves · A selects · right stick moves a pointer, A or RT taps · Start pauses',
   soundOn: 'Sound on',
   soundOff: 'Sound off',
   fullscreen: 'Full screen',

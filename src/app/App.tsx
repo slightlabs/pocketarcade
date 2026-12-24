@@ -3,6 +3,7 @@ import { About } from './About';
 import { Banners } from './Banners';
 import { Feedback } from './Feedback';
 import { Footer } from './Footer';
+import { watchPads } from './gamepad';
 import { GamePage } from './GamePage';
 import { Header } from './Header';
 import { Home } from './Home';
@@ -20,6 +21,8 @@ const playingTitle = (id: string) => {
 export function App() {
   const route = useRoute();
   const playing = route.name === 'play';
+
+  useEffect(watchPads, []);
 
   useEffect(() => {
     const title =

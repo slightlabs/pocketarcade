@@ -2,6 +2,16 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.150.0] — 2026-12-24
+
+### Added
+
+- **Game controllers.** Connect a gamepad and press any button. The D-pad or left stick moves, A selects, LB and RB
+  are Q and E, and Start pauses. The right stick moves a pointer that A or RT taps, so games made for tapping work too.
+  The home screen, settings and menus can all be used from the controller, and B goes back.
+- A second controller plays the WASD side of Tandem.
+- Unplugging the controller pauses the game.
+
 ## [1.149.0] — 2026-12-24
 
 ### Added

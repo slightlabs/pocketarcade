@@ -82,6 +82,7 @@ export const es: Strings = {
   streakBest: (n: number) => `Mejor: ${n} ${n === 1 ? 'día' : 'días'}`,
   shortcutsHint: 'P pausa · M sonido · F pantalla completa · R reiniciar',
   shortcutsHintLetters: 'Esc pausa',
+  padHint: 'Stick izquierdo o cruceta: mover · A: elegir · stick derecho: puntero, A o RT para tocar · Start: pausa',
   soundOn: 'Sonido activado',
   soundOff: 'Sonido desactivado',
   fullscreen: 'Pantalla completa',

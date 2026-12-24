@@ -123,3 +123,65 @@ test('the game-over screen suggests three more games', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   check();
 });
+
+test('a game controller moves around the menus, plays, points and pauses', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.addInitScript(() => {
+    const pad = {
+      index: 0,
+      id: 'Test pad',
+      connected: true,
+      mapping: 'standard',
+      axes: [0, 0, 0, 0],
+      buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
+    };
+    (window as unknown as { pad: typeof pad }).pad = pad;
+    navigator.getGamepads = () => [pad as unknown as Gamepad];
+  });
+  type W = { pad: { axes: number[]; buttons: { pressed: boolean }[] }; seen: string[] };
+  /** Two frames, so the app has read the controller. */
+  const frames = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+  const press = async (b: number) => {
+    await page.evaluate((i) => ((window as unknown as W).pad.buttons[i]!.pressed = true), b);
+    await frames();
+    await page.evaluate((i) => ((window as unknown as W).pad.buttons[i]!.pressed = false), b);
+    await frames();
+  };
+  const [A, B, START, DOWN] = [0, 1, 9, 13];
+
+  await page.goto('./#/');
+  await expect(page.locator('.game-card').first()).toBeVisible();
+  await frames();
+  await press(DOWN);
+  await expect(page.locator('main :focus')).toHaveCount(1);
+
+  await page.evaluate(() => (location.hash = '#/play/fair-shares')); // a game you can only tap
+  const start = page.getByRole('button', { name: 'Start', exact: true });
+  await expect(start).toBeFocused();
+  await expect(page.locator('.pad-hint')).toBeVisible();
+  await press(A);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  await page.evaluate(() => {
+    const w = window as unknown as W;
+    w.seen = [];
+    for (const type of ['pointerdown', 'pointermove', 'pointerup'])
+      document.querySelector('canvas')!.addEventListener(type, (e) => w.seen.at(-1) !== e.type && w.seen.push(e.type));
+    w.pad.axes[2] = 1;
+  });
+  await expect(page.locator('.pad-pointer')).toBeVisible();
+  await page.evaluate(() => ((window as unknown as W).pad.axes[2] = 0));
+  await frames();
+  await press(A);
+  expect(await page.evaluate(() => (window as unknown as W).seen)).toEqual(['pointermove', 'pointerdown', 'pointerup']);
+
+  await press(START);
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Paused' })).toBeVisible();
+  await expect(page.locator('.pad-pointer')).toHaveCount(0);
+  await press(B); // back to the game
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await press(START);
+  await press(DOWN);
+  await expect(page.getByRole('button', { name: 'Resume' }).last()).not.toBeFocused();
+  check();
+});

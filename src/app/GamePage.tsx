@@ -17,6 +17,7 @@ import { dailyLabel, FIRST_DAY, parseDay } from '../games/shared/daily';
 import { creationUrl, dailyUrl, gameUrl, shareResult, type ShareOutcome } from './share';
 import { FavouriteButton } from './FavouriteButton';
 import { useFullscreen, useWakeLock } from './device';
+import { usePadCount, usePadGame } from './gamepad';
 import { StorageNotice } from './StorageNotice';
 import { usePreferences } from './preferences';
 import { href } from './router';
@@ -381,6 +382,31 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
     );
   }, [meta, send, start]);
 
+  // A game controller plays through the same actions (see gamepad.ts).
+  const padCount = usePadCount();
+  usePadGame({
+    running: () => statusRef.current === 'running',
+    toggle() {
+      const s = statusRef.current;
+      if (s === 'running') pause();
+      else if (s === 'paused') resume();
+      else if (s === 'ready') start();
+      else if (s === 'over') restart();
+    },
+    back() {
+      if (statusRef.current !== 'paused') return false;
+      resume();
+      return true;
+    },
+    input(a) {
+      const release = a.type === 'primaryUp' || (a.type === 'direction' && !a.pressed);
+      if (release) gameRef.current?.handleInput(a);
+      else send(a);
+    },
+    twoButtons: !!meta.input.pad?.action2,
+    canvas: () => canvasRef.current,
+  });
+
   // ---- Auto-pause on interruption ---------------------------------------
   useEffect(() => {
     const onHide = () => {
@@ -615,6 +641,7 @@ function GameHost({ meta, day, shared }: { meta: GameMeta; day: string | null; s
                     <button type="button" className="btn btn-accent btn-lg" onClick={start} autoFocus>
                       {t.start}
                     </button>
+                    {padCount > 0 && <p className="small pad-hint">🎮 {t.padHint}</p>}
                     <p className="small muted overlay-extra">
                       <span className="touch-only">{text.controls.touch}</span>
                       <span className="pointer-only">

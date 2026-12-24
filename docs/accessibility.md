@@ -21,6 +21,7 @@ PocketArcade aims to be playable and understandable by as many people as possibl
   scores.
 - **Sound is optional** and never required to play.
 - A *Skip to content* button is available to keyboard users.
+- **Game controllers** work in every game and menu: D-pad or left stick and A, or a pointer on the right stick.
 - **Keyboard shortcuts** in every game: Space start, P/Esc pause, R restart, M sound, F full screen.
 - **Comfortable touch play.** Swipes and drags work anywhere around the board, so fingers don't cover the game. The
   on-screen arrow pad can be hidden, and vibration can be switched off, in Settings.

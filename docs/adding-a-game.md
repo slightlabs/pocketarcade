@@ -104,6 +104,9 @@ export default function createMyGame(ctx: GameContext): Game {
 | `{ type: 'primary' }` | Space, or a tap on the canvas (on release; on touch-down with `input.tapOnDown`) |
 | `{ type: 'primaryUp' }` | Space released. Use it for hold-to-charge or variable-height jumps; most games ignore it. |
 
+Game controllers need nothing from a game: the D-pad and left stick arrive as `direction`, A as `primary`, LB and RB as Q and E,
+and the right stick moves a pointer that behaves like a mouse. A second controller sends `direction` with `wasd: true`. See `src/app/gamepad.ts`.
+
 ## 3. Register it
 
 Describe the game in `src/games/my-game/meta.tsx`:

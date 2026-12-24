@@ -87,6 +87,14 @@ export function bindPointer(
     return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   };
 
+  const capture = (id: number) => {
+    try {
+      surface.setPointerCapture?.(id);
+    } catch {
+      // A controller's pointer (app/gamepad.ts) is not one the browser knows, and can't be captured.
+    }
+  };
+
   /** Fingers down, for `multitouch`. */
   const fingers = new Set<number>();
 
@@ -94,13 +102,13 @@ export function bindPointer(
     if (ignored(e) || (opts.precise && !onCanvas(e))) return;
     if (opts.multitouch) {
       e.preventDefault();
-      surface.setPointerCapture?.(e.pointerId);
+      capture(e.pointerId);
       fingers.add(e.pointerId);
       emit({ type: 'pointer', ...toLogical(e), phase: 'down', id: e.pointerId });
       return;
     }
     e.preventDefault();
-    surface.setPointerCapture?.(e.pointerId);
+    capture(e.pointerId);
     start = { x: e.clientX, y: e.clientY, id: e.pointerId, swiped: false };
     if (opts.track) emit({ type: 'pointer', ...toLogical(e), phase: 'down' });
     if (opts.tapOnDown) emit({ type: 'primary' });
