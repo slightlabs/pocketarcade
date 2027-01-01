@@ -137,7 +137,7 @@ export const en = {
     docs: 'Documentation',
     releases: 'Release notes',
     sponsor: 'Support the project',
-    tagline: 'Free & open source (MIT) · No accounts, no ads, no tracking.',
+    tagline: 'Free & open source (MIT) · No accounts, no ads, no cookies.',
   },
   licences: {
     title: 'Licences',

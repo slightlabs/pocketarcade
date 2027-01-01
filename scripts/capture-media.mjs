@@ -1219,7 +1219,7 @@ function previewHtml(w, h) {
       <div style="display:flex;align-items:center;gap:18px"><img src="${favicon}" width="76" height="76">
         <span style="font:700 52px ui-monospace,Menlo,Consolas,monospace;letter-spacing:-1px">PocketArcade</span></div>
       <div style="font:700 44px ui-monospace,Menlo,Consolas,monospace;margin:34px 0 18px;line-height:1.15">Tiny games.<br>Play anywhere.</div>
-      <div style="font-size:24px;color:#9fb0d0;line-height:1.5">Free &amp; open source · Works offline<br>No account · No ads · No tracking</div>
+      <div style="font-size:24px;color:#9fb0d0;line-height:1.5">Free &amp; open source · Works offline<br>No account · No ads · No cookies</div>
       <div style="margin-top:30px;display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#062a26;font-weight:700;font-size:24px">▶ Play in your browser</div>
     </div>
     <div style="flex:1;height:${Math.round(h * 0.84)}px;margin-right:${Math.round(w * 0.045)}px;display:grid;gap:14px;

@@ -133,7 +133,7 @@ export const es: Strings = {
     docs: 'Documentación',
     releases: 'Novedades',
     sponsor: 'Apoya el proyecto',
-    tagline: 'Libre y de código abierto (MIT) · Sin cuentas, sin anuncios, sin rastreo.',
+    tagline: 'Libre y de código abierto (MIT) · Sin cuentas, sin anuncios, sin cookies.',
   },
   licences: {
     title: 'Licencias',

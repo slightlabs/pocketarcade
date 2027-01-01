@@ -71,9 +71,15 @@ export function About({ section }: { section?: string }) {
 
       <h2 id="privacy">Privacy</h2>
       <p>
-        No accounts, no analytics, no ads, and no network calls are needed to play. Scores and settings live only in
+        No accounts, no ads and no cookies, and no network calls are needed to play. Scores and settings live only in
         your browser’s local storage; clearing site data removes them. You can back them up to a file, or clear them, in{' '}
         <a href={href.settings()}>Settings</a>.
+      </p>
+      <p>
+        To see how many people visit, the website uses{' '}
+        <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>. It counts page
+        views, with the country, browser, type of device, loading time and the site that linked here. It uses no cookies
+        and builds no profile of you, and it never sees your scores. The games work the same if you block it.
       </p>
       <p>
         If you choose to <a href={href.feedback()}>send feedback</a>, the link opens a form with the game, app version
@@ -113,7 +119,7 @@ export function About({ section }: { section?: string }) {
 
       <h2 id="support">Support the project</h2>
       <p>
-        {t.appName} will stay free, with no ads and no tracking. If you enjoy it and want to help keep new games
+        {t.appName} will stay free, with no ads and no cookies. If you enjoy it and want to help keep new games
         coming, you can chip in — entirely optional, and nothing in the app changes either way.
       </p>
       <ul>

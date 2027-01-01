@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.154.1] — 2027-01-02
+
+### Changed
+
+- **Clearer about privacy.** The website counts visits with Cloudflare Web Analytics, so it no longer says "no tracking"
+  or "no analytics". About → Privacy now explains what is counted. There are still no accounts, no ads and no cookies.
+- Feedback can be sent by email as well as on GitHub.
+
 ## [1.154.0] — 2027-01-02
 
 ### Added
