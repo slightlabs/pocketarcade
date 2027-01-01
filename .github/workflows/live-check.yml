@@ -50,6 +50,8 @@ jobs:
         run: npm run build
         env:
           VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          # Must match deploy.yml, or the file names differ and the wait below times out.
+          VITE_FEEDBACK_EMAIL: ${{ vars.FEEDBACK_EMAIL }}
       - name: Wait for the new version to be served
         if: github.event_name == 'workflow_run'
         run: |
