@@ -2,6 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.153.1] — 2027-01-01
+
+### Changed
+
+- Updated the development dependencies: Vite 8.4.6, its React plugin 6.4.0, typescript-eslint 8.79.0, Playwright 1.66.1
+  and globals 17.15.1. Nothing changes in the games.
+
 ## [1.153.0] — 2026-12-25
 
 ### Added
