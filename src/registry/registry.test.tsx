@@ -1,8 +1,9 @@
+import readme from '../../README.md?raw';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadLocale } from '../app/strings';
 import { games as esText } from '../app/i18n/es.pack';
 import { games as zhText } from '../app/i18n/zh.pack';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, scoreKey, speedFor, variantFor, variantLabel } from './index';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, PICKS, runKey, scoreKey, speedFor, variantFor, variantLabel } from './index';
 
 describe('game registry', () => {
   beforeAll(() => loadLocale('es'));
@@ -70,6 +71,18 @@ describe('game registry', () => {
     expect(featuredGame().long).toBe(true);
     expect(games.filter((g) => g.daily).map((g) => g.id).sort()).toEqual(['anagram-rush', 'daily-five', 'drift-garden', 'letter-ladder', 'mahjong', 'market-day', 'mines', 'nonogram', 'number-forge', 'prism', 'sixfold', 'sudoku', 'unravel', 'waterworks', 'word-fit', 'word-search']);
     expect(dailyKey('sudoku', '2026-12-04')).toBe('sudoku:daily:2026-12-04');
+  });
+
+  it('starts newcomers with a daily puzzle and about ten varied games, as the README does', () => {
+    const picks = PICKS.map((id) => getGame(id)!);
+    expect(picks.every(Boolean)).toBe(true);
+    expect(new Set(PICKS).size).toBe(PICKS.length);
+    expect(PICKS.length).toBeGreaterThanOrEqual(8);
+    expect(PICKS.length).toBeLessThanOrEqual(10);
+    expect(picks[0]!.daily).toBe(true);
+    expect(new Set(picks.map((g) => g.category)).size).toBeGreaterThanOrEqual(6);
+    const start = readme.split('## Start here')[1]!.split('\n## ')[0]!;
+    expect([...start.matchAll(/#\/play\/([a-z0-9-]+)/g)].map((m) => m[1])).toEqual(PICKS);
   });
 
   it('applies translations where given and keeps English elsewhere', () => {

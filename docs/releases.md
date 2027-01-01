@@ -24,7 +24,8 @@ Using a custom domain? Add `public/CNAME`, and change `BASE_PATH` in the deploy 
 
 The Feedback page always links to the GitHub issue forms. To also offer email, add a repository variable named
 `FEEDBACK_EMAIL` (*Settings → Secrets and variables → Actions → Variables*) and redeploy. The address is public, so use
-an alias such as `feedback@pocketarcade.link` rather than a personal one.
+an alias such as `feedback@pocketarcade.link` rather than a personal one. The domain needs email forwarding set up first
+(MX records at the DNS host); send the alias a test message before adding the variable.
 
 ## Cutting a release
 

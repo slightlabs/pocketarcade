@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, runKey, speedFor, variantFor, type Category, type GameMeta } from '../registry';
+import { CATEGORIES, dailyKey, featuredGame, games, getGame, inCategory, localized, NEW_GAMES, PICKS, runKey, speedFor, variantFor, type Category, type GameMeta } from '../registry';
 import { surprise } from '../registry/suggest';
 import { getBestScore } from '../storage/scores';
 import { getFavourites } from '../storage/favourites';
@@ -51,6 +51,31 @@ function DailyPuzzles() {
               <span className={`daily-state small${done ? ' done' : ''}`}>
                 {done ? `✓ ${best > 0 ? t.dailyDone(best) : t.streakDone}` : `${t.dailyPlay} ›`}
               </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Our best games, for people who don't know where to begin. */
+function Picks() {
+  const list = PICKS.map(getGame).filter((g): g is NonNullable<typeof g> => !!g);
+  return (
+    <section aria-labelledby="picks-h" className="daily">
+      <div className="section-head">
+        <h2 id="picks-h">{t.picks}</h2>
+      </div>
+      <ul className="daily-list">
+        {list.map((g) => (
+          <li key={g.id}>
+            <a className="daily-card" href={g.daily ? href.daily(g.id) : href.play(g.id)}>
+              <span className="daily-preview" aria-hidden="true">
+                <Preview id={g.id} />
+              </span>
+              <span className="daily-title">{localized(g, locale).title}</span>
+              <span className="daily-state small">{g.daily ? t.dailyPuzzle : (t.categories[g.category] ?? g.category)}</span>
             </a>
           </li>
         ))}
@@ -140,7 +165,10 @@ export function Home() {
       <GameChips id="recent-h" heading={t.continuePlaying} list={recent} bestOf={bestOf} />
       <GameChips id="fav-h" heading={t.favourites} list={favourites} bestOf={bestOf} />
 
+      {/* Newcomers meet our best games first; once they have played, today's puzzles lead. */}
+      {recent.length === 0 && <Picks />}
       <DailyPuzzles />
+      {recent.length > 0 && <Picks />}
 
       <section aria-labelledby="new-h">
         <h2 id="new-h">{t.newGames}</h2>
@@ -227,6 +255,10 @@ export function Home() {
           ))
         )}
       </section>
+
+      <p className="home-feedback">
+        {t.feedback.ask} <a href={href.feedback()}>{t.feedback.askLink} ›</a>
+      </p>
     </main>
   );
 }

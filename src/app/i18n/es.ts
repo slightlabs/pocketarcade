@@ -37,6 +37,7 @@ export const es: Strings = {
   lengthAll: 'Cualquiera',
   lengthQuick: 'Partidas rápidas',
   lengthLong: 'Para largo rato',
+  picks: 'Empieza por aquí',
   newGames: 'Juegos nuevos',
   badgeNew: 'Nuevo',
   badgeLong: 'Guarda el progreso',
@@ -139,6 +140,8 @@ export const es: Strings = {
     intro: 'PocketArcade está hecho con el software y las listas de palabras de código abierto que aparecen abajo. Gracias a quienes los crearon. Los textos legales están en inglés.',
   },
   feedback: {
+    ask: '¿Tienes una idea o has visto un fallo?',
+    askLink: 'Cuéntanos',
     title: 'Comentarios',
     intro: '¿Has encontrado un problema o tienes una idea? Cuéntanoslo. Cada mensaje ayuda a mejorar los juegos.',
     fromGame: 'Informar de un problema o idea',

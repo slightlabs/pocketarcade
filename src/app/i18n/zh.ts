@@ -37,6 +37,7 @@ export const zh: Strings = {
   lengthAll: '不限时长',
   lengthQuick: '快速一局',
   lengthLong: '长期游玩',
+  picks: '从这里开始',
   newGames: '新游戏',
   badgeNew: '新',
   badgeLong: '保存进度',
@@ -137,6 +138,8 @@ export const zh: Strings = {
     intro: 'PocketArcade 使用了以下开源软件和词表。感谢所有作者。法律文本为英文原文。',
   },
   feedback: {
+    ask: '有想法，或者发现了问题？',
+    askLink: '告诉我们',
     title: '反馈',
     intro: '发现问题，或者有想法？告诉我们。每条反馈都能让游戏变得更好。',
     fromGame: '报告问题或提出想法',

@@ -13,6 +13,24 @@ account, no ads, no tracking. Add it to your home screen and it keeps working of
 
 ![Screenshots of the games; every game is listed by category below](docs/media/games.png)
 
+## Start here
+
+New to PocketArcade? These ten show what it can do. Each opens straight in your browser.
+
+- [**Prism**](https://pocketarcade.link/#/play/prism) — A new light puzzle every day: turn mirrors, mix colours, light every target
+- [**Starfall Pinball**](https://pocketarcade.link/#/play/starfall-pinball) — A neon space table with multiball and jackpots
+- [**Spanwright**](https://pocketarcade.link/#/play/spanwright) — Build a bridge on a budget, then see if it holds a truck
+- [**Wildbond**](https://pocketarcade.link/#/play/wildbond) — Catch and train creatures across eight regions, in turn-based battles
+- [**Glow Chain**](https://pocketarcade.link/#/play/glow-chain) — Link four orbs of a colour and set off chains
+- [**Lumo Leap**](https://pocketarcade.link/#/play/lumo-leap) — Run, jump and stomp through five worlds
+- [**Tidecraft**](https://pocketarcade.link/#/play/tidecraft) — A thirty-day fishing season: cast, reel, sell and sail to deeper water
+- [**Unravel**](https://pocketarcade.link/#/play/unravel) — Trace hidden words through a knitted grid until every letter is used
+- [**Chess**](https://pocketarcade.link/#/play/chess) — Play the computer, or a friend on the same device
+- [**Bubble Bonds**](https://pocketarcade.link/#/play/bubble-bonds) — Number bonds and times tables for ages 7–8, by popping bubbles
+
+💬 **Have an idea, or found a problem?** [Tell us](https://pocketarcade.link/#/feedback), or
+[start a discussion](https://github.com/slightlabs/pocketarcade/discussions).
+
 ## Games
 
 166 games in fourteen groups. Many also appear under a second group on the home screen (Runeward is a card game and an adventure; the board games all offer two players on one device).
@@ -265,7 +283,8 @@ For ages 7 to 8.
 - **Easy / Normal / Hard** — pick a level on the start screen (board size in 2048), with separate best scores for each.
 - **Daily streaks & sharing** — keep a daily streak going, and share your score (or your spoiler-free Prism result) from the game-over screen.
 - **Challenge a friend** — after a game of Number Forge, Quick Sums, Letter Ladder, Anagram Rush or Market Day, send a link that gives a friend the same puzzles and your score to beat. No accounts: everything is in the link.
-- **Feedback** — report a bug, improve a game or suggest a new one from the footer or any game's pause screen.
+- **Start here** — ten of the best games lead the home screen on your first visit.
+- **Feedback** — report a bug, improve a game or suggest a new one from the home screen, the footer or any game's pause screen.
 - **English, Spanish and Simplified Chinese** — menus follow your device's language, or pick one in Settings. Every game is fully translated too: the text inside it, its rules and explanations, and even Word Search's word lists (word games use English words in Chinese). More languages welcome (see CONTRIBUTING).
 - **Daily puzzles** — sixteen games (Sudoku, Mahjong, Prism, Drift Garden, Number Forge, Market Day, Nonogram, Mines, Waterworks, Sixfold, Word Search, Daily Five, Letter Ladder, Anagram Rush, Word Fit and Unravel) each have a puzzle that is the same for everyone today, generated on your device (works offline), with a daily streak and a calendar to catch up on any day you missed.
 - **Categories** — filter the home screen by any of fourteen groups, from Action & arcade to Maths for kids, by quick rounds or long play, or search by name.

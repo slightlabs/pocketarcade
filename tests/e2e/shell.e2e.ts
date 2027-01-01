@@ -185,3 +185,22 @@ test('a game controller moves around the menus, plays, points and pauses', async
   await expect(page.getByRole('button', { name: 'Resume' }).last()).not.toBeFocused();
   check();
 });
+
+test('newcomers see our best games first; later, the daily puzzles lead', async ({ page }) => {
+  const check = watchErrors(page);
+  await page.goto('./#/');
+  const headings = page.getByRole('main').getByRole('heading', { level: 2 });
+  await expect(headings.first()).toHaveText('Start here');
+  const picks = page.getByRole('region', { name: 'Start here' }).getByRole('link');
+  await expect(picks.first()).toContainText('Daily puzzle');
+  await picks.filter({ hasText: 'Starfall Pinball' }).click();
+  await expect(page).toHaveURL(/#\/play\/starfall-pinball$/);
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.goto('./#/');
+  await expect(headings.nth(0)).toHaveText('Continue playing');
+  await expect(headings.nth(1)).toContainText("Today's puzzles");
+  await expect(headings.nth(2)).toHaveText('Start here');
+  await page.getByRole('link', { name: 'Tell us' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Feedback' })).toBeVisible();
+  check();
+});

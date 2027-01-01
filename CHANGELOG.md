@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.154.0] — 2027-01-02
+
+### Added
+
+- **Start here.** Ten of our best games, from today's Prism puzzle to pinball, bridge building and chess, lead the home
+  screen on your first visit. Once you have played something, your recent games and today's puzzles come first again. The
+  README opens with the same ten.
+- A link to send feedback at the end of the home screen.
+
 ## [1.153.1] — 2027-01-01
 
 ### Changed

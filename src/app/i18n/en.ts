@@ -39,6 +39,7 @@ export const en = {
   lengthAll: 'Any length',
   lengthQuick: 'Quick rounds',
   lengthLong: 'Long play',
+  picks: 'Start here',
   newGames: 'New games',
   badgeNew: 'New',
   badgeLong: 'Saves progress',
@@ -143,6 +144,8 @@ export const en = {
     intro: 'PocketArcade is built with the open-source software and word lists below. Thank you to everyone who made them.',
   },
   feedback: {
+    ask: 'Have an idea, or found a problem?',
+    askLink: 'Tell us',
     title: 'Feedback',
     intro: 'Found a problem, or have an idea? Tell us. Every report helps make the games better.',
     fromGame: 'Report a problem or idea',

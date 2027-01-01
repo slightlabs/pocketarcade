@@ -192,6 +192,12 @@ export const inCategory = (g: GameMeta, c: Category) => g.category === c || !!g.
 /** The latest releases, newest first; they wear a "New" badge on the home screen. */
 export const NEW_GAMES = ['archipelago', 'shadow-network', 'convoy', 'five-scrolls', 'gavel', 'majority'];
 
+/**
+ * Where a newcomer should start: our best games, one for each taste, in the order shown.
+ * Keep it to about ten, and keep a daily puzzle first. The README lists the same games.
+ */
+export const PICKS = ['prism', 'starfall-pinball', 'spanwright', 'wildbond', 'glow-chain', 'lumo-leap', 'tidecraft', 'unravel', 'chess', 'bubble-bonds'];
+
 /** Storage key for a day's best on the daily puzzle. */
 export const dailyKey = (id: string, day: string) => `${id}:daily:${day}`;
 
