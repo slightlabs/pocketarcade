@@ -8,6 +8,8 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 - The *Support the project* section on the About page and its footer link. The GitHub repository still has its Sponsor
   button and README links.
+- Sending feedback by email. Bugs, improvements and new game ideas go through the GitHub forms, where everyone can see
+  and discuss them.
 
 ## [1.154.1] — 2027-01-02
 
@@ -15,7 +17,7 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 - **Clearer about privacy.** The website counts visits with Cloudflare Web Analytics, so it no longer says "no tracking"
   or "no analytics". About → Privacy now explains what is counted. There are still no accounts, no ads and no cookies.
-- Feedback can be sent by email as well as on GitHub.
+- Feedback could also be sent by email. This was removed again in 1.154.2.
 
 ## [1.154.0] — 2027-01-02
 
