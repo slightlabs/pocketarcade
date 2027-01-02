@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { games, localized } from '../registry';
-import { APP_VERSION, links, sponsorLinks } from './config';
+import { APP_VERSION, links } from './config';
 import { href } from './router';
 import { locale, t } from './strings';
 
@@ -117,19 +117,6 @@ export function About({ section }: { section?: string }) {
         </ul>
       )}
 
-      <h2 id="support">Support the project</h2>
-      <p>
-        {t.appName} will stay free, with no ads and no cookies. If you enjoy it and want to help keep new games
-        coming, you can chip in — entirely optional, and nothing in the app changes either way.
-      </p>
-      <ul>
-        <li>
-          <a href={sponsorLinks.github} rel="noopener">Sponsor on GitHub</a>
-        </li>
-        <li>
-          <a href={sponsorLinks.coffee} rel="noopener">Buy me a coffee</a>
-        </li>
-      </ul>
       <p>
         <a href={href.home()}>← {t.backToHome}</a>
       </p>

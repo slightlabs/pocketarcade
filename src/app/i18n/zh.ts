@@ -130,7 +130,6 @@ export const zh: Strings = {
     source: '源代码',
     docs: '文档',
     releases: '版本说明',
-    sponsor: '支持本项目',
     tagline: '免费开源（MIT）· 无账号、无广告、无 Cookie。',
   },
   licences: {

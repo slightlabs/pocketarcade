@@ -2,6 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.154.2] — 2027-01-02
+
+### Removed
+
+- The *Support the project* section on the About page and its footer link. The GitHub repository still has its Sponsor
+  button and README links.
+
 ## [1.154.1] — 2027-01-02
 
 ### Changed

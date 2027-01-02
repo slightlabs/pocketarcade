@@ -21,7 +21,6 @@ export function Footer() {
             <a href={links.releases} rel="noopener">{t.footer.releases}</a>
           </>
         )}
-        <a href={href.about('support')}>{t.footer.sponsor}</a>
       </nav>
       <p className="muted small">
         {t.appName} v{APP_VERSION} · {t.footer.tagline}

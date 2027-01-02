@@ -16,9 +16,3 @@ export const FEEDBACK_REPO = REPO_URL || 'https://github.com/slightlabs/pocketar
 
 /** Public feedback address (VITE_FEEDBACK_EMAIL). The email option is hidden while it is empty. */
 export const FEEDBACK_EMAIL: string = (import.meta.env.VITE_FEEDBACK_EMAIL ?? '').trim();
-
-/** Ways to support the project. Static so they show even in local builds without VITE_REPO_URL. */
-export const sponsorLinks = {
-  github: 'https://github.com/sponsors/sujithsuranga',
-  coffee: 'https://buymeacoffee.com/sujithsuranga',
-} as const;
