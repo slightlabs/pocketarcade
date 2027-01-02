@@ -2,6 +2,12 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.154.3] — 2027-01-02
+
+### Changed
+
+- Corrected the release notes of 1.154.1 and 1.154.2 about sending feedback by email. Nothing changes in the games.
+
 ## [1.154.2] — 2027-01-02
 
 ### Removed
